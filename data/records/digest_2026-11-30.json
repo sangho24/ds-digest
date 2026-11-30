@@ -1,0 +1,462 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T06:42:11.569507",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.AI",
+        "source_key": "arxiv:cs.AI",
+        "source_label": "arXiv:cs.AI",
+        "title": "Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning",
+        "url": "https://arxiv.org/abs/2611.34942v1",
+        "published_at": "2026-11-25T18:59:57",
+        "transcript": null,
+        "body": "End-to-end physical-layer learning replaces separate modulation, coding, and detection operations with an autoencoder (AE) that consists of a jointly trained encoder-decoder pair at the transmitter and the receiver. This paper studies AI-native communications with AEs and quantifies the sensitivity to training-test mismatch in channel models. Models trained only on an AWGN channel achieve low bit error rates (BERs) under matched conditions but degrade severely on Rayleigh fading with practical front-end impairments. To reduce the time and energy required to adapt to new channel conditions, we propose a low-latency transfer-learning procedure that starts from an AWGN-pretrained system and fine-tunes only a small subset of transmitter and receiver layers while freezing the remainder. We further formulate layer selection as a budget-constrained optimization problem that identifies the most informative parameters to update during adaptation. This preserves the learned signal geometry and the deep decision structure while adapting lightweight front ends to fading- and impairment-induced mixing. For AE communications, we show that partial updates remove the mismatch-induced error floor and approach the BER of fully retrained models. We provide a layer-wise study and quantify resource-performance trade-offs, showing that modest adaptation substantially reduces BER while cutting training time, multiply-accumulate (MAC) operations, energy consumption, and the fraction of updated parameters for resource-efficient implementation.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "채널 변동에 빠르게 적응하는 AE 통신",
+        "tags": [
+          "autoencoder",
+          "AWGN",
+          "Rayleigh fading",
+          "transfer learning",
+          "MAC"
+        ],
+        "concepts": [
+          "모델 파인튜닝",
+          "디자인 트레이드오프",
+          "신경망 기하학 및 개념 매니폴드"
+        ],
+        "key_points": [
+          {
+            "point": "AWGN 전용으로 학습된 AE는 레일리 페이딩 등 실제 채널에서 BER이 크게 악화된다.",
+            "timestamp": null
+          },
+          {
+            "point": "제안된 저지연 전이 학습은 일부 레이어만 선택적으로 미세조정해 적은 비용으로 성능을 회복한다.",
+            "timestamp": null
+          },
+          {
+            "point": "부분 업데이트는 전체 재학습 수준의 BER을 달성하면서 학습 시간·MAC·에너지·파라미터 업데이트 비율을 크게 줄인다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "엔드‑투‑엔드 물리층 학습이 기존 변조·코딩·검출을 대체하면서 채널 모델 불일치에 취약한 문제를 해결한다. 이 논문은 AWGN 사전학습 모델을 기반으로 예산 제약 하에 핵심 레이어만 미세조정하는 방법을 제시해, 효율적인 전이 학습 연구 흐름에 새로운 경량 적응 기법을 추가한다.",
+        "production_ideas": [
+          "음성 인식 모델에 부분 레이어 미세조정을 적용해 새로운 환경(예: 회의실 vs 야외)에서 적은 연산으로 인식 정확도를 회복한다.",
+          "엣지 디바이스의 영상 인식 모델에 전면 레이어만 선택적으로 업데이트해 조명 변화에 빠르게 적응시키고 전력 소모를 최소화한다.",
+          "금융 시계열 예측 모델에 예산 제한 레이어 선택을 도입해 시장 변동(레짐 전환) 시 전체 재학습 없이 핵심 파라미터만 조정한다."
+        ],
+        "quiz": [
+          {
+            "question": "왜 AWGN 전용으로 학습된 AE는 레일리 페이딩 채널에서 BER이 크게 악화되는가?",
+            "options": [
+              "채널 통계가 달라져 모델-채널 불일치가 발생한다",
+              "레일리 페이딩은 잡음 수준이 더 높다",
+              "AWGN보다 전력 손실이 크다",
+              "AE는 어떤 채널에서도 작동하지 않는다"
+            ],
+            "answer_index": 0,
+            "explanation": "본문은 AWGN에서 학습된 모델이 레일리 페이딩과 같은 실제 채널에서 매칭이 맞지 않아 성능이 떨어진다고 설명한다."
+          },
+          {
+            "question": "제안된 부분 업데이트 방법의 주요 장점은 무엇인가?",
+            "options": [
+              "전체 재학습 수준의 BER을 유지하면서 자원 소모를 크게 줄인다",
+              "학습이 전혀 필요 없게 만든다",
+              "모델 크기를 증가시킨다",
+              "MAC 연산량을 늘린다"
+            ],
+            "answer_index": 0,
+            "explanation": "논문은 부분 업데이트가 오류 바닥을 제거하고 완전 재학습과 비슷한 BER을 달성하면서 학습 시간·MAC·에너지 등을 절감한다고 주장한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.17 (source:arxiv +0.06; domain:ai-ml,systems +0.10; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "newsletter",
+        "source_name": "트렌드라이트",
+        "source_key": "trendlite.stibee.com",
+        "source_label": "트렌드라이트",
+        "title": "🥤올리브영, 옴니 앤 비욘드. 그다음은?",
+        "url": "https://trendlite.stibee.com/p/504",
+        "published_at": "2026-11-24T00:00:00",
+        "transcript": null,
+        "body": "2026.11.25 26-047호   |   [잘림 없이 보기](https://stib.ee/CqLP)   |   [지난호 보기](https://page.stibee.com/archives/41037)\n\n1. 올리브영, 옴니 앤 비욘드. 그다음은?\n2. 도쿄의 신상 플래그십 매장들, 둘러본 소감은\n3. Picked\\_ '기획자가 본 성심당의 성공 비결' 外\n\n매주 수요일 흥미로운 커머스 이야기를 놓치지 않으시려면 → [메일로 받아보기](https://trendlite.short.gy/top_sub)\n\n올리브영, 옴니 앤 비욘드. 그다음은?\n\ndesign by 슝슝 (w/ChatGPT)\n\n| 아티클 3문장 요약\n\n1. 올리브영은 고객이 온라인과 매장을 편하게 오가도록 상품과 가격, 재고·주문·배송을 연결해 왔고, 첫 테크 컨퍼런스에서 그동안 쌓은 기술과 운영 경험을 ‘옴니’라는 주제로 풀어냈습니다.\n2. 시스템 통합만큼 중요한 건 사람이 함께 움직이도록 하는 일이었기에, 온라인 주문을 처리한 매장의 기여도 평가와 보상에 반영하고 사업 부서와 개발 부서가 문제를 정의할 때부터 함께 일하도록 바꿨죠.\n3. 이제는 이렇게 쌓은 운영 경험과 온오프라인 데이터를 해외 시장과 AI 쇼핑에 활용해, 고객이 상품을 찾고 구매하는 과정을 얼마나 더 편하게 만들 수 있을지 주목할 차례입니다.\n\n첫 테크 컨퍼런스, 옴니를 내세운 건  디파인 옴니(define:OMNI). 지난 11월 19일 올리브영이 성수에서 연 첫 테크 컨퍼런스의 이름입니다. 화장품 유통으로 알려진 올리브영이 테크 회사들이 주로 여는 행사를 준비했다니, 조금 의외라고 생각하실지 모르겠어요. 다만 올리브영이 그간 개발 조직 운영과 채용에 적극적이었던 걸 알았던 저에겐 완전히 새로운 행보는 아니었습니다. 오히려 개발자들에게는 다소 낯선 ‘옴니’라는 키워드를 전면에 내세운 점이 더 흥미로웠죠.    옴니채널은 온라인과 오프라인을 유기적으로 연결해 고객에게 일관된 경험을 제공한다는 뜻입니다. 온라인 쇼핑이 막 떠오르던 십여 년 전 유통업계에서 한창 유행했던 말인데요. 실제로 구현하기는 쉽지 않았습니다. 매장 직원은 굳이 온라인까지 챙길 이유가 없었고, 온라인에선 오프라인 상황이 어떤지 알 길이 없었거든요.    올리브영은 이 어려운 과제를 풀어온 대표적인 기업입니다. 매장에서 직접 제품을 써보는 경험에 빠른 배송 서비스 ‘오늘드림’을 연결했죠. 매장을 배송 거점으로 활용하는 데서 출발해 전용 물류 거점까지 늘리면서, 오프라인의 강점을 온라인으로 넓혀왔습니다. 뷰티 시장에서 오프라인의 지배력을 굳히고 온라인에서도 존재감을 키운 기반이었고요.    특히 올리브영이 이번 행사에서 강조한 ‘유니파이드 커머스’는 고객 경험에 초점을 맞춘 옴니채널의 개념을 아예 운영 전반으로 확장한 것입니다. 고객이 온라인과 오프라인을 편하게 오가려면, 그 뒤에서 상품 정보와 가격, 재고, 주문, 배송도 함께 움직여야 한다는 거죠. [올리브영이 기술 역량에 투자해 온 이유](https://news.bizwatch.co.kr/article/consumer/2026/11/19/0017/)도 여기에 있었고요.    그런데 그날 보고 들은 이야기는 기술만으로 끝나지 않았습니다. 시스템을 연결한 뒤에도 사람들이 함께 움직이도록 만드는 일이 남아 있었거든요.  통합 조직과 시스템, KPI와 커뮤니케이션  그렇다면 올리브영은 어떻게 이 과제를 풀어왔을까요? 이진희 플랫폼사업총괄을 직접 만나 이야기를 들었습니다.    인터뷰를 준비하는 과정 중 가장 궁금했던 건 ‘일물일가’와 ‘통합 재고’ 문제였습니다. 어느 채널에서든 같은 상품을 같은 가격으로 사고, 원하는 상품이 어디에 있는지 확인할 수 있게 만드는 일인데요. 쇼핑할 때 가장 중요한 건 내가 원하는 상품이 있는지, 가격이 적당한지잖아요. 때문에 들어가는 채널마다 가격이 다르고 상품도 어디에는 있고 어디에는 없다면 결코 좋은 경험이라 할 수 없습니다.    그런데 이를 맞추는 건 생각보다 어려운 일입니다. 온라인과 오프라인은 상품을 파는 데 드는 비용부터 다르거든요. 같은 상품이라도 매장과 온라인몰의 판매 가격이 보통 다른 데엔 이런 이유가 숨겨져 있었던 거죠.    “가격을 하나로 맞추는 건 너무 어려웠어요. 그래서 원래 MD 조직이 온라인과 오프라인으로 나뉘어 있었는데, 2022년에 하나로 통합했어요. 그래서 브랜드와 상품을 온오프라인에서 한 번에 소싱하게 한 거죠.” — 이진희 플랫폼사업총괄    이처럼 올리브영은 상품을 들여오는 조직부터 하나로 합쳐, 온오프라인을 함께 보며 가격 정책을 세울 수 있게 했습니다. 다만 그렇다고 비용 차이까지 사라지는 건 아니죠. 온라인 경쟁사에 맞춰 가격을 낮추면 매장에서는 이익이 줄 수 있고, 매장 비용을 기준으로 가격을 정하면 온라인에서 경쟁하기 어려워질 수 있으니까요.  올리브영은 상품을 함께 들여오되, 채널별 원가와 손익은 구분해 관리한다고 설명했습니다. 기본 판매가는 맞추면서도 고객을 특정 채널로 유도할 때는 온라인 전용 쿠폰 등을 활용하고요. 전체 가격 정책 안에서 채널마다 다른 비용과 역할을 조정하면서, 전체 관점에선 최적의 시너지를 낼 수 있도록 한 겁니다.    가격 정책을 함께 정할 수 있게 됐다면, 다음은 실제로 팔 수 있는 상품을 확인하는 일이었습니다. 온라인과 오프라인의 재고를 한데 모아 관리하는 일 역시 만만치 않거든요. 서로 다른 시스템을 쓰기도 하고, 재고는 고객이 물건을 살 때마다 계속 달라지니까요.    “처음 오늘드림을 사용하셨을 때는 온라인에서 정확한 수량을 보여주지 않았어요. 시스템에 나와 있는 숫자와 실제 매장 재고가 다를 수 있었거든요. 한 시간에 한 번씩 재고를 갱신한다면, 그사이에 상품이 팔릴 수도 있잖아요. 그런데 저희가 그 작업을 완전히 실시간으로 전환했습니다.” — 이진희 플랫폼사업총괄  덕분에 이제는 앱이나 웹에서 매장에 남은 상품의 개수까지 확인할 수 있습니다. 여전히 ‘몇 개 이상’으로 표시되는 경우도 있지만, 정확한 수량이 나오는 상품도 적지 않죠. 인터뷰에서는 입고 누락 같은 운영상 실수를 제외하면 전국 매장과 물류센터의 재고를 실시간으로 파악할 수 있다고 설명했습니다.    다만 그 기반을 만드는 데도 긴 시간이 필요했습니다. 같은 상품이라도 용량과 묶음 구성, 증정품이 다르면 어떻게 구분해 관리할지부터 정해야 했는데요. 이렇게 상품 정보를 하나의 구조로 정리하고 실제 시스템에 적용하는 데 약 3년이 걸렸다고 합니다.    하지만 재고를 연결했다고 매장이 온라인 주문을 반길 이유까지 생기는 건 아니었습니다. 매장 입장에서는 직접 팔려고 준비해 둔 상품을 온라인 주문에 내주고, 그 주문을 처리하는 일까지 맡게 되니까요. 여기서 중요했던 것이 KPI, 즉 성과를 평가하는 기준이었습니다.    “KPI가 이 사업을 성공시킨 신의 한 수였다고 생각합니다. 오늘드림과 픽업으로 일어나는 주문은 온라인 매출로 잡히거든요. 매장에선 다소 불편할 수 있었던 거죠. 그래서 아예 매장의 KPI에 오늘드림 매출과 픽업 주문 건수를 넣었습니다. 그러니까 매장 구성원들이 먼저 움직이기 시작하더라고요.” — 이진희 플랫폼사업총괄    매장이 온라인 주문에 기여한 만큼 평가에도 반영하고, 관련 성과가 늘면 구성원의 보상도 함께 늘도록 설계한 겁니다. 온라인 주문이 많아지는 게 매장 직원에게도 반가운 일이 되도록 만든 거죠.    그런데 목표를 맞췄어도 함께 일하는 과정에서 막힐 수 있습니다. 매장과 온라인몰, 사업 부서와 개발 부서는 같은 문제를 두고도 서로 다른 이야기를 할 수 있으니까요.  “흔히 화성에서 온 기획자, 금성에서 온 개발자라고 하잖아요. 저희는 기획자와 개발자 사이보다 사업 부서와 개발 부서 사이의 간극이 훨씬 컸던 것 같아요. 그래서 개발자의 커뮤니케이션 역량을 무척 강조해 왔습니다.” — 이진희 플랫폼사업총괄    올리브영은 사업 부서가 기획과 승인을 마친 뒤 개발팀에 넘기던 방식부터 바꾸고 있다고 했습니다. 사업 담당자와 기획자, 디자이너, 개발자가 한 팀에서 어떤 문제를 풀어야 하는지부터 함께 논의하도록 한 거죠. 개발자 역시 자신이 하는 일을 다른 부서가 이해할 수 있게 설명하고, 현장의 업무를 알아야 했고요. 인터뷰에서는 신입 개발자가 매장에서 일해보거나, 배송 기능을 만드는 개발자가 직접 배송 업무를 경험한 사례도 소개했습니다.    상품과 재고를 연결해도 현장의 협력이 저절로 따라오지는 않았습니다. 그래서 기여를 인정하는 평가가 필요했고, 같은 목표를 실행하려면 서로의 일을 이해하는 과정도 필요했던 거죠. 올리브영의 옴니채널은 이런 문제를 하나씩 풀어가며 만들어진 경험이었습니다.  그다음 주인공은 에이전틱 커머스일까요  옴니채널을 구현하고, 그 뒤의 운영까지 하나로 연결해 온 올리브영. 다음으로 바라보는 방향은 크게 두 가지였습니다. 하나는 이 경험을 해외로 넓히는 것이고, 다른 하나는 최근 화두인 ‘에이전틱 커머스’였죠. AI가 고객의 요청을 이해하고 상품 탐색과 비교, 구매를 돕는 쇼핑 방식을 뜻하는데요.    마침 올리브영은 이달 중순 [뷰티에 특화된 생성형 AI 쇼핑 도우미 ‘티키’의 시범 운영을 시작](https://byline.network/2026/11/11_291827373-2/)했습니다. 인터뷰에서도 아직 완성도를 더 높여야 한다고 이야기할 만큼 갈 길은 멀었는데요. 그래도 올리브영이 이 분야에서 어떤 결과를 보여줄지 기대가 됐습니다. 오랫동안 이상적인 쇼핑 방식으로 이야기됐던 옴니채널을 실제로 구현하고, 이를 위해 조직과 시스템, 평가 체계까지 바꿔온 곳이니까요.    옴니채널을 추진할 때 이미 갖고 있던 1,300여 개 매장이 고객 경험을 개선하는 기반이 됐다면, AI 쇼핑에서는 그동안 쌓아온 데이터가 비슷한 역할을 할 수 있을 겁니다. 4천만 개가 넘는 리뷰는 물론, 고객이 온라인에서 어떤 상품을 찾고 매장에서는 무엇을 구매하는지까지 온오프라인을 아우르는 데이터가 지금도 쌓이고 있으니 말이죠.    그동안은 이 데이터를 충분히 활용하기 어려웠지만, AI가 발전하면서 고객에게 맞는 상품을 추천하는 데 더 폭넓게 쓸 수 있게 됐습니다. 결국 이런 운영 경험과 데이터를 AI 쇼핑에 어떻게 연결할지가 앞으로의 관전 포인트일 텐데요. 테크 컨퍼런스도 꾸준히 열 계획이라고 하니, 내년에는 고객의 쇼핑이 실제로 얼마나 편해졌는지 들어볼 수 있기를 기대해 보겠습니다.\n\n지금 읽은 이야기가 흥미로우셨나요? 매주 수요일, 커머스와 브랜드의 변화를 한발 먼저 읽어드립니다.  → [매주 무료로 받아보기](https://trendlite.short.gy/mid_sub)\n\n도쿄의 신상 플래그십 매장들, 둘러본 소감은\n\ndesign by 슝슝 (w/ChatGPT)\n\n| 아티클 3문장 요약\n\n1. 올해 도쿄에 새로 생긴 플래그십 네 곳에서는 기존 이미지를 넘어 브랜드의 가치를 높이고, 해외 고객도 쉽게 이해하고 구매할 수 있도록 경험을 다시 설계하려는 흐름이 보였습니다.\n2. 구글과 진즈는 체험과 구매의 장벽을 낮추고, 오니츠카 타이거와 패밀리마트는 새로운 상품으로 영역을 넓히려 했지만, 현장에서는 안내 부족이나 혼잡함 때문에 준비한 경험이 충분히 전달되지 않는 순간도 있었죠.\n3. 따라서 브랜드가 그리는 미래가 고객의 선택으로 이어지려면, 공간을 발견하고 체험에 참여해 상품을 고르는 과정마다 안내와 동선, 설명과 접객까지 세심하게 챙겨야 합니다.\n\n플래그십 매장에선 트렌드가 읽힙니다    올해도 도쿄에는 새로운 플래그십 매장이 많이 생겼습니다. 플래그십은 함대를 이끄는 지휘선을 뜻하는 말에서 유래했는데요. 브랜드의 주력 매장을 가리키는 말이기도 합니다. 브랜드가 무엇을 하고 싶은지 가장 명확하게 드러나는 공간인 거죠. 그래서 플래그십 매장을 보면 개별 브랜드의 전략은 물론, 지금의 비즈니스 트렌드까지 읽을 수 있습니다.    얼마 전 도쿄를 방문했을 때, 올해 새로 생긴 플래그십 매장 네 곳을 주의 깊게 둘러봤습니다. 미국 밖에서는 처음 문을 연 [구글스토어 오모테산도](https://maps.app.goo.gl/nKmyrjc8mrUaZ3M58), 일본의 대표적인 안경 [SPA 브랜드 진즈의 첫 글로벌 플래그십](https://maps.app.goo.gl/Kw6rzGsvMBRoKtpQ6), 최근 무섭게 성장 중인 [오니츠카 타이거의 역대 최대 규모 매장](https://maps.app.goo.gl/ZLT97VbBNWMzvfip8), 니고가 참여해 화제를 모은 [패밀리마트의 파미마파크 아자부다이](https://maps.app.goo.gl/ZJeyj2AodY6TwH7P8)까지요. 업종은 달랐지만, 네 곳에서 공통으로 읽히는 흐름이 두 가지 있었죠.    하나는 브랜드의 가치를 높이는 일입니다. 가격을 올리거나 인테리어를 고급스럽게 꾸미는 것보다 더 넓은 의미인데요. 고객이 그동안 알고 있던 브랜드의 범위를 넓히고, 더 다양한 상품과 경험을 선택할 이유를 만드는 겁니다. 최근 시장이 초저가와 고가로 양분되면서 브랜드들도 이런 가치를 더하는 데 집중하고 있죠.    다른 하나는 글로벌 확장입니다. 해외에 매장을 여는 데서 한발 더 나아가, 브랜드를 잘 모르는 고객도 상품을 이해하고 구매할 수 있도록 경험 전체를 다시 설계하는 겁니다. 브랜드가 성장하려면 더 넓은 시장으로 나아갈 필요가 있는데요. 소셜미디어와 글로벌 물류망의 발달로 해외에 브랜드를 알리고 상품을 판매하기가 쉬워지면서, 이를 노리는 곳도 많아지고 있습니다.    도쿄는 물론 서울에서도 최근 뚜렷하게 보이는 흐름인데요. 네 브랜드는 이런 방향을 플래그십에서 어떻게 드러내고 있었을까요?  이들이 품었던 노림수들과 놓친 것들  네 공간을 둘러보면서는 각 매장이 브랜드의 어떤 변화를 보여주려 하는지에 주목했습니다. 구글스토어와 진즈 긴자는 글로벌 고객에게 낯선 제품과 서비스를 어떻게 이해시키는지가 중요했고요. 오니츠카 타이거와 패밀리마트는 기존의 인기를 바탕으로 브랜드의 범위를 어디까지 넓힐 수 있는지가 핵심이었습니다.    그래서 세 가지를 중심으로 살펴봤습니다. 고객이 공간의 의도를 알아차리는지, 준비한 경험에 실제로 참여하는지, 그 경험이 상품에 대한 이해와 구매를 거쳐 이후에도 브랜드를 찾는 일로 이어지는지였죠.    구글스토어 오모테산도  [구글스토어 오모테산도는 구글이 미국 밖에 처음으로 연 매장](https://www.sisaweekly.com/news/articleView.html?idxno=48226)입니다. 지하 1층부터 지상 2층까지 약 350평 규모로, 전 세계 구글스토어 가운데 가장 크다고 합니다. 1층에서는 픽셀폰과 픽셀워치를 직접 써보고 구매할 수 있고, 지하에서는 수리와 사용 지원을 받을 수 있습니다.    가장 인상적이었던 곳은 2층 ‘픽셀 스튜디오’였습니다. AI 아바타와 포토부스, 3D 공간 탐험 등으로 한 층 전체를 채웠는데요. 제미나이 같은 AI를 친구와 사진을 찍고 결과물을 나눠 갖는 놀이로 경험하게 한 겁니다. 눈에 보이지 않는 기술을 직접 경험하게 한다는 구글스토어의 목적이 가장 잘 드러나는 공간이었죠.    문제는 고객이 이 공간을 발견하기 쉽지 않았다는 점입니다. 방문 당시 1층은 붐볐지만, 2층은 상대적으로 한산했습니다. 계단 주변에서도 위층에 무엇이 있는지 적극적으로 알리는 안내는 눈에 띄지 않았고요.    구글은 재미있는 콘텐츠를 준비했지만, 고객을 그곳까지 이끄는 과정에는 아쉬움을 남겼습니다. 새로운 기술을 체험하게 하려면 무엇을 준비할지뿐 아니라, 고객이 그 존재를 알고 쉽게 찾아가도록 돕는 일도 중요했던 거죠.    진즈 긴자  진즈 긴자는 일본 안경 SPA 브랜드 진즈의 첫 글로벌 플래그십입니다. 합리적인 가격과 빠른 제작이라는 기존 강점에, 일본 브랜드다운 세련됨과 고르는 재미를 더하려 한 공간이었죠. 일본의 유명 건축가와 작가의 작업, 긴자점 한정 상품, 별도로 제작한 유니폼까지 외국인 관광객에게 좋은 인상을 주기 위해 준비한 요소들이 특히 돋보였습니다.    더 나아가 일본에 머무는 동안 구매를 마칠 수 있도록 절차도 세심하게 준비했습니다. AI가 상품을 추천하고 얼마나 잘 어울리는지 알려주는 기능부터 다국어 자동 시력 측정, 비대면 수령함까지 갖췄는데요. 저 역시 한국어 안내에 따라 시력을 측정하고, 주문한 지 불과 하루 만에 안경을 받을 수 있었죠.    다만 구매 절차가 편리해도 어떤 상품을 고를지는 여전히 고민됐습니다. 다양한 프레임의 소재와 무게, 착용감이 어떻게 다른지 알아보는 데는 도움을 받기 어려웠거든요.    진즈는 글로벌 고객이 겪는 언어와 시간의 장벽을 잘 낮췄습니다. 여기에 처음 온 고객이 수많은 상품의 차이를 이해하고 자신에게 맞는 하나를 고를 수 있도록 안내한다면 더 좋았을 겁니다. 글로벌 고객을 맞이하려면 번역뿐 아니라 브랜드의 가치를 이해하도록 돕는 설명도 필요하다는 생각이 들었습니다.  오니츠카 타이거 신주쿠  오니츠카 타이거 신주쿠점은 약 550평 규모의 대형 플래그십입니다. 입구인 1층에서 향수와 의류, 아이웨어를 먼저 보여주고, 신발은 위층에 배치했습니다. [스니커즈를 사러 온 고객에게 패션과 라이프스타일 브랜드로서의 변화를 느끼게 하려는 속내](https://www.vogue.co.kr/2026/07/15/거의-모든-오니츠카타이거를-만나는-방법-신주쿠-플/)가 엿보였죠.    상품 사이의 간격을 넓히고 층마다 소재와 색을 달리하니, 익숙한 브랜드가 확실히 다르게 보였습니다. 2층에서는 제작 기술을, 3층에서는 대표 제품의 역사를 보여주며 미술관처럼 공간을 꾸몄고요. 대중적인 이미지에서 벗어나 프리미엄 브랜드로 거듭나겠다는 의지가 담긴 듯했습니다.    다만 상품을 여유롭게 진열했다고 해서 고객도 여유롭게 둘러볼 수 있는 건 아니었습니다. 특히 스니커즈가 주로 진열된 3층은 사람들로 붐벼 시장 같은 느낌마저 들었습니다. 중간층에는 브랜드 최초의 게임 공간도 마련했는데요. 과거 협업한 ‘스트리트 파이터’ 게임기와 브랜드의 출발점인 농구화를 떠올리게 하는 슈팅 게임이 있었습니다. 하지만 공간이 잘 보이지 않는 데다, 현장에서는 게임과 브랜드가 어떤 관계인지 이해하기 어려웠습니다. 애써 찾아가 봤지만 놀이의 재미도, 브랜드에 대해 새롭게 알게 된 것도 기대보다 적었던 거죠.    브랜드 가치를 높이려면 상품을 귀하게 보이도록 진열하는 데 더해, 고객이 상품의 차이를 이해하고 새로운 가격과 상품군을 납득하도록 도와야 합니다. 오니츠카 타이거의 공간은 새로운 방향을 보여줬지만, 고객이 이를 충분히 느끼며 구매할 수 있도록 운영을 더 세심하게 챙길 필요가 있어 보였습니다.  파미마파크 아자부다이  패밀리마트의 첫 플래그십인 파미마파크 아자부다이는 가장 익숙한 편의점을 가장 낯설게 바꾼 공간이었습니다. 필요한 물건을 빠르게 사고 나오는 곳에 구경하고 머물 이유를 더했거든요.    매장 밖 스탠드와 벤치에서는 음료와 간식을 즐길 수 있었고, 의류 공간에는 편의점에서 보기 힘든 탈의실과 코디 제안, 전문 안내 직원까지 있었습니다. 빠르게 물건을 사려는 고객과 천천히 옷을 비교하려는 고객이 각자 편하게 이용할 수 있도록 한 셈이죠.    특히 흥미로웠던 건 [플래그십에서 선보인 변화를 전국 점포로 옮기는 방식](https://design.co.kr/article/168419/)이었습니다. 패밀리마트는 파미마파크의 캐릭터와 디자인을 상품에 담아 전국 약 1만6,400개 점포에서 판매했습니다. 모든 점포에 같은 공간과 설비를 갖추기보다, 기존 점포에서도 활용할 수 있는 요소를 골라 전달한 거죠.    다만 제가 방문했을 때 의류를 직접 입어보는 고객은 드물었고, 익숙하게 집어 들 수 있는 양말을 구매하는 사람은 많았습니다. 탈의실과 코디 제안, 안내 직원까지 갖췄지만 실제 시착으로 이어지는 모습은 보기 어려웠는데요. 편의점에서 옷을 입어보고 고르는 경험에 익숙해지려면 아직 시간이 더 필요해 보였습니다.    그럼에도 파미마파크는 패밀리마트가 어디까지 영역을 넓힐 수 있는지 보여줬습니다. 앞으로는 이곳에서 만든 새로운 이미지가 기존 점포의 상품 구매와 재방문으로도 이어지는지 지켜볼 만합니다.    이처럼 네 공간은 서로 다른 미래를 꿈꾸고 있었습니다. 구글과 진즈는 글로벌 고객을 맞기 위해 체험과 구매의 장벽을 낮췄고요. 오니츠카 타이거와 패밀리마트는 익숙한 브랜드에 새로운 상품과 이미지를 더하려 했습니다.    그런데 네 곳을 둘러보며 더 눈에 들어온 건 그 방향을 고객에게 전달하는 작은 장치들이었습니다. 위층의 체험 공간을 알리는 안내, 상품의 차이를 설명하는 문장, 혼잡한 구역에서 고객을 돕는 직원, 플래그십의 변화를 기존 점포에 전할 상품처럼 말이죠. 브랜드가 그리는 변화는 컸지만, 고객이 실제로 마주하는 건 이런 작은 디테일들이었거든요.  👉이들 네 매장의 조금 더 자세한 이야기가 궁금하시다면, 휴넷CEO에 연재한 ['도쿄, 브랜드의 미래'](https://ceo.hunet.co.kr/membership/business-review/2073) 시리즈를 읽어보세요!  공간 경험도 결국 디테일이 좌우합니다    새로운 플래그십에서는 건물의 크기와 인테리어, 유명 디자이너와의 협업에 먼저 눈이 갑니다. 하지만 고객에게 남는 건 그곳에서 어떤 경험을 했느냐일 텐데요. 네 매장에서 아쉬웠던 지점도 조금씩 달랐습니다.    구글은 체험 공간을 발견하도록 돕는 안내가, 진즈는 상품을 비교하고 고를 때의 설명이 더 필요했습니다. 오니츠카 타이거는 혼잡한 판매 공간과 게임의 내용이 아쉬웠고, 패밀리마트는 편의점에서 옷을 입어보고 고르는 경험에 익숙해질 시간이 필요해 보였죠.    공간의 목적은 한 문장으로 설명할 수 있어도, 그 목적을 고객의 경험으로 옮기려면 이런 세부 과정이 맞물려야 합니다. 체험을 발견하지 못하면 참여할 수 없고, 상품의 차이를 이해하지 못하면 구매할 이유를 찾기 어려우니까요.    좋은 플래그십 매장이라면 안내와 동선, 설명과 접객까지 챙겨 고객이 브랜드의 변화를 자연스럽게 받아들이도록 도와야 합니다. 올해 도쿄에서 만난 네 매장도 각자의 미래를 선명하게 보여줬는데요. 그 미래를 고객의 선택으로 이어주는 건 결국 이런 작은 디테일일 겁니다.\n\n올해 연말, 트렌드라이트가 몇 가지 새로운 프로젝트를 시작합니다. 첫 주자는 트렌드라이트 어워즈인데요. 주제는 오늘 도쿄 매장 이야기와 이어지는 '공간'입니다.  2026년 국내에서 새로 문을 열었거나 크게 달라진 매장과 팝업, 행사부터 앱과 플랫폼까지, 사람들이 사고, 보고, 탐색하는 방식을 바꾼 열 곳을 소개하려 합니다. 재미있게 봐주신다면 매년 이어가고 싶고요.  후보는 꽤 모았지만, 아직 몇 자리는 비워뒀습니다. 제가 놓친 멋진 곳을 여러분은 알고 계실 것 같아서요. 크고 유명한 곳이 아니어도, 직접 참여해 만든 곳이어도 좋습니다. 12월에 문을 열거나 출시할 예정인 곳도 추천해 주세요.  보내주신 후보는 하나씩 확인하고 같은 기준으로 살펴, 최종 열 곳을 고르는 데 반영하겠습니다. 여러 분이 추천해 주신 곳은 따로 소개할 수도 있답니다. (추천은 2주간, 12월 8일(화)까지 받습니다.)    과연 어떤 곳들이 모일까요? 트렌드라이트가 놓치지 말아야 할 올해의 공간을 알려주세요!  [올해의 공간, 여기예요!](https://forms.gle/zCyE9YE7PKFz7oE46)\n\n오늘 읽은 글이 마음에 드셨다면 다음번부터는 편하게 메일로 받아 보세요! 우리가 매일 마주하는 '사고파는 모든 것'에 대한 흥미로운 이야기를 매주 수요일 전해 드립니다📨\n\n[트렌드라이트 무료 구독하기](https://trendlite.short.gy/bottom_sub)\n\n- 뉴스레터에 대한 의견이나 광고·기고·기타 협업 문의는 trendlite@kakao.com으로 메일 주시면 됩니다📧\n\n[1. F&B 기획자가 바라본 성심당의 성공 비결](https://www.qletter.co.kr/article/1074962) 우리가 정답이라 믿어온 것과 반대로 했습니다    [2. 하이록스, 새로운 도파민으로 떠오른 건](https://www.joongang.co.kr/article/25480694) 기록과 현장감이 경기장으로 이끕니다    [3. 올리브영 컬러 그라운드 홍대 가보니](https://zdnet.co.kr/view/?no=20261120103335) 브랜드보다는 제품의 매력이 눈에 띄도록    [4. 세븐일레븐의 '오하요 푸딩' 수입기](https://news.bizwatch.co.kr/article/consumer/2026/11/23/0034) 좋은 제품을 고르는 건 시작에 불과하다고요    [5. 백화점들이 강남에 사활을 건 이유는](https://www.hankyung.com/article/202611185055g) 점포 하나의 성장이 전사 실적을 좌우하거든요\n\n[공유하기](https://www.facebook.com/sharer/sharer.php?u=https://stib.ee/CqLP \"공유하기\")[게시하기](https://twitter.com/intent/tweet?text=https://stib.ee/CqLP \"게시하기\")[웹에서 보기](https://stib.ee/CqLP \"웹에서 보기\")",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "온·오프라인 데이터와 KPI 연계 실시간 재고 최적화",
+        "tags": [
+          "올리브영",
+          "오늘드림",
+          "KPI",
+          "실시간 재고",
+          "옴니채널"
+        ],
+        "concepts": [
+          "오프라인-온라인 연계 전략",
+          "고객 데이터 활용"
+        ],
+        "key_points": [
+          {
+            "point": "온·오프라인 재고·가격을 실시간으로 연동해 고객이 매장과 온라인을 자유롭게 오갈 수 있게 함",
+            "timestamp": null
+          },
+          {
+            "point": "매장 직원의 온라인 주문 기여도를 KPI에 포함해 보상 체계를 설계, 조직 행동을 유도함",
+            "timestamp": null
+          },
+          {
+            "point": "시스템 통합 후에도 부서 간 커뮤니케이션과 문제 정의 단계부터 협업하도록 프로세스를 전면 개편함",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "실시간 재고 연동 방식을 레스토랑 체인에 적용해 예약 플랫폼 간 테이블 가용성을 동기화해 좌석 활용률을 높인다",
+          "KPI에 온라인 셀프서비스 기여도를 포함시켜 고객지원 팀이 포털 문의 해결을 적극적으로 수행하도록 유도한다",
+          "다양한 포장·묶음 형태를 하나의 SKU 메타데이터 구조로 통합해 물류센터 간 재고 가시성을 확보하고 오배송을 감소시킨다"
+        ],
+        "quiz": [
+          {
+            "question": "올리브영이 매장의 온라인 주문 기여도를 KPI에 포함시킨 주요 목적은 무엇인가?",
+            "options": [
+              "매장 매출 증가 촉진",
+              "재고 정확도 향상",
+              "온라인 트래픽 증가",
+              "직원 근무시간 감소"
+            ],
+            "answer_index": 0,
+            "explanation": "KPI에 온라인 주문 기여도를 반영함으로써 매장 직원이 온라인 주문 처리에 적극적으로 참여하도록 유도해 매장 매출을 늘리는 것이 목표였다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "business",
+          "systems"
+        ],
+        "content_type": "interview",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 8,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.11 (source:trendlite.stibee.com +0.02; domain:business,systems +0.09)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "D2 Blog",
+        "source_key": "https://d2.naver.com/d2.atom",
+        "source_label": "D2 Blog",
+        "title": "운영자의 시간을 아끼는 AI 에이전트 1부 - RCA·Q&A 운영 지식그래프",
+        "url": "https://d2.naver.com/helloworld/6934862",
+        "published_at": null,
+        "transcript": null,
+        "body": "<div class=\"se-viewer se-theme-default\" lang=\"ko-KR\">\n    <!-- SE_DOC_HEADER_START -->\n    \n    <!-- SE_DOC_HEADER_END -->\n    <div class=\"se-main-container\">\n                <div class=\"se-component se-text se-l-default\" id=\"SE-9640e90c-289c-4427-93a6-7c9a37d3e9cc\">\n                    <div class=\"se-component-content\">\n                        <div class=\"se-section se-section-text se-l-default\">\n                            <div class=\"se-module se-module-text\">\n                                    <!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-a1c9a8d4-8e74-42ab-a16a-19cc240e6a9d\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-6d5e619e-4cca-4e32-9da7-0c915722adc6\" style=\"color: #000000;\"><b>네이버 사내 기술 교류 행사인 NAVER Engineering Day 10th 에서 발표되었던 세션을 공개합니다.</b></span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-d9d7b77e-9a04-4ea7-aefb-03536e5de466\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-a514e0d3-6d7b-48b6-a8ca-bb44917bb888\" style=\"color: #000000;\"><b>​</b></span></p>\n<!-- } SE-TEXT -->\n                            </div>\n                        </div>\n                    </div>\n                    \n                </div>                <div class=\"se-component se-oembed se-l-default\" id=\"SE-464d72a7-70ad-4cf5-9515-046b05baaaef\">\n                    <div class=\"se-component-content se-component-content-fit\">\n                        <div class=\"se-section se-section-oembed se-section-align- se-l-default\">\n                            <div class=\"se-module se-module-oembed se-is-progress\"></div>\n                        </div>\n                    </div>\n                    \n                </div>\n                \n                <div class=\"se-component se-text se-l-default\" id=\"SE-a82dc832-d2ef-4d1b-b6ab-056e251f2c8c\">\n                    <div class=\"se-component-content\">\n                        <div class=\"se-section se-section-text se-l-default\">\n                            <div class=\"se-module se-module-text\">\n                                    <!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-8b26e217-ef41-4b6d-80d8-cec9bb331aef\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-426677aa-8786-415e-b49f-28f4c61b809f\" style=\"color: #000000;\"><b>​</b></span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-fe15c1e3-1595-45d5-8913-a5ebf41c86f5\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-5f3ae1d2-da66-4a8e-82f3-c50315ecab8a\" style=\"color: #000000;\"><b>발표 내용</b></span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-acb921db-8398-4bd6-bcd5-dbf7a6eb6bce\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-0a2c8f3f-c053-4ec1-90cc-03ca6245c8eb\" style=\"color: #000000;\">운영 문의에 명확한 답변을 남겨도 이슈가 닫히면 묻히기 쉽습니다. 같은 원인으로 문의가 다시 들어오면 운영자는 처음부터 다시 조사해야 했습니다.</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-4a9b609c-c7de-4472-aa69-ced983e56a8a\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-983126b3-f8e7-41a5-a7c7-9753b1b34263\" style=\"color: #000000;\">이 발표에서는 n3r 운영 이슈에서 LLM으로 RCA(근본 원인 분석)와 Q&amp;A를 추출해 Neo4j 지식 그래프에 쌓고, Care AI 에이전트가 이를 찾아 답변에 활용하도록 만든 과정을 소개합니다.</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-deab5293-8bae-43a9-bef1-a7608527f6e2\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-24f7120d-7c57-4947-a0df-c2721cf8bbec\" style=\"color: #000000;\">&quot;OpenSearch 업그레이드가 멈췄어요&quot;라는 실제 문의를 따라가며, 대화를 그래프로 바꾸기 위한 프롬프트와 추출 결과를 검증하는 방법을 설명합니다.</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-9d4a0c9a-d92b-42cc-bb2e-ee31984d364d\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-b93914f5-6e20-4bda-ac67-350fe860211a\" style=\"color: #000000;\">증상뿐 아니라 원인도 같은 사례를 찾기 위해 적용한 하이브리드 검색과 LLM 리랭킹, 클러스터 상태 정보의 활용 방식도 함께 다룹니다.</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-a8953af5-4d0a-4b3b-82c8-59063226d904\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-011adf6c-c267-4230-bd13-845df95e82b3\" style=\"color: #000000;\">​</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-1694313e-ce97-43d9-a163-5499193c7297\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-4d6da788-8772-43d9-8741-6773b8ff1da4\" style=\"color: #000000; background-color: #ffffff;\"><b>&lt;참고&gt;</b></span><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-320c1734-39a4-448d-987c-e520ef3a3d21\" style=\"color: #000000; background-color: #ffffff;\"> 영상속 사내용어</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align-left \" id=\"SE-1589c932-d7df-4ee0-a0a4-ae224d1c03ab\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-1059e395-",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "LLM 기반 RCA와 Q&A를 그래프로 저장해 운영 효율을 높인다",
+        "tags": [
+          "n3r",
+          "LLM",
+          "Neo4j",
+          "OpenSearch",
+          "Care AI"
+        ],
+        "concepts": [
+          "Root Cause Analysis",
+          "graph analysis",
+          "semantic query processing"
+        ],
+        "key_points": [
+          {
+            "point": "운영 문의가 닫히면 재사용되지 않아 동일 원인 조사에 비용이 든다",
+            "timestamp": null
+          },
+          {
+            "point": "LLM으로 RCA와 Q&A를 추출해 Neo4j 지식 그래프에 저장한다",
+            "timestamp": null
+          },
+          {
+            "point": "하이브리드 검색과 LLM 리랭킹으로 유사 사례를 찾아 AI 에이전트가 답변에 활용한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "고객 지원 티켓 시스템에 LLM 기반 RCA 추출·그래프 저장을 적용해 반복 문의를 자동으로 연결하고 해결 시간을 단축한다",
+          "법무팀에서 계약서 검토 시 하이브리드 검색과 LLM 리랭킹을 활용해 유사 조항을 빠르게 찾아 검토 효율을 높인다",
+          "데브옵스 파이프라인에서 장애 로그를 LLM으로 요약·RCA화하고 그래프에 기록해 자동화된 알림 에이전트가 원인과 해결책을 제시하도록 만든다"
+        ],
+        "quiz": [
+          {
+            "question": "추출된 RCA와 Q&A를 저장한 그래프 데이터베이스는 무엇인가?",
+            "options": [
+              "Neo4j",
+              "MySQL",
+              "PostgreSQL",
+              "Elasticsearch"
+            ],
+            "answer_index": 0,
+            "explanation": "본문에 Neo4j 지식 그래프에 쌓는다고 명시되어 있다"
+          },
+          {
+            "question": "본문에서 언급된 검색 방식은 무엇이며, 어떤 추가 기법과 결합되었는가?",
+            "options": [
+              "Hybrid search와 LLM 리랭킹",
+              "Vector search와 토픽 모델링",
+              "Keyword search와 정규식 필터링",
+              "Full-text search와 페이지네이션"
+            ],
+            "answer_index": 0,
+            "explanation": "본문에 하이브리드 검색과 LLM 리랭킹을 적용했다고 설명한다"
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "data-eng"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.07 (source:https://d2.naver.com/d2.atom -0.14; domain:ai-ml,data-eng +0.05; tag:llm +0.02; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "D2 Blog",
+        "source_key": "https://d2.naver.com/d2.atom",
+        "source_label": "D2 Blog",
+        "title": "OmniEvaluator: AI 모델과 에이전트를 위한 통합 평가 프레임워크",
+        "url": "https://d2.naver.com/helloworld/4331341",
+        "published_at": null,
+        "transcript": null,
+        "body": "<div class=\"se-viewer se-theme-default\" lang=\"ko-KR\">\n    <!-- SE_DOC_HEADER_START -->\n    \n    <!-- SE_DOC_HEADER_END -->\n    <div class=\"se-main-container\">\n                <div class=\"se-component se-text se-l-default\" id=\"SE-b36d3c03-b006-40bb-85ce-eaac33edc67b\">\n                    <div class=\"se-component-content\">\n                        <div class=\"se-section se-section-text se-l-default\">\n                            <div class=\"se-module se-module-text\">\n                                    <!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-527c0e55-90c1-435a-ad8d-86c45826a362\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-45a8c8b5-81ad-4ccb-8dd7-26bf117bd246\" style=\"color: #000000;\"><b>네이버 사내 기술 교류 행사인 NAVER Engineering Day 10th 에서 발표되었던 세션을 공개합니다.</b></span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-dcb4143e-c00d-47dc-af5e-8dc68f6769cb\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-4b594611-a1a1-40da-a48a-e3fdbd52a532\" style=\"color: #000000;\"><b>​</b></span></p>\n<!-- } SE-TEXT -->\n                            </div>\n                        </div>\n                    </div>\n                    \n                </div>                <div class=\"se-component se-oembed se-l-default\" id=\"SE-b6e9757c-55dd-49e4-91fc-9bf467cbd178\">\n                    <div class=\"se-component-content se-component-content-fit\">\n                        <div class=\"se-section se-section-oembed se-section-align- se-l-default\">\n                            <div class=\"se-module se-module-oembed se-is-progress\"></div>\n                        </div>\n                    </div>\n                    \n                </div>\n                \n                <div class=\"se-component se-text se-l-default\" id=\"SE-27c7b4f8-5b83-44a6-b5f3-49d460935be6\">\n                    <div class=\"se-component-content\">\n                        <div class=\"se-section se-section-text se-l-default\">\n                            <div class=\"se-module se-module-text\">\n                                    <!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-9ce95922-dc7e-4c35-94db-bb15b4dc84b2\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-5ad5839a-5662-400b-adbe-1224c9b5f40e\" style=\"color: #000000;\"><b>발표 내용</b></span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-69e71559-dfac-43f3-bb12-3bb377b35adc\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-220d33c0-883e-4708-949a-7f1810ed066f\" style=\"color: #000000; background-color: #ffffff;\">AI 서비스를 만들 때 &quot;이 모델, 우리 서비스에 써도 될까?&quot;라는 질문은 도입 전(후보 모델·API·툴 조합 비교)과 도입 후(의도대로 서빙되는지, 패치·버전별 차이) 반복해서 돌아옵니다. 그런데 이 질문에 답하는 비용은 큽니다. 모달리티마다 평가 툴킷이 다르고, 같은 벤치마크라도 프롬프트·파서·메트릭 구현에 따라 점수가 수십 점씩 갈라지며, 결과는 사람 손으로 모아야 합니다.</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-4efc51bc-e0ce-416f-834c-c9566b715e7a\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-19ea0d8c-f2a2-4374-85f2-212bea0407d2\" style=\"color: #000000;\">​</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-22eb6b3c-8611-4985-8227-4da1ee974a81\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-52f74114-7db4-42d8-a627-f77d4c940aae\" style=\"color: #000000; background-color: #ffffff;\">OmniEvaluator는 이 문제를 구조적으로 푸는 통합 평가 프레임워크입니다. 추론 엔진 4종(HF Transformers·vLLM·SGLang·상용 API)과 평가 프레임워크 4종(lm-eval-harness·lmms-eval·VLMEvalKit·built-in)을 하나의 중간 스키마로 연결해 텍스트·이미지·비디오·오디오 1,000개 이상의 벤치마크를 하나의 인터페이스로 실행합니다. </span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-6921a5f1-4935-4ad3-919d-288fee8356a4\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-4d80d60e-3025-4f10-ab00-69714d1f624a\" style=\"color: #000000; background-color: #ffffff;\">모든 실행은 설정·예측·점수를 담은 아티팩트로 남아 그대로 재현할 수 있고, CPU에서 도는 내장 Verifier가 프롬프트·프레임워크 차이에 흔들리지 않는 채점 신호를 제공합니다. 2026년에는 Agent Harness가 추가되어 기존 벤치마크에 옵션 두 개만 붙이면 툴 호출 궤적까지 채점하는 Agent 평가로 전환되며, 대시보드에서 요청 → 진행 → 결과 → 샘플을 한곳에서 확인할 수 있습니다.</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-d23b67a3-a859-408a-ad73-89c15dd01a97\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-5e8a40ec-07b5-4072-9f0a-88c51404e75a\" style=\"color: #000000;\">​</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-dbcbf188-e402-479c-87cc-5f5a03976711\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-f92e7472-6680-47aa-9170-2e5854f78568\" style=\"color: #000000;\"><b>관련 자료</b></span></p>\n<ul class=\"se-text-list se-text-list-type-bullet-disc\"><li class=\"se-text-list-item\"><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-b041ee28-1f7b-45fe-a33b-c36032578b40\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "다양한 모델·API를 한 번에 비교해 도입 비용을 크게 줄인다",
+        "tags": [
+          "OmniEvaluator",
+          "HF Transformers",
+          "vLLM",
+          "SGLang",
+          "lm-eval-harness"
+        ],
+        "concepts": [
+          "데이터 기반 벤치마킹",
+          "멀티모달 표현 학습",
+          "AI 기반 개발 도구"
+        ],
+        "key_points": [
+          {
+            "point": "OmniEvaluator는 4가지 추론 엔진과 4가지 평가 프레임워크를 하나의 중간 스키마로 연결한다.",
+            "timestamp": null
+          },
+          {
+            "point": "텍스트·이미지·비디오·오디오 등 1,000개 이상의 멀티모달 벤치마크를 단일 인터페이스로 실행한다.",
+            "timestamp": null
+          },
+          {
+            "point": "설정·예측·점수를 포함한 실행 아티팩트를 남겨 재현과 버전 비교가 가능하다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "통합 스키마 방식을 데이터 파이프라인 단계별 도구(Hive, Spark, Flink) 비교에 적용해 파이프라인 재현성을 높인다.",
+          "아티팩트 기반 로그를 추천 시스템 A/B 테스트에 활용해 여러 서빙 플랫폼 간 성능 차이를 정확히 추적한다."
+        ],
+        "quiz": [
+          {
+            "question": "OmniEvaluator가 주로 해결하려는 문제는 무엇인가?",
+            "options": [
+              "모델 학습 속도 향상",
+              "평가 비용 및 결과 일관성 문제",
+              "데이터 라벨링 자동화",
+              "모델 배포 자동화"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에서는 평가 툴킷이 다양하고 점수가 크게 달라 재현과 비교 비용이 크다는 문제를 언급한다."
+          },
+          {
+            "question": "OmniEvaluator가 연결하는 추론 엔진에 포함되지 않은 것은?",
+            "options": [
+              "HF Transformers",
+              "vLLM",
+              "SGLang",
+              "TensorFlow Serving"
+            ],
+            "answer_index": 3,
+            "explanation": "본문에 언급된 네 가지 엔진은 HF Transformers, vLLM, SGLang, 상용 API이며 TensorFlow Serving은 포함되지 않는다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "tools"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.12 (source:https://d2.naver.com/d2.atom -0.17; domain:ai-ml +0.06; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "newsletter",
+        "source_name": "혁신의 숲",
+        "source_key": "innoforest.stibee.com",
+        "source_label": "혁신의 숲",
+        "title": "☑️ 투자자에게 보내기 전에 IR자료 점검해 보세요",
+        "url": "https://innoforest.stibee.com/p/696",
+        "published_at": "2026-11-24T00:00:00",
+        "transcript": null,
+        "body": "☑️ 투자자에게 보내기 전에 우리 IR자료 괜찮은지 점검해 보세요  혁신의숲 11월 신규 기능 소개    투자자에게 IR 자료를 보내기 전, 누구에게 먼저 보여 주셨나요? 공동창업자나 선배 창업자의 피드백은 고맙지만, 투자자가 어느 장에서 멈칫할지, 어떤 투자사부터 만나 볼지까지 짚어 주기는 쉽지 않습니다. 초기 라운드일수록 이 질문이 중요합니다. 혁신의숲 10월 투자결산을 보면, 투자 단계가 공개된 국내 스타트업 투자 53건 가운데 31건이 시드·프리A 라운드였습니다. 매출이나 고용처럼 밖에서 확인할 숫자가 아직 적은 단계에서는 IR 자료가 회사를 대신 설명합니다. 그래서 혁신의숲은 회원님의 업무에 필요한 새 기능을 가장 먼저 써 볼 수 있는 '실험실'을 열고, 첫 실험으로 'IR 셀프체크업'을 공개합니다. IR 자료를 올리면 투자자 관점의 진단, 고칠 방향, 검토해 볼 투자사 후보까지 한 번에 받아 볼 수 있습니다. 자세한 내용은 콘텐츠에서 확인하세요.  [**콘텐츠 읽으러 가기**👉🏻](https://www.innoforest.co.kr/report/597)\n\n[💼 사람을 줄이면 흑자가 날까? 3,039개 기업 재무 데이터로 확인했어요!](https://www.innoforest.co.kr/report/596)  [12월 9일 2026 혁신의숲 어워즈 개최, 데이터와 회원 투표로 고른 올해의 성장 스타트업](https://www.innoforest.co.kr/report/595)\n\n[글로벌 자본은 지금 어디로 향하는가? 2026년 글로벌 투자 유치 TOP 20위 기업을 살펴보았습니다.](https://www.innoforest.co.kr/report/594)  [2026년 10월 투자결산: 퓨리오사AI 8,200억 · 더휴식 650억… 10월 투자 금액 1조 3,006억원](https://www.innoforest.co.kr/report/593)\n\n[**더 많은 인사이트 보러가기**👉🏻](https://www.innoforest.co.kr/report/list)",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "IR 자료를 투자자 시각으로 검증해 투자 성공 확률을 높인다",
+        "tags": [
+          "혁신의숲",
+          "IR 셀프체크업",
+          "시드·프리A",
+          "투자결산",
+          "IR 자료"
+        ],
+        "concepts": [
+          "스타트업 성장 지표",
+          "AI 기반 업무 검증",
+          "데이터 기반 벤치마킹"
+        ],
+        "key_points": [
+          {
+            "point": "초기 라운드에서는 IR 자료가 회사를 대신 설명하므로 투자자 시각 검증이 필수다",
+            "timestamp": null
+          },
+          {
+            "point": "혁신의숲이 제공하는 IR 셀프체크업은 투자자 관점 진단·수정 방향·투자사 후보를 한 번에 제공한다",
+            "timestamp": null
+          },
+          {
+            "point": "전체 53건 투자 중 31건이 시드·프리A 라운드이며, 이 단계에서 IR 자료의 중요성이 높다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "IR 셀프체크업의 투자자 관점 진단 로직을 활용해 제품 로드맵을 전문가 시각으로 검증하는 ‘로드맵 셀프체크업’을 도입하면 전략적 누락을 사전에 발견해 실행 위험을 감소시킨다",
+          "동일한 자동 진단 엔진을 법무 문서에 적용해 ‘계약서 셀프체크업’ 서비스를 제공하면 법적 리스크와 누락 조항을 빠르게 식별해 계약 체결 속도를 높일 수 있다"
+        ],
+        "quiz": [
+          {
+            "question": "왜 초기 라운드 스타트업에서 IR 자료가 투자자에게 중요한가?",
+            "options": [
+              "투자자들이 기업의 매출을 직접 확인할 수 있다",
+              "외부에 공개된 숫자가 적어 기업을 대신 설명해야 하기 때문이다",
+              "IR 자료는 법적 요구사항이다",
+              "투자자는 IR 자료만 보고 투자 결정을 내린다"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 초기 라운드에서는 매출·고용 등 외부에 확인할 숫자가 적어 IR 자료가 회사를 대신 설명한다는 설명이 있다."
+          },
+          {
+            "question": "‘IR 셀프체크업’ 기능을 사용하면 얻을 수 없는 것은?",
+            "options": [
+              "투자자 관점 진단",
+              "고칠 방향 제시",
+              "투자사 후보 추천",
+              "제품 개발 로드맵 설계"
+            ],
+            "answer_index": 3,
+            "explanation": "본문에 언급된 기능은 투자자 관점 진단, 고칠 방향, 투자사 후보 제공이며, 제품 로드맵 설계는 포함되지 않는다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "business"
+        ],
+        "content_type": "release",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 5,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.04 (source:innoforest.stibee.com +0.02; domain:business +0.02)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}

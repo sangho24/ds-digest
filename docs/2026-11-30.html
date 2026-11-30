@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 11월 30일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 11월 30일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">모델 파인튜닝</span><span class="concept">디자인 트레이드오프</span><span class="concept">신경망 기하학 및 개념 매니폴드</span><span class="concept">오프라인-온라인 연계 전략</span><span class="concept">고객 데이터 활용</span><span class="concept">Root Cause Analysis</span><span class="concept">graph analysis</span><span class="concept">semantic query processing</span><span class="concept">데이터 기반 벤치마킹</span><span class="concept">멀티모달 표현 학습</span><span class="concept">AI 기반 개발 도구</span><span class="concept">스타트업 성장 지표</span><span class="concept">AI 기반 업무 검증</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:cs.AI</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2611.34942v1" target="_blank" rel="noopener">Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning</a>
+        </h2>
+
+        <p class="summary">채널 변동에 빠르게 적응하는 AE 통신</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>엔드‑투‑엔드 물리층 학습이 기존 변조·코딩·검출을 대체하면서 채널 모델 불일치에 취약한 문제를 해결한다. 이 논문은 AWGN 사전학습 모델을 기반으로 예산 제약 하에 핵심 레이어만 미세조정하는 방법을 제시해, 효율적인 전이 학습 연구 흐름에 새로운 경량 적응 기법을 추가한다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AWGN 전용으로 학습된 AE는 레일리 페이딩 등 실제 채널에서 BER이 크게 악화된다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>제안된 저지연 전이 학습은 일부 레이어만 선택적으로 미세조정해 적은 비용으로 성능을 회복한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>부분 업데이트는 전체 재학습 수준의 BER을 달성하면서 학습 시간·MAC·에너지·파라미터 업데이트 비율을 크게 줄인다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>음성 인식 모델에 부분 레이어 미세조정을 적용해 새로운 환경(예: 회의실 vs 야외)에서 적은 연산으로 인식 정확도를 회복한다.</span></li>
+            
+            <li><span class="box"></span><span>엣지 디바이스의 영상 인식 모델에 전면 레이어만 선택적으로 업데이트해 조명 변화에 빠르게 적응시키고 전력 소모를 최소화한다.</span></li>
+            
+            <li><span class="box"></span><span>금융 시계열 예측 모델에 예산 제한 레이어 선택을 도입해 시장 변동(레짐 전환) 시 전체 재학습 없이 핵심 파라미터만 조정한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 AWGN 전용으로 학습된 AE는 레일리 페이딩 채널에서 BER이 크게 악화되는가?</div>
+            
+            <div class="q-opt">① 채널 통계가 달라져 모델-채널 불일치가 발생한다</div>
+            
+            <div class="q-opt">② 레일리 페이딩은 잡음 수준이 더 높다</div>
+            
+            <div class="q-opt">③ AWGN보다 전력 손실이 크다</div>
+            
+            <div class="q-opt">④ AE는 어떤 채널에서도 작동하지 않는다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 채널 통계가 달라져 모델-채널 불일치가 발생한다</div>
+              <div class="why">본문은 AWGN에서 학습된 모델이 레일리 페이딩과 같은 실제 채널에서 매칭이 맞지 않아 성능이 떨어진다고 설명한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">제안된 부분 업데이트 방법의 주요 장점은 무엇인가?</div>
+            
+            <div class="q-opt">① 전체 재학습 수준의 BER을 유지하면서 자원 소모를 크게 줄인다</div>
+            
+            <div class="q-opt">② 학습이 전혀 필요 없게 만든다</div>
+            
+            <div class="q-opt">③ 모델 크기를 증가시킨다</div>
+            
+            <div class="q-opt">④ MAC 연산량을 늘린다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 전체 재학습 수준의 BER을 유지하면서 자원 소모를 크게 줄인다</div>
+              <div class="why">논문은 부분 업데이트가 오류 바닥을 제거하고 완전 재학습과 비슷한 BER을 달성하면서 학습 시간·MAC·에너지 등을 절감한다고 주장한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">autoencoder</span><span class="tag">AWGN</span><span class="tag">Rayleigh fading</span><span class="tag">transfer learning</span><span class="tag">MAC</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">트렌드라이트</div>
+
+        <h2 class="title">
+          <a href="https://trendlite.stibee.com/p/504" target="_blank" rel="noopener">🥤올리브영, 옴니 앤 비욘드. 그다음은?</a>
+        </h2>
+
+        <p class="summary">온·오프라인 데이터와 KPI 연계 실시간 재고 최적화</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:80%"></span></span>
+            <span class="axis-num">8</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>온·오프라인 재고·가격을 실시간으로 연동해 고객이 매장과 온라인을 자유롭게 오갈 수 있게 함</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>매장 직원의 온라인 주문 기여도를 KPI에 포함해 보상 체계를 설계, 조직 행동을 유도함</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>시스템 통합 후에도 부서 간 커뮤니케이션과 문제 정의 단계부터 협업하도록 프로세스를 전면 개편함</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>실시간 재고 연동 방식을 레스토랑 체인에 적용해 예약 플랫폼 간 테이블 가용성을 동기화해 좌석 활용률을 높인다</span></li>
+            
+            <li><span class="box"></span><span>KPI에 온라인 셀프서비스 기여도를 포함시켜 고객지원 팀이 포털 문의 해결을 적극적으로 수행하도록 유도한다</span></li>
+            
+            <li><span class="box"></span><span>다양한 포장·묶음 형태를 하나의 SKU 메타데이터 구조로 통합해 물류센터 간 재고 가시성을 확보하고 오배송을 감소시킨다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 1문항</summary>
+          
+          <div class="q">
+            <div class="q-text">올리브영이 매장의 온라인 주문 기여도를 KPI에 포함시킨 주요 목적은 무엇인가?</div>
+            
+            <div class="q-opt">① 매장 매출 증가 촉진</div>
+            
+            <div class="q-opt">② 재고 정확도 향상</div>
+            
+            <div class="q-opt">③ 온라인 트래픽 증가</div>
+            
+            <div class="q-opt">④ 직원 근무시간 감소</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 매장 매출 증가 촉진</div>
+              <div class="why">KPI에 온라인 주문 기여도를 반영함으로써 매장 직원이 온라인 주문 처리에 적극적으로 참여하도록 유도해 매장 매출을 늘리는 것이 목표였다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">올리브영</span><span class="tag">오늘드림</span><span class="tag">KPI</span><span class="tag">실시간 재고</span><span class="tag">옴니채널</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">D2 Blog</div>
+
+        <h2 class="title">
+          <a href="https://d2.naver.com/helloworld/6934862" target="_blank" rel="noopener">운영자의 시간을 아끼는 AI 에이전트 1부 - RCA·Q&A 운영 지식그래프</a>
+        </h2>
+
+        <p class="summary">LLM 기반 RCA와 Q&A를 그래프로 저장해 운영 효율을 높인다</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>운영 문의가 닫히면 재사용되지 않아 동일 원인 조사에 비용이 든다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>LLM으로 RCA와 Q&A를 추출해 Neo4j 지식 그래프에 저장한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>하이브리드 검색과 LLM 리랭킹으로 유사 사례를 찾아 AI 에이전트가 답변에 활용한다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>고객 지원 티켓 시스템에 LLM 기반 RCA 추출·그래프 저장을 적용해 반복 문의를 자동으로 연결하고 해결 시간을 단축한다</span></li>
+            
+            <li><span class="box"></span><span>법무팀에서 계약서 검토 시 하이브리드 검색과 LLM 리랭킹을 활용해 유사 조항을 빠르게 찾아 검토 효율을 높인다</span></li>
+            
+            <li><span class="box"></span><span>데브옵스 파이프라인에서 장애 로그를 LLM으로 요약·RCA화하고 그래프에 기록해 자동화된 알림 에이전트가 원인과 해결책을 제시하도록 만든다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">추출된 RCA와 Q&A를 저장한 그래프 데이터베이스는 무엇인가?</div>
+            
+            <div class="q-opt">① Neo4j</div>
+            
+            <div class="q-opt">② MySQL</div>
+            
+            <div class="q-opt">③ PostgreSQL</div>
+            
+            <div class="q-opt">④ Elasticsearch</div>
+            
+            <div class="q-answer">
+              <div class="correct">① Neo4j</div>
+              <div class="why">본문에 Neo4j 지식 그래프에 쌓는다고 명시되어 있다</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">본문에서 언급된 검색 방식은 무엇이며, 어떤 추가 기법과 결합되었는가?</div>
+            
+            <div class="q-opt">① Hybrid search와 LLM 리랭킹</div>
+            
+            <div class="q-opt">② Vector search와 토픽 모델링</div>
+            
+            <div class="q-opt">③ Keyword search와 정규식 필터링</div>
+            
+            <div class="q-opt">④ Full-text search와 페이지네이션</div>
+            
+            <div class="q-answer">
+              <div class="correct">① Hybrid search와 LLM 리랭킹</div>
+              <div class="why">본문에 하이브리드 검색과 LLM 리랭킹을 적용했다고 설명한다</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">n3r</span><span class="tag">LLM</span><span class="tag">Neo4j</span><span class="tag">OpenSearch</span><span class="tag">Care AI</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">D2 Blog</div>
+
+        <h2 class="title">
+          <a href="https://d2.naver.com/helloworld/4331341" target="_blank" rel="noopener">OmniEvaluator: AI 모델과 에이전트를 위한 통합 평가 프레임워크</a>
+        </h2>
+
+        <p class="summary">다양한 모델·API를 한 번에 비교해 도입 비용을 크게 줄인다</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>OmniEvaluator는 4가지 추론 엔진과 4가지 평가 프레임워크를 하나의 중간 스키마로 연결한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>텍스트·이미지·비디오·오디오 등 1,000개 이상의 멀티모달 벤치마크를 단일 인터페이스로 실행한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>설정·예측·점수를 포함한 실행 아티팩트를 남겨 재현과 버전 비교가 가능하다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>통합 스키마 방식을 데이터 파이프라인 단계별 도구(Hive, Spark, Flink) 비교에 적용해 파이프라인 재현성을 높인다.</span></li>
+            
+            <li><span class="box"></span><span>아티팩트 기반 로그를 추천 시스템 A/B 테스트에 활용해 여러 서빙 플랫폼 간 성능 차이를 정확히 추적한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">OmniEvaluator가 주로 해결하려는 문제는 무엇인가?</div>
+            
+            <div class="q-opt">① 모델 학습 속도 향상</div>
+            
+            <div class="q-opt">② 평가 비용 및 결과 일관성 문제</div>
+            
+            <div class="q-opt">③ 데이터 라벨링 자동화</div>
+            
+            <div class="q-opt">④ 모델 배포 자동화</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 평가 비용 및 결과 일관성 문제</div>
+              <div class="why">본문에서는 평가 툴킷이 다양하고 점수가 크게 달라 재현과 비교 비용이 크다는 문제를 언급한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">OmniEvaluator가 연결하는 추론 엔진에 포함되지 않은 것은?</div>
+            
+            <div class="q-opt">① HF Transformers</div>
+            
+            <div class="q-opt">② vLLM</div>
+            
+            <div class="q-opt">③ SGLang</div>
+            
+            <div class="q-opt">④ TensorFlow Serving</div>
+            
+            <div class="q-answer">
+              <div class="correct">④ TensorFlow Serving</div>
+              <div class="why">본문에 언급된 네 가지 엔진은 HF Transformers, vLLM, SGLang, 상용 API이며 TensorFlow Serving은 포함되지 않는다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">OmniEvaluator</span><span class="tag">HF Transformers</span><span class="tag">vLLM</span><span class="tag">SGLang</span><span class="tag">lm-eval-harness</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">혁신의 숲</div>
+
+        <h2 class="title">
+          <a href="https://innoforest.stibee.com/p/696" target="_blank" rel="noopener">☑️ 투자자에게 보내기 전에 IR자료 점검해 보세요</a>
+        </h2>
+
+        <p class="summary">IR 자료를 투자자 시각으로 검증해 투자 성공 확률을 높인다</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>초기 라운드에서는 IR 자료가 회사를 대신 설명하므로 투자자 시각 검증이 필수다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>혁신의숲이 제공하는 IR 셀프체크업은 투자자 관점 진단·수정 방향·투자사 후보를 한 번에 제공한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>전체 53건 투자 중 31건이 시드·프리A 라운드이며, 이 단계에서 IR 자료의 중요성이 높다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>IR 셀프체크업의 투자자 관점 진단 로직을 활용해 제품 로드맵을 전문가 시각으로 검증하는 ‘로드맵 셀프체크업’을 도입하면 전략적 누락을 사전에 발견해 실행 위험을 감소시킨다</span></li>
+            
+            <li><span class="box"></span><span>동일한 자동 진단 엔진을 법무 문서에 적용해 ‘계약서 셀프체크업’ 서비스를 제공하면 법적 리스크와 누락 조항을 빠르게 식별해 계약 체결 속도를 높일 수 있다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 초기 라운드 스타트업에서 IR 자료가 투자자에게 중요한가?</div>
+            
+            <div class="q-opt">① 투자자들이 기업의 매출을 직접 확인할 수 있다</div>
+            
+            <div class="q-opt">② 외부에 공개된 숫자가 적어 기업을 대신 설명해야 하기 때문이다</div>
+            
+            <div class="q-opt">③ IR 자료는 법적 요구사항이다</div>
+            
+            <div class="q-opt">④ 투자자는 IR 자료만 보고 투자 결정을 내린다</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 외부에 공개된 숫자가 적어 기업을 대신 설명해야 하기 때문이다</div>
+              <div class="why">본문에 초기 라운드에서는 매출·고용 등 외부에 확인할 숫자가 적어 IR 자료가 회사를 대신 설명한다는 설명이 있다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">‘IR 셀프체크업’ 기능을 사용하면 얻을 수 없는 것은?</div>
+            
+            <div class="q-opt">① 투자자 관점 진단</div>
+            
+            <div class="q-opt">② 고칠 방향 제시</div>
+            
+            <div class="q-opt">③ 투자사 후보 추천</div>
+            
+            <div class="q-opt">④ 제품 개발 로드맵 설계</div>
+            
+            <div class="q-answer">
+              <div class="correct">④ 제품 개발 로드맵 설계</div>
+              <div class="why">본문에 언급된 기능은 투자자 관점 진단, 고칠 방향, 투자사 후보 제공이며, 제품 로드맵 설계는 포함되지 않는다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">혁신의숲</span><span class="tag">IR 셀프체크업</span><span class="tag">시드·프리A</span><span class="tag">투자결산</span><span class="tag">IR 자료</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>

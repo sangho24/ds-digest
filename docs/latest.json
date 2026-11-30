@@ -1,274 +1,311 @@
 {
   "contract_version": 1,
-  "date": "2026-11-25",
-  "generated_at": "2026-11-25T17:25:29.331117+09:00",
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T15:42:11.563163+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-11-25.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-11-30.html",
   "items": [
     {
-      "id": "37d3eb75b26f",
-      "title": "Why Can’t My Running Pods Be Reached? Our Journey to kube-proxy nftables Mode",
-      "url": "https://medium.com/daangn/why-cant-my-running-pods-be-reached-our-journey-to-kube-proxy-nftables-mode-6fceb1d2a5f7?source=rss----4505f82a2dbd---4",
+      "id": "d89d47a6bc7d",
+      "title": "Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning",
+      "url": "https://arxiv.org/abs/2611.34942v1",
       "source": {
         "type": "rss",
-        "name": "당근 기술 블로그 - Medium"
+        "name": "arXiv:cs.AI"
       },
-      "published_at": "2026-11-24T05:46:20",
-      "summary": "kube-proxy 지연 문제, nftables로 해결",
-      "positioning": null,
+      "published_at": "2026-11-25T18:59:57",
+      "summary": "채널 변동에 빠르게 적응하는 AE 통신",
+      "positioning": "엔드‑투‑엔드 물리층 학습이 기존 변조·코딩·검출을 대체하면서 채널 모델 불일치에 취약한 문제를 해결한다. 이 논문은 AWGN 사전학습 모델을 기반으로 예산 제약 하에 핵심 레이어만 미세조정하는 방법을 제시해, 효율적인 전이 학습 연구 흐름에 새로운 경량 적응 기법을 추가한다.",
       "tags": [
-        "kube-proxy",
-        "iptables",
-        "nftables",
-        "Karpenter",
-        "Kubernetes"
+        "autoencoder",
+        "AWGN",
+        "Rayleigh fading",
+        "transfer learning",
+        "MAC"
       ],
-      "relevance": 8,
+      "relevance": 7,
       "key_points": [
         {
-          "point": "kube-proxy 규칙 동기화 지연이 서비스 호출 실패를 유발하고, Karpenter 도입 후 신규 노드 증가로 악화됨",
+          "point": "AWGN 전용으로 학습된 AE는 레일리 페이딩 등 실제 채널에서 BER이 크게 악화된다.",
           "timestamp": null
         },
         {
-          "point": "iptables에서 nftables 모드로 전환하면 규칙 처리 효율이 향상되어 레이턴시와 백로그가 감소한다",
+          "point": "제안된 저지연 전이 학습은 일부 레이어만 선택적으로 미세조정해 적은 비용으로 성능을 회복한다.",
           "timestamp": null
         },
         {
-          "point": "2024‑2026 사이 서비스와 Pod 수가 급증하면서 NAT 규칙이 80 000개까지 늘었으며, 이를 관리하기 위한 모니터링과 설계 변경이 필요했다",
+          "point": "부분 업데이트는 전체 재학습 수준의 BER을 달성하면서 학습 시간·MAC·에너지·파라미터 업데이트 비율을 크게 줄인다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "IoT 엣지 디바이스에 nftables 기반 규칙 동기화를 적용해 네트워크 지연을 감소시킨다",
-        "서버리스 플랫폼에서 규칙 동기화 지연 모니터링을 신뢰성 경고 지표로 활용한다",
-        "고빈도 트레이딩 클러스터에 Karpenter와 유사한 동적 노드 프로비저닝을 도입하고, 네트워크 규칙 캐시를 사전 로드해 콜드 스타트 지연을 최소화한다"
+        "음성 인식 모델에 부분 레이어 미세조정을 적용해 새로운 환경(예: 회의실 vs 야외)에서 적은 연산으로 인식 정확도를 회복한다.",
+        "엣지 디바이스의 영상 인식 모델에 전면 레이어만 선택적으로 업데이트해 조명 변화에 빠르게 적응시키고 전력 소모를 최소화한다.",
+        "금융 시계열 예측 모델에 예산 제한 레이어 선택을 도입해 시장 변동(레짐 전환) 시 전체 재학습 없이 핵심 파라미터만 조정한다."
       ],
       "quiz": [
         {
-          "question": "Karpenter 도입 후 kube-proxy 규칙 지연이 증가한 주요 원인은 무엇인가?",
+          "question": "왜 AWGN 전용으로 학습된 AE는 레일리 페이딩 채널에서 BER이 크게 악화되는가?",
           "options": [
-            "기존 Overprovisioner 유지",
-            "신규 노드에 Pod가 자주 배치",
-            "nftables 사용",
-            "서비스 수 감소"
-          ],
-          "answer_index": 1,
-          "explanation": "Karpenter로 빠르게 노드를 추가하면서 Overprovisioner를 중단했기 때문에 새 노드에 Pod가 자주 배치되어 규칙 동기화가 완료되기 전에 트래픽이 발생해 지연이 늘었다."
-        },
-        {
-          "question": "iptables에서 nftables 모드로 전환했을 때 기대되는 효과는?",
-          "options": [
-            "규칙 처리 효율 향상",
-            "규칙 수 증가",
-            "모니터링 어려워짐",
-            "서비스 수 감소"
+            "채널 통계가 달라져 모델-채널 불일치가 발생한다",
+            "레일리 페이딩은 잡음 수준이 더 높다",
+            "AWGN보다 전력 손실이 크다",
+            "AE는 어떤 채널에서도 작동하지 않는다"
           ],
           "answer_index": 0,
-          "explanation": "nftables는 iptables보다 효율적인 네트워크 프로그래밍을 제공하므로 규칙 적용 속도가 빨라지고 레이턴시와 백로그가 감소한다."
-        }
-      ]
-    },
-    {
-      "id": "5fc63218cf02",
-      "title": "RankServe: Rank-Aware CPU-GPU Scheduling for Memory-Constrained MoE Serving",
-      "url": "https://arxiv.org/abs/2611.31869v1",
-      "source": {
-        "type": "rss",
-        "name": "arXiv:cs.DC"
-      },
-      "published_at": "2026-11-24T03:21:07",
-      "summary": "GPU 메모리 제한 MoE 서빙 가속",
-      "positioning": "MoE 모델은 메모리 요구량이 커서 기존 서빙 방식은 전문가 인기만 고려해 GPU에 적재했다. RankServe는 전문가 랭크와 토큰 로드를 포함한 비용 절감량을 기준으로 CPU‑GPU 스케줄링을 수행해, 메모리 제약 하에서 효율적인 서빙을 목표로 하는 모델 서빙 연구 흐름에 새로운 접근을 제시한다.",
-      "tags": [
-        "RankServe",
-        "vLLM",
-        "MoE",
-        "CPU-GPU",
-        "TTFT"
-      ],
-      "relevance": 8,
-      "key_points": [
-        {
-          "point": "RankServe는 전문가의 랭크와 토큰 부하를 기반으로 GPU 상주 여부를 바이트당 절감량으로 평가해 우선순위를 정한다.",
-          "timestamp": null
+          "explanation": "본문은 AWGN에서 학습된 모델이 레일리 페이딩과 같은 실제 채널에서 매칭이 맞지 않아 성능이 떨어진다고 설명한다."
         },
         {
-          "point": "가변 랭크 런타임을 도입해 공통 랭크 패딩 없이 이질적인 전문가들을 그룹화된 행렬 곱셈으로 실행한다.",
-          "timestamp": null
-        },
-        {
-          "point": "단일 CPU‑GPU 플랫폼에서 TTFT 1.69‑2.29배, TPOT 1.71‑2.48배 속도 향상을 달성했다.",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "CPU‑GPU 스케줄링 로직을 변형해 혼합 정밀도 Transformer 레이어를 메모리 사용량에 따라 동적으로 배치하면, 메모리 제한 환경에서 추론 속도를 높일 수 있다.",
-        "엣지 디바이스에서 대규모 모델의 일부 모듈을 가변 랭크 실행으로 처리해, 제한된 온칩 메모리와 외부 메모리 간 전송 비용을 최소화한다.",
-        "데이터 파이프라인에서 대용량 피처 집합을 랭크 기반으로 SSD와 RAM 사이에 캐시하고, 사용 빈도와 크기에 따라 저장 위치를 최적화한다."
-      ],
-      "quiz": [
-        {
-          "question": "RankServe가 GPU에 전문가를 유지할지 결정할 때 고려하는 핵심 요소는 무엇인가?",
+          "question": "제안된 부분 업데이트 방법의 주요 장점은 무엇인가?",
           "options": [
-            "전문가 인기만",
-            "전문가 랭크와 토큰 부하",
-            "모델 정확도",
-            "학습 손실"
-          ],
-          "answer_index": 1,
-          "explanation": "논문에서는 각 전문가의 랭크와 현재 토큰 로드를 기반으로 GPU 상주에 따른 절감량을 계산한다."
-        },
-        {
-          "question": "이질적인 전문가 랭크를 패딩 없이 처리하기 위해 RankServe가 사용하는 방법은?",
-          "options": [
-            "행렬 곱셈을 그룹화한다",
-            "0으로 채워 패딩한다",
-            "높은 랭크를 잘라낸다",
-            "모두 동일 랭크로 변환한다"
+            "전체 재학습 수준의 BER을 유지하면서 자원 소모를 크게 줄인다",
+            "학습이 전혀 필요 없게 만든다",
+            "모델 크기를 증가시킨다",
+            "MAC 연산량을 늘린다"
           ],
           "answer_index": 0,
-          "explanation": "가변 랭크 런타임은 전문가들을 그룹화된 행렬 곱셈으로 실행해 공통 랭크 패딩 없이 처리한다."
+          "explanation": "논문은 부분 업데이트가 오류 바닥을 제거하고 완전 재학습과 비슷한 BER을 달성하면서 학습 시간·MAC·에너지 등을 절감한다고 주장한다."
         }
       ]
     },
     {
-      "id": "5bde47bb7743",
-      "title": "파드는 떴는데 왜 통신이 안 될까? kube-proxy nftables 전환 여정",
-      "url": "https://medium.com/daangn/%ED%8C%8C%EB%93%9C%EB%8A%94-%EB%96%B4%EB%8A%94%EB%8D%B0-%EC%99%9C-%ED%86%B5%EC%8B%A0%EC%9D%B4-%EC%95%88-%EB%90%A0%EA%B9%8C-kube-proxy-nftables-%EC%A0%84%ED%99%98-%EC%97%AC%EC%A0%95-545dfd2cfc4f?source=rss----4505f82a2dbd---4",
+      "id": "3ff0ebaba2d7",
+      "title": "🥤올리브영, 옴니 앤 비욘드. 그다음은?",
+      "url": "https://trendlite.stibee.com/p/504",
       "source": {
-        "type": "rss",
-        "name": "당근 기술 블로그 - Medium"
+        "type": "newsletter",
+        "name": "트렌드라이트"
       },
-      "published_at": "2026-11-24T05:45:56",
-      "summary": "kube-proxy 규칙 지연이 서비스 가용성을 위협한다",
+      "published_at": "2026-11-24T00:00:00",
+      "summary": "온·오프라인 데이터와 KPI 연계 실시간 재고 최적화",
       "positioning": null,
       "tags": [
-        "kube-proxy",
-        "iptables",
-        "nftables",
-        "Karpenter",
-        "Endpoint"
+        "올리브영",
+        "오늘드림",
+        "KPI",
+        "실시간 재고",
+        "옴니채널"
       ],
-      "relevance": 8,
+      "relevance": 7,
       "key_points": [
         {
-          "point": "kube-proxy 규칙 동기화 지연이 서비스 가용성을 저해하고, 노드 스케일아웃 시 문제를 악화시킨다",
+          "point": "온·오프라인 재고·가격을 실시간으로 연동해 고객이 매장과 온라인을 자유롭게 오갈 수 있게 함",
           "timestamp": null
         },
         {
-          "point": "iptables 모드에서는 Service·Endpoint 규칙을 순차 비교해 O(N) 비용이 발생하고, 전체 동기화에 4분 이상 걸릴 수 있다",
+          "point": "매장 직원의 온라인 주문 기여도를 KPI에 포함해 보상 체계를 설계, 조직 행동을 유도함",
           "timestamp": null
         },
         {
-          "point": "nftables 모드로 전환하면 map 기반 O(1) 조회와 변경량 기반 증분 업데이트로 지연이 크게 감소한다",
+          "point": "시스템 통합 후에도 부서 간 커뮤니케이션과 문제 정의 단계부터 협업하도록 프로세스를 전면 개편함",
           "timestamp": null
         }
       ],
       "ideas": [
-        "nftables와 동일한 map 기반 라우팅을 API 게이트웨이의 요청 매핑에 적용하면 라우팅 지연을 크게 낮출 수 있다",
-        "kube-proxy의 증분 동기화 방식을 구성 관리 시스템에 도입하면 전체 설정 재로드 없이 변경된 부분만 적용해 서비스 중단을 최소화한다",
-        "규칙 동기화 지연 모니터링을 활용해 자동 스케일링 시점에 사전 워밍업을 트리거하면 신규 Pod의 초기 통신 실패를 방지한다"
+        "실시간 재고 연동 방식을 레스토랑 체인에 적용해 예약 플랫폼 간 테이블 가용성을 동기화해 좌석 활용률을 높인다",
+        "KPI에 온라인 셀프서비스 기여도를 포함시켜 고객지원 팀이 포털 문의 해결을 적극적으로 수행하도록 유도한다",
+        "다양한 포장·묶음 형태를 하나의 SKU 메타데이터 구조로 통합해 물류센터 간 재고 가시성을 확보하고 오배송을 감소시킨다"
       ],
       "quiz": [
         {
-          "question": "iptables 모드에서 kube-proxy 규칙 조회 비용이 O(N)인 이유는 무엇인가?",
+          "question": "올리브영이 매장의 온라인 주문 기여도를 KPI에 포함시킨 주요 목적은 무엇인가?",
           "options": [
-            "규칙이 트리 구조로 저장돼서",
-            "Service와 Endpoint 규칙을 순차적으로 비교하기 때문",
-            "해시 맵을 사용하지 않기 때문",
-            "커널이 규칙을 캐시하지 않기 때문"
+            "매장 매출 증가 촉진",
+            "재고 정확도 향상",
+            "온라인 트래픽 증가",
+            "직원 근무시간 감소"
           ],
-          "answer_index": 1,
-          "explanation": "iptables 모드에서는 Service마다, Endpoint마다 개별 규칙을 만들고 패킷이 들어오면 Service 규칙을 위에서부터 순차 비교한 뒤, 해당 Service의 Endpoint 규칙을 다시 순차 비교해 목적지를 찾는다. 이 두 단계의 순차 탐색이 O(N) 비용을 초래한다."
+          "answer_index": 0,
+          "explanation": "KPI에 온라인 주문 기여도를 반영함으로써 매장 직원이 온라인 주문 처리에 적극적으로 참여하도록 유도해 매장 매출을 늘리는 것이 목표였다."
         }
       ]
     },
     {
-      "id": "7e17428b3f39",
-      "title": "Show HN: Mason – A lightweight Postgres read-replica, built on columnar storage",
-      "url": "https://masondata.ai/",
+      "id": "37be35428811",
+      "title": "운영자의 시간을 아끼는 AI 에이전트 1부 - RCA·Q&A 운영 지식그래프",
+      "url": "https://d2.naver.com/helloworld/6934862",
       "source": {
         "type": "rss",
-        "name": "HackerNews"
+        "name": "D2 Blog"
       },
       "published_at": null,
-      "summary": "Postgres 읽기 복제에 컬럼형 엔진 적용",
+      "summary": "LLM 기반 RCA와 Q&A를 그래프로 저장해 운영 효율을 높인다",
       "positioning": null,
       "tags": [
-        "Mason",
-        "Postgres",
-        "duckdb",
-        "ClickHouse",
-        "cedarDB"
+        "n3r",
+        "LLM",
+        "Neo4j",
+        "OpenSearch",
+        "Care AI"
       ],
       "relevance": 7,
       "key_points": [
         {
-          "point": "Mason은 DuckDB의 컬럼형 엔진을 활용해 기존 Postgres와 호환되는 고성능 읽기 복제본을 제공한다.",
+          "point": "운영 문의가 닫히면 재사용되지 않아 동일 원인 조사에 비용이 든다",
           "timestamp": null
         },
         {
-          "point": "5,410개의 실제 쿼리 테스트에서 DuckDB는 Postgres와 84.1% 일치하고 14.3%를 오류로 반환해 pg_clickhouse보다 우수한 결과를 보였다.",
+          "point": "LLM으로 RCA와 Q&A를 추출해 Neo4j 지식 그래프에 저장한다",
           "timestamp": null
         },
         {
-          "point": "ClickHouse, pg_mooncake, materialize 등은 학습 곡선, 라이선스, 사전 쿼리 형태 요구 등 이유로 플러그‑인 대안에서 제외되었다.",
+          "point": "하이브리드 검색과 LLM 리랭킹으로 유사 사례를 찾아 AI 에이전트가 답변에 활용한다",
           "timestamp": null
         }
       ],
       "ideas": [
-        "MySQL에 DuckDB 기반 컬럼형 엔진을 적용해 읽기 복제본을 만들면, 기존 OLTP와 별도 분석 워크로드를 고성능으로 처리할 수 있다.",
-        "실제 스키마를 이용해 동적으로 합성 데이터를 생성하고, 동일 쿼리 집합을 여러 엔진에 실행해 성능과 호환성을 자동 평가한다.",
-        "클라우드 공급자에 독립적인 오픈소스 읽기 복제 레이어를 구축해, 다중 데이터베이스 환경에서 일관된 분석 인터페이스를 제공한다."
+        "고객 지원 티켓 시스템에 LLM 기반 RCA 추출·그래프 저장을 적용해 반복 문의를 자동으로 연결하고 해결 시간을 단축한다",
+        "법무팀에서 계약서 검토 시 하이브리드 검색과 LLM 리랭킹을 활용해 유사 조항을 빠르게 찾아 검토 효율을 높인다",
+        "데브옵스 파이프라인에서 장애 로그를 LLM으로 요약·RCA화하고 그래프에 기록해 자동화된 알림 에이전트가 원인과 해결책을 제시하도록 만든다"
       ],
       "quiz": [
         {
-          "question": "왜 저자들은 ClickHouse를 ad‑hoc Postgres 워크로드에 사용하지 않기로 했나요?",
+          "question": "추출된 RCA와 Q&A를 저장한 그래프 데이터베이스는 무엇인가?",
           "options": [
-            "ClickHouse는 학습 곡선이 가파르고 SQL 문법이 Postgres와 달라서",
-            "ClickHouse는 분석 쿼리에서 속도가 느리다",
-            "ClickHouse는 라이선스가 제한적이다",
-            "ClickHouse는 컬럼형 저장을 지원하지 않는다"
+            "Neo4j",
+            "MySQL",
+            "PostgreSQL",
+            "Elasticsearch"
           ],
           "answer_index": 0,
-          "explanation": "본문에 따르면 ClickHouse는 빠르지만 학습 곡선이 높고 SQL 문법 차이 때문에 ad‑hoc 워크로드에 적합하지 않다고 언급했다."
+          "explanation": "본문에 Neo4j 지식 그래프에 쌓는다고 명시되어 있다"
+        },
+        {
+          "question": "본문에서 언급된 검색 방식은 무엇이며, 어떤 추가 기법과 결합되었는가?",
+          "options": [
+            "Hybrid search와 LLM 리랭킹",
+            "Vector search와 토픽 모델링",
+            "Keyword search와 정규식 필터링",
+            "Full-text search와 페이지네이션"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에 하이브리드 검색과 LLM 리랭킹을 적용했다고 설명한다"
         }
       ]
     },
     {
-      "id": "cc066849cb0e",
-      "title": "오답도 골라서 가르쳐야 하는 이유 | \"그 사진 찾아줘\" 한마디면 끝: Kanana 멀티모달 임베딩 모델 개발기 | Model & Agent",
-      "url": "https://youtu.be/JWutEd3RoR0",
+      "id": "eba0144b322c",
+      "title": "OmniEvaluator: AI 모델과 에이전트를 위한 통합 평가 프레임워크",
+      "url": "https://d2.naver.com/helloworld/4331341",
       "source": {
-        "type": "youtube",
-        "name": "kakao tech"
+        "type": "rss",
+        "name": "D2 Blog"
       },
-      "published_at": "2026-11-24T09:00:21",
-      "summary": "멀티모달 임베딩으로 검색·추천 효율을 높이는 실전 노하우",
+      "published_at": null,
+      "summary": "다양한 모델·API를 한 번에 비교해 도입 비용을 크게 줄인다",
       "positioning": null,
       "tags": [
-        "Kanana-v-embedding",
-        "GPU",
-        "RAG",
-        "Kakao"
+        "OmniEvaluator",
+        "HF Transformers",
+        "vLLM",
+        "SGLang",
+        "lm-eval-harness"
       ],
       "relevance": 7,
       "key_points": [
         {
-          "point": "Kanana‑v‑embedding 멀티모달 임베딩 모델 개발 과정 소개",
+          "point": "OmniEvaluator는 4가지 추론 엔진과 4가지 평가 프레임워크를 하나의 중간 스키마로 연결한다.",
           "timestamp": null
         },
         {
-          "point": "GPU 메모리 제약을 극복한 대규모 학습 노하우와 시행착오 공유",
+          "point": "텍스트·이미지·비디오·오디오 등 1,000개 이상의 멀티모달 벤치마크를 단일 인터페이스로 실행한다.",
           "timestamp": null
         },
         {
-          "point": "RAG 기반 상품 검색·추천 등 서비스 연동 사례 설명",
+          "point": "설정·예측·점수를 포함한 실행 아티팩트를 남겨 재현과 버전 비교가 가능하다.",
           "timestamp": null
         }
       ],
-      "ideas": [],
-      "quiz": []
+      "ideas": [
+        "통합 스키마 방식을 데이터 파이프라인 단계별 도구(Hive, Spark, Flink) 비교에 적용해 파이프라인 재현성을 높인다.",
+        "아티팩트 기반 로그를 추천 시스템 A/B 테스트에 활용해 여러 서빙 플랫폼 간 성능 차이를 정확히 추적한다."
+      ],
+      "quiz": [
+        {
+          "question": "OmniEvaluator가 주로 해결하려는 문제는 무엇인가?",
+          "options": [
+            "모델 학습 속도 향상",
+            "평가 비용 및 결과 일관성 문제",
+            "데이터 라벨링 자동화",
+            "모델 배포 자동화"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에서는 평가 툴킷이 다양하고 점수가 크게 달라 재현과 비교 비용이 크다는 문제를 언급한다."
+        },
+        {
+          "question": "OmniEvaluator가 연결하는 추론 엔진에 포함되지 않은 것은?",
+          "options": [
+            "HF Transformers",
+            "vLLM",
+            "SGLang",
+            "TensorFlow Serving"
+          ],
+          "answer_index": 3,
+          "explanation": "본문에 언급된 네 가지 엔진은 HF Transformers, vLLM, SGLang, 상용 API이며 TensorFlow Serving은 포함되지 않는다."
+        }
+      ]
+    },
+    {
+      "id": "88187d185484",
+      "title": "☑️ 투자자에게 보내기 전에 IR자료 점검해 보세요",
+      "url": "https://innoforest.stibee.com/p/696",
+      "source": {
+        "type": "newsletter",
+        "name": "혁신의 숲"
+      },
+      "published_at": "2026-11-24T00:00:00",
+      "summary": "IR 자료를 투자자 시각으로 검증해 투자 성공 확률을 높인다",
+      "positioning": null,
+      "tags": [
+        "혁신의숲",
+        "IR 셀프체크업",
+        "시드·프리A",
+        "투자결산",
+        "IR 자료"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "초기 라운드에서는 IR 자료가 회사를 대신 설명하므로 투자자 시각 검증이 필수다",
+          "timestamp": null
+        },
+        {
+          "point": "혁신의숲이 제공하는 IR 셀프체크업은 투자자 관점 진단·수정 방향·투자사 후보를 한 번에 제공한다",
+          "timestamp": null
+        },
+        {
+          "point": "전체 53건 투자 중 31건이 시드·프리A 라운드이며, 이 단계에서 IR 자료의 중요성이 높다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "IR 셀프체크업의 투자자 관점 진단 로직을 활용해 제품 로드맵을 전문가 시각으로 검증하는 ‘로드맵 셀프체크업’을 도입하면 전략적 누락을 사전에 발견해 실행 위험을 감소시킨다",
+        "동일한 자동 진단 엔진을 법무 문서에 적용해 ‘계약서 셀프체크업’ 서비스를 제공하면 법적 리스크와 누락 조항을 빠르게 식별해 계약 체결 속도를 높일 수 있다"
+      ],
+      "quiz": [
+        {
+          "question": "왜 초기 라운드 스타트업에서 IR 자료가 투자자에게 중요한가?",
+          "options": [
+            "투자자들이 기업의 매출을 직접 확인할 수 있다",
+            "외부에 공개된 숫자가 적어 기업을 대신 설명해야 하기 때문이다",
+            "IR 자료는 법적 요구사항이다",
+            "투자자는 IR 자료만 보고 투자 결정을 내린다"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 초기 라운드에서는 매출·고용 등 외부에 확인할 숫자가 적어 IR 자료가 회사를 대신 설명한다는 설명이 있다."
+        },
+        {
+          "question": "‘IR 셀프체크업’ 기능을 사용하면 얻을 수 없는 것은?",
+          "options": [
+            "투자자 관점 진단",
+            "고칠 방향 제시",
+            "투자사 후보 추천",
+            "제품 개발 로드맵 설계"
+          ],
+          "answer_index": 3,
+          "explanation": "본문에 언급된 기능은 투자자 관점 진단, 고칠 방향, 투자사 후보 제공이며, 제품 로드맵 설계는 포함되지 않는다."
+        }
+      ]
     }
   ]
 }
