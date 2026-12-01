@@ -1,311 +1,286 @@
 {
   "contract_version": 1,
-  "date": "2026-11-30",
-  "generated_at": "2026-11-30T15:42:11.563163+09:00",
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T21:42:32.966143+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-11-30.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-01.html",
   "items": [
     {
-      "id": "d89d47a6bc7d",
-      "title": "Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning",
-      "url": "https://arxiv.org/abs/2611.34942v1",
+      "id": "697cc997c879",
+      "title": "TimeVault: A B+ Tree with RCU-based Multi-Versioning",
+      "url": "https://arxiv.org/abs/2611.41404v1",
       "source": {
         "type": "rss",
-        "name": "arXiv:cs.AI"
+        "name": "arXiv:cs.DB"
       },
-      "published_at": "2026-11-25T18:59:57",
-      "summary": "채널 변동에 빠르게 적응하는 AE 통신",
-      "positioning": "엔드‑투‑엔드 물리층 학습이 기존 변조·코딩·검출을 대체하면서 채널 모델 불일치에 취약한 문제를 해결한다. 이 논문은 AWGN 사전학습 모델을 기반으로 예산 제약 하에 핵심 레이어만 미세조정하는 방법을 제시해, 효율적인 전이 학습 연구 흐름에 새로운 경량 적응 기법을 추가한다.",
+      "published_at": "2026-11-30T15:30:36",
+      "summary": "RCU 기반 다중버전 B+트리로 동시 인덱스 확장성을 크게 향상시킴",
+      "positioning": "CPU 코어 수가 증가함에 따라 기존 락 기반 인덱스는 확장성에 한계가 있었고, MVCC는 별도 레이어로 구현돼 복잡했다. 본 논문은 RCU와 MVCC를 하나의 구조로 통합해 다중버전 인덱스 연구 흐름에서 락‑프리·버전 관리의 새로운 방향을 제시한다.",
       "tags": [
-        "autoencoder",
-        "AWGN",
-        "Rayleigh fading",
-        "transfer learning",
-        "MAC"
+        "RCU",
+        "B+ tree",
+        "MVCC",
+        "Speculative Traversal Locking",
+        "TimeVault"
       ],
-      "relevance": 7,
+      "relevance": 8,
       "key_points": [
         {
-          "point": "AWGN 전용으로 학습된 AE는 레일리 페이딩 등 실제 채널에서 BER이 크게 악화된다.",
+          "point": "TimeVault는 RCU와 MVCC를 결합해 다중버전 B+트리를 구현, 기존 인덱스의 동시성 한계를 해소한다",
           "timestamp": null
         },
         {
-          "point": "제안된 저지연 전이 학습은 일부 레이어만 선택적으로 미세조정해 적은 비용으로 성능을 회복한다.",
+          "point": "전통 QSBR‑RCU를 Multi‑Version RCU로 확장해 원자적 범위·시간여행 쿼리를 지원한다",
           "timestamp": null
         },
         {
-          "point": "부분 업데이트는 전체 재학습 수준의 BER을 달성하면서 학습 시간·MAC·에너지·파라미터 업데이트 비율을 크게 줄인다.",
+          "point": "Speculative Traversal Locking은 RCU 보장에 기반한 새로운 잠금 방식으로 평균 2‑4배, 최고 160배 성능 향상을 달성한다",
           "timestamp": null
         }
       ],
       "ideas": [
-        "음성 인식 모델에 부분 레이어 미세조정을 적용해 새로운 환경(예: 회의실 vs 야외)에서 적은 연산으로 인식 정확도를 회복한다.",
-        "엣지 디바이스의 영상 인식 모델에 전면 레이어만 선택적으로 업데이트해 조명 변화에 빠르게 적응시키고 전력 소모를 최소화한다.",
-        "금융 시계열 예측 모델에 예산 제한 레이어 선택을 도입해 시장 변동(레짐 전환) 시 전체 재학습 없이 핵심 파라미터만 조정한다."
+        "Speculative Traversal Locking을 인메모리 그래프 데이터베이스의 노드 탐색에 적용해 동시 읽기 성능을 높이고 잠금 충돌을 감소시킨다.",
+        "Multi‑Version RCU를 키‑값 저장소에 도입해 과거 스냅샷 기반의 시간여행 조회를 제공, 실시간 분석과 데이터 회귀 테스트를 효율화한다.",
+        "TimeVault의 이중 버전 관리 방식을 스트림 파이프라인에 적용해 데이터 인제스트와 동시에 일관된 스냅샷을 생성, 지연 시간을 최소화한다."
       ],
       "quiz": [
         {
-          "question": "왜 AWGN 전용으로 학습된 AE는 레일리 페이딩 채널에서 BER이 크게 악화되는가?",
+          "question": "RCU가 기존에 제공하지 않는 기능은 무엇이며, TimeVault가 이를 어떻게 해결했는가?",
           "options": [
-            "채널 통계가 달라져 모델-채널 불일치가 발생한다",
-            "레일리 페이딩은 잡음 수준이 더 높다",
-            "AWGN보다 전력 손실이 크다",
-            "AE는 어떤 채널에서도 작동하지 않는다"
+            "읽기 전용 스냅샷 제공",
+            "다중버전 데이터 접근",
+            "자동 메모리 회수",
+            "잠금 기반 동시성 제어"
           ],
-          "answer_index": 0,
-          "explanation": "본문은 AWGN에서 학습된 모델이 레일리 페이딩과 같은 실제 채널에서 매칭이 맞지 않아 성능이 떨어진다고 설명한다."
+          "answer_index": 1,
+          "explanation": "RCU는 내부적으로 여러 버전을 관리하지만 사용자가 오래된 버전에 접근할 수 없었다. TimeVault는 Multi‑Version RCU를 도입해 오래된 버전 접근을 가능하게 했다."
         },
         {
-          "question": "제안된 부분 업데이트 방법의 주요 장점은 무엇인가?",
+          "question": "Speculative Traversal Locking이 다른 잠금 방식보다 우수한 이유는?",
           "options": [
-            "전체 재학습 수준의 BER을 유지하면서 자원 소모를 크게 줄인다",
-            "학습이 전혀 필요 없게 만든다",
-            "모델 크기를 증가시킨다",
-            "MAC 연산량을 늘린다"
+            "잠금 획득 비용이 낮다",
+            "읽기 전용 트래버설에 대한 존재 보장을 활용한다",
+            "쓰기 작업을 완전히 배제한다",
+            "전체 트리 구조를 복제한다"
           ],
-          "answer_index": 0,
-          "explanation": "논문은 부분 업데이트가 오류 바닥을 제거하고 완전 재학습과 비슷한 BER을 달성하면서 학습 시간·MAC·에너지 등을 절감한다고 주장한다."
+          "answer_index": 1,
+          "explanation": "이 방식은 RCU가 제공하는 존재 보장을 이용해 탐색 중에 잠금을 추측적으로 적용, 실제 충돌이 발생할 확률을 크게 낮춘다."
         }
       ]
     },
     {
-      "id": "3ff0ebaba2d7",
-      "title": "🥤올리브영, 옴니 앤 비욘드. 그다음은?",
-      "url": "https://trendlite.stibee.com/p/504",
+      "id": "3a45bd27d175",
+      "title": "How Netflix Turns Low-Fidelity Media into Production-Grade HDR with GlowNet",
+      "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da?source=rss----2615bd06b42e---4",
       "source": {
-        "type": "newsletter",
-        "name": "트렌드라이트"
+        "type": "rss",
+        "name": "Netflix TechBlog - Medium"
       },
-      "published_at": "2026-11-24T00:00:00",
-      "summary": "온·오프라인 데이터와 KPI 연계 실시간 재고 최적화",
+      "published_at": "2026-11-30T17:01:05",
+      "summary": "저품질 SDR을 HDR로 변환해 제작 파이프라인 효율화",
       "positioning": null,
       "tags": [
-        "올리브영",
-        "오늘드림",
-        "KPI",
-        "실시간 재고",
-        "옴니채널"
+        "GlowNet",
+        "SDR",
+        "HDR",
+        "ACES",
+        "Netflix"
       ],
-      "relevance": 7,
+      "relevance": 8,
       "key_points": [
         {
-          "point": "온·오프라인 재고·가격을 실시간으로 연동해 고객이 매장과 온라인을 자유롭게 오갈 수 있게 함",
+          "point": "GlowNet는 압축된 저품질 SDR 영상을 16‑bit 씬‑레퍼런스 HDR와 4K 해상도로 복원한다",
           "timestamp": null
         },
         {
-          "point": "매장 직원의 온라인 주문 기여도를 KPI에 포함해 보상 체계를 설계, 조직 행동을 유도함",
+          "point": "비트 깊이·다이내믹 레인지·색역을 확대해 색보정 단계에서 더 큰 레티시티를 제공한다",
           "timestamp": null
         },
         {
-          "point": "시스템 통합 후에도 부서 간 커뮤니케이션과 문제 정의 단계부터 협업하도록 프로세스를 전면 개편함",
+          "point": "아티스트 피드백을 반영해 개발된 최초의 프로덕션‑그레이드 씬‑레퍼런스 HDR 비디오 모델이다",
           "timestamp": null
         }
       ],
       "ideas": [
-        "실시간 재고 연동 방식을 레스토랑 체인에 적용해 예약 플랫폼 간 테이블 가용성을 동기화해 좌석 활용률을 높인다",
-        "KPI에 온라인 셀프서비스 기여도를 포함시켜 고객지원 팀이 포털 문의 해결을 적극적으로 수행하도록 유도한다",
-        "다양한 포장·묶음 형태를 하나의 SKU 메타데이터 구조로 통합해 물류센터 간 재고 가시성을 확보하고 오배송을 감소시킨다"
+        "보안 카메라의 저조도 영상을 GlowNet 유사 모델로 HDR 변환해 포렌식 분석 시 그림자 디테일을 확보한다",
+        "레거시 게임 텍스처를 동일한 비트‑깊이·다이내믹 레인지 확대 기법으로 변환해 현대 HDR 렌더링 파이프라인에 재사용한다",
+        "기후 시뮬레이션 등 과학 시각화 데이터의 8‑bit 출력물을 고비트‑깊이 HDR로 변환해 후처리 분석 정확도를 높인다"
       ],
       "quiz": [
         {
-          "question": "올리브영이 매장의 온라인 주문 기여도를 KPI에 포함시킨 주요 목적은 무엇인가?",
+          "question": "왜 SDR을 씬‑레퍼런스 HDR로 변환하면 색보정 작업이 쉬워지는가?",
           "options": [
-            "매장 매출 증가 촉진",
-            "재고 정확도 향상",
-            "온라인 트래픽 증가",
-            "직원 근무시간 감소"
+            "비트 깊이와 다이내믹 레인지가 확대돼 노출 조정 여지가 커진다",
+            "색 공간이 sRGB로 바뀌어 편리해진다",
+            "파일 크기가 감소한다",
+            "ACES 파이프라인이 필요 없어지기 때문이다"
           ],
           "answer_index": 0,
-          "explanation": "KPI에 온라인 주문 기여도를 반영함으로써 매장 직원이 온라인 주문 처리에 적극적으로 참여하도록 유도해 매장 매출을 늘리는 것이 목표였다."
+          "explanation": "HDR 변환은 8‑bit에서 16‑bit으로 비트 깊이를 늘리고 다이내믹 레인지를 확장해, 하이라이트와 섀도우를 자유롭게 조정할 수 있게 한다."
+        },
+        {
+          "question": "생성 모델이 8‑bit sRGB 출력을 제공할 때 프로덕션 파이프라인에서 겪는 주요 문제는?",
+          "options": [
+            "색역이 너무 넓어 관리가 복잡해진다",
+            "비트 깊이가 낮아 밴딩이 발생하고 색보정 여유가 부족하다",
+            "해상도가 과도하게 높다",
+            "ACES와 호환되지 않는다"
+          ],
+          "answer_index": 1,
+          "explanation": "8‑bit은 단계가 적어 부드러운 그라데이션이 밴딩으로 나타나고, 하이라이트·섀도우 조정 시 레티시티가 부족해 색보정이 어려워진다."
         }
       ]
     },
     {
-      "id": "37be35428811",
-      "title": "운영자의 시간을 아끼는 AI 에이전트 1부 - RCA·Q&A 운영 지식그래프",
-      "url": "https://d2.naver.com/helloworld/6934862",
+      "id": "c93ddfb4a26d",
+      "title": "Jetpack Compose 기반 커스텀 3D 캐러셀 개발기",
+      "url": "https://d2.naver.com/helloworld/7426315",
       "source": {
         "type": "rss",
         "name": "D2 Blog"
       },
       "published_at": null,
-      "summary": "LLM 기반 RCA와 Q&A를 그래프로 저장해 운영 효율을 높인다",
+      "summary": "Compose UI에서 LazyRow로 구현 불가능한 3D 캐러셀을 직접 구현해 성능·터치·페이징 문제를 해결한 방법",
       "positioning": null,
       "tags": [
-        "n3r",
-        "LLM",
-        "Neo4j",
-        "OpenSearch",
-        "Care AI"
+        "Jetpack Compose",
+        "LazyRow",
+        "Paging 3",
+        "Compose 1.7.0",
+        "ThingsBook"
       ],
-      "relevance": 7,
+      "relevance": 8,
       "key_points": [
         {
-          "point": "운영 문의가 닫히면 재사용되지 않아 동일 원인 조사에 비용이 든다",
+          "point": "드래그 중 매 프레임 값을 리컴포지션 없이 여러 카드에 전달하는 방법을 구현",
           "timestamp": null
         },
         {
-          "point": "LLM으로 RCA와 Q&A를 추출해 Neo4j 지식 그래프에 저장한다",
+          "point": "Compose 1.7.0에서 발생한 3D 터치 판정 버그를 해결하는 전략을 제시",
           "timestamp": null
         },
         {
-          "point": "하이브리드 검색과 LLM 리랭킹으로 유사 사례를 찾아 AI 에이전트가 답변에 활용한다",
+          "point": "LazyRow 없이 Paging 3를 활용해 페이지네이션을 구현하는 패턴을 소개",
           "timestamp": null
         }
       ],
       "ideas": [
-        "고객 지원 티켓 시스템에 LLM 기반 RCA 추출·그래프 저장을 적용해 반복 문의를 자동으로 연결하고 해결 시간을 단축한다",
-        "법무팀에서 계약서 검토 시 하이브리드 검색과 LLM 리랭킹을 활용해 유사 조항을 빠르게 찾아 검토 효율을 높인다",
-        "데브옵스 파이프라인에서 장애 로그를 LLM으로 요약·RCA화하고 그래프에 기록해 자동화된 알림 에이전트가 원인과 해결책을 제시하도록 만든다"
+        "Compose 기반 게임 UI에서 매 프레임 위치 정보를 리컴포지션 없이 전달해 프레임 드롭을 최소화한다",
+        "AR 앱에서 3D 터치 판정 로직을 재활용해 가상 객체 선택 정확도를 높인다",
+        "커스텀 레이아웃에 Paging 3를 적용해 무한 스크롤 리스트를 구현하고 LazyRow 의존성을 없앤다"
       ],
       "quiz": [
         {
-          "question": "추출된 RCA와 Q&A를 저장한 그래프 데이터베이스는 무엇인가?",
+          "question": "LazyRow가 보장하는 세 가지는 무엇인가?",
           "options": [
-            "Neo4j",
-            "MySQL",
-            "PostgreSQL",
-            "Elasticsearch"
+            "아이템 겹침 방지·동일 스크롤·전체 컴포즈",
+            "배치·스크롤·보이는 것만 컴포즈",
+            "수평 정렬·비동기 로드·자동 메모리 관리",
+            "동적 높이·가변 간격·자동 페이징"
           ],
-          "answer_index": 0,
-          "explanation": "본문에 Neo4j 지식 그래프에 쌓는다고 명시되어 있다"
-        },
-        {
-          "question": "본문에서 언급된 검색 방식은 무엇이며, 어떤 추가 기법과 결합되었는가?",
-          "options": [
-            "Hybrid search와 LLM 리랭킹",
-            "Vector search와 토픽 모델링",
-            "Keyword search와 정규식 필터링",
-            "Full-text search와 페이지네이션"
-          ],
-          "answer_index": 0,
-          "explanation": "본문에 하이브리드 검색과 LLM 리랭킹을 적용했다고 설명한다"
+          "answer_index": 1,
+          "explanation": "본문에 LazyRow가 약속하는 세 가지는 배치, 스크롤, 보이는 것만 컴포즈이다"
         }
       ]
     },
     {
-      "id": "eba0144b322c",
-      "title": "OmniEvaluator: AI 모델과 에이전트를 위한 통합 평가 프레임워크",
-      "url": "https://d2.naver.com/helloworld/4331341",
+      "id": "ced071965c2e",
+      "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+      "url": "https://weights-as-code.pages.dev/",
       "source": {
         "type": "rss",
-        "name": "D2 Blog"
+        "name": "HackerNews"
       },
       "published_at": null,
-      "summary": "다양한 모델·API를 한 번에 비교해 도입 비용을 크게 줄인다",
-      "positioning": null,
+      "summary": "LLM이 가중치를 코드로 생성해 학습 효율을 높인다",
+      "positioning": "대규모 언어 모델 사전학습에 필요한 연산 비용을 줄이기 위해 기존에는 전체 파라미터를 gradient로 최적화했다. 본 연구는 LLM이 코드를 작성해 코퍼스 통계 기반 희소 테이블을 만들고, 이를 97% 가중치에 적용해 사전학습 없이 초기화한다는 점에서 효율성 연구 흐름에 새로운 접근을 제시한다. 기존의 가중치 편집이나 소규모 모델에 한정됐던 weight‑space programming을 전체 모델 규모로 확장하고, 편집 가능한 구조를 동시에 제공한다",
       "tags": [
-        "OmniEvaluator",
-        "HF Transformers",
-        "vLLM",
-        "SGLang",
-        "lm-eval-harness"
+        "Gemini 4",
+        "Engram",
+        "FineWeb-Edu",
+        "WikiBigEdit",
+        "LoRA"
       ],
       "relevance": 7,
       "key_points": [
         {
-          "point": "OmniEvaluator는 4가지 추론 엔진과 4가지 평가 프레임워크를 하나의 중간 스키마로 연결한다.",
+          "point": "LLM이 텍스트 코퍼스를 압축해 희소 테이블을 생성, 전체 가중치 97%를 gradient 없이 초기화한다",
           "timestamp": null
         },
         {
-          "point": "텍스트·이미지·비디오·오디오 등 1,000개 이상의 멀티모달 벤치마크를 단일 인터페이스로 실행한다.",
+          "point": "동결된 테이블 위에 103M 파라미터 네트워크만 학습해 기존 모델보다 낮은 perplexity를 달성한다",
           "timestamp": null
         },
         {
-          "point": "설정·예측·점수를 포함한 실행 아티팩트를 남겨 재현과 버전 비교가 가능하다.",
+          "point": "외부 edit layer를 통해 사후에 사실을 추가·수정 가능, fine‑tuning이나 LoRA보다 편집 정확도·퍼플렉시티 영향을 크게 감소시킨다",
           "timestamp": null
         }
       ],
       "ideas": [
-        "통합 스키마 방식을 데이터 파이프라인 단계별 도구(Hive, Spark, Flink) 비교에 적용해 파이프라인 재현성을 높인다.",
-        "아티팩트 기반 로그를 추천 시스템 A/B 테스트에 활용해 여러 서빙 플랫폼 간 성능 차이를 정확히 추적한다."
+        "LLM이 생성한 희소 테이블을 추천 시스템의 아이템 임베딩에 적용해, 새로운 아이템 추가 시 전체 모델 재학습 없이 테이블만 업데이트해 빠른 서비스 반영을 가능하게 한다",
+        "Engram 블록을 시계열 예측 모델에 도입해 과거 패턴 통계를 테이블 형태로 저장하고, 모델은 이 테이블을 읽어 예측에 활용함으로써 모델 크기를 줄이고 실시간 패턴 변동에 즉시 대응한다",
+        "외부 edit layer 방식을 도메인 특화 QA 봇에 적용해 새로운 지식이나 정책을 코드 수정 없이 레코드 형태로 추가·수정함으로써 운영 중단 없이 최신 정보를 제공한다"
       ],
       "quiz": [
         {
-          "question": "OmniEvaluator가 주로 해결하려는 문제는 무엇인가?",
+          "question": "왜 이 모델은 기존 파라미터‑매치 베이스라인보다 낮은 perplexity를 보이는가?",
           "options": [
-            "모델 학습 속도 향상",
-            "평가 비용 및 결과 일관성 문제",
-            "데이터 라벨링 자동화",
-            "모델 배포 자동화"
+            "희소 테이블이 코퍼스 통계로 대부분 가중치를 채워 gradient 없이 초기화했기 때문이다",
+            "외부 edit layer가 추가 파라미터를 많이 포함했기 때문이다",
+            "더 큰 GPU를 사용했기 때문이다",
+            "학습 토큰 수를 더 많이 사용했기 때문이다"
           ],
-          "answer_index": 1,
-          "explanation": "본문에서는 평가 툴킷이 다양하고 점수가 크게 달라 재현과 비교 비용이 크다는 문제를 언급한다."
+          "answer_index": 0,
+          "explanation": "논문에 따르면 97% 가중치를 코퍼스 통계 기반 희소 테이블로 채워 gradient 없이 초기화함으로써 모델이 이미 좋은 사전 지식을 갖게 되고, 작은 네트워크만 학습해도 퍼플렉시티가 낮아진다"
         },
         {
-          "question": "OmniEvaluator가 연결하는 추론 엔진에 포함되지 않은 것은?",
+          "question": "편집 레이어가 기존 fine‑tuning이나 LoRA에 비해 편집 정확도가 높은 이유는?",
           "options": [
-            "HF Transformers",
-            "vLLM",
-            "SGLang",
-            "TensorFlow Serving"
+            "편집 레이어가 사전 학습된 가중치를 동결한 상태에서 사실을 레코드 형태로 저장해 기존 파라미터를 건드리지 않기 때문이다",
+            "편집 레이어가 추가적인 대규모 파라미터를 학습하기 때문이다",
+            "편집 레이어가 손실 함수를 변경했기 때문이다",
+            "편집 레이어가 더 많은 학습 데이터를 사용했기 때문이다"
           ],
-          "answer_index": 3,
-          "explanation": "본문에 언급된 네 가지 엔진은 HF Transformers, vLLM, SGLang, 상용 API이며 TensorFlow Serving은 포함되지 않는다."
+          "answer_index": 0,
+          "explanation": "편집 레이어는 사전 학습된 테이블을 동결하고 새로운 사실을 별도 레코드로 저장해 기존 모델 파라미터를 변경하지 않으므로, 편집 후 원래 성능이 거의 유지되면서 높은 정확도를 유지한다"
         }
       ]
     },
     {
-      "id": "88187d185484",
-      "title": "☑️ 투자자에게 보내기 전에 IR자료 점검해 보세요",
-      "url": "https://innoforest.stibee.com/p/696",
+      "id": "83bb8ad47ad9",
+      "title": "캐시를 3분의 1로 줄였더니 히트율이 올랐다 | 내가 보낸 메세지를 상대방이 받기까지: 전국민이 사용하는 메신저에서 릴레이 서비스 구축하기 | 안정성과 인프라",
+      "url": "https://youtu.be/QKPXXiA-UmE",
       "source": {
-        "type": "newsletter",
-        "name": "혁신의 숲"
+        "type": "youtube",
+        "name": "kakao tech"
       },
-      "published_at": "2026-11-24T00:00:00",
-      "summary": "IR 자료를 투자자 시각으로 검증해 투자 성공 확률을 높인다",
+      "published_at": "2026-12-01T09:00:18",
+      "summary": "메시지 전달 구조 개선으로 대규모 트래픽 안정성 확보",
       "positioning": null,
       "tags": [
-        "혁신의숲",
-        "IR 셀프체크업",
-        "시드·프리A",
-        "투자결산",
-        "IR 자료"
+        "카카오톡",
+        "Router",
+        "Worker",
+        "Payload",
+        "세션 서버"
       ],
-      "relevance": 6,
+      "relevance": 7,
       "key_points": [
         {
-          "point": "초기 라운드에서는 IR 자료가 회사를 대신 설명하므로 투자자 시각 검증이 필수다",
+          "point": "메시지 전달 기능을 Router와 Worker로 분리하여 책임을 명확히 함",
           "timestamp": null
         },
         {
-          "point": "혁신의숲이 제공하는 IR 셀프체크업은 투자자 관점 진단·수정 방향·투자사 후보를 한 번에 제공한다",
+          "point": "Payload 비용 절감으로 캐시 사용량을 1/3으로 줄이고 히트율 상승",
           "timestamp": null
         },
         {
-          "point": "전체 53건 투자 중 31건이 시드·프리A 라운드이며, 이 단계에서 IR 자료의 중요성이 높다",
+          "point": "실패 요청 복구 설계로 대규모 트래픽 환경에서도 서비스 안정성 확보",
           "timestamp": null
         }
       ],
-      "ideas": [
-        "IR 셀프체크업의 투자자 관점 진단 로직을 활용해 제품 로드맵을 전문가 시각으로 검증하는 ‘로드맵 셀프체크업’을 도입하면 전략적 누락을 사전에 발견해 실행 위험을 감소시킨다",
-        "동일한 자동 진단 엔진을 법무 문서에 적용해 ‘계약서 셀프체크업’ 서비스를 제공하면 법적 리스크와 누락 조항을 빠르게 식별해 계약 체결 속도를 높일 수 있다"
-      ],
-      "quiz": [
-        {
-          "question": "왜 초기 라운드 스타트업에서 IR 자료가 투자자에게 중요한가?",
-          "options": [
-            "투자자들이 기업의 매출을 직접 확인할 수 있다",
-            "외부에 공개된 숫자가 적어 기업을 대신 설명해야 하기 때문이다",
-            "IR 자료는 법적 요구사항이다",
-            "투자자는 IR 자료만 보고 투자 결정을 내린다"
-          ],
-          "answer_index": 1,
-          "explanation": "본문에 초기 라운드에서는 매출·고용 등 외부에 확인할 숫자가 적어 IR 자료가 회사를 대신 설명한다는 설명이 있다."
-        },
-        {
-          "question": "‘IR 셀프체크업’ 기능을 사용하면 얻을 수 없는 것은?",
-          "options": [
-            "투자자 관점 진단",
-            "고칠 방향 제시",
-            "투자사 후보 추천",
-            "제품 개발 로드맵 설계"
-          ],
-          "answer_index": 3,
-          "explanation": "본문에 언급된 기능은 투자자 관점 진단, 고칠 방향, 투자사 후보 제공이며, 제품 로드맵 설계는 포함되지 않는다."
-        }
-      ]
+      "ideas": [],
+      "quiz": []
     }
   ]
 }

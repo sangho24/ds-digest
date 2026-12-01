@@ -1,0 +1,432 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T12:42:32.971146",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.DB",
+        "source_key": "arxiv:cs.DB",
+        "source_label": "arXiv:cs.DB",
+        "title": "TimeVault: A B+ Tree with RCU-based Multi-Versioning",
+        "url": "https://arxiv.org/abs/2611.41404v1",
+        "published_at": "2026-11-30T15:30:36",
+        "transcript": null,
+        "body": "As CPU core counts grow, concurrent indexes require synchronization that scales efficiently. In pursuit of scalability, some indexes have adopted Read-Copy-Update (RCU). And while RCU is indeed highly scalable, especially in read-heavy scenarios, RCU's potential extends beyond efficient synchronization. RCU implementations internally create and manage multiple versions of the protected data for synchronization purposes, but do not expose access to older versions to the user. At the same time, MVCC requires multi-version capabilities, such as access to older versions, which DBMSs typically implement separately on top of the used indexes. We present TimeVault, an RCU-based B+ tree that fuses both multi-versioning systems into one dual-purpose system. To this end, we extend traditional QSBR-RCU to Multi-Version RCU, which enables support for atomic range queries and time-travel queries. We further devise Speculative Traversal Locking, a novel, highly efficient locking scheme based on the existence guarantees provided by RCU. In workloads including writes or range queries, TimeVault achieves on average 2-4x and up to 160x higher throughput and up to three orders of magnitude lower tail latency than state-of-the-art indexes.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "RCU 기반 다중버전 B+트리로 동시 인덱스 확장성을 크게 향상시킴",
+        "tags": [
+          "RCU",
+          "B+ tree",
+          "MVCC",
+          "Speculative Traversal Locking",
+          "TimeVault"
+        ],
+        "concepts": [
+          "병렬 처리",
+          "버전 호환성",
+          "비동기 처리와 트랜잭션"
+        ],
+        "key_points": [
+          {
+            "point": "TimeVault는 RCU와 MVCC를 결합해 다중버전 B+트리를 구현, 기존 인덱스의 동시성 한계를 해소한다",
+            "timestamp": null
+          },
+          {
+            "point": "전통 QSBR‑RCU를 Multi‑Version RCU로 확장해 원자적 범위·시간여행 쿼리를 지원한다",
+            "timestamp": null
+          },
+          {
+            "point": "Speculative Traversal Locking은 RCU 보장에 기반한 새로운 잠금 방식으로 평균 2‑4배, 최고 160배 성능 향상을 달성한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": "CPU 코어 수가 증가함에 따라 기존 락 기반 인덱스는 확장성에 한계가 있었고, MVCC는 별도 레이어로 구현돼 복잡했다. 본 논문은 RCU와 MVCC를 하나의 구조로 통합해 다중버전 인덱스 연구 흐름에서 락‑프리·버전 관리의 새로운 방향을 제시한다.",
+        "production_ideas": [
+          "Speculative Traversal Locking을 인메모리 그래프 데이터베이스의 노드 탐색에 적용해 동시 읽기 성능을 높이고 잠금 충돌을 감소시킨다.",
+          "Multi‑Version RCU를 키‑값 저장소에 도입해 과거 스냅샷 기반의 시간여행 조회를 제공, 실시간 분석과 데이터 회귀 테스트를 효율화한다.",
+          "TimeVault의 이중 버전 관리 방식을 스트림 파이프라인에 적용해 데이터 인제스트와 동시에 일관된 스냅샷을 생성, 지연 시간을 최소화한다."
+        ],
+        "quiz": [
+          {
+            "question": "RCU가 기존에 제공하지 않는 기능은 무엇이며, TimeVault가 이를 어떻게 해결했는가?",
+            "options": [
+              "읽기 전용 스냅샷 제공",
+              "다중버전 데이터 접근",
+              "자동 메모리 회수",
+              "잠금 기반 동시성 제어"
+            ],
+            "answer_index": 1,
+            "explanation": "RCU는 내부적으로 여러 버전을 관리하지만 사용자가 오래된 버전에 접근할 수 없었다. TimeVault는 Multi‑Version RCU를 도입해 오래된 버전 접근을 가능하게 했다."
+          },
+          {
+            "question": "Speculative Traversal Locking이 다른 잠금 방식보다 우수한 이유는?",
+            "options": [
+              "잠금 획득 비용이 낮다",
+              "읽기 전용 트래버설에 대한 존재 보장을 활용한다",
+              "쓰기 작업을 완전히 배제한다",
+              "전체 트리 구조를 복제한다"
+            ],
+            "answer_index": 1,
+            "explanation": "이 방식은 RCU가 제공하는 존재 보장을 이용해 탐색 중에 잠금을 추측적으로 적용, 실제 충돌이 발생할 확률을 크게 낮춘다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "systems"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.21 (source:arxiv +0.06; domain:systems +0.14; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "Netflix TechBlog - Medium",
+        "source_key": "https://netflixtechblog.com/feed",
+        "source_label": "Netflix TechBlog - Medium",
+        "title": "How Netflix Turns Low-Fidelity Media into Production-Grade HDR with GlowNet",
+        "url": "https://netflixtechblog.com/how-netflix-turns-low-fidelity-media-into-production-grade-hdr-with-glownet-a13b8b1ae8da?source=rss----2615bd06b42e---4",
+        "published_at": "2026-11-30T17:01:05",
+        "transcript": null,
+        "body": "<p><a href=\"https://www.isikdogan.com/\"><em>Leo Isikdogan</em></a><em>, Adam Davis, Francesco Luigi Giardiello, Benjamin Babcock, Carolyn Soo, Ananya Poddar, Nagendra Kamath, Patrick Hulce, Dao Mi, Pablo Delgado, Joseph McCormick, Paul Debevec</em></p><p>Image quality is often reduced to one number: resolution. But in professional media production, more pixels barely scratch the surface. It’s only one dimension of improving an image. Each pixel also needs enough bit depth, dynamic range, and color information to survive compositing, color grading, and HDR finishing.</p><p>GlowNet is an image and video enhancement model that helps us meet those real production needs. It takes compressed, low-fidelity, display-referred SDR media and reconstructs an uncompressed, high-fidelity, scene-referred representation. Using a single workflow, it cleans up compression artifacts, increases bit depth from 8-bit to 16-bit, expands dynamic range and color gamut, and upscales resolution to 4K.</p><p>We had the first working version of GlowNet in late 2024 and improved it iteratively based on artist feedback. To the best of our knowledge, GlowNet was the first video model ever to produce production-grade, scene-referred HDR.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*FtOJVAJTnNud559591WOGA.jpeg\" /><figcaption>GlowNet converts low-fidelity SDR images and video into high-fidelity, wide-color-gamut, scene-referred data. Color pipeline for visualization: ACES2065-1 → lower exposure by two stops → ACES2 Rec.709 ODT.</figcaption></figure><h3>Beyond More Pixels: Better Pixels</h3><p>Our goal with GlowNet is not only to make a video look better on screen but also to make the underlying data more useful to artists downstream.</p><p>Most consumer images are display-referred: their values represent what will be shown on a display. What you see is what you have. There are no values beyond what is already displayed. Bright highlights may already be clipped, shadow detail may be compressed, and the limited value steps of an 8-bit image can turn smooth gradients into visible bands, especially when the image is graded in post.</p><p>High-end cameras used in production capture more image information than most displays can show. They record original camera footage in scene-referred space, which represents the real world, rather than the light leaving the screen. This footage typically has a higher bit depth, wider dynamic range, and wider color gamut than conventional consumer images. That extra latitude is what lets a colorist change exposure, shape highlights and shadows, and build a look without the image falling apart.</p><p>Not every image has that same flexibility. An image can look convincing on a laptop and still be difficult to finish. Many generative image and video models, for example, produce 8-bit sRGB or Rec.709 output. The pixels may look polished, but the underlying data often lacks the latitude needed for professional color grading. The same challenge appears in archival footage, stock material, and footage from cameras that were never designed for a high-end HDR finish.</p><p>Preserving richer image information in a standardized, scene-referred format also makes assets more adaptable over time. Rather than baking today’s display limitations into the image, it gives future artists and tools greater freedom to remaster the material for new displays, delivery formats, and creative uses.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*n4BSqDH8YfFyyAZPUvoC4g.png\" /><figcaption>GlowNet acts as a bridge between low-fidelity display-ready media and high-fidelity scene-referred production media. It allows for integrating lower fidelity media entering a production ACES pipeline.</figcaption></figure><p>In modern production, making that data useful downstream means bringing it into a shared, color-managed workspace. The industry standard for this is the Academy Color Encoding System (ACES), which lets footage from cameras, CGI, and other sources move predictably through compositing, visual effects, grading, and finishing. Because VFX studios commonly expect material in ACES, delivering it in this format removes a significant barrier to using restored and generative imagery in professional pipelines.</p><p>GlowNet natively produces scene-referred ACES2065-1 data, giving restored media a standardized, interoperable foundation for production. It can enter an ACES workflow directly and later be transformed consistently for SDR, HDR, or other display targets.</p><p>This distinguishes GlowNet from HDR models that produce display-referred output. By producing scene-referred data natively, GlowNet delivers outputs that are not only higher quality but also more useful throughout production.</p><h3>What GlowNet Does</h3><p>GlowNet combines several fidelity improvements in a single workflow. It cleans up compression artifacts without requiring the original codec settings, converts 8-bit inputs into",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "저품질 SDR을 HDR로 변환해 제작 파이프라인 효율화",
+        "tags": [
+          "GlowNet",
+          "SDR",
+          "HDR",
+          "ACES",
+          "Netflix"
+        ],
+        "concepts": [
+          "AI 생산성 도구"
+        ],
+        "key_points": [
+          {
+            "point": "GlowNet는 압축된 저품질 SDR 영상을 16‑bit 씬‑레퍼런스 HDR와 4K 해상도로 복원한다",
+            "timestamp": null
+          },
+          {
+            "point": "비트 깊이·다이내믹 레인지·색역을 확대해 색보정 단계에서 더 큰 레티시티를 제공한다",
+            "timestamp": null
+          },
+          {
+            "point": "아티스트 피드백을 반영해 개발된 최초의 프로덕션‑그레이드 씬‑레퍼런스 HDR 비디오 모델이다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "보안 카메라의 저조도 영상을 GlowNet 유사 모델로 HDR 변환해 포렌식 분석 시 그림자 디테일을 확보한다",
+          "레거시 게임 텍스처를 동일한 비트‑깊이·다이내믹 레인지 확대 기법으로 변환해 현대 HDR 렌더링 파이프라인에 재사용한다",
+          "기후 시뮬레이션 등 과학 시각화 데이터의 8‑bit 출력물을 고비트‑깊이 HDR로 변환해 후처리 분석 정확도를 높인다"
+        ],
+        "quiz": [
+          {
+            "question": "왜 SDR을 씬‑레퍼런스 HDR로 변환하면 색보정 작업이 쉬워지는가?",
+            "options": [
+              "비트 깊이와 다이내믹 레인지가 확대돼 노출 조정 여지가 커진다",
+              "색 공간이 sRGB로 바뀌어 편리해진다",
+              "파일 크기가 감소한다",
+              "ACES 파이프라인이 필요 없어지기 때문이다"
+            ],
+            "answer_index": 0,
+            "explanation": "HDR 변환은 8‑bit에서 16‑bit으로 비트 깊이를 늘리고 다이내믹 레인지를 확장해, 하이라이트와 섀도우를 자유롭게 조정할 수 있게 한다."
+          },
+          {
+            "question": "생성 모델이 8‑bit sRGB 출력을 제공할 때 프로덕션 파이프라인에서 겪는 주요 문제는?",
+            "options": [
+              "색역이 너무 넓어 관리가 복잡해진다",
+              "비트 깊이가 낮아 밴딩이 발생하고 색보정 여유가 부족하다",
+              "해상도가 과도하게 높다",
+              "ACES와 호환되지 않는다"
+            ],
+            "answer_index": 1,
+            "explanation": "8‑bit은 단계가 적어 부드러운 그라데이션이 밴딩으로 나타나고, 하이라이트·섀도우 조정 시 레티시티가 부족해 색보정이 어려워진다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "case-study",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 5,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.03 (source:https://netflixtechblog.com/feed -0.09; domain:ai-ml +0.06; content_type:case-study -0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "D2 Blog",
+        "source_key": "https://d2.naver.com/d2.atom",
+        "source_label": "D2 Blog",
+        "title": "Jetpack Compose 기반 커스텀 3D 캐러셀 개발기",
+        "url": "https://d2.naver.com/helloworld/7426315",
+        "published_at": null,
+        "transcript": null,
+        "body": "<p dir=\"auto\">Jetpack Compose(안드로이드의 선언형 UI 툴킷)로 가로로 넘기는 목록을 만들 때는 대부분 <code class=\"notranslate\">LazyRow</code>부터 떠올리실 겁니다. 그런데 최근 저희 팀에서 만든 화면 중에는 아무리 고민해도 <code class=\"notranslate\">LazyRow</code>로는 만들 수 없는 UI가 있었습니다. 이 글에서는 그 UI를 커스텀 3D 캐러셀로 직접 만든 경험을 소개하고, 그 과정에서 만난 다음 세 가지 이슈를 어떻게 풀었는지 정리합니다.</p>\n<ol dir=\"auto\">\n<li>드래그하는 동안 매 프레임 바뀌는 값을 '리컴포지션'(상태가 바뀌어 컴포저블 함수가 다시 실행되는 것) 없이 카드 여러 장에 전달하기</li>\n<li>y축으로 기울인 카드를 눌렀더니 엉뚱한 카드가 열리는 '3D 터치 판정 버그'(Compose 1.7.0부터)</li>\n<li><code class=\"notranslate\">LazyRow</code> 없이 'Paging 3'로 다음 페이지를 불러오기</li>\n</ol>\n<p dir=\"auto\">마지막으로 이 UI를 AI와 함께 만들며 배운 점도 덧붙입니다.</p>\n<h2 dir=\"auto\">ThingsBook과 두 가지 UI</h2>\n<p dir=\"auto\">ThingsBook은 네이버가 북미를 대상으로 출시한 SNS 서비스입니다. 책이나 영화, 음악 같은 여러 취미를 글감으로 골라 기록을 남기고, 피드에서 다른 사람의 기록을 둘러보고, 내가 쌓은 기록을 카테고리별로 묶어 나만의 책장에 꽂아 둘 수 있습니다.</p>\n<p align=\"center\" dir=\"auto\"><a href=\"https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EC%9C%A4%EC%97%AC%EC%A4%80%2Ffiles%2F01-thingsbook.png\" rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"ThingsBook의 기록하기, 둘러보기, 모아보기 화면\" src=\"https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EC%9C%A4%EC%97%AC%EC%A4%80%2Ffiles%2F01-thingsbook.png\" width=\"640\" /></a></p>\n<p dir=\"auto\">문제의 UI는 세 번째 화면인 '모아보기'에 있습니다. 모아보기에는 아이템을 나열하는 방식이 두 가지 있습니다.</p>\n<p align=\"center\" dir=\"auto\"><a href=\"https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EC%9C%A4%EC%97%AC%EC%A4%80%2Ffiles%2F02a-bookshelf.gif\" rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"책장형 UI\" height=\"240\" src=\"https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EC%9C%A4%EC%97%AC%EC%A4%80%2Ffiles%2F02a-bookshelf.gif\" /></a> <a href=\"https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EC%9C%A4%EC%97%AC%EC%A4%80%2Ffiles%2F02b-card.gif\" rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"카드형 UI\" height=\"240\" src=\"https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EC%9C%A4%EC%97%AC%EC%A4%80%2Ffiles%2F02b-card.gif\" /></a></p>\n<p dir=\"auto\"><span>왼쪽은 책장형 UI, 오른쪽은 카드형 UI입니다.</span></p>\n<ul dir=\"auto\">\n<li><strong>책장형 UI</strong>: 책장에 책이 꽂혀 있듯이 책등이 늘어서 있고, 손가락으로 넘기면 선택된 책이 3D로 펼쳐지면서 표지가 나타납니다.</li>\n<li><strong>카드형 UI</strong>: 카드들이 비스듬히 기울어진 채 겹겹이 쌓여 있습니다. 넘기면 맨 앞 카드는 눕듯이 빠지고, 다음 카드가 일어서면서 앞으로 나옵니다.</li>\n</ul>\n<p dir=\"auto\">이 둘 중 하나는 <code class=\"notranslate\">LazyRow</code>로 만들 수 있었고, 하나는 그렇지 않았습니다. <code class=\"notranslate\">LazyRow</code>로 만들 수 없는 것은 어느 쪽이었을까요?</p>\n<p dir=\"auto\">정답은 이 글에서 만든 3D 캐러셀인 '카드형 UI'입니다. 책이 3D로 펼쳐지는 책장형 UI가 훨씬 복잡해 보이지만, 책장형 UI는 <code class=\"notranslate\">LazyRow</code> 위에서 동작합니다. 반대로 겉보기에는 카드 몇 장이 겹쳐 있을 뿐인 카드형 UI는 <code class=\"notranslate\">LazyRow</code>를 쓸 수 없었습니다.</p>\n<h2 dir=\"auto\">왜 LazyRow로는 안 되는가</h2>\n<p dir=\"auto\">먼저 <code class=\"notranslate\">LazyRow</code>가 무엇을 약속하는지 짚고, 카드형 UI가 그 약속과 어디서 어긋나는지 차례로 살펴보겠습니다.</p>\n<h3 dir=\"auto\">LazyRow가 약속하는 세 가지</h3>\n<p dir=\"auto\"><code class=\"notranslate\">LazyRow</code>를 쓴다는 것은 사실 <code class=\"notranslate\">LazyRow</code>와 세 가지 약속을 하는 것입니다.</p>\n<ol dir=\"auto\">\n<li><strong>배치</strong>: 아이템은 겹치지 않고 한 줄로 섭니다. 그래서 어떤 아이템의 위치는 앞 아이템들의 폭에 일정한 간격(<code class=\"notranslate\">spacedBy</code>)을 더한 값이 됩니다.</li>\n<li><strong>스크롤</strong>: 손가락을 1픽셀 움직이면 모든 아이템이 똑같이 1픽셀씩 움직입니다. 목록 전체가 한 덩어리로 평행이동합니다.</li>\n<li><strong>보이는 것만 컴포즈</strong>: 화면에 보이는 아이템만 컴포즈(컴포저블 함수를 실행해 UI를 만드는 일)하고, 화면 밖 아이템은 아예 만들지 않습니다. 그래서 이름에 'Lazy'가 붙었고, 긴 목록에서도 효율적으로 동작합니다.</li>\n</ol>\n<p dir=\"auto\">이 세 가지를 기억해 두고 카드형 UI를 살펴보겠습니다.</p>\n<h3 dir=\"auto\">카드형 UI에 숨은 네 종류의 카드</h3>\n<p dir=\"auto\">카드형 UI를 구성 요소별로 나누어 보면, 카드의 종류가 네 가지나 있습니다.</p>\n<p align=\"center\" dir=\"auto\"><a href=\"https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EC%9C%A4%EC%97%AC%EC%A4%80%2Ffiles%2F03-four-cards.png\" rel=\"noopener noreferrer\" target=\"_blank\"><img alt=\"카드형 UI의 네 종류의 카드\" src=\"https://d2-serving.pstatic.net/v1/images?objectPath=d2%2FEDITOR%2F2026%2Fhelloworld-202611-%EC%9C%A4%EC%97%AC%EC%A4%80%2Ffiles%2F03-four-cards.png\" width=\"400\" /></a></p>\n<ul dir=\"auto\">\n<li><strong>포커스 카드</strong>: 지금 선택된 카드입니다. 정면(0°)을 보고 있고 크기는 100%입니다.</li>\n<li><strong>다음 카드</strong>: 포커스 카드 뒤에 넓은 간격(90dp)을 두고, 45° 기울어진 채 다음 차례를 기다립니다.</li>\n<li><strong>뒤 카드들</strong>: 훨씬 좁은 간격(30dp)으로 겹겹이 쌓여 있습니다. 모두 똑같이 기울어져 있고, 크기는 85%입니다.</li>\n<li><strong>지나간 카드</strong>: 넘겨서 지나간 카드는 왼쪽에 조각처럼 남아, 앞에 어떤 카드가 있었는지를 살짝 보여 줍니다.</li>\n</ul>\n<blockquote>\n<p dir=\"auto\">이 글의 수치(간격 90dp·30dp, 한 장 넘기는 거리 200dp 등)는 설명을 위해 실제 앱 값에서 단순하게 바꾼 값입니다. dp는 화면 밀도와 관계없이 쓰는 안드로이드의 길이 단위입니다.</p>\n</blockquote>\n<p dir=\"auto\">이 구조를 <code class=\"notranslate\">LazyRow</code>의 세 가지 약속에 하나씩 대어 보겠습니다.</p>\n<h3 dir=\"auto\">약속 ① 배치: 간격이 카드마다 다르고, 넘기는 동안 바뀐다</h3>\n<p dir=\"auto\"><code class=\"notranslate\">LazyRow</code>의 간격은 <code class=\"notranslate\">spacedBy</code>로 정하는 값 하나이고, 모든 아이템 사이에 똑같이 들어갑니다. 반면 카드형 UI는 포커스 카드와 바로 다음 카드 사이의 간격만 90dp로, 다른 카드들 사이의 간격인 30dp보다 훨씬 넓습니다.</p>\n<",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "Compose UI에서 LazyRow로 구현 불가능한 3D 캐러셀을 직접 구현해 성능·터치·페이징 문제를 해결한 방법",
+        "tags": [
+          "Jetpack Compose",
+          "LazyRow",
+          "Paging 3",
+          "Compose 1.7.0",
+          "ThingsBook"
+        ],
+        "concepts": [
+          "리컴포지션 최적화",
+          "3D 터치 판정",
+          "Lazy-less 페이징"
+        ],
+        "key_points": [
+          {
+            "point": "드래그 중 매 프레임 값을 리컴포지션 없이 여러 카드에 전달하는 방법을 구현",
+            "timestamp": null
+          },
+          {
+            "point": "Compose 1.7.0에서 발생한 3D 터치 판정 버그를 해결하는 전략을 제시",
+            "timestamp": null
+          },
+          {
+            "point": "LazyRow 없이 Paging 3를 활용해 페이지네이션을 구현하는 패턴을 소개",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "Compose 기반 게임 UI에서 매 프레임 위치 정보를 리컴포지션 없이 전달해 프레임 드롭을 최소화한다",
+          "AR 앱에서 3D 터치 판정 로직을 재활용해 가상 객체 선택 정확도를 높인다",
+          "커스텀 레이아웃에 Paging 3를 적용해 무한 스크롤 리스트를 구현하고 LazyRow 의존성을 없앤다"
+        ],
+        "quiz": [
+          {
+            "question": "LazyRow가 보장하는 세 가지는 무엇인가?",
+            "options": [
+              "아이템 겹침 방지·동일 스크롤·전체 컴포즈",
+              "배치·스크롤·보이는 것만 컴포즈",
+              "수평 정렬·비동기 로드·자동 메모리 관리",
+              "동적 높이·가변 간격·자동 페이징"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 LazyRow가 약속하는 세 가지는 배치, 스크롤, 보이는 것만 컴포즈이다"
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "software-eng"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.40 (source:https://d2.naver.com/d2.atom -0.17; domain:software-eng -0.23; content_type:tutorial +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "HackerNews",
+        "source_key": "hackernews",
+        "source_label": "HackerNews",
+        "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+        "url": "https://weights-as-code.pages.dev/",
+        "published_at": null,
+        "transcript": null,
+        "body": "# A Language Model Architecture Whose Initial Weights an LLM Can Write as Code\n\nYoungseong Kim\n\nIndependent Researcher\n\n[Paper](https://www.preprints.org/manuscript/202611.3172)\n[Code & results](https://github.com/Kim-Ai-gpu/wtable-lm)\n\nAn LLM writes the program that fills **97% of a language model's stored weights** with corpus statistics, with no gradient step.\nGradient descent trains only a 103M-parameter network on top, and the model supports **continual knowledge updates without training**.\n\n![An LLM writes a program P that compiles a corpus D into frozen sparse tables T. A Transformer reads the tables through an Engram block after its fourth layer and through gated fusion with its output logits. An external edit layer sits on top.](assets/overview.svg)\n\n\nAn LLM writes a program P that compiles a text corpus D into frozen sparse tables\nT = P(D). The Transformer reads the tables at every position, through an Engram block\nafter its fourth layer and through gated fusion with its output logits, and only the network is trained.\nAfter pretraining, an external edit layer (dashed) adds facts without any training.\n\nAbstract\n\nWeight-space programming (WSP) is the idea that a frontier LLM can read and write the weights of a neural network directly,\nwithout gradient descent. So far, however, WSP has been limited to small networks or to sparse edits of existing models, and it has\nnot been used to build a language model from scratch. We instead have an LLM write a compiler that builds the model's initial weights.\nThe compiler turns 31.8B tokens of corpus statistics into a 7.96 GiB bank of sparse tables, over 97% of the model's stored bytes,\nwithout a single gradient step. Gradient descent then trains a 103M-parameter network on top of the frozen tables. After pretraining,\nan external edit layer adds new facts without any training, enabling continual knowledge updates. Trained on 10B tokens on a single\nGPU, the table model reaches a word-level perplexity of 46.4 on held-out FineWeb-Edu documents, 11% lower than a parameter-matched\nmodel without tables (52.1), comparable under standard parameter scaling laws to making the network about 1.5 times larger, and\nraises mean zero-shot accuracy on ten tasks by 1.2 points. Over 10,000 sequential WikiBigEdit edits, the edit layer answers 99.9% of\nthe edited questions and 97.4% of their paraphrases, leaves 98.2% of unrelated answers unchanged, and changes perplexity by only\n0.003%, at 12 ms per fact with no gradient step. Fine-tuning and LoRA, by comparison, recall at most 36.3% of the edits and push\nperplexity above 1,000. Code and results are available at\n[github.com/Kim-Ai-gpu/wtable-lm](https://github.com/Kim-Ai-gpu/wtable-lm).\n\n## Results\n\nHover over any bar or point for exact values.\n\n### Same network, lower perplexity\n\nBoth models have the same backbone, about 103M trained parameters, and the same 10B training tokens.\nThe only difference is the frozen tables.\n\nWord-level perplexity on 2,000 held-out FineWeb-Edu test documents, context 1,024. The 1.5× estimate uses the\nparameter scaling law of Kaplan et al. (2020), loss ∝ N−0.076.\n\n### Bigger tables keep helping\n\nKeep only the most frequent fraction F of table entries in the trained model, without retraining.\nPerplexity improves with every doubling and shows no sign of saturating.\n\nShow\n\nValidation perplexitydev-9 accuracy\n\n### Zero-shot accuracy\n\nAccuracy of the table model minus the baseline on ten tasks. The largest gains come on tasks that reward common\nassociations between words and events.\n\nlm-eval 0.4.13, zero-shot, length-normalized accuracy where available. Results on all 21 evaluated tasks are in\nthe paper's appendix.\n\n### Adding 10,000 facts after pretraining\n\nWikiBigEdit facts are applied one batch after another and never undone. The edit layer stores each fact as a record\nand trains nothing. Weight editing keeps learning the new facts but forgets the old ones and damages the model.\n\nMetric\n\nUpdateRephrase\nPersonaLoc keep\nPerplexity\n\nShow results after 10,000 edits\n\nEM is SQuAD-normalized exact match (%). Loc keep is the share of unrelated questions whose answer did not change.\nPerplexity is word-level on 2,000 validation documents. Time is the editing cost per fact on one T4 GPU.\n\n### How the edit layer adds a fact\n\nWriting facts into the tables fails, because the last few tokens before an answer are almost always the same\nquestion template. The edit layer keeps facts outside the tables instead.\n\n1\n\n#### Store a record\n\nSubject tokens, a key (the hidden state where the answer should be given) and the answer tokens. One forward pass, about 12 ms, no gradient step.\n\n2\n\n#### Fire only when it should\n\nThe subject must appear verbatim in the last 64 tokens (stored with and without a leading space, never inside a longer word), and the raw hidden state must match the key, cos(ht, ki) ≥ 0.93. No statistics of the prompt template are needed.\n\n3\n\n#### Push the answer\n\nThe stored answer token is raised 1.5 above the cur",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "LLM이 가중치를 코드로 생성해 학습 효율을 높인다",
+        "tags": [
+          "Gemini 4",
+          "Engram",
+          "FineWeb-Edu",
+          "WikiBigEdit",
+          "LoRA"
+        ],
+        "concepts": [
+          "언어 모델링",
+          "모델 파인튜닝",
+          "코드 자동생성"
+        ],
+        "key_points": [
+          {
+            "point": "LLM이 텍스트 코퍼스를 압축해 희소 테이블을 생성, 전체 가중치 97%를 gradient 없이 초기화한다",
+            "timestamp": null
+          },
+          {
+            "point": "동결된 테이블 위에 103M 파라미터 네트워크만 학습해 기존 모델보다 낮은 perplexity를 달성한다",
+            "timestamp": null
+          },
+          {
+            "point": "외부 edit layer를 통해 사후에 사실을 추가·수정 가능, fine‑tuning이나 LoRA보다 편집 정확도·퍼플렉시티 영향을 크게 감소시킨다",
+            "timestamp": null
+          }
+        ],
+        "positioning": "대규모 언어 모델 사전학습에 필요한 연산 비용을 줄이기 위해 기존에는 전체 파라미터를 gradient로 최적화했다. 본 연구는 LLM이 코드를 작성해 코퍼스 통계 기반 희소 테이블을 만들고, 이를 97% 가중치에 적용해 사전학습 없이 초기화한다는 점에서 효율성 연구 흐름에 새로운 접근을 제시한다. 기존의 가중치 편집이나 소규모 모델에 한정됐던 weight‑space programming을 전체 모델 규모로 확장하고, 편집 가능한 구조를 동시에 제공한다",
+        "production_ideas": [
+          "LLM이 생성한 희소 테이블을 추천 시스템의 아이템 임베딩에 적용해, 새로운 아이템 추가 시 전체 모델 재학습 없이 테이블만 업데이트해 빠른 서비스 반영을 가능하게 한다",
+          "Engram 블록을 시계열 예측 모델에 도입해 과거 패턴 통계를 테이블 형태로 저장하고, 모델은 이 테이블을 읽어 예측에 활용함으로써 모델 크기를 줄이고 실시간 패턴 변동에 즉시 대응한다",
+          "외부 edit layer 방식을 도메인 특화 QA 봇에 적용해 새로운 지식이나 정책을 코드 수정 없이 레코드 형태로 추가·수정함으로써 운영 중단 없이 최신 정보를 제공한다"
+        ],
+        "quiz": [
+          {
+            "question": "왜 이 모델은 기존 파라미터‑매치 베이스라인보다 낮은 perplexity를 보이는가?",
+            "options": [
+              "희소 테이블이 코퍼스 통계로 대부분 가중치를 채워 gradient 없이 초기화했기 때문이다",
+              "외부 edit layer가 추가 파라미터를 많이 포함했기 때문이다",
+              "더 큰 GPU를 사용했기 때문이다",
+              "학습 토큰 수를 더 많이 사용했기 때문이다"
+            ],
+            "answer_index": 0,
+            "explanation": "논문에 따르면 97% 가중치를 코퍼스 통계 기반 희소 테이블로 채워 gradient 없이 초기화함으로써 모델이 이미 좋은 사전 지식을 갖게 되고, 작은 네트워크만 학습해도 퍼플렉시티가 낮아진다"
+          },
+          {
+            "question": "편집 레이어가 기존 fine‑tuning이나 LoRA에 비해 편집 정확도가 높은 이유는?",
+            "options": [
+              "편집 레이어가 사전 학습된 가중치를 동결한 상태에서 사실을 레코드 형태로 저장해 기존 파라미터를 건드리지 않기 때문이다",
+              "편집 레이어가 추가적인 대규모 파라미터를 학습하기 때문이다",
+              "편집 레이어가 손실 함수를 변경했기 때문이다",
+              "편집 레이어가 더 많은 학습 데이터를 사용했기 때문이다"
+            ],
+            "answer_index": 0,
+            "explanation": "편집 레이어는 사전 학습된 테이블을 동결하고 새로운 사실을 별도 레코드로 저장해 기존 모델 파라미터를 변경하지 않으므로, 편집 후 원래 성능이 거의 유지되면서 높은 정확도를 유지한다"
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.06 (source:hackernews -0.01; domain:ai-ml +0.05; tag:lora +0.01; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "kakao tech",
+        "source_key": "UCdQF7F6hwjSpulj_fwB9iDQ",
+        "source_label": "kakao tech",
+        "title": "캐시를 3분의 1로 줄였더니 히트율이 올랐다 | 내가 보낸 메세지를 상대방이 받기까지: 전국민이 사용하는 메신저에서 릴레이 서비스 구축하기 | 안정성과 인프라",
+        "url": "https://youtu.be/QKPXXiA-UmE",
+        "published_at": "2026-12-01T09:00:18",
+        "transcript": null,
+        "body": "\"카카오톡에서 내가 발송한 메시지를 상대방이 어떻게 받고 있을까요?\"\n\n내가 보낸 메시지가 상대방에게 닿기까지, 카카오톡 백엔드에서 일어나는 숨은 과정을 소개합니다. \n세션 서버에 묶여 있던 메시지 전달 기능을 분리해 Router와 Worker로 책임을 나누고,\n Payload 비용 절감부터 실패 요청 복구 설계까지 \n전 국민 메신저의 릴레이 서비스를 구축하며 마주한 기술적 고민과 선택을 공유합니다.\n\n#ifkakao26 #이프카카오 #이프카카오26 #kakao #카카오 #Backend #Engineering\n\n발표자료 보러 가기\nhttps://if.kakao.com/2026/session/time-table?tab=day2&amp;sessionId=78\n\n임유혁 | 카카오\n카카오톡 메시징 서비스 개발을 담당하며, \n레거시 모듈 개선 및 대규모 트래픽 환경에서의 안정적인 서비스 제공을 치열하게 고민하고 있습니다.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "메시지 전달 구조 개선으로 대규모 트래픽 안정성 확보",
+        "tags": [
+          "카카오톡",
+          "Router",
+          "Worker",
+          "Payload",
+          "세션 서버"
+        ],
+        "concepts": [
+          "비동기 처리와 트랜잭션",
+          "레거시 시스템 리팩터링",
+          "기술 부채 관리"
+        ],
+        "key_points": [
+          {
+            "point": "메시지 전달 기능을 Router와 Worker로 분리하여 책임을 명확히 함",
+            "timestamp": null
+          },
+          {
+            "point": "Payload 비용 절감으로 캐시 사용량을 1/3으로 줄이고 히트율 상승",
+            "timestamp": null
+          },
+          {
+            "point": "실패 요청 복구 설계로 대규모 트래픽 환경에서도 서비스 안정성 확보",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.02 (source:UCdQF7F6hwjSpulj_fwB9iDQ -0.11; domain:systems +0.14; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}
