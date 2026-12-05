@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T04:34:08.603592",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:stat.ML",
+        "source_key": "arxiv:stat.ML",
+        "source_label": "arXiv:stat.ML",
+        "title": "DexNDF: Object-Aware Geometric Dexterous Hand Priors",
+        "url": "https://arxiv.org/abs/2612.06306v1",
+        "published_at": "2026-12-03T18:59:04",
+        "transcript": null,
+        "body": "Learning dexterous manipulation priors requires modeling object-dependent robot-hand configuration spaces from sparse demonstrations. We introduce DexNDF, a cross-embodiment, object-aware geometric neural distance field. We represent revolute joints on a product of circles via our TorusHand. Through embodiment-specific embeddings, object-aware grasp pooling, and negative sampling, we learn a shared conditional field, which is formulated as an energy-based model, that connects distance-field gradients to the Riemannian score, yielding a score direction supervision alongside distance regression. Our novel stochastic tempered geodesic projection unifies denoising and sampling. To zero-shot generalize to unseen hands, we train only a lightweight adapter using kinematic correspondences, requiring no target-hand interaction data. Over six training embodiments and one unseen hand, we demonstrate improved denoising and manipulation performance across pose denoising, pose generation, dexterous grasping, RL-based imitation learning, and model predictive control.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 9,
+        "one_line_summary": "객체 인식형 손 모델로 무손실 제스처 학습·제어 가능",
+        "tags": [
+          "DexNDF",
+          "TorusHand",
+          "geometric neural distance field",
+          "energy-based model",
+          "stochastic tempered geodesic projection"
+        ],
+        "concepts": [
+          "신경망 기하학 및 개념 매니폴드",
+          "모델 기반 제어와 강화학습 통합"
+        ],
+        "key_points": [
+          {
+            "point": "DexNDF는 객체 의존적인 손-구성 공간을 토러스 형태의 손 모델(TorusHand)과 결합해 조건부 거리장(energy-based model)으로 학습한다.",
+            "timestamp": null
+          },
+          {
+            "point": "거리장 그래디언트를 리만 스코어와 연결해 거리 회귀와 스코어 방향 감독을 동시에 제공한다.",
+            "timestamp": null
+          },
+          {
+            "point": "경량 어댑터와 운동학 대응을 이용해 새로운 손에 대해 제로샷 일반화가 가능하며, 다양한 조작 과제에서 성능 향상을 보인다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "기존의 손-물체 조작 학습은 손형태마다 별도 데이터를 필요로 했으며, 객체 의존적인 구성 공간을 희소 시연으로 모델링하기 어려웠다. DexNDF는 토러스 기반 손 표현과 객체 인식형 그리디언트 필드를 결합해 에너지 기반 모델로 통합함으로써, 다중 손형태와 새로운 손에 대한 제로샷 일반화를 가능하게 한다. 이는 로봇 손 조작의 데이터 효율성과 범용성을 크게 향상시키는 새로운 접근이다.",
+        "production_ideas": [
+          "프로스테틱 손 설계에 객체 인식형 기하학적 거리장을 적용해 환자별 해부학에 맞는 맞춤형 제어를 빠르게 구현한다.",
+          "스테레오 의료 영상의 노이즈 제거에 확률적 온도 지오데식 투영을 활용해 구조를 보존하면서 재구성 품질을 높인다.",
+          "시뮬레이션에서 학습한 조작 정책을 경량 어댑터와 운동학 대응으로 드론의 물체 잡기 작업에 전이시켜 실제 데이터 수집을 최소화한다."
+        ],
+        "quiz": [
+          {
+            "question": "DexNDF에서 확률적 온도 지오데식 투영의 주요 역할은 무엇인가?",
+            "options": [
+              "합성 객체 모델 생성",
+              "노이즈 제거와 샘플링 통합",
+              "관절 토크 최적화",
+              "시각 분할 수행"
+            ],
+            "answer_index": 1,
+            "explanation": "초록에 따르면 stochastic tempered geodesic projection은 denoising과 sampling을 통합하는 역할을 한다."
+          },
+          {
+            "question": "DexNDF가 보지 못한 손에 대해 제로샷 일반화를 달성하는 방법은?",
+            "options": [
+              "대규모 손 데이터 재학습",
+              "운동학 대응을 이용한 경량 어댑터 학습",
+              "전체 네트워크 미세조정",
+              "추가 시연 데이터 수집"
+            ],
+            "answer_index": 1,
+            "explanation": "논문은 목표 손에 대한 상호작용 데이터 없이 운동학 대응을 이용해 경량 어댑터만 학습한다는 점을 강조한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.13 (source:arxiv +0.06; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "토스 기술 블로그, 토스 테크",
+        "source_key": "https://toss.tech/rss.xml",
+        "source_label": "토스 기술 블로그, 토스 테크",
+        "title": "그냥 넘기던 약관, 제대로 이해하게 만들 수 있을까?",
+        "url": "https://toss.tech/article/terms",
+        "published_at": "2026-12-04T06:52:00",
+        "transcript": null,
+        "body": "<div class=\"css-1vn47db\"><p class=\"css-14on8x8\" id=\"42ca360d-33e3-80a1-80fe-f31423b01901\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-805e-8973-d6f10a56df37\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">안녕하세요. Visual Designer 한다정입니다. 토스 여러 제품의 인터랙션을 맡는 팀에 있을 때 토스뱅크 대출 화면을 개선하는 프로젝트를 맡았어요. 대출을 받을 때 중요한 내용을 설명하는 화면이었는데요. 복잡한 금융 정보를 사용자가 제대로 이해할 수 있도록 하면서도 전환율은 지키는 게 중요한 과제였죠.</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-80eb-9229-c004409bca01\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">사용자의 이해를 돕는 데 집중해 화면을 개선한 결과, </span><span class=\"css-q3ktjb\">퍼널 단계가 늘었는데도 전환율은 오히려 4.6%p 올랐어요. </span><span class=\"css-1kxrhf3\">어떻게 사용자 경험과 지표 두 가지를 모두 잡을 수 있었을까요? 그 과정에서 내린 결정과 시도, 그리고 과감히 버린 것들을 이야기해 보려고 해요.</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-8055-9d90-d76f0be4ed71\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-808b-9bbb-fdf48082841a\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><h2 class=\"css-1c1qox8\" id=\"42ca360d-33e3-80eb-aeb7-d114c21e1ec8\"><span class=\"css-1r3ko7u\"><span class=\"css-p4abj2\"><span class=\"css-q3ktjb\">전환율은 90%였지만, 아무도 읽지 않았다</span></span></span></h2><figure class=\"css-of5acw\" id=\"42ca360d-33e3-800d-b1d8-f97c82c22a4c\"><video class=\"css-8atqhb\" loop=\"\"><source src=\"https://static.toss.im/ipd-tcs/toss_core/live/7aeb8211-1029-4242-85f3-fc121e10db97/onseolmu_blog_recording_to_confirm_v1.mp4\" /></video></figure><p class=\"css-14on8x8\" id=\"42ca360d-33e3-8013-bd6b-c6993d257c7c\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">대출을 받거나 증권 계좌를 만들 때, 작은 글씨로 설명이 빼곡하게 적힌 화면을 한 번쯤 만나보셨을 거예요. 금융 상품에 가입하기 전에 꼭 알아야 할 내용을 안내하고, 이해했는지 확인하는 화면이에요. </span><span class=\"css-q3ktjb\">이를 &#x27;온라인 설명의무&#x27;라고 해요. </span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-8044-9e69-f7c9a003f0cf\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">금융소비자보호법 제19조에서는 금융 상품의 중요한 내용을 소비자가 </span><span class=\"css-q3ktjb\">&#x27;이해할 수 있도록&#x27;</span><span class=\"css-1kxrhf3\"> 설명해야 한다고 정하고 있어요. 단순히 내용을 보여주는 데서 그치는 게 아니라, 소비자가 내용을 이해할 수 있어야 한다는 뜻이죠.</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-803b-8326-c60a361fadb0\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">사용자는 이 내용을 얼마나 이해하고 있었을까요?</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-8074-a0e5-d02d89642067\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">기존 화면의 전환율은 약 90%였어요. 지표만 보면 대부분의 사용자가 내용을 확인하고 다음 단계로 넘어가는 것처럼 보였죠. </span><span class=\"css-q3ktjb\">하지만 담당 프로덕트 디자이너가 사용성 테스트를 진행해 보니, 대부분 긴 설명은 건너뛰고 버튼만 눌러 다음 단계로 넘어가고 있었어요.</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-80b9-90fa-c277e169e4fa\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-q3ktjb\">법에서는 이해할 수 있도록 설명하라고 했지만, 사용자는 이해하지 못한 채 동의하고 있었던 거예요.</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-80e2-97d7-d66d173e689a\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-803e-a17b-c82a7867d316\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><h2 class=\"css-1c1qox8\" id=\"42ca360d-33e3-80bd-8653-f775e129f85b\"><span class=\"css-1r3ko7u\"><span class=\"css-p4abj2\"><span class=\"css-1kxrhf3\">\n</span><span class=\"css-q3ktjb\">&#x27;네, 이해했어요&#x27; 버튼에 담긴 무게</span></span></span></h2><p class=\"css-14on8x8\" id=\"42ca360d-33e3-805a-8492-f5218f7ce23e\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">읽지 않고 넘기는 게 왜 문제일까요?</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-8062-ab82-e05a9bd14f1b\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-q3ktjb\">이 화면에는 나중에 큰 불이익으로 이어질 수 있는 내용이 적혀 있어요. </span><span class=\"css-1kxrhf3\">기준금리가 오르면 이자가 높아질 수 있고, 신용점수가 떨어지면 대출 연장이 어려워질 수 있어요. 만기 전에 연장하지 않으면 대출금을 한꺼번에 갚아야 할 수도 있고요.</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-803a-8e85-f64beab3ba75\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">이런 내용을 </span><span class=\"css-q3ktjb\">이해했다고 동의한 뒤에는, 나중에 몰랐다고 해도 권리구제를 받기 어려울 수 있어요.</span><span class=\"css-1kxrhf3\"> 실제 은행 상품설명서에도 설명을 듣고 이해했다는 확인이 중요하다는 경고가 적혀 있어요.</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-8049-b050-cbbf83b2c61d\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">&#x27;네, 이해했어요&#x27; 버튼이 단순히 다음 단계로 넘어가는 버튼이 아니라, </span><span class=\"css-q3ktjb\">중요한 내용을 설명을 듣고 이해했다는 사실을 확인하는 역할인 거죠.</span><span class=\"css-1kxrhf3\"> 사실상 서명과 같은 의미예요.</span></span></span></p><figure class=\"css-of5acw\" id=\"42ca360d-33e3-8073-b3c2-f66eedf11f4f\"><video class=\"css-8atqhb\" loop=\"\"><source src=\"https://static.toss.im/ipd-tcs/toss_core/live/daf6d32f-b300-4f39-a093-92f52e6bea01/onseolmu_confirm_touch.mp4\" /></video></fig",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "사용자 이해와 전환율을 동시에 끌어올린 UX 개선 사례",
+        "tags": [
+          "토스",
+          "토스뱅크",
+          "금융소비자보호법",
+          "온라인 설명의무",
+          "전환율"
+        ],
+        "concepts": [
+          "디자인 트레이드오프"
+        ],
+        "key_points": [
+          {
+            "point": "기존 대출 화면은 전환율 90%였지만 사용자는 긴 설명을 건너뛰고 동의했음",
+            "timestamp": null
+          },
+          {
+            "point": "이해를 돕는 UI 개선 후 퍼널 단계가 늘었음에도 전환율이 4.6%p 상승",
+            "timestamp": null
+          },
+          {
+            "point": "법적 요구인 ‘이해할 수 있도록’ 설명을 충족하면서 비즈니스 지표도 개선",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "대출 화면에서 사용한 이해 중심 디자인을 SaaS 구독 계약 페이지에 적용해 계약 해지율을 낮춘다",
+          "모바일 뱅킹 앱의 법적 고지 화면을 인터랙티브 형태로 바꾸어 사용자 신뢰 점수를 향상시킨다",
+          "헬스케어 앱에서 개인정보 처리방침 동의 전에 간단 퀴즈를 삽입해 인지 기반 동의를 확보하고 규제 준수율을 높인다"
+        ],
+        "quiz": [
+          {
+            "question": "왜 기존 화면에서 전환율이 90%였음에도 사용자가 내용을 이해하지 못했나요?",
+            "options": [
+              "화면에 긴 설명이 있었지만 사용자가 건너뛰었다",
+              "법적 요구가 없었다",
+              "디자인이 직관적이었다",
+              "사용자 테스트가 없었다"
+            ],
+            "answer_index": 0,
+            "explanation": "사용자 테스트 결과 대부분이 긴 설명을 건너뛰고 바로 다음 단계로 넘어갔음이 확인되었다."
+          },
+          {
+            "question": "화면 개선 후 퍼널 단계가 늘었음에도 전환율이 상승한 주요 이유는?",
+            "options": [
+              "사용자 이해도가 높아졌기 때문",
+              "버튼 색을 바꿨기 때문",
+              "광고를 추가했기 때문",
+              "로딩 속도가 빨라졌기 때문"
+            ],
+            "answer_index": 0,
+            "explanation": "사용자가 내용을 제대로 이해하고 동의하게 되어 전환 과정에서 이탈이 감소했다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "product"
+        ],
+        "content_type": "case-study",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.25 (domain:product +0.12; tag:토스 +0.14; content_type:case-study -0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "D2 Blog",
+        "source_key": "https://d2.naver.com/d2.atom",
+        "source_label": "D2 Blog",
+        "title": "운영자의 시간을 아끼는 AI 에이전트 2부 - MCP 부터 Agent 설계까지",
+        "url": "https://d2.naver.com/helloworld/5073599",
+        "published_at": null,
+        "transcript": null,
+        "body": "<div class=\"se-viewer se-theme-default\" lang=\"ko-KR\">\n    <!-- SE_DOC_HEADER_START -->\n    \n    <!-- SE_DOC_HEADER_END -->\n    <div class=\"se-main-container\">\n                <div class=\"se-component se-text se-l-default\" id=\"SE-b7253185-e556-4e5b-a099-eb9022e84dd0\">\n                    <div class=\"se-component-content\">\n                        <div class=\"se-section se-section-text se-l-default\">\n                            <div class=\"se-module se-module-text\">\n                                    <!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-c712067e-5af5-4c4a-bb83-ebeaf5f3a20d\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-d22fffbb-c626-400b-88cf-ddedd69bf249\" style=\"color: #000000;\"><b>네이버 사내 기술 교류 행사인 NAVER Engineering Day 10th 에서 발표되었던 세션을 공개합니다.</b></span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-889a0688-dece-4430-be44-37028c4a910f\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-85a741fd-21f9-4660-8519-beb567953b70\" style=\"color: #000000;\"><b>​</b></span></p>\n<!-- } SE-TEXT -->\n                            </div>\n                        </div>\n                    </div>\n                    \n                </div>                <div class=\"se-component se-oembed se-l-default\" id=\"SE-f056d58e-6d4c-4a64-ba91-cb2689c6ab4e\">\n                    <div class=\"se-component-content se-component-content-fit\">\n                        <div class=\"se-section se-section-oembed se-section-align- se-l-default\">\n                            <div class=\"se-module se-module-oembed se-is-progress\"></div>\n                        </div>\n                    </div>\n                    \n                </div>\n                \n                <div class=\"se-component se-text se-l-default\" id=\"SE-313bffe6-7305-4422-829b-fb9243f61c6e\">\n                    <div class=\"se-component-content\">\n                        <div class=\"se-section se-section-text se-l-default\">\n                            <div class=\"se-module se-module-text\">\n                                    <!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-efdbf124-43b3-4309-9cd1-ca157a80578e\"><span class=\"se-fs- se-ff-nanumsquare   \" id=\"SE-8562b07d-3cab-4e07-bea6-5ab5e3a7e525\" style=\"color: #000000;\"><b>발표 내용</b></span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-d2b606c1-4b50-4808-bc2e-75892b15bbd1\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-e1449811-6d5f-4870-aaf2-7b108171885a\" style=\"color: #000000;\">운영 문의가 들어오면 운영자는 로그와 메트릭, 과거 사례를 직접 살펴보고 답변해야 합니다. 업무 시간 밖에 들어온 문의는 첫 답변을 받기까지 약 13시간이 걸리기도 했습니다.</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-44e8a8b1-60ab-4d95-92f4-274215ce6c0b\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-c61a7d91-0cf6-4dae-8a04-a33d47ba1dce\" style=\"color: #000000;\">이 발표에서는 OpenSearch 운영 문의에 운영자보다 먼저 답변하는 AI 에이전트, care-ai를 만들면서 겪은 시행착오를 소개합니다. 그 과정에서 얻은 설계 원칙과 개선 효과를 실제 사례와 수치로 공유합니다.</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-138b0b03-59b8-44ca-bccf-fee4c777ef94\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-157956e7-d5a9-4c76-b562-4b3c5af2dc0f\" style=\"color: #0f0f0f;\">​</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-5b49d999-8b6a-4eb1-999c-614c19604649\" style=\"line-height: 1.8;\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-4d06d1a3-8bd7-4273-bd8f-28179916fed9\" style=\"color: #0f0f0f; background-color: #ffffff;\">&lt;참고&gt; </span><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-52a606fe-fec0-4251-9b0b-1d6c6afc4d61\" style=\"color: #0f0f0f; background-color: #ffffff;\"><a class=\"se-link __se_link\" href=\"https://d2.naver.com/helloworld/6934862\" target=\"_blank\">운영자의 시간을 아끼는 AI 에이전트 1부 - RCA·Q&amp;A 운영 지식 그래프</a></span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-82bc9175-37f5-4534-a1ef-a601ba9e23e0\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-c54d31fd-8d00-494f-bdd3-530243a3acf5\" style=\"color: #000000;\">​</span></p>\n<p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-2525a4fa-4481-4626-a773-f013fdfb059c\"><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-763be1e0-364e-4287-92f0-596f5c33f5ef\" style=\"color: #000000;\"><b>발표 대상</b></span></p>\n<ul class=\"se-text-list se-text-list-type-bullet-disc\"><li class=\"se-text-list-item\"><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-d377a850-02ce-4745-ab2e-23a6b6570078\"><span class=\"se-fs- se-ff-nanumsquare se-weight-unset se-style-unset \" id=\"SE-3e78332d-b8fe-4d41-8cb6-5b8082c6a7b3\" style=\"color: #0f0f0f; background-color: #ffffff;\">LLM 에이전트를 운영 업무에 적용하려는 분</span></p>\n</li><li class=\"se-text-list-item\"><p class=\"se-text-paragraph se-text-paragraph-align- \" id",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "AI 에이전트가 운영 문의를 선제 답변해 운영자 업무 시간을 크게 절감",
+        "tags": [
+          "OpenSearch",
+          "care-ai",
+          "MCP",
+          "NAVER Engineering Day",
+          "AI 에이전트"
+        ],
+        "concepts": [
+          "AI와 인간 협업",
+          "AI 생산성 도구"
+        ],
+        "key_points": [
+          {
+            "point": "운영 문의에 평균 13시간이 소요되던 상황을 AI 에이전트가 선제 답변으로 단축",
+            "timestamp": null
+          },
+          {
+            "point": "care‑ai 개발 과정에서 얻은 설계 원칙을 공유",
+            "timestamp": null
+          },
+          {
+            "point": "실제 사례와 수치로 개선 효과를 입증",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "AI 에이전트를 도입해 이커머스 고객 문의에 자동 초답변을 제공해 고객 만족도와 응답 속도를 개선한다",
+          "보안 운영센터에서 AI 에이전트를 활용해 실시간 경보를 사전 triage하고 담당자에게 요약된 인사이트를 제공한다",
+          "DevOps 팀에서 AI 에이전트를 이용해 로그와 메트릭을 분석해 사고 보고서 초안을 자동 생성함으로써 포스트모템 작성 시간을 절감한다"
+        ],
+        "quiz": [
+          {
+            "question": "운영자가 문의에 13시간이 걸리는 주요 이유는 무엇인가?",
+            "options": [
+              "AI 에이전트가 없어서",
+              "운영자가 로그·메트릭·과거 사례를 직접 검토해야 하기 때문",
+              "시스템 장애가 빈번해서",
+              "네트워크 지연이 심해서"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 따르면 운영자는 로그와 메트릭, 과거 사례를 직접 살펴봐야 하므로 응답까지 오래 걸린다."
+          },
+          {
+            "question": "care‑ai가 제공하는 가장 큰 효과는 무엇인가?",
+            "options": [
+              "시스템 성능 향상",
+              "운영자보다 먼저 답변해 운영 시간 절감",
+              "새로운 검색 알고리즘 도입",
+              "데이터 저장 용량 감소"
+            ],
+            "answer_index": 1,
+            "explanation": "발표 내용은 AI 에이전트가 운영자보다 먼저 답변함으로써 운영자의 시간을 절감한다는 점을 강조한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 5,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.08 (source:https://d2.naver.com/d2.atom -0.17; domain:ai-ml,systems +0.10; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "kakao tech",
+        "source_key": "UCdQF7F6hwjSpulj_fwB9iDQ",
+        "source_label": "kakao tech",
+        "title": "빠른 로컬 디스크 대신 Ceph를 고른 이유 | 수백 테라의 증권 데이터를 품는 법: 카카오페이증권의 Vitess 도입기 | 거버넌스",
+        "url": "https://youtu.be/w0Xizkbx47s",
+        "published_at": "2026-12-04T23:00:29",
+        "transcript": null,
+        "body": "\"오라클 디스크는 한계에 가까워지고, TPS는 계속 늘어납니다.\"\n폭증하는 수백 테라바이트 규모의 증권 데이터를 감당하기 위해 카카오페이증권이 선택한 해답, \n분산 DB 'Vitess' 도입기를 소개합니다. \nVitess 선정 배경부터 클러스터 인프라 구축, 샤드 키 설계와 정합성 모니터링까지! \n인프라를 만든 DBA와 서비스를 담당한 개발자가 함께 겪은 치열한 시행착오와 아키텍처의 변화 과정을 \n생생하게 공유합니다.\n\n#ifkakao26 #이프카카오 #이프카카오26 #kakao #카카오 #Backend #Data #engineering \n\n발표자료 보러 가기\nhttps://if.kakao.com/2026/session/time-table?tab=day2&amp;sessionId=92\n\n김용 | 카카오페이증권\n인프라플랫폼팀 DBA로, 다양한 DBMS 운영과 CDC 기반 실시간 데이터 복제 및 Vitess 분산 DB 구축과 운영을 담당하고 있습니다. \n\n김광훈 | 카카오페이증권\n대용량데이터플랫폼팀 백엔드 개발자로, 시스템 문제를 파악하고 이를 적정 수준의 엔지니어링으로 해결하는데 집중하고 있습니다.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "수백 TB 증권 데이터, Vitess·Ceph 도입 사례",
+        "tags": [
+          "Ceph",
+          "Vitess",
+          "Oracle",
+          "KakaoPay증권",
+          "CDC"
+        ],
+        "concepts": [
+          "병렬 처리",
+          "레거시 시스템 리팩터링",
+          "디자인 트레이드오프"
+        ],
+        "key_points": [
+          {
+            "point": "Oracle 로컬 디스크 한계와 증가하는 TPS가 확장 필요성을 촉발",
+            "timestamp": null
+          },
+          {
+            "point": "수백 TB 데이터를 위해 Ceph 기반 분산 스토리지와 Vitess 샤딩 DB 도입",
+            "timestamp": null
+          },
+          {
+            "point": "샤드 키 설계, 정합성 모니터링 및 시행착오를 통한 아키텍처 개선 경험 공유",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "data-eng",
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.03 (source:UCdQF7F6hwjSpulj_fwB9iDQ -0.11; domain:data-eng,systems +0.09; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "NAVER D2",
+        "source_key": "UCNrehnUq7Il-J7HQxrzp7CA",
+        "source_label": "NAVER D2",
+        "title": "운영자의 시간을 아끼는 AI 에이전트 2부 - MCP 부터 Agent 설계까지",
+        "url": "https://youtu.be/DRghWwm3dt8",
+        "published_at": "2026-11-25T06:46:15",
+        "transcript": null,
+        "body": "네이버 사내 기술 교류 행사인 NAVER Engineering Day 10th 에서 발표되었던 세션을 공개합니다.\n\n[발표 내용]\n운영자의 시간을 아끼는 AI 에이전트를 만들기 위해 MCP를 활용한 도구 설계부터 컨텍스트 구성, 에이전트의 판단과 실행 흐름까지 실제 구현 경험을 바탕으로 소개합니다.\n(운영자의 시간을 아끼는 AI 에이전트 1부 : https://youtu.be/0Ed8CUSrZgo)\n\n[발표 대상]\n- LLM 에이전트를 운영 업무에 적용하려는 분\n- MCP 서버와 도구를 설계하는 분\n- 에이전트 답변의 정확도와 신뢰성을 높이고 싶은 분\n\n[목차]\n- Episode 1. 처음 만든 에이전트\n- Episode 2. MCP 응답 설계\n- Episode 3. 모델 vs 코드\n- Episode 4. 답변 설계\n- Episode 5. 결과\n- 데모: 주문 데이터 문의부터 답변까지",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "운영 업무 자동화로 DS 작업 효율을 크게 높인다",
+        "tags": [
+          "MCP",
+          "LLM",
+          "NAVER Engineering Day",
+          "AI 에이전트"
+        ],
+        "concepts": [
+          "AI 생산성 도구",
+          "AI 에이전트 상태 관리",
+          "AI와 인간 협업"
+        ],
+        "key_points": [
+          {
+            "point": "MCP 기반 도구 설계로 AI 에이전트의 운영 효율을 개선",
+            "timestamp": null
+          },
+          {
+            "point": "컨텍스트 구성과 판단·실행 흐름 설계 방법 소개",
+            "timestamp": null
+          },
+          {
+            "point": "주문 데이터 문의부터 답변까지의 데모 시연",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml",
+          "software-eng"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 4,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.08 (domain:ai-ml,software-eng -0.11; tag:llm +0.04; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}

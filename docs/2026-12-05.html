@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 05일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 05일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">신경망 기하학 및 개념 매니폴드</span><span class="concept">모델 기반 제어와 강화학습 통합</span><span class="concept">디자인 트레이드오프</span><span class="concept">AI와 인간 협업</span><span class="concept">AI 생산성 도구</span><span class="concept">병렬 처리</span><span class="concept">레거시 시스템 리팩터링</span><span class="concept">AI 에이전트 상태 관리</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:stat.ML</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.06306v1" target="_blank" rel="noopener">DexNDF: Object-Aware Geometric Dexterous Hand Priors</a>
+        </h2>
+
+        <p class="summary">객체 인식형 손 모델로 무손실 제스처 학습·제어 가능</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>기존의 손-물체 조작 학습은 손형태마다 별도 데이터를 필요로 했으며, 객체 의존적인 구성 공간을 희소 시연으로 모델링하기 어려웠다. DexNDF는 토러스 기반 손 표현과 객체 인식형 그리디언트 필드를 결합해 에너지 기반 모델로 통합함으로써, 다중 손형태와 새로운 손에 대한 제로샷 일반화를 가능하게 한다. 이는 로봇 손 조작의 데이터 효율성과 범용성을 크게 향상시키는 새로운 접근이다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>DexNDF는 객체 의존적인 손-구성 공간을 토러스 형태의 손 모델(TorusHand)과 결합해 조건부 거리장(energy-based model)으로 학습한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>거리장 그래디언트를 리만 스코어와 연결해 거리 회귀와 스코어 방향 감독을 동시에 제공한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>경량 어댑터와 운동학 대응을 이용해 새로운 손에 대해 제로샷 일반화가 가능하며, 다양한 조작 과제에서 성능 향상을 보인다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>프로스테틱 손 설계에 객체 인식형 기하학적 거리장을 적용해 환자별 해부학에 맞는 맞춤형 제어를 빠르게 구현한다.</span></li>
+            
+            <li><span class="box"></span><span>스테레오 의료 영상의 노이즈 제거에 확률적 온도 지오데식 투영을 활용해 구조를 보존하면서 재구성 품질을 높인다.</span></li>
+            
+            <li><span class="box"></span><span>시뮬레이션에서 학습한 조작 정책을 경량 어댑터와 운동학 대응으로 드론의 물체 잡기 작업에 전이시켜 실제 데이터 수집을 최소화한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">DexNDF에서 확률적 온도 지오데식 투영의 주요 역할은 무엇인가?</div>
+            
+            <div class="q-opt">① 합성 객체 모델 생성</div>
+            
+            <div class="q-opt">② 노이즈 제거와 샘플링 통합</div>
+            
+            <div class="q-opt">③ 관절 토크 최적화</div>
+            
+            <div class="q-opt">④ 시각 분할 수행</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 노이즈 제거와 샘플링 통합</div>
+              <div class="why">초록에 따르면 stochastic tempered geodesic projection은 denoising과 sampling을 통합하는 역할을 한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">DexNDF가 보지 못한 손에 대해 제로샷 일반화를 달성하는 방법은?</div>
+            
+            <div class="q-opt">① 대규모 손 데이터 재학습</div>
+            
+            <div class="q-opt">② 운동학 대응을 이용한 경량 어댑터 학습</div>
+            
+            <div class="q-opt">③ 전체 네트워크 미세조정</div>
+            
+            <div class="q-opt">④ 추가 시연 데이터 수집</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 운동학 대응을 이용한 경량 어댑터 학습</div>
+              <div class="why">논문은 목표 손에 대한 상호작용 데이터 없이 운동학 대응을 이용해 경량 어댑터만 학습한다는 점을 강조한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">DexNDF</span><span class="tag">TorusHand</span><span class="tag">geometric neural distance field</span><span class="tag">energy-based model</span><span class="tag">stochastic tempered geodesic projection</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">토스 기술 블로그, 토스 테크</div>
+
+        <h2 class="title">
+          <a href="https://toss.tech/article/terms" target="_blank" rel="noopener">그냥 넘기던 약관, 제대로 이해하게 만들 수 있을까?</a>
+        </h2>
+
+        <p class="summary">사용자 이해와 전환율을 동시에 끌어올린 UX 개선 사례</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>기존 대출 화면은 전환율 90%였지만 사용자는 긴 설명을 건너뛰고 동의했음</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>이해를 돕는 UI 개선 후 퍼널 단계가 늘었음에도 전환율이 4.6%p 상승</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>법적 요구인 ‘이해할 수 있도록’ 설명을 충족하면서 비즈니스 지표도 개선</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>대출 화면에서 사용한 이해 중심 디자인을 SaaS 구독 계약 페이지에 적용해 계약 해지율을 낮춘다</span></li>
+            
+            <li><span class="box"></span><span>모바일 뱅킹 앱의 법적 고지 화면을 인터랙티브 형태로 바꾸어 사용자 신뢰 점수를 향상시킨다</span></li>
+            
+            <li><span class="box"></span><span>헬스케어 앱에서 개인정보 처리방침 동의 전에 간단 퀴즈를 삽입해 인지 기반 동의를 확보하고 규제 준수율을 높인다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 기존 화면에서 전환율이 90%였음에도 사용자가 내용을 이해하지 못했나요?</div>
+            
+            <div class="q-opt">① 화면에 긴 설명이 있었지만 사용자가 건너뛰었다</div>
+            
+            <div class="q-opt">② 법적 요구가 없었다</div>
+            
+            <div class="q-opt">③ 디자인이 직관적이었다</div>
+            
+            <div class="q-opt">④ 사용자 테스트가 없었다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 화면에 긴 설명이 있었지만 사용자가 건너뛰었다</div>
+              <div class="why">사용자 테스트 결과 대부분이 긴 설명을 건너뛰고 바로 다음 단계로 넘어갔음이 확인되었다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">화면 개선 후 퍼널 단계가 늘었음에도 전환율이 상승한 주요 이유는?</div>
+            
+            <div class="q-opt">① 사용자 이해도가 높아졌기 때문</div>
+            
+            <div class="q-opt">② 버튼 색을 바꿨기 때문</div>
+            
+            <div class="q-opt">③ 광고를 추가했기 때문</div>
+            
+            <div class="q-opt">④ 로딩 속도가 빨라졌기 때문</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 사용자 이해도가 높아졌기 때문</div>
+              <div class="why">사용자가 내용을 제대로 이해하고 동의하게 되어 전환 과정에서 이탈이 감소했다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">토스</span><span class="tag">토스뱅크</span><span class="tag">금융소비자보호법</span><span class="tag">온라인 설명의무</span><span class="tag">전환율</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">D2 Blog</div>
+
+        <h2 class="title">
+          <a href="https://d2.naver.com/helloworld/5073599" target="_blank" rel="noopener">운영자의 시간을 아끼는 AI 에이전트 2부 - MCP 부터 Agent 설계까지</a>
+        </h2>
+
+        <p class="summary">AI 에이전트가 운영 문의를 선제 답변해 운영자 업무 시간을 크게 절감</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>운영 문의에 평균 13시간이 소요되던 상황을 AI 에이전트가 선제 답변으로 단축</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>care‑ai 개발 과정에서 얻은 설계 원칙을 공유</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>실제 사례와 수치로 개선 효과를 입증</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>AI 에이전트를 도입해 이커머스 고객 문의에 자동 초답변을 제공해 고객 만족도와 응답 속도를 개선한다</span></li>
+            
+            <li><span class="box"></span><span>보안 운영센터에서 AI 에이전트를 활용해 실시간 경보를 사전 triage하고 담당자에게 요약된 인사이트를 제공한다</span></li>
+            
+            <li><span class="box"></span><span>DevOps 팀에서 AI 에이전트를 이용해 로그와 메트릭을 분석해 사고 보고서 초안을 자동 생성함으로써 포스트모템 작성 시간을 절감한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">운영자가 문의에 13시간이 걸리는 주요 이유는 무엇인가?</div>
+            
+            <div class="q-opt">① AI 에이전트가 없어서</div>
+            
+            <div class="q-opt">② 운영자가 로그·메트릭·과거 사례를 직접 검토해야 하기 때문</div>
+            
+            <div class="q-opt">③ 시스템 장애가 빈번해서</div>
+            
+            <div class="q-opt">④ 네트워크 지연이 심해서</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 운영자가 로그·메트릭·과거 사례를 직접 검토해야 하기 때문</div>
+              <div class="why">본문에 따르면 운영자는 로그와 메트릭, 과거 사례를 직접 살펴봐야 하므로 응답까지 오래 걸린다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">care‑ai가 제공하는 가장 큰 효과는 무엇인가?</div>
+            
+            <div class="q-opt">① 시스템 성능 향상</div>
+            
+            <div class="q-opt">② 운영자보다 먼저 답변해 운영 시간 절감</div>
+            
+            <div class="q-opt">③ 새로운 검색 알고리즘 도입</div>
+            
+            <div class="q-opt">④ 데이터 저장 용량 감소</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 운영자보다 먼저 답변해 운영 시간 절감</div>
+              <div class="why">발표 내용은 AI 에이전트가 운영자보다 먼저 답변함으로써 운영자의 시간을 절감한다는 점을 강조한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">OpenSearch</span><span class="tag">care-ai</span><span class="tag">MCP</span><span class="tag">NAVER Engineering Day</span><span class="tag">AI 에이전트</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">kakao tech</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/w0Xizkbx47s" target="_blank" rel="noopener">빠른 로컬 디스크 대신 Ceph를 고른 이유 | 수백 테라의 증권 데이터를 품는 법: 카카오페이증권의 Vitess 도입기 | 거버넌스</a>
+        </h2>
+
+        <p class="summary">수백 TB 증권 데이터, Vitess·Ceph 도입 사례</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Oracle 로컬 디스크 한계와 증가하는 TPS가 확장 필요성을 촉발</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>수백 TB 데이터를 위해 Ceph 기반 분산 스토리지와 Vitess 샤딩 DB 도입</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>샤드 키 설계, 정합성 모니터링 및 시행착오를 통한 아키텍처 개선 경험 공유</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">Ceph</span><span class="tag">Vitess</span><span class="tag">Oracle</span><span class="tag">KakaoPay증권</span><span class="tag">CDC</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">NAVER D2</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/DRghWwm3dt8" target="_blank" rel="noopener">운영자의 시간을 아끼는 AI 에이전트 2부 - MCP 부터 Agent 설계까지</a>
+        </h2>
+
+        <p class="summary">운영 업무 자동화로 DS 작업 효율을 크게 높인다</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:40%"></span></span>
+            <span class="axis-num">4</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>MCP 기반 도구 설계로 AI 에이전트의 운영 효율을 개선</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>컨텍스트 구성과 판단·실행 흐름 설계 방법 소개</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>주문 데이터 문의부터 답변까지의 데모 시연</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">MCP</span><span class="tag">LLM</span><span class="tag">NAVER Engineering Day</span><span class="tag">AI 에이전트</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>
