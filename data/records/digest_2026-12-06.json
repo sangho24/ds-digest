@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T04:00:53.272551",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.IR",
+        "source_key": "arxiv:cs.IR",
+        "source_label": "arXiv:cs.IR",
+        "title": "MESH: Towards Efficient and Accurate Multi-Hop Retrieval of Enterprise Information for Confidential AI Systems",
+        "url": "https://arxiv.org/abs/2612.05915v1",
+        "published_at": "2026-12-03T15:30:01",
+        "transcript": null,
+        "body": "Enterprise AI applications often require connecting information that is distributed across multiple confidential documents to third-party AI systems. To mitigate privacy and security risks, we advocate trusted execution environments (TEEs) for protecting this knowledge during Agentic AI processing, but TEEs come with memory constraints and higher latency for retrieval and inference. To this end, we present MESH (Multi-hop Evidence Search over Hierarchies), a semantic retrieval framework for accurate and efficient confidential multi-hop question answering. MESH compiles source documents into linked knowledge pages that retain source references and record how new facts relate to earlier ones. It then summarizes overlapping groups of directly linked pages into navigation summaries, which are indexed with hybrid lexical methods. During inference, the retrieval agent tracks unresolved evidence requirements and uses them to steer bounded iterative search. Each answer claim must resolve to text the agent actually read, and summaries are used only for navigation. We also propose a deployment design in which retrieval runs inside an Intel TDX confidential virtual machine and inference runs on an NVIDIA H100 in confidential-computing mode, with storage keys released only after attestation. On standard benchmarks, such as HotpotQA and 2WikiMultiHopQA, MESH achieves the highest F1 on HotpotQA (0.798) and the highest supporting-page recall on 2WikiMultiHopQA (0.950). It remains competitive with state-of-the-art methods for answer accuracy while reducing average answering time by 31--35\\% and retrieval steps by 14--30\\%, an important component of resource-constrained TEE-based AI systems.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "기밀 환경 다중 hop 검색으로 AI 답변 향상",
+        "tags": [
+          "MESH",
+          "Intel TDX",
+          "NVIDIA H100",
+          "HotpotQA",
+          "2WikiMultiHopQA"
+        ],
+        "concepts": [
+          "semantic query processing",
+          "metadata 활용 검색",
+          "문서 기반 지식 관리"
+        ],
+        "key_points": [
+          {
+            "point": "MESH는 문서를 연결된 지식 페이지와 네비게이션 요약으로 계층화해 하이브리드 색인으로 효율적인 다중 hop 검색을 가능하게 함",
+            "timestamp": null
+          },
+          {
+            "point": "검색 에이전트는 해결되지 않은 증거 요구를 추적하며 제한된 반복 탐색으로 각 답변을 실제 읽은 텍스트에 근거하도록 제어",
+            "timestamp": null
+          },
+          {
+            "point": "HotpotQA에서 최고 F1 0.798, 2WikiMultiHopQA에서 지원 페이지 재현율 0.950을 달성하면서 응답 시간 31‑35%와 검색 단계 14‑30%를 감소시킴",
+            "timestamp": null
+          }
+        ],
+        "positioning": "기밀 문서 간 다중 hop 질문에 대한 정확도·속도 문제를 해결하고자 기존 RAG·멀티 hop 검색의 메모리·지연 한계를 TEEs 환경에서 극복하려는 연구이다. MESH는 계층적 요약과 제한된 반복 탐색을 도입해 보안 AI 파이프라인에 적합한 새로운 검색 흐름을 제시한다.",
+        "production_ideas": [
+          "계층형 네비게이션 요약을 사내 고객지원 티켓 검색에 적용해 컨텍스트 유지와 검색 속도 향상을 도모한다",
+          "증거 요구 기반 제한 반복 탐색을 의료 논문 리뷰 파이프라인에 활용해 각 임상 주장에 근거 논문을 명시적으로 연결한다",
+          "MESH의 TEEs 내부 검색 구조를 금융 거래 로그 모니터링 시스템에 배치해 개인정보 보호와 실시간 이상 탐지를 동시에 달성한다"
+        ],
+        "quiz": [
+          {
+            "question": "MESH가 요약을 사용하는 주요 목적은 무엇인가?",
+            "options": [
+              "최종 답변 생성에 사용",
+              "검색 단계에서 네비게이션에만 사용",
+              "문서 압축 저장",
+              "모델 학습 데이터 생성"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 따르면 요약은 네비게이션용으로만 사용되고 최종 답변 생성에는 직접 사용되지 않는다."
+          },
+          {
+            "question": "MESH가 TEEs 환경에서 강조하는 성능 개선은 무엇인가?",
+            "options": [
+              "모델 정확도 90% 이상",
+              "답변 시간 31‑35% 감소",
+              "메모리 사용량 50% 감소",
+              "데이터 라벨링 자동화"
+            ],
+            "answer_index": 1,
+            "explanation": "논문은 평균 응답 시간을 31‑35% 줄였다고 명시한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.17 (source:arxiv +0.06; domain:ai-ml,systems +0.10; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "newsletter",
+        "source_name": "Weekly deep daiv.",
+        "source_key": "deepdaiv.stibee.com",
+        "source_label": "Weekly deep daiv.",
+        "title": "월드 액션 모델 (WAM)",
+        "url": "https://deepdaiv.stibee.com/p/174",
+        "published_at": "2026-12-01T00:00:00",
+        "transcript": null,
+        "body": "[이 메일이 잘 안 보이시나요?](https://stib.ee/yzUP)\n\n#172 위클리 딥 다이브 | 2026년 12월 2일 에디터 잭잭\n\n💡 이번주 뉴스레터에는 이런 내용을 담았어요!\n\n- World Action Model(WAM)을 ‘다음 장면 예측’과 ‘그 장면을 만드는 행동 찾기’로 나눠 이해해 봅니다.\n- NVIDIA DreamZero가 한 모델 안에서 미래 영상과 행동을 함께 생성하고, 실제 관측으로 다시 출발하는 과정을 단계별로 따라갑니다.\n- 처음 보는 작업과 로봇에도 잘 대응할 수 있는 이유를 알아봅니다.\n\n월드 모델은 어떻게 로봇을 움직일까?\n\n안녕하세요, 에디터 잭잭입니다.  최근 로봇 AI는 사용자의 요청에 따라 행동하는 것뿐만 아니라, 행동의 결과까지 예측하도록 학습합니다. 이에 따라 영상 생성 모델을 로봇 제어에 활용하려는 연구도 이어지고 있습니다. World Model(세계 모델)의 개념과 발전 과정이 궁금하다면 이전에 발행한 [〈#148 World Model은 어떻게 진화해왔나〉](https://stib.ee/jX6M)를 참고해 주세요.\n\n© deep daiv. (AI 생성 콘텐츠)\n\n다만 영상을 생성하는 능력이 곧바로 로봇을 움직이는 능력이 되는 것은 아닙니다. 로봇 팔이 컵에 다가가 집게를 닫고, 컵을 선반 위로 옮기는 장면을 만든다고 해보겠습니다. 영상에는 앞으로 일어날 움직임이 담겨 있지만, 실제 로봇이 실행할 제어 명령은 들어 있지 않죠. 팔의 각 관절을 얼마나 돌리고 집게를 언제 닫을지, 영상 속 움직임을 로봇의 행동(Action)으로 바꾸는 과정이 필요합니다.    오늘 소개할 NVIDIA의 DreamZero는 영상 생성 모델이자, 동시에 로봇을 제어할 명령을 만드는 모델입니다. 이번 뉴스레터에서는 이런 모델을 왜 World Action Model(WAM)이라고 부르는지, 그리고 DreamZero가 카메라 영상 한 장면을 받아 실제 행동을 내보내기까지 안에서 무슨 일이 일어나는지 차근차근 따라가 보겠습니다.\n\n언어 지시를 로봇의 행동으로 바꾸는 VLA\n\n로봇이 “컵을 선반에 올려줘”라는 지시를 실행하려면, 문장의 의미와 카메라에 보이는 장면을 함께 이해한 뒤 이를 실제 움직임으로 바꿔야 합니다. 대표적인 모델이 시각-언어-행동 모델(Vision-Language-Action Model, VLA)입니다. 여기서 행동은 “컵을 집는다”라는 문장이 아니라, 팔을 얼마나 움직이고 집게를 얼마나 닫을지 나타내는 수치화된 제어 명령입니다.    Google DeepMind의 [RT-2 (Brohan et al., 2023)](https://arxiv.org/abs/2307.15818)는 이미지와 언어를 처리하던 모델을 로봇 제어로 확장했습니다. 로봇의 이동량이나 집게 상태를 단어처럼 토큰(Token)으로 바꿔, 다음 단어를 생성하듯 행동을 출력하죠. 이후 나온 VLA 중에는 토큰 대신 연속적인 제어값을 바로 출력하거나, 여러 시점의 명령을 한 번에 묶은 행동 묶음을 생성하는 모델도 있습니다.\n\nRT-2는 이미지와 언어를 처리하는 모델을 로봇 데이터로 추가 학습해, 장면과 지시를 행동으로 연결합니다.  출처: [RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control (Brohan et al., 2023)](https://arxiv.org/abs/2307.15818).\n\n이러한 모델을 학습하기 위해서는 주로 사람이 로봇을 직접 조작하며 학습 데이터를 수집합니다. 카메라 영상과 로봇 상태, 실행한 제어 명령을 함께 기록하고, 여기에 언어 지시를 붙이면 모델은 어떤 상황에서 어떤 움직임이 필요한지 배울 수 있습니다.    VLA의 강점은 무엇을 할지(What) 이해하는 데 있습니다. 이미지와 언어로 사전 학습한 덕분에, RT-2는 로봇 데이터에 없던 “콜라 캔을 테일러 스위프트 사진 옆으로 옮겨줘” 같은 지시도 수행했습니다.    하지만 어떻게 움직일지(How)는 다른 문제입니다. “신발 끈을 풀어줘”라는 지시를 이해했다고 해서, 끈의 어느 부분을 잡고 어느 방향으로 얼마나 당겨야 하는지까지 알 수 있는 것은 아니니까요. 그래서 VLA는 로봇 데이터에서 본 적 없는 새로운 동작을 해내는 데 약합니다. 주로 정지된 이미지와 텍스트로 사전 학습한 탓에, 시간이 흐르면서 물체가 어떻게 움직이고 부딪히는지에 대한 감각이 부족하기 때문이죠.    그렇다면 물체가 시간에 따라 어떻게 움직이고 변하는지 이미 알고 있는 모델이 있다면, 로봇이 움직이는 법을 배우는 데 도움이 되지 않을까요?\n\nWorld Action Model: 미래를 그리면서 움직이는 모델\n\n영상 생성 모델이 바로 그런 모델입니다. 수많은 영상을 보며 ‘시간에 따른 변화’를 예측하도록 학습했기 때문이죠. 천이 접히는 모양이나 손이 뚜껑을 돌릴 때 물체가 따라 도는 모습 같은 것들입니다. 이 능력을 로봇 제어로 넓혀 앞으로 펼쳐질 장면과 그 장면을 만들 행동을 함께 예측하는 모델을 World Action Model(WAM)이라고 부릅니다.    WAM은 먼저 다음 장면을 예측하고, 그 장면에 도달하려면 로봇이 어떻게 움직여야 하는지 찾습니다. 이렇게 장면의 변화에서 행동을 거꾸로 알아내는 것을 역동역학(Inverse Dynamics)이라고 합니다.\n\n💡 역동역학(Inverse Dynamics)이란?    행동을 주고 그 결과 장면을 예측하는 것이 ‘순방향’이라면, 그 반대로 두 장면을 보고 그 사이에 어떤 행동이 있었는지 맞히는 것이 역동역학입니다. 집게가 컵 옆에 열려 있는 사진과 컵을 쥔 채 위로(예시: 10cm) 올라간 사진이 있다면, 그 사이에 ‘집게를 닫고 팔을 들어 올리는’ 명령이 있었을 것이라고 거꾸로 추론하는 식이죠.\n\nVLA와 나란히 두고 비교하면 분명한 차이를 확인할 수 있습니다.\n\n© deep daiv. (AI 생성 콘텐츠)\n\n영상과 행동을 함께 복원한다\n\nDreamZero는 사진 한 장을 받아 그다음 장면을 이어 그리도록 학습된 [Image-to-Video 생성 모델](https://arxiv.org/abs/2503.20314)을 뼈대로 삼습니다.\n\nDreamZero의 학습 과정. 하나의 DiT가 잡음 섞인 영상과 행동을 함께 복원합니다.  출처: [World Action Models are Zero-shot Policies (Ye et al., 2026)](https://arxiv.org/abs/2602.15922)    모델에 들어가는 입력은 세 가지입니다. 각 입력은 저마다 다른 인코더를 거쳐 중심 모델이 읽을 수 있는 형태로 바뀝니다.\n\n© deep daiv. (AI 생성 콘텐츠)\n\n💡 VAE    변분 오토인코더(Variational Autoencoder, VAE)는 영상을 작은 크기의 수치 표현으로 압축하고, 이를 다시 영상으로 복원하도록 학습된 모델입니다. 이 압축된 정보를 잠재 표현(Latent)이라고 부릅니다. 모든 픽셀을 직접 그리는 대신 ‘요약본’ 위에서 미래를 그리기 때문에 계산량을 크게 줄일 수 있습니다.\n\n💡 Joint Video-Action DiT    확산 모델(Diffusion Model)은 잡음에서 출발해 잡음을 조금씩 제거하며 데이터를 만들어 내는 생성 모델입니다. [DiT (Peebles & Xie, 2023)](https://arxiv.org/abs/2212.09748)는 Diffusion Transformer의 줄임말로, 확산 모델의 중심 신경망으로 Transformer를 쓴 구조죠. DreamZero의 DiT는 미래 영상의 잠재 표현과 행동을 하나의 시퀀스(Sequence)로 이어 붙여 함께 처리합니다. 그래서 영상을 다듬는 동안 행동을 참고하고, 행동을 다듬는 동안 영상을 참고할 수 있습니다.\n\n학습할 때 사용되는 정답 라벨은 실제 로봇 시연에 기록된 영상과 행동의 쌍입니다. 사람이 로봇을 조종해 컵을 들어 올리는 동안, 카메라 영상과 그 순간 실행한 관절 명령이 같은 시간축에 맞춰 저장됩니다.    학습은 다음과 같이 진행됩니다.\n\n1. 시연 기록을 약 1초 분량의 ‘청크(Chunk)’로 자릅니다. 청크 하나에는 그 시간 동안의 장면들과 로봇의 행동들이 함께 들어 있습니다.\n2. 한 청크의 영상을 압축한 잠재 표현과, 같은 청크에 대응되는 행동에 같은 비율로 잡음(Noise)을 섞습니다.\n3. 모델은 잡음이 섞인 영상과 행동을 보고 정답 쪽으로 가는 방향을 영상과 행동 모두에 대해 한꺼번에 예측합니다.\n4. 예측한 방향이 실제 방향과 얼마나 다른지 계산해, 그 차이가 줄어들도록 모델의 파라미터를 조정합니다.\n\n   이렇게 잡음과 정답 사이를 잇는 방향을 배우는 방식을 [Flow Matching](https://arxiv.org/abs/2210.02747)이라고 합니다. Flow Matching은 최근 영상 생성 모델에서 널리 쓰이는 학습 방식인데, DreamZero는 이를 영상과 행동에 함께 적용했습니다. 둘에 같은 비율로 잡음을 섞고, 각각 정답으로 돌아가는 방향을 한 번에 배우도록 한 것이죠. 잡음에 가려진 ‘컵이 올라가는 장면’과 ‘로봇의 집게를 닫고 팔을 드는 명령’을 함께 복원하다 보면, 모델은 ‘화면이 이렇게 바뀌려면 팔을 이렇게 움직여야 한다’는 감각을 자연스럽게 익히게 됩니다.\n\n그렇다면 인퍼런스는?\n\nDreamZero의 추론 과정. 과거 장면과 지시를 바탕으로 미래 영상과 행동 묶음을 함께 생성하고, 로봇이 행동을 실행한 뒤에는 실제 관측으로 다음 예측을 이어갑니다.  출처: [World Action Models are Zero-shot Policies (Ye et al., 2026)](https://arxiv.org/abs/2602.15922)\n\n이제 학습을 마친 로봇이 “컵을 선반에 올려줘”라는 지시를 받았다고 하고, DreamZero 안에서 어떤 일이 일어나는지 따라가 보겠습니다. 예측도 학습 때와 마찬가지로 청크 단위로 이루어집니다. 미래를 한 번에 끝까지 그리지 않고, 한 청크 분량의 미래 영상과 행동 명령을 만들어 실행한 뒤 다음 청크로 넘어갑니다.\n\n1. 지금 상황을 읽는다. 카메라 영상은 VAE로 압축하고, “컵을 선반에 올려줘”는 텍스트 인코더로, 현재 관절 위치는 상태 인코더로 변환합니다.\n2. 빈칸을 잡음으로 채운다. 아직 일어나지 않은 다음 청크의 장면 자리와 행동 명령 자리를 무작위 잡음으로 채웁니다. 이 시점의 미래 영상은 지지직 거리는 TV 화면 같고, 행동은 아무 의미 없는 숫자입니다.\n3. 잡음을 조금씩 제거한다. DiT가 현재 관측·지시·상태를 참고해, 잡음을 어느 방향으로 바꿔야 그럴듯한 미래가 되는지 예측하고 그 방향으로 조금 옮기는 과정을 여러 번 반복합니다. 중요한 점은 영상과 행동이 같은 속도로 함께 선명해진다는 것입니다.\n4. 미래 영상과 행동 묶음이 나온다. 잡음이 다 걷히면 ‘집게가 컵을 잡고 들어 올리는’ 한 청크 분량의 장면과, 그에 대응하는 관절 명령 묶음이 나옵니다.\n5. 로봇이 실행한다. 행동 묶음은 로봇의 제어기로 전달됩니다.\n6. 다시 보고 다음 청크로 넘어간다. 실행 후 카메라가 찍은 실제 장면을 다시 읽어 들이고, 모델이 상상했던 미래 영상은 버립니다. 그리고 이 실제 장면을 출발점으로, 1~6번을 반복합니다.\n\n   그렇다면 행동은 정말 영상을 따라갈까요? 여기에 흥미로운 관찰이 있는데요. DreamZero가 실패한 사례를 보면 대부분 행동이 영상과 어긋나서가 아니라, 애초에 영상을 잘못 그려서였습니다. 생성된 영상 속 로봇 팔이 컵이 아닌 엉뚱한 곳으로 뻗으면, 실제 로봇 팔도 그 움직임 그대로 엉뚱한 곳으로 움직였다는 것이죠. 그만큼 행동이 영상 속 움직임과 잘 맞물려 있다는 뜻이기도 합니다. 결국 미래 장면 영상을 얼마나 정확하게 생성하는지가 행동의 정확도를 좌우하는 셈이에요.\n\n상상한 미래가 현실과 다르면 어떡할까?\n\n문제는 DreamZero가 생성한 미래 장면과, 실제로 발생한 현실의 장면이 언제나 같지는 않다는 것입니다. 모델은 컵을 성공적으로 집는 장면을 그렸지만, 실제로는 집게가 미끄러져 컵을 놓쳤을 수도 있죠.    이때 자신이 그린 미래 영상을 다음 예측의 출발점으로 그대로 쓴다면, 모델은 컵을 이미 잡았다는 잘못된 전제에서 다음 행동을 만들게 됩니다. 앞의 결과 위에 다음 결과를 쌓아 가는 방식이기 때문에, 작은 오차가 구간을 거칠수록 점점 커질 수 있습니다.    그래서 DreamZero는 행동 묶음을 하나 실행할 때마다 카메라로 실제 장면을 다시 확인합니다. 그리고 다음 예측의 출발점이 되는 ‘지난 장면’ 자리에, 상상한 영상 대신 방금 찍은 실제 영상을 넣죠. 컵을 놓쳤다면 컵이 여전히 탁자에 있는 장면에서 다시 출발하는 것이죠. 이렇게 행동의 결과를 관측하며 다음 행동을 결정하는 방식을 Closed-Loop Control이라고 합니다.\n\nClosed-Loop 실행. 현재를 t 시점이라고 할 때, 모델은 t 시점까지의 장면 o≤ₜ를 보고 다음 시점의 장면 ôₜ₊₁과 행동 묶음 aₜ를 함께 예측합니다. 로봇이 aₜ를 실행한 뒤 다음 예측의 입력으로 돌아가는 것은 모델이 상상한 ôₜ₊₁이 아니라, 카메라로 실제 관측한 oₜ₊₁입니다.   © deep daiv.\n\n💡 Closed-Loop Control이란?    행동한 결과를 다시 측정해 다음 행동에 반영하는 제어 방식입니다. 출력이 다시 입력으로 돌아와 고리(Loop)가 닫힌다고 해서 이런 이름이 붙었죠. 컵을 집는 로봇이 팔을 조금 움직일 때마다 카메라로 컵의 위치를 다시 확인하고, 빗나간 만큼 방향을 고치는 식입니다.    반대는 Open-Loop Control입니다. 처음에 정해 둔 명령을 결과를 확인하지 않고 끝까지 실행하는 방식이죠. 같은 로봇이 컵의 위치를 처음 한 번만 보고 계획한 움직임을 그대로 실행한다면, 중간에 컵이 밀려도 알아차리지 못하고 빈 자리를 집게 됩니다. 모델이 상상한 미래 영상만 믿고 다음 행동을 계속 만든다면, 현실을 확인하지 않는다는 점에서 Open-Loop에 가깝습니다.\n\n한 번도 본 적 없는 영상을 생성해야 한다면?\n\nWAM의 가장 큰 장점은 행동을 정할 때 다음 장면을 함께 그려 본다는 데서 나옵니다. VLA는 다음 장면을 그려 보는 과정 없이 지금 보이는 장면에서 곧바로 행동을 출력하기 때문에, 로봇 데이터에 없던 동작을 만나면 어떻게 움직여야 할지 알기 어렵습니다. 실제로 논문에서 비교한 VLA들은 “모자를 벗겨줘” 같은 새로운 지시에도 학습 데이터에 가장 많던 ‘집어서 옮기기’로 대신하는 경우가 많았습니다.    반면 WAM에서는 모자를 벗기는 로봇을 본 적이 없더라도 영상 모델이 모자가 벗겨지는 장면을 그릴 수 있다면, 로봇은 그 장면을 따라가는 명령만 만들면 됩니다. 이렇게 학습 때 보지 못한 작업을 바로 해내는 것을 제로샷(Zero-shot)이라고 합니다. 논문 제목이 ‘World Action Models are Zero-shot Policies’인 것도 이 때문이죠.\n\n왼쪽은 학습 때 보지 못한 환경에서 처음 보는 작업(상자 끈 풀기, 버거 부채질, 엘리베이터 버튼 누르기, 토스터 레버 내리기)을 수행하는 모습, 오른쪽은 적은 데이터만으로 새 로봇에 옮긴 뒤 처음 보는 물체를 다루는 모습입니다.  출처: [World Action Models are Zero-shot Policies (Ye et al., 2026)](https://arxiv.org/abs/2602.15922).\n\n이 장점은 로봇이 바뀔 때도 이어집니다. 장면이 어떻게 바뀔지에 대한 이해는 사전 학습한 영상 모델의 것을 그대로 쓰고, 예측한 장면을 새 로봇의 관절 명령으로 옮기는 법만 새로 익히면 되기 때문이죠. 실제로 한 양팔 로봇(AgiBot G1)으로 학습한 DreamZero를 생김새가 다른 양팔 로봇(YAM)에 30분 분량의 데이터만으로 옮겼고, 옮긴 뒤에도 처음 보는 물체와 지시를 수행했습니다. 이처럼 WAM은 처음 보는 작업에도, 처음 보는 로봇에도 적은 추가 학습으로 대응할 수 있습니다.\n\n앞으로 로봇 AI는 어떻게 발전할까?\n\n오늘 소개한 WAM이 만능인건 아닙니다. 모델이 참고하는 과거 장면이 몇 초 분량에 불과해 긴 작업을 계획하려면 별도의 장치가 필요하고, 열쇠 꽂기처럼 아주 정밀한 움직임이 필요한 작업은 아직 어렵습니다. 계산 비용도 크죠. 그래도 영상 생성 모델이 좋아질수록 로봇의 행동도 함께 좋아질 수 있다는 점에서, WAM은 계속 지켜볼 만한 방향입니다.    최근 CoRL 2026에서도 로봇 AI의 흐름은 크게 세 갈래로 보였습니다. 언어 모델의 이해력을 행동으로 잇는 VLA, 이번에 살펴본 것처럼 영상 모델의 예측력을 행동으로 잇는 WAM, 그리고 LLM 에이전트가 여러 모델과 도구를 조율하며 로봇을 움직이는 방식이죠. 세 방향 모두 ‘로봇이 처음 보는 상황에서도 제대로 움직이려면 무엇이 필요한가’라는 같은 질문에 각자의 방식으로 답하고 있죠. 이 중 어떤 방향이 한 발 앞서 나갈지, 혹은 서로 섞여 새로운 모습이 될지 앞으로의 발전이 기대됩니다.\n\n[🤔 영상만 보고 행동할 수 있다면?](https://padlet.com/deepdaiv/padlet-1nbu1kt9xio0b4y9)  딥 다이브 뉴스레터 잘 보고 계신가요? 여러분의 의견과 피드백을 받습니다 :)\n\n[**📬 <위클리 딥 다이브> 구독하기**](https://page.stibee.com/subscriptions/161970)\n\n[공유하기](https://www.linkedin.com/sharing/share-offsite/?url=https://stib.ee/yzUP \"공유하기\")[게시하기](https://twitter.com/intent/tweet?text=https://stib.ee/yzUP \"게시하기\")[웹에서 보기](https://stib.ee/yzUP \"웹에서 보기\")",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "영상·행동 동시 예측으로 로봇 제어 효율화",
+        "tags": [
+          "World Action Model",
+          "DreamZero",
+          "Vision-Language-Action Model",
+          "RT-2",
+          "DiT"
+        ],
+        "concepts": [
+          "멀티모달 표현 학습",
+          "시뮬레이션 기반 정책 검증",
+          "모델 기반 제어와 강화학습 통합"
+        ],
+        "key_points": [
+          {
+            "point": "WAM은 다음 장면을 예측하고, 그 장면에 도달하기 위한 행동을 역동역학으로 추정한다.",
+            "timestamp": null
+          },
+          {
+            "point": "DreamZero는 VAE로 압축된 영상 잠재와 행동을 하나의 시퀀스로 처리하는 Joint Video-Action DiT를 사용한다.",
+            "timestamp": null
+          },
+          {
+            "point": "기존 VLA(RT-2 등)는 정적 이미지·텍스트에 강하지만 시간적 변화 예측이 부족해 새로운 동작에 약하다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "Joint Video-Action DiT 구조를 자율주행 시스템에 적용해 미래 도로 영상과 동시에 조향·가속 명령을 생성, 반응 계획 속도와 안전성 향상",
+          "역동역학 추론을 게임 캐릭터 애니메이션 파이프라인에 도입해 전·후 프레임만으로 필요한 관절 움직임을 추정, 모션 캡처 비용 절감"
+        ],
+        "quiz": [
+          {
+            "question": "WAM이 행동을 추정하는 방법은 무엇이라고 불리며, 그 원리는 무엇인가?",
+            "options": [
+              "순방향 역학",
+              "역동역학",
+              "강화학습",
+              "지도학습"
+            ],
+            "answer_index": 1,
+            "explanation": "역동역학(Inverse Dynamics)은 두 장면을 보고 그 사이에 어떤 행동이 있었는지 역추론하는 방식으로, WAM은 이를 이용해 목표 장면에 도달하기 위한 로봇 행동을 찾는다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.14 (domain:ai-ml +0.13; content_type:tutorial +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "HackerNews",
+        "source_key": "hackernews",
+        "source_label": "HackerNews",
+        "title": "Just know stuff, or how to achieve success in a machine learning Ph.D (2023)",
+        "url": "https://kidger.site/thoughts/just-know-stuff/",
+        "published_at": null,
+        "transcript": null,
+        "body": "# Just know stuff. (Or, how to achieve success in a machine learning PhD.)\n\n*Posted on January 26, 2023*\n\n## Introduction\n\nSo I recently completed my PhD in Mathematics from the University of Oxford. (Hurrah! It was so much fun.)\n\nIn 2-and-a-bit years I wrote 12 papers, received 4139 GitHub stars, got 3271 Twitter followers, authored 1 textbook – doing double-duty as my thesis – and got the coveted big-tech job-offer.\n\nOn Neural Differential Equations\n\nIf you’re interested in a textbook on Neural Differential Equations with a smattering of scientific computing, then [my thesis is available online.](https://arxiv.org/abs/2202.02435)\n\nQuite a few folks seem to have looked at this, and messaged me – mostly on [Twitter](https://twitter.com/PatrickKidger) or [Mastodon](https://fosstodon.org/@PatrickKidger) – asking for advice on **how to achieve success in a machine learning PhD?**\n\nEach time my answer is: **Just Know Stuff.**\n\nNow, I don’t think “Just Know Stuff” is a terribly controversial opinion – undergraduate classes are largely based around imparting knowledge; the first year of a new PhD’s life is usually spent reading up on the literature – but from the number of questions I get it would seem that this is something worth restating.\n\nKnow your field inside-out. Know as much about adjacent fields (in math, statistics, …) as you can. Don’t just know how to program; know how to do software development. Know the mathematical underpinnings your work is built upon. And so on and so on. Indeed: [possessing a technical depth of knowledge is how you come up with new ideas and learn to recognise bad ones](https://kidger.site/thoughts/how-to-handle-a-hands-off-supervisor).\n\nThis does beg the follow-up question: **what is worth knowing? What is worth learning?**\n\nAnd the answer to *that* is what I started repeating to all of you folks messaging me. But then that started taking up way too much time, mostly because I write way too much. So now I’m writing this post instead – this way I’ll only have to write way too much only once!\n\nThe following is a highly personal list of the things I found to be useful during my PhD, and which I think are of a broad enough appeal that they probably represent a reasonable core of knowledge for those just starting an ML PhD. The following is by no mean exhaustive, and you should certainly expect to add a lot of domain-specific stuff on top of this. But perhaps the following is a useful starting point.\n\n*This list is targeted towards early-stage PhD or pre-PhD students. If you’re late-stage and reading through this thinking “yeah, of course I know this stuff”, then well… that’s the point!*\n\n## Machine learning\n\n- Know both forward- and reverse-mode autodifferentiation. (Nice reference: Appendix A of my thesis. ;) )\n  - Write some custom gradient operations in both PyTorch and JAX.\n  - Look up “optimal Jacobian accumulation” on the autodifferentiation page on Wikipedia.\n  - Optional: learn how JAX derives reverse-mode autoderivatives by combining partial evaluation, forward-mode-autodifferentiation, and transposition.\n  - Optional: why is the computation of a divergence computationally expensive using autodifferentiation? Learn Hutchinson’s trace estimator. (Why is that efficient?) Learn the [Hutch++ trace estimator](https://ram900.hosting.nyu.edu/hutchplusplus/). (Which is surprisingly poorly known.)\n- What is meant by Strassen’s algorithm? Learn how matrix multiplies are actually done in practice. Learn Winograd convolutions.\n- Write your own implementation of a convolutional layer. Write your own implementation of multihead attention.\n- Know the universal approximation theorem. (I recommend Leshno et al. 1993 or Pinkus 1999 as references. *Not* the much-more-frequently cited references to older results by Cybenko or Hornik, who give much weaker results.)\n  - Optional: if you’re really keen then look up the modern line of work on [alternate universal approximation theorems](https://arxiv.org/abs/1905.08539).\n- Learn the basics of graph neural networks. (E.g. what is oversmoothing?) How do these generalise CNNs?\n- Learn modern Transformer architectures. Look up recent papers [(or implementations)](https://github.com/lucidrains) to see some of the more common architectural tricks. Build a toy implementation.\n- Learn U-Nets. Build a toy implementation.\n- Know how residual networks are discretised ordinary differential equations.\n- know how Gated Recurrent Units (GRUs) are also discretised differential equations.\n- Know how stochastic gradient descent is also a discretised differential equation too! (Yes, including the “stochastic”: that’s a Monte-Carlo discretisation of an expectation.) These are [gradient flows](https://francisbach.com/gradient-flows/).\n- Know what is meant by the manifold hypothesis.\n- Learn the basics of policy gradients. Implement PPO to solve cart-pole. ([Spinning up](https://spinningup.openai.com/en/latest/) is a great resource.)\n- Learn KL divergence, Wasserstein",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "기계학습 박사 성공은 폭넓은 지식 습득에 달렸다",
+        "tags": [
+          "PyTorch",
+          "JAX",
+          "Strassen’s algorithm",
+          "Hutchinson’s trace estimator",
+          "Neural Differential Equations"
+        ],
+        "concepts": [
+          "모듈형 신경망 구조",
+          "디자인 트레이드오프"
+        ],
+        "key_points": [
+          {
+            "point": "성공적인 ML 박사 과정은 이론·프로그래밍·수학 등 폭넓은 지식 습득이 핵심이다.",
+            "timestamp": null
+          },
+          {
+            "point": "자동미분의 전·후방 모드와 커스텀 gradient 구현, Hutchinson·Hutch++ 같은 효율적인 추정 기법을 직접 다뤄볼 것을 권장한다.",
+            "timestamp": null
+          },
+          {
+            "point": "Strassen·Winograd 같은 기본 행렬 알고리즘과 컨볼루션·멀티헤드 어텐션 구현 경험이 연구 아이디어와 구현 능력을 높인다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "Hutchinson 추정기를 이용해 대규모 추천 시스템의 2차 최적화에서 Hessian trace를 근사해 메모리 사용량을 줄인다.",
+          "Strassen 알고리즘을 그래프 신경망의 인접 행렬 곱셈에 적용해 대규모 그래프 처리 속도를 향상시킨다.",
+          "JAX/PyTorch의 커스텀 gradient 기능을 로봇 물리 시뮬레이션에 적용해 정책 학습 시 미분 비용을 감소시킨다."
+        ],
+        "quiz": [
+          {
+            "question": "Hutchinson’s trace estimator가 autodiff을 이용한 divergence 계산에서 효율적인 이유는?",
+            "options": [
+              "벡터-야코비안 곱만 필요하기 때문",
+              "정확한 트레이스를 직접 계산하기 때문",
+              "전체 야코비안을 계산하지 않아도 되기 때문",
+              "2차 미분을 사용하기 때문"
+            ],
+            "answer_index": 2,
+            "explanation": "Hutchinson 추정은 무작위 벡터와 야코비안 곱을 이용해 트레이스를 근사하므로 전체 야코비안을 계산할 필요가 없어 효율적이다."
+          },
+          {
+            "question": "전방 모드와 역방향 모드 자동미분을 모두 배우는 주요 장점은?",
+            "options": [
+              "스칼라 출력에 대한 효율적인 gradient 계산",
+              "야코비안-벡터 곱의 효율성",
+              "메모리 사용량 개선",
+              "위 모든 것"
+            ],
+            "answer_index": 3,
+            "explanation": "전방 모드는 야코비안-벡터 곱에, 역방향 모드는 스칼라 출력에 대한 gradient에 효율적이며, 두 방식을 모두 알면 메모리·시간 트레이드오프를 상황에 맞게 선택할 수 있다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "career"
+        ],
+        "content_type": "opinion",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.06 (source:hackernews -0.01; domain:ai-ml +0.07)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "NAVER D2",
+        "source_key": "UCNrehnUq7Il-J7HQxrzp7CA",
+        "source_label": "NAVER D2",
+        "title": "새벽 3시 54분, Agent가 먼저 분석하고 처리했습니다",
+        "url": "https://youtu.be/I3Is_hHuRUI",
+        "published_at": "2026-11-23T06:58:43",
+        "transcript": null,
+        "body": "네이버 사내 기술 교류 행사인 NAVER Engineering Day 10th 에서 발표되었던 세션을 공개합니다.\n\n[발표 내용]\n개발과 운영 당번을 함께 맡으며 새벽 알림에 깨는 일, 언제까지 사람이 해야 할까요? 원인을 찾는 일부터 직접 조치하는 일까지 AI Agent에게 안심하고 맡길 수 있도록 풀어 간 경험을 공유 드립니다.\n\n[발표 대상]\n- 개발과 서비스 운영(온콜)을 함께 맡고 있는 개발자·엔지니어\n- AI Agent에게 조사·조치 같은 실제 운영 업무를 맡기려는 개발자\n- 사내 Agent 도입을 검토하는 팀\n\n[목차]\n- 도입 : 어느 조직에나 있는 문제 \n- 조사하는 Agent : 1단계 \n- 손을 쓰는 Agent : 2단계 \n- 결론",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 5,
+        "one_line_summary": "AI 에이전트로 온콜 업무 자동화, 효율성 향상",
+        "tags": [
+          "NAVER",
+          "AI Agent",
+          "Engineering Day",
+          "YouTube"
+        ],
+        "concepts": [
+          "AI와 인간 협업",
+          "Root Cause Analysis",
+          "AI 생산성 도구"
+        ],
+        "key_points": [
+          {
+            "point": "개발·운영 당번이 새벽 알림에 깨는 문제를 정의",
+            "timestamp": null
+          },
+          {
+            "point": "AI Agent가 원인 조사 단계(1단계)에서 자동 분석 수행",
+            "timestamp": null
+          },
+          {
+            "point": "AI Agent가 조치 단계(2단계)에서 직접 문제 해결 수행",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 2,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.19 (domain:ai-ml,systems +0.20; content_type:talk -0.02)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "Two Minute Papers",
+        "source_key": "UCbfYPyITQ-7l4upoX8nvctg",
+        "source_label": "Two Minute Papers",
+        "title": "DeepMind Just Showed Us What AI Was Made For",
+        "url": "https://youtu.be/qDpU-JsDfz4",
+        "published_at": "2026-12-02T09:36:15",
+        "transcript": null,
+        "body": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers\n\n📝 The WeatherNext 3 paper is available here:\nhttps://deepmind.google/science/weathernext/\n\n🙏 We would like to thank our generous Patreon supporters who make Two Minute Papers possible:\nAdam Bridges, B Shang, Carlos Galarza, Christian Ahlin, Eric Tyson, Juan Benet, Lukas Biewald, Michael Tedder, Owen Skarpness, Ryan Stankye, Shawn Becker, Steef, Taras Bobrovytsky, Tazaur Sagenclaw, Tybie Fitzhugh, Ueli Gallizzi",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 5,
+        "one_line_summary": "대규모 AI 날씨 예측으로 데이터 활용 가능성 제시",
+        "tags": [
+          "Lambda",
+          "GPU Cloud",
+          "WeatherNext 3",
+          "DeepMind",
+          "Two Minute Papers"
+        ],
+        "concepts": [
+          "AI 비용 효율성",
+          "AI 생산성 도구"
+        ],
+        "key_points": [
+          {
+            "point": "Lambda GPU Cloud 서비스 홍보",
+            "timestamp": null
+          },
+          {
+            "point": "WeatherNext 3 논문 링크 제공",
+            "timestamp": null
+          },
+          {
+            "point": "Patreon 후원자 명단 공개",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 2,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.06 (source:UCbfYPyITQ-7l4upoX8nvctg +0.01; domain:ai-ml +0.05; tag:two minute papers +0.01; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}

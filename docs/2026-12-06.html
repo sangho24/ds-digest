@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 06일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 06일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">semantic query processing</span><span class="concept">metadata 활용 검색</span><span class="concept">문서 기반 지식 관리</span><span class="concept">멀티모달 표현 학습</span><span class="concept">시뮬레이션 기반 정책 검증</span><span class="concept">모델 기반 제어와 강화학습 통합</span><span class="concept">모듈형 신경망 구조</span><span class="concept">디자인 트레이드오프</span><span class="concept">AI와 인간 협업</span><span class="concept">Root Cause Analysis</span><span class="concept">AI 생산성 도구</span><span class="concept">AI 비용 효율성</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:cs.IR</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.05915v1" target="_blank" rel="noopener">MESH: Towards Efficient and Accurate Multi-Hop Retrieval of Enterprise Information for Confidential AI Systems</a>
+        </h2>
+
+        <p class="summary">기밀 환경 다중 hop 검색으로 AI 답변 향상</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>기밀 문서 간 다중 hop 질문에 대한 정확도·속도 문제를 해결하고자 기존 RAG·멀티 hop 검색의 메모리·지연 한계를 TEEs 환경에서 극복하려는 연구이다. MESH는 계층적 요약과 제한된 반복 탐색을 도입해 보안 AI 파이프라인에 적합한 새로운 검색 흐름을 제시한다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>MESH는 문서를 연결된 지식 페이지와 네비게이션 요약으로 계층화해 하이브리드 색인으로 효율적인 다중 hop 검색을 가능하게 함</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>검색 에이전트는 해결되지 않은 증거 요구를 추적하며 제한된 반복 탐색으로 각 답변을 실제 읽은 텍스트에 근거하도록 제어</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>HotpotQA에서 최고 F1 0.798, 2WikiMultiHopQA에서 지원 페이지 재현율 0.950을 달성하면서 응답 시간 31‑35%와 검색 단계 14‑30%를 감소시킴</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>계층형 네비게이션 요약을 사내 고객지원 티켓 검색에 적용해 컨텍스트 유지와 검색 속도 향상을 도모한다</span></li>
+            
+            <li><span class="box"></span><span>증거 요구 기반 제한 반복 탐색을 의료 논문 리뷰 파이프라인에 활용해 각 임상 주장에 근거 논문을 명시적으로 연결한다</span></li>
+            
+            <li><span class="box"></span><span>MESH의 TEEs 내부 검색 구조를 금융 거래 로그 모니터링 시스템에 배치해 개인정보 보호와 실시간 이상 탐지를 동시에 달성한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">MESH가 요약을 사용하는 주요 목적은 무엇인가?</div>
+            
+            <div class="q-opt">① 최종 답변 생성에 사용</div>
+            
+            <div class="q-opt">② 검색 단계에서 네비게이션에만 사용</div>
+            
+            <div class="q-opt">③ 문서 압축 저장</div>
+            
+            <div class="q-opt">④ 모델 학습 데이터 생성</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 검색 단계에서 네비게이션에만 사용</div>
+              <div class="why">본문에 따르면 요약은 네비게이션용으로만 사용되고 최종 답변 생성에는 직접 사용되지 않는다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">MESH가 TEEs 환경에서 강조하는 성능 개선은 무엇인가?</div>
+            
+            <div class="q-opt">① 모델 정확도 90% 이상</div>
+            
+            <div class="q-opt">② 답변 시간 31‑35% 감소</div>
+            
+            <div class="q-opt">③ 메모리 사용량 50% 감소</div>
+            
+            <div class="q-opt">④ 데이터 라벨링 자동화</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 답변 시간 31‑35% 감소</div>
+              <div class="why">논문은 평균 응답 시간을 31‑35% 줄였다고 명시한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">MESH</span><span class="tag">Intel TDX</span><span class="tag">NVIDIA H100</span><span class="tag">HotpotQA</span><span class="tag">2WikiMultiHopQA</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">Weekly deep daiv.</div>
+
+        <h2 class="title">
+          <a href="https://deepdaiv.stibee.com/p/174" target="_blank" rel="noopener">월드 액션 모델 (WAM)</a>
+        </h2>
+
+        <p class="summary">영상·행동 동시 예측으로 로봇 제어 효율화</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>WAM은 다음 장면을 예측하고, 그 장면에 도달하기 위한 행동을 역동역학으로 추정한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>DreamZero는 VAE로 압축된 영상 잠재와 행동을 하나의 시퀀스로 처리하는 Joint Video-Action DiT를 사용한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>기존 VLA(RT-2 등)는 정적 이미지·텍스트에 강하지만 시간적 변화 예측이 부족해 새로운 동작에 약하다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>Joint Video-Action DiT 구조를 자율주행 시스템에 적용해 미래 도로 영상과 동시에 조향·가속 명령을 생성, 반응 계획 속도와 안전성 향상</span></li>
+            
+            <li><span class="box"></span><span>역동역학 추론을 게임 캐릭터 애니메이션 파이프라인에 도입해 전·후 프레임만으로 필요한 관절 움직임을 추정, 모션 캡처 비용 절감</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 1문항</summary>
+          
+          <div class="q">
+            <div class="q-text">WAM이 행동을 추정하는 방법은 무엇이라고 불리며, 그 원리는 무엇인가?</div>
+            
+            <div class="q-opt">① 순방향 역학</div>
+            
+            <div class="q-opt">② 역동역학</div>
+            
+            <div class="q-opt">③ 강화학습</div>
+            
+            <div class="q-opt">④ 지도학습</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 역동역학</div>
+              <div class="why">역동역학(Inverse Dynamics)은 두 장면을 보고 그 사이에 어떤 행동이 있었는지 역추론하는 방식으로, WAM은 이를 이용해 목표 장면에 도달하기 위한 로봇 행동을 찾는다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">World Action Model</span><span class="tag">DreamZero</span><span class="tag">Vision-Language-Action Model</span><span class="tag">RT-2</span><span class="tag">DiT</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">HackerNews</div>
+
+        <h2 class="title">
+          <a href="https://kidger.site/thoughts/just-know-stuff/" target="_blank" rel="noopener">Just know stuff, or how to achieve success in a machine learning Ph.D (2023)</a>
+        </h2>
+
+        <p class="summary">기계학습 박사 성공은 폭넓은 지식 습득에 달렸다</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>성공적인 ML 박사 과정은 이론·프로그래밍·수학 등 폭넓은 지식 습득이 핵심이다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>자동미분의 전·후방 모드와 커스텀 gradient 구현, Hutchinson·Hutch++ 같은 효율적인 추정 기법을 직접 다뤄볼 것을 권장한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Strassen·Winograd 같은 기본 행렬 알고리즘과 컨볼루션·멀티헤드 어텐션 구현 경험이 연구 아이디어와 구현 능력을 높인다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>Hutchinson 추정기를 이용해 대규모 추천 시스템의 2차 최적화에서 Hessian trace를 근사해 메모리 사용량을 줄인다.</span></li>
+            
+            <li><span class="box"></span><span>Strassen 알고리즘을 그래프 신경망의 인접 행렬 곱셈에 적용해 대규모 그래프 처리 속도를 향상시킨다.</span></li>
+            
+            <li><span class="box"></span><span>JAX/PyTorch의 커스텀 gradient 기능을 로봇 물리 시뮬레이션에 적용해 정책 학습 시 미분 비용을 감소시킨다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">Hutchinson’s trace estimator가 autodiff을 이용한 divergence 계산에서 효율적인 이유는?</div>
+            
+            <div class="q-opt">① 벡터-야코비안 곱만 필요하기 때문</div>
+            
+            <div class="q-opt">② 정확한 트레이스를 직접 계산하기 때문</div>
+            
+            <div class="q-opt">③ 전체 야코비안을 계산하지 않아도 되기 때문</div>
+            
+            <div class="q-opt">④ 2차 미분을 사용하기 때문</div>
+            
+            <div class="q-answer">
+              <div class="correct">③ 전체 야코비안을 계산하지 않아도 되기 때문</div>
+              <div class="why">Hutchinson 추정은 무작위 벡터와 야코비안 곱을 이용해 트레이스를 근사하므로 전체 야코비안을 계산할 필요가 없어 효율적이다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">전방 모드와 역방향 모드 자동미분을 모두 배우는 주요 장점은?</div>
+            
+            <div class="q-opt">① 스칼라 출력에 대한 효율적인 gradient 계산</div>
+            
+            <div class="q-opt">② 야코비안-벡터 곱의 효율성</div>
+            
+            <div class="q-opt">③ 메모리 사용량 개선</div>
+            
+            <div class="q-opt">④ 위 모든 것</div>
+            
+            <div class="q-answer">
+              <div class="correct">④ 위 모든 것</div>
+              <div class="why">전방 모드는 야코비안-벡터 곱에, 역방향 모드는 스칼라 출력에 대한 gradient에 효율적이며, 두 방식을 모두 알면 메모리·시간 트레이드오프를 상황에 맞게 선택할 수 있다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">PyTorch</span><span class="tag">JAX</span><span class="tag">Strassen’s algorithm</span><span class="tag">Hutchinson’s trace estimator</span><span class="tag">Neural Differential Equations</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">NAVER D2</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/I3Is_hHuRUI" target="_blank" rel="noopener">새벽 3시 54분, Agent가 먼저 분석하고 처리했습니다</a>
+        </h2>
+
+        <p class="summary">AI 에이전트로 온콜 업무 자동화, 효율성 향상</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:20%"></span></span>
+            <span class="axis-num">2</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>개발·운영 당번이 새벽 알림에 깨는 문제를 정의</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AI Agent가 원인 조사 단계(1단계)에서 자동 분석 수행</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AI Agent가 조치 단계(2단계)에서 직접 문제 해결 수행</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">NAVER</span><span class="tag">AI Agent</span><span class="tag">Engineering Day</span><span class="tag">YouTube</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">Two Minute Papers</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/qDpU-JsDfz4" target="_blank" rel="noopener">DeepMind Just Showed Us What AI Was Made For</a>
+        </h2>
+
+        <p class="summary">대규모 AI 날씨 예측으로 데이터 활용 가능성 제시</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:20%"></span></span>
+            <span class="axis-num">2</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Lambda GPU Cloud 서비스 홍보</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>WeatherNext 3 논문 링크 제공</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Patreon 후원자 명단 공개</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">Lambda</span><span class="tag">GPU Cloud</span><span class="tag">WeatherNext 3</span><span class="tag">DeepMind</span><span class="tag">Two Minute Papers</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>
