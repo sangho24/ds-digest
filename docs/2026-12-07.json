@@ -1,0 +1,259 @@
+{
+  "contract_version": 1,
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T11:47:39.475950+09:00",
+  "count": 5,
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-07.html",
+  "items": [
+    {
+      "id": "998101403d74",
+      "title": "E8Q: Near-Optimal Low-Bit Vector Quantization Leveraging E8 Lattice Geometry for Fast Vector Search",
+      "url": "https://arxiv.org/abs/2612.06162v1",
+      "source": {
+        "type": "rss",
+        "name": "arXiv:cs.DB"
+      },
+      "published_at": "2026-12-03T17:48:33",
+      "summary": "고차원 벡터 검색을 1비트로 가속",
+      "positioning": "기존 양자화 기법은 다비트(>1 bpd) 설계에 머물러 저비트(≤1 bpd)에서 정확도와 효율성을 동시에 확보하지 못했다. E8Q는 E8 격자 기반 코드북과 FastScan 친화 설계로 저비트 벡터 양자화 연구 흐름에 서브비트 압축과 이론적 최적성을 결합한 새로운 단계에 위치한다. 기존 방법 대비 훈련‑프리, 편향‑없는 거리 추정, SIMD 기반 고속 검색을 제공한다.",
+      "tags": [
+        "E8 lattice",
+        "E8Q",
+        "FastScan",
+        "SIMD",
+        "E8Q-FS"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "E8Q는 E8 격자 루트 코드북을 이용해 8차원 서브벡터를 1비트로 훈련 없이 양자화한다.",
+          "timestamp": null
+        },
+        {
+          "point": "이론적으로 기대 양자화 유사도가 0.825로, 전역 최적의 95.26% 이상을 보장한다.",
+          "timestamp": null
+        },
+        {
+          "point": "편향 없는 거리 추정과 0.5 bpd까지 지원하는 서브비트 압축으로 최대 77.8% 처리량 향상을 달성한다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "E8 격자 기반 저비트 양자화를 추천 시스템의 임베딩 압축에 적용해 메모리 사용량을 크게 줄이고 유사도 손실을 최소화한다.",
+        "FastScan 친화적 코드북 조회 방식을 모바일 디바이스의 온‑디바이스 검색 엔진에 도입해 SIMD 레지스터만으로 실시간 근접 이웃 탐색을 가속한다.",
+        "블록 단위 코드워드 선택 방식을 시계열 피처 벡터에 적용해 스트리밍 분석 파이프라인에서 전송량을 감소시키고 처리 지연을 낮춘다."
+      ],
+      "quiz": [
+        {
+          "question": "E8Q가 제공하는 거리 추정이 기존 방법보다 우수한 이유는?",
+          "options": [
+            "훈련 없이 코드북을 사용한다",
+            "편향이 없고 오차 상한이 엄격히 증명되었다",
+            "SIMD 최적화 덕분이다",
+            "8차원 서브벡터를 사용한다"
+          ],
+          "answer_index": 1,
+          "explanation": "논문에서는 E8Q가 편향 없는 거리 추정과 provably tight error bound를 제공한다는 점을 강조하며, 이는 기존 양자화 기법이 갖지 못한 이론적 보장이다."
+        }
+      ]
+    },
+    {
+      "id": "b80fe27342d8",
+      "title": "Mirage: VLM and OCR and Detection and Segment and Decide in 22 MB",
+      "url": "https://cactuscompute.com/blog/mirage",
+      "source": {
+        "type": "rss",
+        "name": "HackerNews"
+      },
+      "published_at": null,
+      "summary": "소형 멀티비전 모델로 모바일 AI 효율↑",
+      "positioning": null,
+      "tags": [
+        "Mirage",
+        "Cactus Quants",
+        "Needle",
+        "Whistle",
+        "Samsung Galaxy S26"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "단일 패스로 장면 설명·객체 검출·OCR·세그멘테이션·관계·결정까지 수행하며 NPU에서 74 ms, CPU에서 107 ms 소요",
+          "timestamp": null
+        },
+        {
+          "point": "2비트 Cactus Quantization으로 51.3 M 파라미터를 22 MB에 압축해 브라우저 로컬 실행 가능",
+          "timestamp": null
+        },
+        {
+          "point": "영어·독일어·프랑스어·스페인어·이탈리아어·네덜란드어·폴란드어 등 7개 언어로 구조화된 JSON 결과 제공",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "2비트 양자화를 활용해 대형 언어 모델을 엣지 디바이스에 배포해 응답 지연과 프라이버시를 개선한다",
+        "통합 멀티태스크 비전 아키텍처를 의료 초음파에 적용해 병변 검출·분할·보고 자동 생성을 한 번에 수행한다",
+        "브라우저 기반 로컬 추론을 이용해 데이터 라벨링 툴을 클라이언트 전용으로 구현해 서버 비용을 절감하고 데이터 보안을 강화한다"
+      ],
+      "quiz": [
+        {
+          "question": "Mirage 모델의 OCR이 지원하는 문자 집합은?",
+          "options": [
+            "한글 전체",
+            "라틴 문자와 라틴 확장‑A",
+            "모든 유니코드 문자",
+            "숫자만"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 OCR은 라틴 스크립트만 지원하며, 95개의 ASCII 문자와 라틴 확장‑A 영역을 포함한다는 설명이 있다."
+        },
+        {
+          "question": "Mirage에서 객체의 id가 여러 박스에 공유되는 이유는?",
+          "options": [
+            "메모리 절약을 위해",
+            "같은 실체를 연결해 관계 그래프를 구성하기 위해",
+            "검출 정확도 향상을 위해",
+            "랜덤 라벨링을 위해"
+          ],
+          "answer_index": 1,
+          "explanation": "id는 동일한 엔티티에 속한 여러 인스턴스를 연결해 관계를 표현하도록 설계되었다."
+        }
+      ]
+    },
+    {
+      "id": "28082905f245",
+      "title": "카카오 커머스의 취소, 교환, 반품 검색 시스템 개선 사례 | 옮기는 것보다 증명이 어렵다: 클레임 검색 색인을 CDC 로 바꾸고 검증한 기록 | AI-DLC",
+      "url": "https://youtu.be/Sl8SaYTzGFs",
+      "source": {
+        "type": "youtube",
+        "name": "kakao tech"
+      },
+      "published_at": "2026-12-06T09:00:14",
+      "summary": "CDC 색인 전환으로 검색 지연 18배 감소",
+      "positioning": null,
+      "tags": [
+        "CDC",
+        "카카오",
+        "AI",
+        "DB",
+        "클레임"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "CDC 기반 색인 전환으로 기존 DB 로그를 활용해 실시간 검색 가능",
+          "timestamp": null
+        },
+        {
+          "point": "두 색인 병행 운영 7일간 전수 대조, 지연 18배 감소 달성",
+          "timestamp": null
+        },
+        {
+          "point": "설계로 오류 0건 달성 및 DB 부하 제어 방안 공유",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "58b91e16b675",
+      "title": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
+      "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+      "source": {
+        "type": "rss",
+        "name": "HackerNews"
+      },
+      "published_at": null,
+      "summary": "LLM 간 표현을 회전·스케일로 교환해 지식 재활용 가능",
+      "positioning": null,
+      "tags": [
+        "Platonic Representation Hypothesis",
+        "orthogonal Procrustes",
+        "principal components",
+        "LLM",
+        "rotation"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "회전과 전역 스케일만으로 서로 다른 LLM의 은닉 상태를 정렬해 사실 회수 정확도 41%를 달성한다",
+          "timestamp": null
+        },
+        {
+          "point": "회전은 체인으로 연결하거나 256 차원 PCA로 압축해도 직접 회전 대비 각각 99%·74% 정확도를 유지한다",
+          "timestamp": null
+        },
+        {
+          "point": "회전된 기증자 상태가 수신자의 ‘어두운 기억’을 회복해 표현 불일치가 기억 실패 원인임을 보여준다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "추천 시스템에서 서로 다른 모델의 사용자 임베딩을 회전·스케일 매핑해 교차 모델 추천 정확도를 높인다",
+        "비전 트랜스포머 간 저차원 회전을 이용해 도메인 적응을 수행해 파인튜닝 데이터 요구량을 감소시킨다",
+        "시계열 예측 앙상블에서 모델 간 은닉 상태 회전을 체인으로 연결해 예측 일관성을 유지하고 다양성을 조절한다"
+      ],
+      "quiz": [
+        {
+          "question": "LLM 간 표현을 전송하기 위해 필요한 매핑 요소는 무엇인가?",
+          "options": [
+            "비선형 신경망",
+            "회전과 전역 스케일",
+            "전체 파인튜닝",
+            "무작위 투영"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 회전과 하나의 전역 스케일만으로 두 LLM의 표현을 정렬해 전송할 수 있다"
+        },
+        {
+          "question": "다중 LLM에 회전을 체인으로 연결했을 때 직접 회전 대비 유지되는 정확도 비율은 얼마인가?",
+          "options": [
+            "50%",
+            "75%",
+            "99%",
+            "100%"
+          ],
+          "answer_index": 2,
+          "explanation": "연구 결과 체인 회전은 직접 회전 정확도의 중위 99%를 유지한다"
+        }
+      ]
+    },
+    {
+      "id": "ad2c242f3cb6",
+      "title": "AI가 테스트를 해피 케이스만 만든 이유 | AI 산출물을 믿어도 되게 만드는 법: QA가 담금질한 하네스와 품질 게이트 | AI-DLC",
+      "url": "https://youtu.be/uaNY2Ltkyog",
+      "source": {
+        "type": "youtube",
+        "name": "kakao tech"
+      },
+      "published_at": "2026-12-06T23:00:20",
+      "summary": "AI 산출물 신뢰성을 높이는 QA 품질 게이트와 검증 방법 소개",
+      "positioning": null,
+      "tags": [
+        "AI",
+        "QA",
+        "품질 게이트",
+        "적대적 검토",
+        "KakaoPay"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "AI가 코드·테스트를 자동 생성해도 결함 검증은 여전히 인간 QA가 필요함",
+          "timestamp": null
+        },
+        {
+          "point": "품질 게이트와 적대적 검토, 격리, 다양성 부여 3가지 검증 방법론을 도입",
+          "timestamp": null
+        },
+        {
+          "point": "실측 결과, 결함 검출률 상승과 QA 시각이 AI 신뢰성 판단에 핵심 역할을 함",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    }
+  ]
+}
