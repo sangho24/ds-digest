@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 08일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 08일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">데이터 기반 벤치마킹</span><span class="concept">조건부 확률 모델링</span><span class="concept">AI 에이전트 상태 관리</span><span class="concept">멀티에이전트 시스템</span><span class="concept">AI 에이전트 메모리 관리</span><span class="concept">인크리멘탈 광고 효과 측정</span><span class="concept">실험 기반 인과 추정</span><span class="concept">대조군 매칭</span><span class="concept">AI 기반 수학 증명</span><span class="concept">스타트업 성장 지표</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:stat.ME</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.10966v1" target="_blank" rel="noopener">Blocked Cross-Validation for Generalized Additive Extreme Value Models of Dependent Data</a>
+        </h2>
+
+        <p class="summary">의존 데이터에서 극값 GAM 스무딩을 정확히 추정한다</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>극값 분포의 매개변수를 공변량에 따라 변화시키는 GAM은 환경 데이터의 의존성 때문에 기존 REML 기반 스무딩이 부족했다. 이 논문은 독립적인 클러스터(연도) 기반 블록 교차검증과 검증 데이터에 작은 가중치를 부여하는 방법을 제안해, 의존 데이터에서도 안정적인 스무딩과 불확실성 추정을 가능하게 한다. 기존 방법 대비 추정 정확도가 실험에서 유의하게 향상되었다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:80%"></span></span>
+            <span class="axis-num">8</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>REML은 의존성이 있는 극값 데이터에서 스무딩을 과소추정하므로, 블록 교차검증이 더 적절한 추정 방법이다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>검증 데이터가 지원 범위 밖에 있으면 우도 0이 되는 문제를, 각 학습에 작은 가중치를 부여해 해결한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>블록 교차검증과 원-스텝 잭나이프 공분산을 사용하면 100년 반환수준 추정의 RMSE가 7‑9% 감소하고, evgam 패키지에 구현돼 있다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>시간 연속형 예측 모델의 하이퍼파라미터 튜닝에 블록 교차검증과 검증 가중치를 적용해, 미래 값이 훈련에 포함되지 않아 발생하는 우도 0 문제를 완화한다</span></li>
+            
+            <li><span class="box"></span><span>공간적 제로인플레이션 카운트 모델에서 검증 데이터에 작은 가중치를 부여해 교차검증을 수행하면, 지원 제한으로 인한 추정 실패를 방지하고 모델 선택을 안정화한다</span></li>
+            
+            <li><span class="box"></span><span>클러스터 기반 잭나이프 공분산 추정법을 사용자 그룹별로 학습된 딥러닝 모델의 하이퍼파라미터 불확실성 평가에 활용해, 복잡한 의존 구조를 별도 모델링 없이 추정한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 1문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 REML이 의존적인 극값 데이터에서 스무딩 파라미터를 과소추정하게 되는가?</div>
+            
+            <div class="q-opt">① 독립성 가정을 전제로 하기 때문에</div>
+            
+            <div class="q-opt">② 데이터 양이 너무 적어서</div>
+            
+            <div class="q-opt">③ 모델이 비선형이라서</div>
+            
+            <div class="q-opt">④ 최적화 알고리즘이 불안정해서</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 독립성 가정을 전제로 하기 때문에</div>
+              <div class="why">REML은 데이터가 독립이라고 가정하고 제한 최대우도를 최적화하므로, 실제 의존성이 존재하면 스무딩 파라미터가 충분히 크게 추정되지 않는다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Generalized additive model</span><span class="tag">extreme value distribution</span><span class="tag">restricted maximum likelihood</span><span class="tag">blocked cross-validation</span><span class="tag">evgam</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">D2 Blog</div>
+
+        <h2 class="title">
+          <a href="https://d2.naver.com/helloworld/3643442" target="_blank" rel="noopener">에이전트, 개념부터 같이 정리해봐요 — 워크플로와 하네스, 도구</a>
+        </h2>
+
+        <p class="summary">LLM 에이전트와 워크플로 구분으로 효율 향상</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>워크플로와 에이전트는 다음 실행 순서를 누가 결정하느냐(코드 vs 모델)로 구분한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>에이전트는 관측을 기반으로 도구를 동적으로 선택해 목표를 달성하는 루프를 수행한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>하네스는 모델 외부의 실행 구조·구성 요소를 감싸며 MCP·A2A 등 프로토콜과 연계된다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>ETL 파이프라인에서 LLM이 데이터 스키마를 관측해 다음 정제 작업을 동적으로 선택한다</span></li>
+            
+            <li><span class="box"></span><span>추천 시스템에 하네스를 도입해 모델 호출 전후에 캐시 관리와 모니터링을 일관되게 적용한다</span></li>
+            
+            <li><span class="box"></span><span>재무 분석 워크플로에서 MCP를 활용해 회계 데이터 조회와 보고서 생성 사이의 컨텍스트를 일관되게 전달한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">워크플로와 에이전트를 구분하는 기준은 무엇인가?</div>
+            
+            <div class="q-opt">① 실행 순서를 누가 정하느냐</div>
+            
+            <div class="q-opt">② 사용되는 모델 종류</div>
+            
+            <div class="q-opt">③ 코드 언어</div>
+            
+            <div class="q-opt">④ 데이터 양</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 실행 순서를 누가 정하느냐</div>
+              <div class="why">본문에서 다음 실행 순서를 누가 소유하는가(코드=워크플로, 모델=에이전트)로 구분한다는 설명이 있다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">에이전트 방식에서 모델이 다음 행동을 결정할 때 어떤 정보가 사용되는가?</div>
+            
+            <div class="q-opt">① 사전에 정의된 고정 순서</div>
+            
+            <div class="q-opt">② 이전 단계의 관측 결과</div>
+            
+            <div class="q-opt">③ 무작위 선택</div>
+            
+            <div class="q-opt">④ 사용자 입력만</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 이전 단계의 관측 결과</div>
+              <div class="why">에이전트는 각 단계의 관측이 다음 결정의 입력이 된다고 설명한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Claude Code</span><span class="tag">Anthropic</span><span class="tag">OpenAI Codex</span><span class="tag">MCP</span><span class="tag">A2A</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">Netflix TechBlog - Medium</div>
+
+        <h2 class="title">
+          <a href="https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4" target="_blank" rel="noopener">To Catch an Uplift: Measuring the Impact of Ads on Netflix</a>
+        </h2>
+
+        <p class="summary">광고 노출 효과를 정확히 추정하는 실험 프레임워크</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>광고 실험에서 치료군의 실제 노출률이 낮아 효과가 과소평가되는 문제가 존재한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Ghost Ads는 실제 노출된 치료군과 실험 없었을 경우 노출됐을 가상의 대조군을 매칭해 인크리멘탈 효과를 정확히 측정한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>이 프레임워크를 활용해 빠르고 정밀한 광고 효과 측정 제품을 구축하고 대규모로 확장할 수 있다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>Ghost Ads 매칭 방식을 추천 알고리즘 변경 효과 측정에 적용해, 실제 노출된 사용자와 노출됐을 가상의 대조군을 비교함으로써 인크리멘탈 추천 효과를 정량화한다.</span></li>
+            
+            <li><span class="box"></span><span>이메일 마케팅에서 Ghost Ads 개념을 활용해, 이메일을 열었을 확률 기반 가상 대조군을 생성해 실제 오픈 사용자와 비교해 캠페인 인크리멘탈 효과를 추정한다.</span></li>
+            
+            <li><span class="box"></span><span>UI A/B 테스트에서 트래픽 제한으로 실제 노출이 적은 경우, Ghost Ads와 유사한 가상 노출 대조군을 만들어 노출된 사용자와 비교해 UI 변경의 인크리멘탈 영향을 측정한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 치료군 중 실제로 광고를 본 사람만을 전체 대조군과 비교하면 편향이 발생하는가?</div>
+            
+            <div class="q-opt">① 대조군에 광고에 노출되지 않았을 가능성이 있는 사용자가 포함되기 때문</div>
+            
+            <div class="q-opt">② 치료군 규모가 작아 통계적 파워가 낮기 때문</div>
+            
+            <div class="q-opt">③ 광고 노출이 완전히 무작위이기 때문</div>
+            
+            <div class="q-opt">④ 대조군의 전환율이 자연스럽게 높기 때문</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 대조군에 광고에 노출되지 않았을 가능성이 있는 사용자가 포함되기 때문</div>
+              <div class="why">대조군은 광고에 노출될 가능성이 없는 사용자까지 포함하므로, 치료군 중 실제 노출된 사람과 비교하면 특성 차이로 편향이 생긴다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">Ghost Ads 접근법의 핵심 아이디어는 무엇인가?</div>
+            
+            <div class="q-opt">① 모든 사용자에게 무작위로 광고를 할당한다</div>
+            
+            <div class="q-opt">② 실험 없었을 경우 노출됐을 가상의 대조군과 실제 노출된 치료군을 비교한다</div>
+            
+            <div class="q-opt">③ 광고 슬롯 수를 늘린다</div>
+            
+            <div class="q-opt">④ 지리 기반 측정 방법을 사용한다</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 실험 없었을 경우 노출됐을 가상의 대조군과 실제 노출된 치료군을 비교한다</div>
+              <div class="why">Ghost Ads는 실험으로 인해 노출되지 않은 가상의 대조군을 찾아, 노출 자체의 효과를 정확히 측정한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Netflix</span><span class="tag">Ghost Ads</span><span class="tag">Ad Auction</span><span class="tag">Treatment-Control Experiment</span><span class="tag">Incremental Lift</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">HackerNews</div>
+
+        <h2 class="title">
+          <a href="https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html" target="_blank" rel="noopener">What AI math is like: a look into the sub-n-log-n multiplication algorithm</a>
+        </h2>
+
+        <p class="summary">AI 정수 곱셈 알고리즘으로 복잡도 인사이트 제공</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AI가 정수 곱셈에 sub-n-log-n 알고리즘을 발견해 기존 O(n log n)보다 이론적 복잡도 개선</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>핵심은 FFT/NTT 기반 컨볼루션과 w·(b‑1)² < m 조건을 만족하는 모듈러스 선택</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>상수 팩터가 커 실용성은 낮지만 AI가 새로운 알고리즘 설계 패턴을 제시함</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>FFT 기반 컨볼루션을 이용해 대규모 시계열 교차 상관을 실시간으로 가속한다</span></li>
+            
+            <li><span class="box"></span><span>AI가 찾은 모듈러 조건을 활용해 데이터 중복 제거용 효율적인 해시 함수를 설계한다</span></li>
+            
+            <li><span class="box"></span><span>그래프 인접 행렬 곱셈에 FFT 유사 변환을 적용해 서브선형 처리 알고리즘을 탐색한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 1문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 FFT를 정수 곱셈에 사용하면 O(n log n) 복잡도를 얻을 수 있는가?</div>
+            
+            <div class="q-opt">① FFT가 다항식 곱셈을 선형 시간에 수행한다</div>
+            
+            <div class="q-opt">② FFT가 컨볼루션을 점곱으로 변환한다</div>
+            
+            <div class="q-opt">③ FFT가 모듈러 연산을 없애준다</div>
+            
+            <div class="q-opt">④ FFT가 입력을 압축한다</div>
+            
+            <div class="q-answer">
+              <div class="correct">② FFT가 컨볼루션을 점곱으로 변환한다</div>
+              <div class="why">FFT는 두 다항식(또는 정수의 자리수 배열)의 컨볼루션을 주파수 영역에서 점곱으로 변환해 O(n log n) 시간에 수행한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Fast Fourier Transform</span><span class="tag">Number-theoretic transform</span><span class="tag">OpenAI</span><span class="tag">sub-n-log-n multiplication</span><span class="tag">matrix multiplication O(n9/4)</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">혁신의 숲</div>
+
+        <h2 class="title">
+          <a href="https://innoforest.stibee.com/p/702" target="_blank" rel="noopener">스타트업 취직, 어떤 직군을 노리는 게 유리할까</a>
+        </h2>
+
+        <p class="summary">스타트업 채용 트렌드 변화가 인재 수요 예측에 핵심</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:40%"></span></span>
+            <span class="axis-num">4</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>2023년 개발 직무 채용 비중이 47.5%에서 2024년 39.9%로 7.6%포인트 감소했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>동기간 마케팅·광고 직무 비중이 25.5%에서 31.6%로 6.2%포인트 상승했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AI 도입 우려와 시장 변화가 스타트업의 인재 수요 구조를 재편하고 있다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>채용 공고 데이터 분석을 활용해 기업 내부 인력 재배치와 교육 로드맵을 사전 설계한다</span></li>
+            
+            <li><span class="box"></span><span>마케팅·광고 직무 수요 증가 추세를 기반으로 AI 기반 마케팅 자동화 솔루션 개발 우선순위를 조정한다</span></li>
+            
+            <li><span class="box"></span><span>채용 트렌드 변화를 투자 포트폴리오의 산업별 비중 재조정 신호로 활용한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 1문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 최근 스타트업에서 개발 직무 채용 비중이 감소하고 마케팅·광고 직무 비중이 증가했을 가능성이 높은가?</div>
+            
+            <div class="q-opt">① AI 자동화로 개발 인력이 대체되고, 고객 확보가 핵심 과제로 부각돼 마케팅 인력이 필요해졌다</div>
+            
+            <div class="q-opt">② 정부 정책이 개발 인력 고용을 제한하고 마케팅 인력에 세금을 감면했다</div>
+            
+            <div class="q-opt">③ 스타트업 자금이 감소해 고임금 개발자를 채용할 수 없게 되었다</div>
+            
+            <div class="q-opt">④ 디자인 트렌드가 변하면서 개발보다 시각적 콘텐츠가 중요해졌다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① AI 자동화로 개발 인력이 대체되고, 고객 확보가 핵심 과제로 부각돼 마케팅 인력이 필요해졌다</div>
+              <div class="why">본문은 AI가 일자리 구조에 영향을 미치며, 마케팅·광고 채용이 늘었다고 언급한다. 이는 AI 자동화와 시장에서 고객 확보가 강조돼 마케팅 인력 수요가 증가한 것으로 해석할 수 있다</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">원티드</span><span class="tag">마크앤컴퍼니</span><span class="tag">바이라인네트워크</span><span class="tag">AI</span><span class="tag">Growth Bridge</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>
