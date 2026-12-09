@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 09일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 09일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">불확실성 정량화</span><span class="concept">조건부 확률 모델링</span><span class="concept">멀티스케일 샘플링</span><span class="concept">AI 생산성 도구</span><span class="concept">AI와 인간 협업</span><span class="concept">AI 사용 중단 실험</span><span class="concept">AI 비용 효율성</span><span class="concept">데이터 기반 벤치마킹</span><span class="concept">AI 기반 수학 증명</span><span class="concept">멀티에이전트 시스템</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:cs.LG</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.12943v1" target="_blank" rel="noopener">SEAS: Sequential Evidence Accumulation with Anytime-Valid Stopping for Microscopic Waterfowl Down and Feather Classification</a>
+        </h2>
+
+        <p class="summary">고해상도 패치와 순차적 판단으로 현미경 이미지 정확도 크게 향상</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>현미경 이미지 분류는 고해상도 세부 정보와 제한된 진단 영역 때문에 기존의 전체 이미지 리사이징 방식으로는 성능이 제한된다. SEAS는 패치를 고주파 변동으로 선별하고, 클래스별 로그우도비를 순차 누적해 목표 오류율에 도달하면 조기 종료하는 방식으로, 활성‑비전·조기‑종료 추론 연구 흐름에 속한다. 기존 방법 대비 정확도 5%p 상승과 연산 비용 2배 수준을 달성한다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>SEAS는 로컬 표준편차로 고주파 패치를 선별해 배경을 제외하고 처리 순서를 정한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>패치별 예측을 로그우도비로 누적하고 목표 오류율에 도달하면 조기 종료해 언제든 유효한 판단을 제공한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>동일 백본 사용 시 정확도가 92.83%→97.86%로 상승하고, 전체 패치 처리 대비 연산 비용은 약 2배에 머문다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>위성 이미지 분석에서 로컬 표준편차 기반 패치 선택을 적용해 고주파 텍스처 영역만 처리함으로써 연산량을 줄이고 토지 피복 분류 정확도를 유지한다</span></li>
+            
+            <li><span class="box"></span><span>병리 슬라이드 진단에서 순차적 로그우도비 중단 기준을 도입해 일정 신뢰도에 도달하면 조기 판독을 종료, 진단 속도를 높인다</span></li>
+            
+            <li><span class="box"></span><span>자율주행 영상 처리에 SEAS의 읽기 순서를 활용해 움직임이 큰 영역을 우선 처리하고, 객체 탐지 신뢰도가 충분히 높아지면 남은 프레임 처리를 중단한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">SEAS가 패치를 처리 순서대로 읽는 기준은 무엇인가?</div>
+            
+            <div class="q-opt">① 패치 평균 밝기</div>
+            
+            <div class="q-opt">② 로컬 표준편차</div>
+            
+            <div class="q-opt">③ 에지 수</div>
+            
+            <div class="q-opt">④ 색상 히스토그램</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 로컬 표준편차</div>
+              <div class="why">본문에 따르면 SEAS는 각 패치를 로컬 표준편차로 점수 매겨 배경을 제외하고 읽기 순서를 정한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">SEAS가 읽기를 멈추는 조건은 무엇인가?</div>
+            
+            <div class="q-opt">① 고정된 패치 수</div>
+            
+            <div class="q-opt">② 목표 오류율 경계 도달</div>
+            
+            <div class="q-opt">③ 최대 실행 시간 초과</div>
+            
+            <div class="q-opt">④ 무작위 선택</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 목표 오류율 경계 도달</div>
+              <div class="why">SEAS는 각 클래스에 대한 로그우도비를 누적하다가 사전에 설정한 목표 오류율에 도달하면 중단한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">SEAS</span><span class="tag">log-likelihood ratio</span><span class="tag">local standard deviation</span><span class="tag">native-resolution patches</span><span class="tag">backbone</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">Weekly deep daiv.</div>
+
+        <h2 class="title">
+          <a href="https://deepdaiv.stibee.com/p/175" target="_blank" rel="noopener">ChatGPT를 2주 끊었더니</a>
+        </h2>
+
+        <p class="summary">AI 사용 중단이 인간 관계와 웰빙에 미치는 영향</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>2주 동안 ChatGPT 사용을 중단한 실험에서 외로움 감소와 사회적 교류 증가가 관찰됨</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>참가자를 하루 vs 2주 중단 그룹으로 무작위 배정하고 Chrome 확장으로 접근 차단, 주당 $40 보상으로 준수율 확인</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>이전 인터넷·소셜미디어 비활성화 연구와 유사하게 AI 사용 중단이 웰빙에 긍정적 영향을 주며 중단 후 사용량 감소 지속</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>코드 자동완성 도구인 GitHub Copilot을 동일한 비활성화 실험으로 적용해 개발자 협업 및 생산성 변화를 측정한다</span></li>
+            
+            <li><span class="box"></span><span>A/B 테스트에서 두 그룹 모두 짧은 기간 도구 사용 중단을 시키는 설계로 요구 특성 효과를 최소화한다</span></li>
+            
+            <li><span class="box"></span><span>데이터 시각화 툴 사용 중단 실험에 금전적 인센티브와 사용 로그 감시를 결합해 의사결정 품질에 미치는 영향을 평가한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">실험에서 두 그룹 모두 AI 사용을 중단하도록 한 주요 이유는 무엇인가?</div>
+            
+            <div class="q-opt">① 비용 절감</div>
+            
+            <div class="q-opt">② 요구 특성 효과(Demand Characteristics) 감소</div>
+            
+            <div class="q-opt">③ 데이터 수집 용이</div>
+            
+            <div class="q-opt">④ 참가자 만족도 향상</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 요구 특성 효과(Demand Characteristics) 감소</div>
+              <div class="why">텍스트는 요구 특성 효과를 줄이기 위해 두 그룹 모두 AI 사용 중단을 경험하도록 설계했다고 설명한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">1998년 인터넷 사용 연구에서 보고된 주요 현상은 무엇인가?</div>
+            
+            <div class="q-opt">① 인터넷 사용이 가족 대화 증가</div>
+            
+            <div class="q-opt">② 인터넷 사용이 외로움 감소</div>
+            
+            <div class="q-opt">③ 인터넷 사용이 가족 대화와 교류 감소</div>
+            
+            <div class="q-opt">④ 인터넷 사용이 생산성 향상</div>
+            
+            <div class="q-answer">
+              <div class="correct">③ 인터넷 사용이 가족 대화와 교류 감소</div>
+              <div class="why">연구 결과는 인터넷 사용이 많을수록 가족과의 대화와 교류가 줄고 외로움이 커졌다고 보고했다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">ChatGPT</span><span class="tag">Stanford</span><span class="tag">Robert Kraut</span><span class="tag">Facebook</span><span class="tag">arXiv</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">HackerNews</div>
+
+        <h2 class="title">
+          <a href="https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/" target="_blank" rel="noopener">Local LLM development is here?</a>
+        </h2>
+
+        <p class="summary">프라이버시와 비용 절감으로 로컬 LLM 활용 가능</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>로컬 LLM(Qwen4) 사용 시 계획 단계는 빠르지만 구현 단계에서 수정이 많이 필요해 전체 생산성이 떨어진다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>비용 측면에서 로컬 모델은 클라우드 API 대비 장기적으로 비용 절감 가능하지만 초기 하드웨어 비용이 필요하다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>모델 선택은 속도보다 품질이 중요하며, 저렴한 로컬 모델도 특정 작업에서 상용 모델과 비슷한 품질을 제공할 수 있다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>프론트엔드 UI 설계 단계에서 로컬 LLM을 활용하고, 구현 단계는 비용 효율이 높은 클라우드 LLM으로 전환해 전체 개발 비용과 수정 횟수를 최소화한다.</span></li>
+            
+            <li><span class="box"></span><span>Copilot의 'auto' 모델 선택 기능을 CI 파이프라인에 연동해, 작업 유형별 최적 모델을 자동으로 선택하고 비용 할인을 적용한다.</span></li>
+            
+            <li><span class="box"></span><span>프로젝트별 벤치마크 데이터를 수집해 로컬 모델과 클라우드 모델의 품질·시간 트레이드오프를 시각화하는 대시보드를 구축한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 Qwen4가 계획 단계에서 더 빠르다고 전체 생산성이 높아지지 않을까?</div>
+            
+            <div class="q-opt">① 계획 품질이 낮아 후속 수정이 많이 필요하기 때문</div>
+            
+            <div class="q-opt">② Qwen4 파라미터 수가 적기 때문</div>
+            
+            <div class="q-opt">③ VSCode 환경이 느리기 때문</div>
+            
+            <div class="q-opt">④ Copilot 할인 정책이 속도에 영향을 주기 때문</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 계획 품질이 낮아 후속 수정이 많이 필요하기 때문</div>
+              <div class="why">Qwen4는 계획을 빠르게 생성하지만 보안 등 일부 품질 요소가 부족해 구현 단계에서 추가 수정이 필요해 전체 시간과 효율이 감소한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">본문에서 로컬 LLM 사용이 비용 면에서 갖는 주요 장점은 무엇인가?</div>
+            
+            <div class="q-opt">① GPU 하드웨어가 필요 없기 때문</div>
+            
+            <div class="q-opt">② 무제한 토큰 사용으로 per‑token 비용이 발생하지 않기 때문</div>
+            
+            <div class="q-opt">③ 클라우드 서비스 월 구독료가 낮기 때문</div>
+            
+            <div class="q-opt">④ auto 모드에서 10% 할인받을 수 있기 때문</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 무제한 토큰 사용으로 per‑token 비용이 발생하지 않기 때문</div>
+              <div class="why">로컬 모델은 자체 하드웨어에서 실행되므로 토큰당 비용이 없으며, 장기적으로 클라우드 API 사용보다 비용을 절감할 수 있다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Qwen4</span><span class="tag">GPT Terra</span><span class="tag">Copilot</span><span class="tag">VSCode</span><span class="tag">Claude</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">Machine Learning Street Talk</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/phJuX__-a5Q" target="_blank" rel="noopener">If No Mathematician Reads the AI's Proof, Does It Still Count? (Jeremy Avigad)</a>
+        </h2>
+
+        <p class="summary">형식 검증과 AI 증명으로 수학 신뢰성을 재고</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>형식 검증은 신뢰할 수 있는 커널을 통해 증명을 검증하지만 이해를 보장하지 않는다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AI는 기존 아이디어 재조합에 강하고, 새로운 개념 창출은 인간이 주도한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>머신 검증된 증명이 인간이 읽기 어려운 규모가 되면 협업과 해석 방법이 필요하다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">Lean</span><span class="tag">Thomas Hales</span><span class="tag">Kevin Buzzard</span><span class="tag">Leonardo de Moura</span><span class="tag">Flyspeck</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">NAVER D2</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/OcjEEEgL8Do" target="_blank" rel="noopener">AI 신입사원을 뉴스 데이터 시니어로 키우는 레포, news-data</a>
+        </h2>
+
+        <p class="summary">AI 에이전트 기반 뉴스 데이터 자동 추출·분석 파이프라인 구축 사례</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:40%"></span></span>
+            <span class="axis-num">4</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AI 에이전트가 뉴스 데이터를 자동으로 찾고 추출·분석하는 레포 news-data를 소개</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>신입사원 수준 에이전트를 단계별 학습·점검으로 시니어 수준으로 성장시키는 방법을 설명</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>현재 한계와 향후 개선 방향을 공유</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">NAVER</span><span class="tag">news-data</span><span class="tag">AGENTS.md</span><span class="tag">AI 에이전트</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>

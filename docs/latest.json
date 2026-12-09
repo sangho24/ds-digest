@@ -1,291 +1,269 @@
 {
   "contract_version": 1,
-  "date": "2026-12-08",
-  "generated_at": "2026-12-08T15:57:20.528472+09:00",
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T13:56:44.314348+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-08.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-09.html",
   "items": [
     {
-      "id": "509338b6acc8",
-      "title": "Blocked Cross-Validation for Generalized Additive Extreme Value Models of Dependent Data",
-      "url": "https://arxiv.org/abs/2612.10966v1",
+      "id": "d1a154be1209",
+      "title": "SEAS: Sequential Evidence Accumulation with Anytime-Valid Stopping for Microscopic Waterfowl Down and Feather Classification",
+      "url": "https://arxiv.org/abs/2612.12943v1",
       "source": {
         "type": "rss",
-        "name": "arXiv:stat.ME"
+        "name": "arXiv:cs.LG"
       },
-      "published_at": "2026-12-07T12:37:00",
-      "summary": "의존 데이터에서 극값 GAM 스무딩을 정확히 추정한다",
-      "positioning": "극값 분포의 매개변수를 공변량에 따라 변화시키는 GAM은 환경 데이터의 의존성 때문에 기존 REML 기반 스무딩이 부족했다. 이 논문은 독립적인 클러스터(연도) 기반 블록 교차검증과 검증 데이터에 작은 가중치를 부여하는 방법을 제안해, 의존 데이터에서도 안정적인 스무딩과 불확실성 추정을 가능하게 한다. 기존 방법 대비 추정 정확도가 실험에서 유의하게 향상되었다.",
+      "published_at": "2026-12-08T11:07:19",
+      "summary": "고해상도 패치와 순차적 판단으로 현미경 이미지 정확도 크게 향상",
+      "positioning": "현미경 이미지 분류는 고해상도 세부 정보와 제한된 진단 영역 때문에 기존의 전체 이미지 리사이징 방식으로는 성능이 제한된다. SEAS는 패치를 고주파 변동으로 선별하고, 클래스별 로그우도비를 순차 누적해 목표 오류율에 도달하면 조기 종료하는 방식으로, 활성‑비전·조기‑종료 추론 연구 흐름에 속한다. 기존 방법 대비 정확도 5%p 상승과 연산 비용 2배 수준을 달성한다.",
       "tags": [
-        "Generalized additive model",
-        "extreme value distribution",
-        "restricted maximum likelihood",
-        "blocked cross-validation",
-        "evgam"
+        "SEAS",
+        "log-likelihood ratio",
+        "local standard deviation",
+        "native-resolution patches",
+        "backbone"
       ],
-      "relevance": 8,
+      "relevance": 9,
       "key_points": [
         {
-          "point": "REML은 의존성이 있는 극값 데이터에서 스무딩을 과소추정하므로, 블록 교차검증이 더 적절한 추정 방법이다",
+          "point": "SEAS는 로컬 표준편차로 고주파 패치를 선별해 배경을 제외하고 처리 순서를 정한다",
           "timestamp": null
         },
         {
-          "point": "검증 데이터가 지원 범위 밖에 있으면 우도 0이 되는 문제를, 각 학습에 작은 가중치를 부여해 해결한다",
+          "point": "패치별 예측을 로그우도비로 누적하고 목표 오류율에 도달하면 조기 종료해 언제든 유효한 판단을 제공한다",
           "timestamp": null
         },
         {
-          "point": "블록 교차검증과 원-스텝 잭나이프 공분산을 사용하면 100년 반환수준 추정의 RMSE가 7‑9% 감소하고, evgam 패키지에 구현돼 있다",
+          "point": "동일 백본 사용 시 정확도가 92.83%→97.86%로 상승하고, 전체 패치 처리 대비 연산 비용은 약 2배에 머문다",
           "timestamp": null
         }
       ],
       "ideas": [
-        "시간 연속형 예측 모델의 하이퍼파라미터 튜닝에 블록 교차검증과 검증 가중치를 적용해, 미래 값이 훈련에 포함되지 않아 발생하는 우도 0 문제를 완화한다",
-        "공간적 제로인플레이션 카운트 모델에서 검증 데이터에 작은 가중치를 부여해 교차검증을 수행하면, 지원 제한으로 인한 추정 실패를 방지하고 모델 선택을 안정화한다",
-        "클러스터 기반 잭나이프 공분산 추정법을 사용자 그룹별로 학습된 딥러닝 모델의 하이퍼파라미터 불확실성 평가에 활용해, 복잡한 의존 구조를 별도 모델링 없이 추정한다"
+        "위성 이미지 분석에서 로컬 표준편차 기반 패치 선택을 적용해 고주파 텍스처 영역만 처리함으로써 연산량을 줄이고 토지 피복 분류 정확도를 유지한다",
+        "병리 슬라이드 진단에서 순차적 로그우도비 중단 기준을 도입해 일정 신뢰도에 도달하면 조기 판독을 종료, 진단 속도를 높인다",
+        "자율주행 영상 처리에 SEAS의 읽기 순서를 활용해 움직임이 큰 영역을 우선 처리하고, 객체 탐지 신뢰도가 충분히 높아지면 남은 프레임 처리를 중단한다"
       ],
       "quiz": [
         {
-          "question": "왜 REML이 의존적인 극값 데이터에서 스무딩 파라미터를 과소추정하게 되는가?",
+          "question": "SEAS가 패치를 처리 순서대로 읽는 기준은 무엇인가?",
           "options": [
-            "독립성 가정을 전제로 하기 때문에",
-            "데이터 양이 너무 적어서",
-            "모델이 비선형이라서",
-            "최적화 알고리즘이 불안정해서"
+            "패치 평균 밝기",
+            "로컬 표준편차",
+            "에지 수",
+            "색상 히스토그램"
           ],
-          "answer_index": 0,
-          "explanation": "REML은 데이터가 독립이라고 가정하고 제한 최대우도를 최적화하므로, 실제 의존성이 존재하면 스무딩 파라미터가 충분히 크게 추정되지 않는다."
+          "answer_index": 1,
+          "explanation": "본문에 따르면 SEAS는 각 패치를 로컬 표준편차로 점수 매겨 배경을 제외하고 읽기 순서를 정한다."
+        },
+        {
+          "question": "SEAS가 읽기를 멈추는 조건은 무엇인가?",
+          "options": [
+            "고정된 패치 수",
+            "목표 오류율 경계 도달",
+            "최대 실행 시간 초과",
+            "무작위 선택"
+          ],
+          "answer_index": 1,
+          "explanation": "SEAS는 각 클래스에 대한 로그우도비를 누적하다가 사전에 설정한 목표 오류율에 도달하면 중단한다."
         }
       ]
     },
     {
-      "id": "46e8f7dd82c6",
-      "title": "에이전트, 개념부터 같이 정리해봐요 — 워크플로와 하네스, 도구",
-      "url": "https://d2.naver.com/helloworld/3643442",
+      "id": "8b3ba7e0a412",
+      "title": "ChatGPT를 2주 끊었더니",
+      "url": "https://deepdaiv.stibee.com/p/175",
       "source": {
-        "type": "rss",
-        "name": "D2 Blog"
+        "type": "newsletter",
+        "name": "Weekly deep daiv."
       },
-      "published_at": null,
-      "summary": "LLM 에이전트와 워크플로 구분으로 효율 향상",
+      "published_at": "2026-12-08T00:00:00",
+      "summary": "AI 사용 중단이 인간 관계와 웰빙에 미치는 영향",
       "positioning": null,
       "tags": [
-        "Claude Code",
-        "Anthropic",
-        "OpenAI Codex",
-        "MCP",
-        "A2A"
+        "ChatGPT",
+        "Stanford",
+        "Robert Kraut",
+        "Facebook",
+        "arXiv"
       ],
       "relevance": 7,
       "key_points": [
         {
-          "point": "워크플로와 에이전트는 다음 실행 순서를 누가 결정하느냐(코드 vs 모델)로 구분한다",
+          "point": "2주 동안 ChatGPT 사용을 중단한 실험에서 외로움 감소와 사회적 교류 증가가 관찰됨",
           "timestamp": null
         },
         {
-          "point": "에이전트는 관측을 기반으로 도구를 동적으로 선택해 목표를 달성하는 루프를 수행한다",
+          "point": "참가자를 하루 vs 2주 중단 그룹으로 무작위 배정하고 Chrome 확장으로 접근 차단, 주당 $40 보상으로 준수율 확인",
           "timestamp": null
         },
         {
-          "point": "하네스는 모델 외부의 실행 구조·구성 요소를 감싸며 MCP·A2A 등 프로토콜과 연계된다",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "ETL 파이프라인에서 LLM이 데이터 스키마를 관측해 다음 정제 작업을 동적으로 선택한다",
-        "추천 시스템에 하네스를 도입해 모델 호출 전후에 캐시 관리와 모니터링을 일관되게 적용한다",
-        "재무 분석 워크플로에서 MCP를 활용해 회계 데이터 조회와 보고서 생성 사이의 컨텍스트를 일관되게 전달한다"
-      ],
-      "quiz": [
-        {
-          "question": "워크플로와 에이전트를 구분하는 기준은 무엇인가?",
-          "options": [
-            "실행 순서를 누가 정하느냐",
-            "사용되는 모델 종류",
-            "코드 언어",
-            "데이터 양"
-          ],
-          "answer_index": 0,
-          "explanation": "본문에서 다음 실행 순서를 누가 소유하는가(코드=워크플로, 모델=에이전트)로 구분한다는 설명이 있다."
-        },
-        {
-          "question": "에이전트 방식에서 모델이 다음 행동을 결정할 때 어떤 정보가 사용되는가?",
-          "options": [
-            "사전에 정의된 고정 순서",
-            "이전 단계의 관측 결과",
-            "무작위 선택",
-            "사용자 입력만"
-          ],
-          "answer_index": 1,
-          "explanation": "에이전트는 각 단계의 관측이 다음 결정의 입력이 된다고 설명한다."
-        }
-      ]
-    },
-    {
-      "id": "64add71e3af4",
-      "title": "To Catch an Uplift: Measuring the Impact of Ads on Netflix",
-      "url": "https://netflixtechblog.com/to-catch-an-uplift-measuring-the-impact-of-ads-on-netflix-b5f3e838b56d?source=rss----2615bd06b42e---4",
-      "source": {
-        "type": "rss",
-        "name": "Netflix TechBlog - Medium"
-      },
-      "published_at": "2026-12-07T17:01:02",
-      "summary": "광고 노출 효과를 정확히 추정하는 실험 프레임워크",
-      "positioning": null,
-      "tags": [
-        "Netflix",
-        "Ghost Ads",
-        "Ad Auction",
-        "Treatment-Control Experiment",
-        "Incremental Lift"
-      ],
-      "relevance": 6,
-      "key_points": [
-        {
-          "point": "광고 실험에서 치료군의 실제 노출률이 낮아 효과가 과소평가되는 문제가 존재한다.",
-          "timestamp": null
-        },
-        {
-          "point": "Ghost Ads는 실제 노출된 치료군과 실험 없었을 경우 노출됐을 가상의 대조군을 매칭해 인크리멘탈 효과를 정확히 측정한다.",
-          "timestamp": null
-        },
-        {
-          "point": "이 프레임워크를 활용해 빠르고 정밀한 광고 효과 측정 제품을 구축하고 대규모로 확장할 수 있다.",
+          "point": "이전 인터넷·소셜미디어 비활성화 연구와 유사하게 AI 사용 중단이 웰빙에 긍정적 영향을 주며 중단 후 사용량 감소 지속",
           "timestamp": null
         }
       ],
       "ideas": [
-        "Ghost Ads 매칭 방식을 추천 알고리즘 변경 효과 측정에 적용해, 실제 노출된 사용자와 노출됐을 가상의 대조군을 비교함으로써 인크리멘탈 추천 효과를 정량화한다.",
-        "이메일 마케팅에서 Ghost Ads 개념을 활용해, 이메일을 열었을 확률 기반 가상 대조군을 생성해 실제 오픈 사용자와 비교해 캠페인 인크리멘탈 효과를 추정한다.",
-        "UI A/B 테스트에서 트래픽 제한으로 실제 노출이 적은 경우, Ghost Ads와 유사한 가상 노출 대조군을 만들어 노출된 사용자와 비교해 UI 변경의 인크리멘탈 영향을 측정한다."
+        "코드 자동완성 도구인 GitHub Copilot을 동일한 비활성화 실험으로 적용해 개발자 협업 및 생산성 변화를 측정한다",
+        "A/B 테스트에서 두 그룹 모두 짧은 기간 도구 사용 중단을 시키는 설계로 요구 특성 효과를 최소화한다",
+        "데이터 시각화 툴 사용 중단 실험에 금전적 인센티브와 사용 로그 감시를 결합해 의사결정 품질에 미치는 영향을 평가한다"
       ],
       "quiz": [
         {
-          "question": "왜 치료군 중 실제로 광고를 본 사람만을 전체 대조군과 비교하면 편향이 발생하는가?",
+          "question": "실험에서 두 그룹 모두 AI 사용을 중단하도록 한 주요 이유는 무엇인가?",
           "options": [
-            "대조군에 광고에 노출되지 않았을 가능성이 있는 사용자가 포함되기 때문",
-            "치료군 규모가 작아 통계적 파워가 낮기 때문",
-            "광고 노출이 완전히 무작위이기 때문",
-            "대조군의 전환율이 자연스럽게 높기 때문"
-          ],
-          "answer_index": 0,
-          "explanation": "대조군은 광고에 노출될 가능성이 없는 사용자까지 포함하므로, 치료군 중 실제 노출된 사람과 비교하면 특성 차이로 편향이 생긴다."
-        },
-        {
-          "question": "Ghost Ads 접근법의 핵심 아이디어는 무엇인가?",
-          "options": [
-            "모든 사용자에게 무작위로 광고를 할당한다",
-            "실험 없었을 경우 노출됐을 가상의 대조군과 실제 노출된 치료군을 비교한다",
-            "광고 슬롯 수를 늘린다",
-            "지리 기반 측정 방법을 사용한다"
+            "비용 절감",
+            "요구 특성 효과(Demand Characteristics) 감소",
+            "데이터 수집 용이",
+            "참가자 만족도 향상"
           ],
           "answer_index": 1,
-          "explanation": "Ghost Ads는 실험으로 인해 노출되지 않은 가상의 대조군을 찾아, 노출 자체의 효과를 정확히 측정한다."
+          "explanation": "텍스트는 요구 특성 효과를 줄이기 위해 두 그룹 모두 AI 사용 중단을 경험하도록 설계했다고 설명한다."
+        },
+        {
+          "question": "1998년 인터넷 사용 연구에서 보고된 주요 현상은 무엇인가?",
+          "options": [
+            "인터넷 사용이 가족 대화 증가",
+            "인터넷 사용이 외로움 감소",
+            "인터넷 사용이 가족 대화와 교류 감소",
+            "인터넷 사용이 생산성 향상"
+          ],
+          "answer_index": 2,
+          "explanation": "연구 결과는 인터넷 사용이 많을수록 가족과의 대화와 교류가 줄고 외로움이 커졌다고 보고했다."
         }
       ]
     },
     {
-      "id": "c23e5b105743",
-      "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
-      "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+      "id": "1df66038322e",
+      "title": "Local LLM development is here?",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
       "source": {
         "type": "rss",
         "name": "HackerNews"
       },
       "published_at": null,
-      "summary": "AI 정수 곱셈 알고리즘으로 복잡도 인사이트 제공",
+      "summary": "프라이버시와 비용 절감으로 로컬 LLM 활용 가능",
       "positioning": null,
       "tags": [
-        "Fast Fourier Transform",
-        "Number-theoretic transform",
-        "OpenAI",
-        "sub-n-log-n multiplication",
-        "matrix multiplication O(n9/4)"
+        "Qwen4",
+        "GPT Terra",
+        "Copilot",
+        "VSCode",
+        "Claude"
       ],
-      "relevance": 5,
+      "relevance": 7,
       "key_points": [
         {
-          "point": "AI가 정수 곱셈에 sub-n-log-n 알고리즘을 발견해 기존 O(n log n)보다 이론적 복잡도 개선",
+          "point": "로컬 LLM(Qwen4) 사용 시 계획 단계는 빠르지만 구현 단계에서 수정이 많이 필요해 전체 생산성이 떨어진다.",
           "timestamp": null
         },
         {
-          "point": "핵심은 FFT/NTT 기반 컨볼루션과 w·(b‑1)² < m 조건을 만족하는 모듈러스 선택",
+          "point": "비용 측면에서 로컬 모델은 클라우드 API 대비 장기적으로 비용 절감 가능하지만 초기 하드웨어 비용이 필요하다.",
           "timestamp": null
         },
         {
-          "point": "상수 팩터가 커 실용성은 낮지만 AI가 새로운 알고리즘 설계 패턴을 제시함",
+          "point": "모델 선택은 속도보다 품질이 중요하며, 저렴한 로컬 모델도 특정 작업에서 상용 모델과 비슷한 품질을 제공할 수 있다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "FFT 기반 컨볼루션을 이용해 대규모 시계열 교차 상관을 실시간으로 가속한다",
-        "AI가 찾은 모듈러 조건을 활용해 데이터 중복 제거용 효율적인 해시 함수를 설계한다",
-        "그래프 인접 행렬 곱셈에 FFT 유사 변환을 적용해 서브선형 처리 알고리즘을 탐색한다"
+        "프론트엔드 UI 설계 단계에서 로컬 LLM을 활용하고, 구현 단계는 비용 효율이 높은 클라우드 LLM으로 전환해 전체 개발 비용과 수정 횟수를 최소화한다.",
+        "Copilot의 'auto' 모델 선택 기능을 CI 파이프라인에 연동해, 작업 유형별 최적 모델을 자동으로 선택하고 비용 할인을 적용한다.",
+        "프로젝트별 벤치마크 데이터를 수집해 로컬 모델과 클라우드 모델의 품질·시간 트레이드오프를 시각화하는 대시보드를 구축한다."
       ],
       "quiz": [
         {
-          "question": "왜 FFT를 정수 곱셈에 사용하면 O(n log n) 복잡도를 얻을 수 있는가?",
+          "question": "왜 Qwen4가 계획 단계에서 더 빠르다고 전체 생산성이 높아지지 않을까?",
           "options": [
-            "FFT가 다항식 곱셈을 선형 시간에 수행한다",
-            "FFT가 컨볼루션을 점곱으로 변환한다",
-            "FFT가 모듈러 연산을 없애준다",
-            "FFT가 입력을 압축한다"
+            "계획 품질이 낮아 후속 수정이 많이 필요하기 때문",
+            "Qwen4 파라미터 수가 적기 때문",
+            "VSCode 환경이 느리기 때문",
+            "Copilot 할인 정책이 속도에 영향을 주기 때문"
+          ],
+          "answer_index": 0,
+          "explanation": "Qwen4는 계획을 빠르게 생성하지만 보안 등 일부 품질 요소가 부족해 구현 단계에서 추가 수정이 필요해 전체 시간과 효율이 감소한다."
+        },
+        {
+          "question": "본문에서 로컬 LLM 사용이 비용 면에서 갖는 주요 장점은 무엇인가?",
+          "options": [
+            "GPU 하드웨어가 필요 없기 때문",
+            "무제한 토큰 사용으로 per‑token 비용이 발생하지 않기 때문",
+            "클라우드 서비스 월 구독료가 낮기 때문",
+            "auto 모드에서 10% 할인받을 수 있기 때문"
           ],
           "answer_index": 1,
-          "explanation": "FFT는 두 다항식(또는 정수의 자리수 배열)의 컨볼루션을 주파수 영역에서 점곱으로 변환해 O(n log n) 시간에 수행한다."
+          "explanation": "로컬 모델은 자체 하드웨어에서 실행되므로 토큰당 비용이 없으며, 장기적으로 클라우드 API 사용보다 비용을 절감할 수 있다."
         }
       ]
     },
     {
-      "id": "ac93df969008",
-      "title": "스타트업 취직, 어떤 직군을 노리는 게 유리할까",
-      "url": "https://innoforest.stibee.com/p/702",
+      "id": "9124a01a6602",
+      "title": "If No Mathematician Reads the AI's Proof, Does It Still Count? (Jeremy Avigad)",
+      "url": "https://youtu.be/phJuX__-a5Q",
       "source": {
-        "type": "newsletter",
-        "name": "혁신의 숲"
+        "type": "youtube",
+        "name": "Machine Learning Street Talk"
       },
-      "published_at": "2026-12-06T00:00:00",
-      "summary": "스타트업 채용 트렌드 변화가 인재 수요 예측에 핵심",
+      "published_at": "2026-12-07T21:14:08",
+      "summary": "형식 검증과 AI 증명으로 수학 신뢰성을 재고",
       "positioning": null,
       "tags": [
-        "원티드",
-        "마크앤컴퍼니",
-        "바이라인네트워크",
-        "AI",
-        "Growth Bridge"
+        "Lean",
+        "Thomas Hales",
+        "Kevin Buzzard",
+        "Leonardo de Moura",
+        "Flyspeck"
       ],
-      "relevance": 5,
+      "relevance": 6,
       "key_points": [
         {
-          "point": "2023년 개발 직무 채용 비중이 47.5%에서 2024년 39.9%로 7.6%포인트 감소했다",
+          "point": "형식 검증은 신뢰할 수 있는 커널을 통해 증명을 검증하지만 이해를 보장하지 않는다",
           "timestamp": null
         },
         {
-          "point": "동기간 마케팅·광고 직무 비중이 25.5%에서 31.6%로 6.2%포인트 상승했다",
+          "point": "AI는 기존 아이디어 재조합에 강하고, 새로운 개념 창출은 인간이 주도한다",
           "timestamp": null
         },
         {
-          "point": "AI 도입 우려와 시장 변화가 스타트업의 인재 수요 구조를 재편하고 있다",
+          "point": "머신 검증된 증명이 인간이 읽기 어려운 규모가 되면 협업과 해석 방법이 필요하다",
           "timestamp": null
         }
       ],
-      "ideas": [
-        "채용 공고 데이터 분석을 활용해 기업 내부 인력 재배치와 교육 로드맵을 사전 설계한다",
-        "마케팅·광고 직무 수요 증가 추세를 기반으로 AI 기반 마케팅 자동화 솔루션 개발 우선순위를 조정한다",
-        "채용 트렌드 변화를 투자 포트폴리오의 산업별 비중 재조정 신호로 활용한다"
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "b4a56f11849e",
+      "title": "AI 신입사원을 뉴스 데이터 시니어로 키우는 레포, news-data",
+      "url": "https://youtu.be/OcjEEEgL8Do",
+      "source": {
+        "type": "youtube",
+        "name": "NAVER D2"
+      },
+      "published_at": "2026-11-23T07:25:45",
+      "summary": "AI 에이전트 기반 뉴스 데이터 자동 추출·분석 파이프라인 구축 사례",
+      "positioning": null,
+      "tags": [
+        "NAVER",
+        "news-data",
+        "AGENTS.md",
+        "AI 에이전트"
       ],
-      "quiz": [
+      "relevance": 6,
+      "key_points": [
         {
-          "question": "왜 최근 스타트업에서 개발 직무 채용 비중이 감소하고 마케팅·광고 직무 비중이 증가했을 가능성이 높은가?",
-          "options": [
-            "AI 자동화로 개발 인력이 대체되고, 고객 확보가 핵심 과제로 부각돼 마케팅 인력이 필요해졌다",
-            "정부 정책이 개발 인력 고용을 제한하고 마케팅 인력에 세금을 감면했다",
-            "스타트업 자금이 감소해 고임금 개발자를 채용할 수 없게 되었다",
-            "디자인 트렌드가 변하면서 개발보다 시각적 콘텐츠가 중요해졌다"
-          ],
-          "answer_index": 0,
-          "explanation": "본문은 AI가 일자리 구조에 영향을 미치며, 마케팅·광고 채용이 늘었다고 언급한다. 이는 AI 자동화와 시장에서 고객 확보가 강조돼 마케팅 인력 수요가 증가한 것으로 해석할 수 있다"
+          "point": "AI 에이전트가 뉴스 데이터를 자동으로 찾고 추출·분석하는 레포 news-data를 소개",
+          "timestamp": null
+        },
+        {
+          "point": "신입사원 수준 에이전트를 단계별 학습·점검으로 시니어 수준으로 성장시키는 방법을 설명",
+          "timestamp": null
+        },
+        {
+          "point": "현재 한계와 향후 개선 방향을 공유",
+          "timestamp": null
         }
-      ]
+      ],
+      "ideas": [],
+      "quiz": []
     }
   ]
 }

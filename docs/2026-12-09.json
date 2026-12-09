@@ -1,0 +1,269 @@
+{
+  "contract_version": 1,
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T13:56:44.314348+09:00",
+  "count": 5,
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-09.html",
+  "items": [
+    {
+      "id": "d1a154be1209",
+      "title": "SEAS: Sequential Evidence Accumulation with Anytime-Valid Stopping for Microscopic Waterfowl Down and Feather Classification",
+      "url": "https://arxiv.org/abs/2612.12943v1",
+      "source": {
+        "type": "rss",
+        "name": "arXiv:cs.LG"
+      },
+      "published_at": "2026-12-08T11:07:19",
+      "summary": "고해상도 패치와 순차적 판단으로 현미경 이미지 정확도 크게 향상",
+      "positioning": "현미경 이미지 분류는 고해상도 세부 정보와 제한된 진단 영역 때문에 기존의 전체 이미지 리사이징 방식으로는 성능이 제한된다. SEAS는 패치를 고주파 변동으로 선별하고, 클래스별 로그우도비를 순차 누적해 목표 오류율에 도달하면 조기 종료하는 방식으로, 활성‑비전·조기‑종료 추론 연구 흐름에 속한다. 기존 방법 대비 정확도 5%p 상승과 연산 비용 2배 수준을 달성한다.",
+      "tags": [
+        "SEAS",
+        "log-likelihood ratio",
+        "local standard deviation",
+        "native-resolution patches",
+        "backbone"
+      ],
+      "relevance": 9,
+      "key_points": [
+        {
+          "point": "SEAS는 로컬 표준편차로 고주파 패치를 선별해 배경을 제외하고 처리 순서를 정한다",
+          "timestamp": null
+        },
+        {
+          "point": "패치별 예측을 로그우도비로 누적하고 목표 오류율에 도달하면 조기 종료해 언제든 유효한 판단을 제공한다",
+          "timestamp": null
+        },
+        {
+          "point": "동일 백본 사용 시 정확도가 92.83%→97.86%로 상승하고, 전체 패치 처리 대비 연산 비용은 약 2배에 머문다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "위성 이미지 분석에서 로컬 표준편차 기반 패치 선택을 적용해 고주파 텍스처 영역만 처리함으로써 연산량을 줄이고 토지 피복 분류 정확도를 유지한다",
+        "병리 슬라이드 진단에서 순차적 로그우도비 중단 기준을 도입해 일정 신뢰도에 도달하면 조기 판독을 종료, 진단 속도를 높인다",
+        "자율주행 영상 처리에 SEAS의 읽기 순서를 활용해 움직임이 큰 영역을 우선 처리하고, 객체 탐지 신뢰도가 충분히 높아지면 남은 프레임 처리를 중단한다"
+      ],
+      "quiz": [
+        {
+          "question": "SEAS가 패치를 처리 순서대로 읽는 기준은 무엇인가?",
+          "options": [
+            "패치 평균 밝기",
+            "로컬 표준편차",
+            "에지 수",
+            "색상 히스토그램"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 SEAS는 각 패치를 로컬 표준편차로 점수 매겨 배경을 제외하고 읽기 순서를 정한다."
+        },
+        {
+          "question": "SEAS가 읽기를 멈추는 조건은 무엇인가?",
+          "options": [
+            "고정된 패치 수",
+            "목표 오류율 경계 도달",
+            "최대 실행 시간 초과",
+            "무작위 선택"
+          ],
+          "answer_index": 1,
+          "explanation": "SEAS는 각 클래스에 대한 로그우도비를 누적하다가 사전에 설정한 목표 오류율에 도달하면 중단한다."
+        }
+      ]
+    },
+    {
+      "id": "8b3ba7e0a412",
+      "title": "ChatGPT를 2주 끊었더니",
+      "url": "https://deepdaiv.stibee.com/p/175",
+      "source": {
+        "type": "newsletter",
+        "name": "Weekly deep daiv."
+      },
+      "published_at": "2026-12-08T00:00:00",
+      "summary": "AI 사용 중단이 인간 관계와 웰빙에 미치는 영향",
+      "positioning": null,
+      "tags": [
+        "ChatGPT",
+        "Stanford",
+        "Robert Kraut",
+        "Facebook",
+        "arXiv"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "2주 동안 ChatGPT 사용을 중단한 실험에서 외로움 감소와 사회적 교류 증가가 관찰됨",
+          "timestamp": null
+        },
+        {
+          "point": "참가자를 하루 vs 2주 중단 그룹으로 무작위 배정하고 Chrome 확장으로 접근 차단, 주당 $40 보상으로 준수율 확인",
+          "timestamp": null
+        },
+        {
+          "point": "이전 인터넷·소셜미디어 비활성화 연구와 유사하게 AI 사용 중단이 웰빙에 긍정적 영향을 주며 중단 후 사용량 감소 지속",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "코드 자동완성 도구인 GitHub Copilot을 동일한 비활성화 실험으로 적용해 개발자 협업 및 생산성 변화를 측정한다",
+        "A/B 테스트에서 두 그룹 모두 짧은 기간 도구 사용 중단을 시키는 설계로 요구 특성 효과를 최소화한다",
+        "데이터 시각화 툴 사용 중단 실험에 금전적 인센티브와 사용 로그 감시를 결합해 의사결정 품질에 미치는 영향을 평가한다"
+      ],
+      "quiz": [
+        {
+          "question": "실험에서 두 그룹 모두 AI 사용을 중단하도록 한 주요 이유는 무엇인가?",
+          "options": [
+            "비용 절감",
+            "요구 특성 효과(Demand Characteristics) 감소",
+            "데이터 수집 용이",
+            "참가자 만족도 향상"
+          ],
+          "answer_index": 1,
+          "explanation": "텍스트는 요구 특성 효과를 줄이기 위해 두 그룹 모두 AI 사용 중단을 경험하도록 설계했다고 설명한다."
+        },
+        {
+          "question": "1998년 인터넷 사용 연구에서 보고된 주요 현상은 무엇인가?",
+          "options": [
+            "인터넷 사용이 가족 대화 증가",
+            "인터넷 사용이 외로움 감소",
+            "인터넷 사용이 가족 대화와 교류 감소",
+            "인터넷 사용이 생산성 향상"
+          ],
+          "answer_index": 2,
+          "explanation": "연구 결과는 인터넷 사용이 많을수록 가족과의 대화와 교류가 줄고 외로움이 커졌다고 보고했다."
+        }
+      ]
+    },
+    {
+      "id": "1df66038322e",
+      "title": "Local LLM development is here?",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+      "source": {
+        "type": "rss",
+        "name": "HackerNews"
+      },
+      "published_at": null,
+      "summary": "프라이버시와 비용 절감으로 로컬 LLM 활용 가능",
+      "positioning": null,
+      "tags": [
+        "Qwen4",
+        "GPT Terra",
+        "Copilot",
+        "VSCode",
+        "Claude"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "로컬 LLM(Qwen4) 사용 시 계획 단계는 빠르지만 구현 단계에서 수정이 많이 필요해 전체 생산성이 떨어진다.",
+          "timestamp": null
+        },
+        {
+          "point": "비용 측면에서 로컬 모델은 클라우드 API 대비 장기적으로 비용 절감 가능하지만 초기 하드웨어 비용이 필요하다.",
+          "timestamp": null
+        },
+        {
+          "point": "모델 선택은 속도보다 품질이 중요하며, 저렴한 로컬 모델도 특정 작업에서 상용 모델과 비슷한 품질을 제공할 수 있다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "프론트엔드 UI 설계 단계에서 로컬 LLM을 활용하고, 구현 단계는 비용 효율이 높은 클라우드 LLM으로 전환해 전체 개발 비용과 수정 횟수를 최소화한다.",
+        "Copilot의 'auto' 모델 선택 기능을 CI 파이프라인에 연동해, 작업 유형별 최적 모델을 자동으로 선택하고 비용 할인을 적용한다.",
+        "프로젝트별 벤치마크 데이터를 수집해 로컬 모델과 클라우드 모델의 품질·시간 트레이드오프를 시각화하는 대시보드를 구축한다."
+      ],
+      "quiz": [
+        {
+          "question": "왜 Qwen4가 계획 단계에서 더 빠르다고 전체 생산성이 높아지지 않을까?",
+          "options": [
+            "계획 품질이 낮아 후속 수정이 많이 필요하기 때문",
+            "Qwen4 파라미터 수가 적기 때문",
+            "VSCode 환경이 느리기 때문",
+            "Copilot 할인 정책이 속도에 영향을 주기 때문"
+          ],
+          "answer_index": 0,
+          "explanation": "Qwen4는 계획을 빠르게 생성하지만 보안 등 일부 품질 요소가 부족해 구현 단계에서 추가 수정이 필요해 전체 시간과 효율이 감소한다."
+        },
+        {
+          "question": "본문에서 로컬 LLM 사용이 비용 면에서 갖는 주요 장점은 무엇인가?",
+          "options": [
+            "GPU 하드웨어가 필요 없기 때문",
+            "무제한 토큰 사용으로 per‑token 비용이 발생하지 않기 때문",
+            "클라우드 서비스 월 구독료가 낮기 때문",
+            "auto 모드에서 10% 할인받을 수 있기 때문"
+          ],
+          "answer_index": 1,
+          "explanation": "로컬 모델은 자체 하드웨어에서 실행되므로 토큰당 비용이 없으며, 장기적으로 클라우드 API 사용보다 비용을 절감할 수 있다."
+        }
+      ]
+    },
+    {
+      "id": "9124a01a6602",
+      "title": "If No Mathematician Reads the AI's Proof, Does It Still Count? (Jeremy Avigad)",
+      "url": "https://youtu.be/phJuX__-a5Q",
+      "source": {
+        "type": "youtube",
+        "name": "Machine Learning Street Talk"
+      },
+      "published_at": "2026-12-07T21:14:08",
+      "summary": "형식 검증과 AI 증명으로 수학 신뢰성을 재고",
+      "positioning": null,
+      "tags": [
+        "Lean",
+        "Thomas Hales",
+        "Kevin Buzzard",
+        "Leonardo de Moura",
+        "Flyspeck"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "형식 검증은 신뢰할 수 있는 커널을 통해 증명을 검증하지만 이해를 보장하지 않는다",
+          "timestamp": null
+        },
+        {
+          "point": "AI는 기존 아이디어 재조합에 강하고, 새로운 개념 창출은 인간이 주도한다",
+          "timestamp": null
+        },
+        {
+          "point": "머신 검증된 증명이 인간이 읽기 어려운 규모가 되면 협업과 해석 방법이 필요하다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "b4a56f11849e",
+      "title": "AI 신입사원을 뉴스 데이터 시니어로 키우는 레포, news-data",
+      "url": "https://youtu.be/OcjEEEgL8Do",
+      "source": {
+        "type": "youtube",
+        "name": "NAVER D2"
+      },
+      "published_at": "2026-11-23T07:25:45",
+      "summary": "AI 에이전트 기반 뉴스 데이터 자동 추출·분석 파이프라인 구축 사례",
+      "positioning": null,
+      "tags": [
+        "NAVER",
+        "news-data",
+        "AGENTS.md",
+        "AI 에이전트"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "AI 에이전트가 뉴스 데이터를 자동으로 찾고 추출·분석하는 레포 news-data를 소개",
+          "timestamp": null
+        },
+        {
+          "point": "신입사원 수준 에이전트를 단계별 학습·점검으로 시니어 수준으로 성장시키는 방법을 설명",
+          "timestamp": null
+        },
+        {
+          "point": "현재 한계와 향후 개선 방향을 공유",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    }
+  ]
+}
