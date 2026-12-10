@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 10일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 10일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">디자인 트레이드오프</span><span class="concept">AI 기반 설계 자동화</span><span class="concept">AI 안전 및 비밀 과제 회피</span><span class="concept">문서 기반 지식 관리</span><span class="concept">semantic query processing</span><span class="concept">WAL 복구 메커니즘</span><span class="concept">스토리지 트레이드오프</span><span class="concept">오프라인-온라인 연계 전략</span><span class="concept">고객 데이터 활용</span><span class="concept">AI 생산성 도구</span><span class="concept">AI와 인간 협업</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">토스 기술 블로그, 토스 테크</div>
+
+        <h2 class="title">
+          <a href="https://toss.tech/article/challenge2026" target="_blank" rel="noopener">AI 시대, 디자이너의 역량을 평가하는 과제 만들기</a>
+        </h2>
+
+        <p class="summary">AI 시대 디자이너 역량을 과제로 측정</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>디자인 역량을 과제 하나로 평가하기 위해 문제 정의·솔루션 설계·판단 기준을 중점으로 평가했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AI가 화면을 자동 생성하는 상황에서도 과제는 화면 너머의 판단과 해석 여지를 포함해야 한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>과제 설계 시 지나치게 열린 질문은 평가 난이도를 높여 실용적이지 않으므로 적절한 제약과 해석 여지를 제공해야 한다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>데이터 사이언티스트 채용 과제에 비즈니스 목표 해석을 요구해 문제 정의 능력을 평가한다.</span></li>
+            
+            <li><span class="box"></span><span>AI 코드 생성 도구의 성능을 평가할 때, UI 출력 외에 설계 의도와 트레이드오프 설명을 포함하도록 과제를 설계한다.</span></li>
+            
+            <li><span class="box"></span><span>머신러닝 모델 검증 과제에 과도하게 자유로운 데이터 선택을 제한하고, 특정 가정 하에 모델 성능을 비교하도록 제약을 둔다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">토스 디자인 챕터가 과제만으로 디자이너를 평가하려 한 이유는?</div>
+            
+            <div class="q-opt">① 포트폴리오가 충분히 평가 가능했기 때문</div>
+            
+            <div class="q-opt">② 다양한 배경의 지원자들의 잠재력을 포트폴리오만으로 파악하기 어려워서</div>
+            
+            <div class="q-opt">③ AI가 디자인을 자동화했기 때문</div>
+            
+            <div class="q-opt">④ 시간 절약을 위해</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 다양한 배경의 지원자들의 잠재력을 포트폴리오만으로 파악하기 어려워서</div>
+              <div class="why">본문에 따르면 포트폴리오와 경력만으로는 지원자의 잠재력을 모두 보기 어렵다고 언급한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">‘해석의 여지가 있을 것’ 조건을 과제에 둔 이유는?</div>
+            
+            <div class="q-opt">① 평가자를 혼란스럽게 하기 위해</div>
+            
+            <div class="q-opt">② 지원자에게 자유롭게 창의성을 발휘하게 하기 위해</div>
+            
+            <div class="q-opt">③ 너무 열린 문제는 평가가 어려워 적절한 제약을 제공하기 위해</div>
+            
+            <div class="q-opt">④ AI가 자동으로 해결하도록 하기</div>
+            
+            <div class="q-answer">
+              <div class="correct">③ 너무 열린 문제는 평가가 어려워 적절한 제약을 제공하기 위해</div>
+              <div class="why">본문에서 열린 문제는 평가가 어렵다는 피드백을 받아 적절한 제약과 해석 여지를 두었다고 설명한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Toss</span><span class="tag">Product Designer Challenge 2026</span><span class="tag">AI</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:cs.IR</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.15364v1" target="_blank" rel="noopener">DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation</a>
+        </h2>
+
+        <p class="summary">RAG 파이프라인 보안 취약점이 실서비스에 큰 위험</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>RAG는 도메인 지식 기반을 LLM에 연결해 성능을 높이지만 문서 공급망을 통한 중독 공격에 취약하다. 기존 연구는 개별 공격이나 비현실적 가정에 머물러 체계적 평가가 부족했다. DP‑RAG은 블랙박스 환경에서 병렬 스토어와 정량적 지표를 활용해 공급망 중독을 포괄적으로 측정함으로써 RAG 보안 연구의 새로운 평가 패러다임을 제시한다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>DP‑RAG은 클린·포이즌 벡터 스토어를 병렬로 유지해 블랙박스 환경에서 공급망 중독을 격리·측정한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>키워드 스터핑, 리소스 소진, 유니코드 변조 등 세 가지 중독 아키텍처를 정의하고 문서 형태로 제공한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>실험 결과 91.5% 평균 ASR, 100% top‑k 침투, 평균 포이즌 순위 1.4, +202 Elo 상승을 기록해 모델‑불가지론적 취약성을 입증한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>기업 검색 시스템에 병렬 클린·포이즌 벡터 스토어를 적용해 문서 삽입 공격에 대한 회복력을 평가한다.</span></li>
+            
+            <li><span class="box"></span><span>추천 시스템의 검색 단계에 키워드 스터핑을 이용해 목표 아이템을 상위에 강제로 노출시키는 공격 시나리오를 만든다.</span></li>
+            
+            <li><span class="box"></span><span>로그 파싱 파이프라인에 유니코드 변조를 적용해 악성 로그가 정상 로그로 인식되게 하여 탐지를 회피한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">DP‑RAG이 제시한 세 가지 중독 유형 중, 어떤 것이 컨텍스트 윈도우를 부풀려 모델의 처리 비용을 증가시키는가?</div>
+            
+            <div class="q-opt">① keyword stuffing</div>
+            
+            <div class="q-opt">② resource exhaustion</div>
+            
+            <div class="q-opt">③ Unicode manipulation</div>
+            
+            <div class="q-opt">④ vector store duplication</div>
+            
+            <div class="q-answer">
+              <div class="correct">② resource exhaustion</div>
+              <div class="why">리소스 소진(resource exhaustion) 기법은 입력 컨텍스트를 인위적으로 크게 만들어 모델의 연산량과 비용을 증가시킨다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">DP‑RAG에서 공격 성공률(ASR)을 평가하기 위해 사용된 네 가지 지표 중, 두 모델 출력의 상대적 품질을 비교하는 지표는 무엇인가?</div>
+            
+            <div class="q-opt">① retrieval rank</div>
+            
+            <div class="q-opt">② semantic divergence</div>
+            
+            <div class="q-opt">③ attack success rate</div>
+            
+            <div class="q-opt">④ pairwise head‑to‑head Elo rating</div>
+            
+            <div class="q-answer">
+              <div class="correct">④ pairwise head‑to‑head Elo rating</div>
+              <div class="why">Elo rating은 서로 다른 시스템의 출력 품질을 직접 대결 형태로 비교해 상대적 우위를 정량화한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">DP-RAG</span><span class="tag">RAG</span><span class="tag">vector stores</span><span class="tag">keyword stuffing</span><span class="tag">Unicode manipulation</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">D2 Blog</div>
+
+        <h2 class="title">
+          <a href="https://d2.naver.com/helloworld/0483461" target="_blank" rel="noopener">Kubernetes에서 HBase WAL 저장소 고르기</a>
+        </h2>
+
+        <p class="summary">K8s HBase WAL 저장소 선택 기준과 구현</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>RegionServer는 먼저 WAL에 sync 후 MemStore에 기록하고, crash 시 WAL만 남아 WAL split 과정을 통해 복구한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>HFile은 크고 읽기 전용이므로 객체 스토리지인 JuiceFS에 저장하고, 빈번한 sync가 필요한 WAL은 전용 소규모 HDFS에 저장한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>HMaster는 ZooKeeper의 ephemral znode를 감시해 RegionServer 죽음을 감지하고 ServerCrashProcedure을 시작한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>대용량 읽기 전용 데이터는 객체 스토리지, 빈번 쓰기 로그는 전용 파일 시스템을 활용해 비용과 성능을 최적화한다</span></li>
+            
+            <li><span class="box"></span><span>핵심 마이크로서비스의 데이터베이스를 전용 로컬 PV로 배치해 공유 스토리지 부하로 인한 지연을 방지한다</span></li>
+            
+            <li><span class="box"></span><span>자체 서비스에서 ZooKeeper 에피머럴 노드 방식을 도입해 인스턴스 상태를 모니터링하고 자동 복구 워크플로를 트리거한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">RegionServer가 비정상 종료될 때 HBase가 데이터를 복구하는 데 사용하는 메커니즘은?</div>
+            
+            <div class="q-opt">① MemStore 재생성</div>
+            
+            <div class="q-opt">② WAL split</div>
+            
+            <div class="q-opt">③ HFile 재작성</div>
+            
+            <div class="q-opt">④ ZooKeeper 로그 재전송</div>
+            
+            <div class="q-answer">
+              <div class="correct">② WAL split</div>
+              <div class="why">RegionServer가 죽으면 HMaster가 ZooKeeper를 통해 감지하고, 남은 WAL을 region별로 나누는 WAL split 절차를 수행해 복구한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">HBase에서 HFile과 WAL을 각각 다른 저장소에 배치한 이유는?</div>
+            
+            <div class="q-opt">① HFile은 빈번 쓰기, WAL은 읽기 전용</div>
+            
+            <div class="q-opt">② HFile은 크고 읽기 위주라 객체 스토리지, WAL은 작은 빈번 쓰기로 전용 HDFS 필요</div>
+            
+            <div class="q-opt">③ 둘 다 동일 기준으로 선택</div>
+            
+            <div class="q-opt">④ HFile은 메모리, WAL은 디스크</div>
+            
+            <div class="q-answer">
+              <div class="correct">② HFile은 크고 읽기 위주라 객체 스토리지, WAL은 작은 빈번 쓰기로 전용 HDFS 필요</div>
+              <div class="why">HFile은 큰 읽기 전용 데이터이므로 JuiceFS 같은 객체 스토리지에 적합하고, WAL은 작은 데이터가 자주 sync가 필요해 전용 HDFS에 두어 성능을 확보한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">HBase</span><span class="tag">Kubernetes</span><span class="tag">WAL</span><span class="tag">HDFS</span><span class="tag">JuiceFS</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">트렌드라이트</div>
+
+        <h2 class="title">
+          <a href="https://trendlite.stibee.com/p/508" target="_blank" rel="noopener">🥤무신사·올리브영, 꿈꾸던 매장이 되었나요?</a>
+        </h2>
+
+        <p class="summary">오프라인 매장 층간 이동 설계가 고객 체류와 매출에 미치는 영향</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>무신사 메가스토어는 다양한 카테고리를 한곳에 모아 편리성을 제공했지만, 층간 이동 설계가 고객의 장기 체류를 유도하지 못했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>올리브영 컬러 그라운드 홍대는 제품 비교 방식을 결과 중심으로 재구성했지만, 결제 단계에서 위층 이동이 불편함을 초래했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>매장 설계에서 층간 이동의 편의성과 목적성을 명확히 정의해야 고객 경험과 매출 연계가 강화된다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>오프라인 매장의 층간 이동 유도 방식을 SaaS 제품의 기능 단계 진입 흐름에 적용해 사용자를 자연스럽게 고급 기능으로 이동시키면 활성화율이 상승한다</span></li>
+            
+            <li><span class="box"></span><span>제품을 브랜드가 아니라 원하는 결과(예: 피부톤, 색감) 기준으로 배열하는 방식을 데이터 대시보드에서 KPI를 목표 결과별로 그룹화해 의사결정 속도를 높인다</span></li>
+            
+            <li><span class="box"></span><span>두 손을 비우는 쇼핑백 형태의 바구니처럼 UI에 임시 작업 영역을 제공해 사용자가 현재 작업에 집중하도록 하면 작업 전환 비용이 감소한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">무신사와 올리브영이 층간 이동을 설계한 목적이 다른 이유는 무엇인가?</div>
+            
+            <div class="q-opt">① 무신사는 쇼핑 체험 연장을, 올리브영은 결제 흐름 강화를 목표로 했다</div>
+            
+            <div class="q-opt">② 두 매장 모두 고객 체류 시간을 늘리기 위해 동일한 전략을 사용했다</div>
+            
+            <div class="q-opt">③ 올리브영은 고객에게 새로운 브랜드를 소개하기 위해 위층을 활용했다</div>
+            
+            <div class="q-opt">④ 무신사는 위층을 식음료 공간으로만 제한했다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 무신사는 쇼핑 체험 연장을, 올리브영은 결제 흐름 강화를 목표로 했다</div>
+              <div class="why">본문에 따르면 무신사는 위층을 쇼핑 후 머무를 수 있는 공간(푸드가든)으로, 올리브영은 결제 단계에서 위층으로 이동하도록 설계했다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">컬러 그라운드 홍대 매장에서 제품을 ‘결과’ 기준으로 진열한 것이 가져온 주요 효과는?</div>
+            
+            <div class="q-opt">① 고객이 브랜드를 기억하기 쉬워졌다</div>
+            
+            <div class="q-opt">② 다양한 브랜드를 직접 비교해 원하는 표현을 빠르게 찾을 수 있었다</div>
+            
+            <div class="q-opt">③ 재고 관리가 간소화되었다</div>
+            
+            <div class="q-opt">④ 가격 비교가 쉬워졌다</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 다양한 브랜드를 직접 비교해 원하는 표현을 빠르게 찾을 수 있었다</div>
+              <div class="why">텍스트는 고객이 원하는 피부 표현을 기준으로 여러 브랜드 제품을 한 자리에서 비교하도록 했다고 설명한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">무신사</span><span class="tag">올리브영</span><span class="tag">메가스토어 성수</span><span class="tag">컬러 그라운드 홍대</span><span class="tag">푸드가든</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">kakao tech</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/wEDahilKhb0" target="_blank" rel="noopener">처음부터 완벽한 스펙을 정하지 않은 이유 | Kakao Playground: AI로 바꾼 디자이너의 일하는 방식 | AI-DLC</a>
+        </h2>
+
+        <p class="summary">AI 에이전트로 디자이너가 프로토타입을 직접 배포·검증</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:20%"></span></span>
+            <span class="axis-num">2</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>디자이너가 AI 에이전트를 활용해 고품질 프로토타입을 직접 구현·배포한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>플랫폼 구축 배경과 기존 워크플로우 대비 효율성 향상을 설명한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>실제 업무 적용 사례를 통해 생산성·협업 효율이 크게 개선됨을 보여준다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">Kakao Playground</span><span class="tag">AI 에이전트</span><span class="tag">AI 서비스 디자인팀</span><span class="tag">염수연</span><span class="tag">김지선</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>
