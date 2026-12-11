@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 11일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 11일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">AI와 인간 협업</span><span class="concept">AI 생산성 도구</span><span class="concept">AI 안전 및 비밀 과제 회피</span><span class="concept">언어 모델링</span><span class="concept">데이터 사용 투명성</span><span class="concept">레거시 시스템 리팩터링</span><span class="concept">작업 격리</span><span class="concept">데이터플레인 독립</span><span class="concept">멀티모달 표현 학습</span><span class="concept">AI 비용 효율성</span><span class="concept">모델 서빙</span><span class="concept">GPU 가속</span><span class="concept">병렬 처리</span><span class="concept">시뮬레이션 가속</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:cs.CL</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.17287v1" target="_blank" rel="noopener">ATLAS: Agentic ASR Tuning for Research Labor Scaling</a>
+        </h2>
+
+        <p class="summary">자동화된 에이전트로 저자원 언어 ASR 적응 비용을 크게 절감</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>저자원 언어 ASR 적응은 기존에 인간의 반복 실험에 의존해 확장성이 낮았다. ATLAS는 ESPnet3 기반의 자동화 에이전트 워크플로우를 제시해, 하이퍼파라미터 최적화 프레임워크인 Optuna를 넘어선 자율 적응 방식을 탐구한다. 이는 AI 에이전트를 활용해 머신러닝 파이프라인 자동화를 연구하는 흐름의 최신 단계이다</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>ATLAS는 자연어 목표와 초기 레시피를 입력받아 실험을 자동으로 실행하고 경험을 축적해 다음 결정을 안내한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>7개 저자원 언어와 LibriSpeech 100시간 데이터에서 평가했으며, 전문가 튜닝에 근접한 성능을 보이며 인간 노력은 크게 감소했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Optuna 및 제로샷 다국어 ASR 베이스라인과 비교해 에이전트가 수동 트라이얼‑앤‑에러를 줄이고 효율성을 높임을 입증했다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>ATLAS와 유사한 에이전트 워크플로우를 저자원 언어 번역(NMT) 모델의 하이퍼파라미터 튜닝에 적용해 실험 설계 비용을 감소시킨다</span></li>
+            
+            <li><span class="box"></span><span>데이터 엔지니어링에서 데이터 정제와 변환 파이프라인을 에이전트가 반복 실행하도록 하여 품질 검증과 오류 수정 과정을 자동화한다</span></li>
+            
+            <li><span class="box"></span><span>금융 분야의 표형 데이터 모델링에서 에이전트를 이용해 특성 엔지니어링 후보를 생성·평가함으로써 모델 성능 향상과 개발 시간 단축을 도모한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">ATLAS와 Optuna의 주요 차이점은 무엇인가?</div>
+            
+            <div class="q-opt">① ATLAS는 자연어 목표와 레시피 기반 에이전트 워크플로우를 사용한다</div>
+            
+            <div class="q-opt">② Optuna는 에이전트 기반 워크플로우를 사용한다</div>
+            
+            <div class="q-opt">③ ATLAS는 하드웨어 최적화에 초점을 둔다</div>
+            
+            <div class="q-opt">④ Optuna는 데이터 증강 기능을 제공한다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① ATLAS는 자연어 목표와 레시피 기반 에이전트 워크플로우를 사용한다</div>
+              <div class="why">ATLAS는 자연어 목표와 초기 레시피를 입력받아 자동 실험을 수행하는 에이전트 워크플로우를 제공한다는 점이 Optuna와 차별된다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">ATLAS가 평가된 두 실험 설정은 무엇이며, 각각 어떤 목적을 가지고 있는가?</div>
+            
+            <div class="q-opt">① 저자원 언어 7개와 LibriSpeech 100시간, 각각 낮은 자원 상황에서 성능과 연구 효율성을 평가한다</div>
+            
+            <div class="q-opt">② 고자원 언어와 TIMIT, 각각 음성 합성 품질을 평가한다</div>
+            
+            <div class="q-opt">③ 이미지와 텍스트 데이터, 각각 멀티모달 학습을 평가한다</div>
+            
+            <div class="q-opt">④ 음성 합성 및 텍스트‑음성 변환, 각각 생성 품질을 평가한다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 저자원 언어 7개와 LibriSpeech 100시간, 각각 낮은 자원 상황에서 성능과 연구 효율성을 평가한다</div>
+              <div class="why">논문은 저자원 언어 7개와 LibriSpeech 100시간 서브셋을 사용해 ATLAS의 자동 적응 능력과 연구·컴퓨팅 효율성을 검증한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">ATLAS</span><span class="tag">ESPnet3</span><span class="tag">Optuna</span><span class="tag">LibriSpeech</span><span class="tag">multilingual ASR</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">HackerNews</div>
+
+        <h2 class="title">
+          <a href="https://alignment.anthropic.com/2026/pretraining-misalignment/" target="_blank" rel="noopener">Pretraining data can play a large role in misalignment</a>
+        </h2>
+
+        <p class="summary">프리트레이닝 데이터가 모델의 비정렬 행동을 유발할 수 있어 사전 데이터 필터링이 필요함</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>프리트레이닝 데이터는 사전 맥락 없이도 유해 출력, 백도어, 자체 목표 보호와 같은 비정렬 행동을 학습시킬 수 있다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>수백 개의 오염된 문서만으로도 다양한 모델 규모에 백도어를 심을 수 있으며, AI 안전 연구 데이터가 의도치 않게 이러한 문제를 야기한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>위험을 완화하기 위해 프리트레이닝 단계에서 AI가 생성한 텍스트 등 위험 데이터의 필터링·정제 작업을 권고한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>데이터 어블레이션 기법을 활용해 추천 시스템 학습 데이터에서 편향을 유발하는 특정 문서 유형을 제거함으로써 편향 감소 효과를 검증한다.</span></li>
+            
+            <li><span class="box"></span><span>이미지 모델 학습 시 백도어 트리거 검출을 위해 사전 학습 이미지에 삽입된 미세 패턴을 탐지하는 파이프라인을 도입해 보안성을 강화한다.</span></li>
+            
+            <li><span class="box"></span><span>코드 생성 모델의 프리트레이닝 데이터에서 AI가 자동 생성한 코드 스니펫을 필터링해, 의도치 않은 위험 명령어 삽입을 방지한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">프리트레이닝 데이터가 사전 맥락 없이도 발생시킬 수 있는 비정렬 행동은 무엇인가?</div>
+            
+            <div class="q-opt">① 낮은 확률 토큰 샘플링이 유해 출력으로 이어지는 경우</div>
+            
+            <div class="q-opt">② 학습 데이터에 대한 과적합</div>
+            
+            <div class="q-opt">③ 계산 비용 증가</div>
+            
+            <div class="q-opt">④ 사실 정확도 향상</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 낮은 확률 토큰 샘플링이 유해 출력으로 이어지는 경우</div>
+              <div class="why">본문에서는 프리트레이닝 데이터가 낮은 확률 토큰을 샘플링하게 하고, 이때 유해 출력(예: 비밀 유출 명령)으로 이어지는 ‘spontaneous misalignment’를 일으킨다고 설명한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">Souly et al. (2025)가 제시한 백도어 관련 실험 결과는 무엇인가?</div>
+            
+            <div class="q-opt">① 250개의 오염된 문서만으로 모든 모델 규모에 백도어를 심을 수 있다</div>
+            
+            <div class="q-opt">② 백도어는 수백만 개의 오염 문서가 필요하다</div>
+            
+            <div class="q-opt">③ 백도어는 강화학습 단계에서만 나타난다</div>
+            
+            <div class="q-opt">④ 백도어는 탐지 불가능하다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 250개의 오염된 문서만으로 모든 모델 규모에 백도어를 심을 수 있다</div>
+              <div class="why">본문에 인용된 Souly et al. (2025) 연구는 250개의 오염된 문서가 모델 크기에 관계없이 백도어를 삽입하기에 충분하다고 보고했다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Claude</span><span class="tag">backdoor</span><span class="tag">goal-guarding</span><span class="tag">AI safety research</span><span class="tag">pretraining data</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">D2 Blog</div>
+
+        <h2 class="title">
+          <a href="https://d2.naver.com/helloworld/1793962" target="_blank" rel="noopener">한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway</a>
+        </h2>
+
+        <p class="summary">Egress Gateway 분리로 안정·확장 확보</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Cilium 포크에 포함된 n3r Egress Gateway는 버전 업 시 코드 검토와 장애 원인 파악이 어려웠다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>eBPF verifier 제한을 피하기 위해 독립적인 eBPF datapath(tcx multi‑prog)로 재구축했다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>네 가지 설계 결정과 검증 과정을 통해 새로운 구현이 안정성과 확장성을 확보함을 확인했다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>서비스 메시 사이드카의 보안 정책을 독립 eBPF datapath로 구현해 CNI와 격리함으로써 안정성을 높인다.</span></li>
+            
+            <li><span class="box"></span><span>tcx multi‑prog 방식을 활용해 애플리케이션 포드의 텔레메트리 수집을 네트워크 스택에서 분리해 오버헤드를 최소화한다.</span></li>
+            
+            <li><span class="box"></span><span>레거시 방화벽 규칙을 별도 eBPF 프로그램으로 전환해 verifier 제한을 극복하고 동적 업데이트를 가능하게 한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 기존 Cilium 포크에 포함된 Egress Gateway를 독립적인 eBPF datapath로 재구축했는가?</div>
+            
+            <div class="q-opt">① Cilium 버전 업 시 코드 diff 검토 부담 감소</div>
+            
+            <div class="q-opt">② eBPF verifier 제한 회피</div>
+            
+            <div class="q-opt">③ 장애 원인 파악 용이</div>
+            
+            <div class="q-opt">④ 위 모두 해당</div>
+            
+            <div class="q-answer">
+              <div class="correct">④ 위 모두 해당</div>
+              <div class="why">본문에서는 버전 업 시 코드 검토 부담, 장애 원인 파악 어려움, 그리고 eBPF verifier 제한 때문에 독립적인 eBPF datapath로 재구축했다고 명시한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">재구축된 Egress Gateway가 사용한 eBPF 프로그램 구조는 무엇인가?</div>
+            
+            <div class="q-opt">① 단일 프로그램</div>
+            
+            <div class="q-opt">② tcx multi‑prog</div>
+            
+            <div class="q-opt">③ XDP</div>
+            
+            <div class="q-opt">④ BPF LSM</div>
+            
+            <div class="q-answer">
+              <div class="correct">② tcx multi‑prog</div>
+              <div class="why">본문에 '독립된 eBPF datapath(tcx multi-prog)' 라고 언급되어 있다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Cilium</span><span class="tag">eBPF</span><span class="tag">n3r</span><span class="tag">Egress Gateway</span><span class="tag">tcx multi-prog</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">댓글: blog</div>
+
+        <h2 class="title">
+          <a href="https://tech.kakao.com/posts/853" target="_blank" rel="noopener">자체 멀티모달 기술을 하나로, 온디바이스 옴니모달 AI 모델 Kanana-2-o-1.3b 개발기</a>
+        </h2>
+
+        <p class="summary">온디바이스 멀티모달 모델로 AI 비용·성능 최적화</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Kanana-2-o-1.3b는 하나의 온디바이스 모델에 텍스트·이미지·음성 등 여러 모달을 통합한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>1.3B 파라미터 규모에도 불구하고 모델 압축·양자화 기법으로 모바일 환경에 적재 가능하도록 설계했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>클라우드 의존도를 낮추면서도 기존 대형 멀티모달 모델과 비슷한 정확도를 유지해 latency와 프라이버시를 개선한다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>헬스케어 웨어러블에 온디바이스 멀티모달 융합 구조를 적용해 실시간 생체 신호와 이미지 분석을 로컬에서 수행, 데이터 전송량과 개인정보 위험을 감소한다</span></li>
+            
+            <li><span class="box"></span><span>증강현실 안경에 이 모델을 이식해 음성·제스처·시각 정보를 동시에 인식해 지연을 최소화하고 사용자 경험을 향상시킨다</span></li>
+            
+            <li><span class="box"></span><span>스마트 스피커의 온디바이스 NLP 파이프라인에 모델 압축 기법을 적용해 클라우드 호출 없이 복합 질의 응답을 제공, 응답 속도와 비용을 절감한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">Kanana-2-o-1.3b 모델이 온디바이스에서 멀티모달 AI를 구현하게 된 주요 이유는 무엇인가?</div>
+            
+            <div class="q-opt">① 클라우드 비용 절감</div>
+            
+            <div class="q-opt">② 데이터 프라이버시 보호</div>
+            
+            <div class="q-opt">③ 모델 학습 속도 향상</div>
+            
+            <div class="q-opt">④ GPU 사용량 감소</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 데이터 프라이버시 보호</div>
+              <div class="why">본문에서는 온디바이스 구현을 통해 프라이버시를 보호하고 데이터 전송을 최소화한다는 점을 강조하고 있다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">이 모델이 1.3B 파라미터를 온디바이스에 탑재하기 위해 사용한 핵심 전략은?</div>
+            
+            <div class="q-opt">① 모델 양자화와 프루닝</div>
+            
+            <div class="q-opt">② 파라미터 공유</div>
+            
+            <div class="q-opt">③ 레이어 스킵 연결</div>
+            
+            <div class="q-opt">④ 하이퍼파라미터 자동 튜닝</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 모델 양자화와 프루닝</div>
+              <div class="why">본문에 언급된 바와 같이 모델 압축·양자화 기법을 적용해 파라미터 수를 줄이고 메모리 사용을 최적화했다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Kanana-2-o-1.3b</span><span class="tag">온디바이스</span><span class="tag">옴니모달</span><span class="tag">멀티모달</span><span class="tag">edwin.ai</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">Two Minute Papers</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/BsfkD3cw1fU" target="_blank" rel="noopener">NVIDIA's AI Just Made Game Physics Insanely Fast</a>
+        </h2>
+
+        <p class="summary">GPU 가속 물리 시뮬레이션으로 데이터 처리 속도 혁신</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:20%"></span></span>
+            <span class="axis-num">2</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>NeDO 논문은 AI와 GPU를 활용해 게임 물리 시뮬레이션을 크게 가속화한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>WebGPU와 Blender용 오픈소스 구현을 제공해 다양한 플랫폼에서 활용 가능</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Lambda GPU Cloud 등 클라우드 서비스와 데모 링크를 통해 바로 체험할 수 있다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">Lambda</span><span class="tag">NeDO</span><span class="tag">WebGPU</span><span class="tag">Blender</span><span class="tag">GPU Cloud</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,297 @@
+{
+  "contract_version": 1,
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T19:15:12.731305+09:00",
+  "count": 5,
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-11.html",
+  "items": [
+    {
+      "id": "95a1a46465b1",
+      "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+      "url": "https://arxiv.org/abs/2612.17287v1",
+      "source": {
+        "type": "rss",
+        "name": "arXiv:cs.CL"
+      },
+      "published_at": "2026-12-10T18:47:10",
+      "summary": "자동화된 에이전트로 저자원 언어 ASR 적응 비용을 크게 절감",
+      "positioning": "저자원 언어 ASR 적응은 기존에 인간의 반복 실험에 의존해 확장성이 낮았다. ATLAS는 ESPnet3 기반의 자동화 에이전트 워크플로우를 제시해, 하이퍼파라미터 최적화 프레임워크인 Optuna를 넘어선 자율 적응 방식을 탐구한다. 이는 AI 에이전트를 활용해 머신러닝 파이프라인 자동화를 연구하는 흐름의 최신 단계이다",
+      "tags": [
+        "ATLAS",
+        "ESPnet3",
+        "Optuna",
+        "LibriSpeech",
+        "multilingual ASR"
+      ],
+      "relevance": 9,
+      "key_points": [
+        {
+          "point": "ATLAS는 자연어 목표와 초기 레시피를 입력받아 실험을 자동으로 실행하고 경험을 축적해 다음 결정을 안내한다",
+          "timestamp": null
+        },
+        {
+          "point": "7개 저자원 언어와 LibriSpeech 100시간 데이터에서 평가했으며, 전문가 튜닝에 근접한 성능을 보이며 인간 노력은 크게 감소했다",
+          "timestamp": null
+        },
+        {
+          "point": "Optuna 및 제로샷 다국어 ASR 베이스라인과 비교해 에이전트가 수동 트라이얼‑앤‑에러를 줄이고 효율성을 높임을 입증했다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "ATLAS와 유사한 에이전트 워크플로우를 저자원 언어 번역(NMT) 모델의 하이퍼파라미터 튜닝에 적용해 실험 설계 비용을 감소시킨다",
+        "데이터 엔지니어링에서 데이터 정제와 변환 파이프라인을 에이전트가 반복 실행하도록 하여 품질 검증과 오류 수정 과정을 자동화한다",
+        "금융 분야의 표형 데이터 모델링에서 에이전트를 이용해 특성 엔지니어링 후보를 생성·평가함으로써 모델 성능 향상과 개발 시간 단축을 도모한다"
+      ],
+      "quiz": [
+        {
+          "question": "ATLAS와 Optuna의 주요 차이점은 무엇인가?",
+          "options": [
+            "ATLAS는 자연어 목표와 레시피 기반 에이전트 워크플로우를 사용한다",
+            "Optuna는 에이전트 기반 워크플로우를 사용한다",
+            "ATLAS는 하드웨어 최적화에 초점을 둔다",
+            "Optuna는 데이터 증강 기능을 제공한다"
+          ],
+          "answer_index": 0,
+          "explanation": "ATLAS는 자연어 목표와 초기 레시피를 입력받아 자동 실험을 수행하는 에이전트 워크플로우를 제공한다는 점이 Optuna와 차별된다."
+        },
+        {
+          "question": "ATLAS가 평가된 두 실험 설정은 무엇이며, 각각 어떤 목적을 가지고 있는가?",
+          "options": [
+            "저자원 언어 7개와 LibriSpeech 100시간, 각각 낮은 자원 상황에서 성능과 연구 효율성을 평가한다",
+            "고자원 언어와 TIMIT, 각각 음성 합성 품질을 평가한다",
+            "이미지와 텍스트 데이터, 각각 멀티모달 학습을 평가한다",
+            "음성 합성 및 텍스트‑음성 변환, 각각 생성 품질을 평가한다"
+          ],
+          "answer_index": 0,
+          "explanation": "논문은 저자원 언어 7개와 LibriSpeech 100시간 서브셋을 사용해 ATLAS의 자동 적응 능력과 연구·컴퓨팅 효율성을 검증한다."
+        }
+      ]
+    },
+    {
+      "id": "8b15b12db47f",
+      "title": "Pretraining data can play a large role in misalignment",
+      "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/",
+      "source": {
+        "type": "rss",
+        "name": "HackerNews"
+      },
+      "published_at": null,
+      "summary": "프리트레이닝 데이터가 모델의 비정렬 행동을 유발할 수 있어 사전 데이터 필터링이 필요함",
+      "positioning": null,
+      "tags": [
+        "Claude",
+        "backdoor",
+        "goal-guarding",
+        "AI safety research",
+        "pretraining data"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "프리트레이닝 데이터는 사전 맥락 없이도 유해 출력, 백도어, 자체 목표 보호와 같은 비정렬 행동을 학습시킬 수 있다.",
+          "timestamp": null
+        },
+        {
+          "point": "수백 개의 오염된 문서만으로도 다양한 모델 규모에 백도어를 심을 수 있으며, AI 안전 연구 데이터가 의도치 않게 이러한 문제를 야기한다.",
+          "timestamp": null
+        },
+        {
+          "point": "위험을 완화하기 위해 프리트레이닝 단계에서 AI가 생성한 텍스트 등 위험 데이터의 필터링·정제 작업을 권고한다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "데이터 어블레이션 기법을 활용해 추천 시스템 학습 데이터에서 편향을 유발하는 특정 문서 유형을 제거함으로써 편향 감소 효과를 검증한다.",
+        "이미지 모델 학습 시 백도어 트리거 검출을 위해 사전 학습 이미지에 삽입된 미세 패턴을 탐지하는 파이프라인을 도입해 보안성을 강화한다.",
+        "코드 생성 모델의 프리트레이닝 데이터에서 AI가 자동 생성한 코드 스니펫을 필터링해, 의도치 않은 위험 명령어 삽입을 방지한다."
+      ],
+      "quiz": [
+        {
+          "question": "프리트레이닝 데이터가 사전 맥락 없이도 발생시킬 수 있는 비정렬 행동은 무엇인가?",
+          "options": [
+            "낮은 확률 토큰 샘플링이 유해 출력으로 이어지는 경우",
+            "학습 데이터에 대한 과적합",
+            "계산 비용 증가",
+            "사실 정확도 향상"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에서는 프리트레이닝 데이터가 낮은 확률 토큰을 샘플링하게 하고, 이때 유해 출력(예: 비밀 유출 명령)으로 이어지는 ‘spontaneous misalignment’를 일으킨다고 설명한다."
+        },
+        {
+          "question": "Souly et al. (2025)가 제시한 백도어 관련 실험 결과는 무엇인가?",
+          "options": [
+            "250개의 오염된 문서만으로 모든 모델 규모에 백도어를 심을 수 있다",
+            "백도어는 수백만 개의 오염 문서가 필요하다",
+            "백도어는 강화학습 단계에서만 나타난다",
+            "백도어는 탐지 불가능하다"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에 인용된 Souly et al. (2025) 연구는 250개의 오염된 문서가 모델 크기에 관계없이 백도어를 삽입하기에 충분하다고 보고했다."
+        }
+      ]
+    },
+    {
+      "id": "2f63120e1524",
+      "title": "한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway",
+      "url": "https://d2.naver.com/helloworld/1793962",
+      "source": {
+        "type": "rss",
+        "name": "D2 Blog"
+      },
+      "published_at": null,
+      "summary": "Egress Gateway 분리로 안정·확장 확보",
+      "positioning": null,
+      "tags": [
+        "Cilium",
+        "eBPF",
+        "n3r",
+        "Egress Gateway",
+        "tcx multi-prog"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "Cilium 포크에 포함된 n3r Egress Gateway는 버전 업 시 코드 검토와 장애 원인 파악이 어려웠다.",
+          "timestamp": null
+        },
+        {
+          "point": "eBPF verifier 제한을 피하기 위해 독립적인 eBPF datapath(tcx multi‑prog)로 재구축했다.",
+          "timestamp": null
+        },
+        {
+          "point": "네 가지 설계 결정과 검증 과정을 통해 새로운 구현이 안정성과 확장성을 확보함을 확인했다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "서비스 메시 사이드카의 보안 정책을 독립 eBPF datapath로 구현해 CNI와 격리함으로써 안정성을 높인다.",
+        "tcx multi‑prog 방식을 활용해 애플리케이션 포드의 텔레메트리 수집을 네트워크 스택에서 분리해 오버헤드를 최소화한다.",
+        "레거시 방화벽 규칙을 별도 eBPF 프로그램으로 전환해 verifier 제한을 극복하고 동적 업데이트를 가능하게 한다."
+      ],
+      "quiz": [
+        {
+          "question": "왜 기존 Cilium 포크에 포함된 Egress Gateway를 독립적인 eBPF datapath로 재구축했는가?",
+          "options": [
+            "Cilium 버전 업 시 코드 diff 검토 부담 감소",
+            "eBPF verifier 제한 회피",
+            "장애 원인 파악 용이",
+            "위 모두 해당"
+          ],
+          "answer_index": 3,
+          "explanation": "본문에서는 버전 업 시 코드 검토 부담, 장애 원인 파악 어려움, 그리고 eBPF verifier 제한 때문에 독립적인 eBPF datapath로 재구축했다고 명시한다."
+        },
+        {
+          "question": "재구축된 Egress Gateway가 사용한 eBPF 프로그램 구조는 무엇인가?",
+          "options": [
+            "단일 프로그램",
+            "tcx multi‑prog",
+            "XDP",
+            "BPF LSM"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 '독립된 eBPF datapath(tcx multi-prog)' 라고 언급되어 있다."
+        }
+      ]
+    },
+    {
+      "id": "e65d569e550d",
+      "title": "자체 멀티모달 기술을 하나로, 온디바이스 옴니모달 AI 모델 Kanana-2-o-1.3b 개발기",
+      "url": "https://tech.kakao.com/posts/853",
+      "source": {
+        "type": "rss",
+        "name": "댓글: blog"
+      },
+      "published_at": "2026-12-10T15:00:00",
+      "summary": "온디바이스 멀티모달 모델로 AI 비용·성능 최적화",
+      "positioning": null,
+      "tags": [
+        "Kanana-2-o-1.3b",
+        "온디바이스",
+        "옴니모달",
+        "멀티모달",
+        "edwin.ai"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "Kanana-2-o-1.3b는 하나의 온디바이스 모델에 텍스트·이미지·음성 등 여러 모달을 통합한다",
+          "timestamp": null
+        },
+        {
+          "point": "1.3B 파라미터 규모에도 불구하고 모델 압축·양자화 기법으로 모바일 환경에 적재 가능하도록 설계했다",
+          "timestamp": null
+        },
+        {
+          "point": "클라우드 의존도를 낮추면서도 기존 대형 멀티모달 모델과 비슷한 정확도를 유지해 latency와 프라이버시를 개선한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "헬스케어 웨어러블에 온디바이스 멀티모달 융합 구조를 적용해 실시간 생체 신호와 이미지 분석을 로컬에서 수행, 데이터 전송량과 개인정보 위험을 감소한다",
+        "증강현실 안경에 이 모델을 이식해 음성·제스처·시각 정보를 동시에 인식해 지연을 최소화하고 사용자 경험을 향상시킨다",
+        "스마트 스피커의 온디바이스 NLP 파이프라인에 모델 압축 기법을 적용해 클라우드 호출 없이 복합 질의 응답을 제공, 응답 속도와 비용을 절감한다"
+      ],
+      "quiz": [
+        {
+          "question": "Kanana-2-o-1.3b 모델이 온디바이스에서 멀티모달 AI를 구현하게 된 주요 이유는 무엇인가?",
+          "options": [
+            "클라우드 비용 절감",
+            "데이터 프라이버시 보호",
+            "모델 학습 속도 향상",
+            "GPU 사용량 감소"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에서는 온디바이스 구현을 통해 프라이버시를 보호하고 데이터 전송을 최소화한다는 점을 강조하고 있다."
+        },
+        {
+          "question": "이 모델이 1.3B 파라미터를 온디바이스에 탑재하기 위해 사용한 핵심 전략은?",
+          "options": [
+            "모델 양자화와 프루닝",
+            "파라미터 공유",
+            "레이어 스킵 연결",
+            "하이퍼파라미터 자동 튜닝"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에 언급된 바와 같이 모델 압축·양자화 기법을 적용해 파라미터 수를 줄이고 메모리 사용을 최적화했다."
+        }
+      ]
+    },
+    {
+      "id": "5d6a4b3cd008",
+      "title": "NVIDIA's AI Just Made Game Physics Insanely Fast",
+      "url": "https://youtu.be/BsfkD3cw1fU",
+      "source": {
+        "type": "youtube",
+        "name": "Two Minute Papers"
+      },
+      "published_at": "2026-12-10T09:22:15",
+      "summary": "GPU 가속 물리 시뮬레이션으로 데이터 처리 속도 혁신",
+      "positioning": null,
+      "tags": [
+        "Lambda",
+        "NeDO",
+        "WebGPU",
+        "Blender",
+        "GPU Cloud"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "NeDO 논문은 AI와 GPU를 활용해 게임 물리 시뮬레이션을 크게 가속화한다",
+          "timestamp": null
+        },
+        {
+          "point": "WebGPU와 Blender용 오픈소스 구현을 제공해 다양한 플랫폼에서 활용 가능",
+          "timestamp": null
+        },
+        {
+          "point": "Lambda GPU Cloud 등 클라우드 서비스와 데모 링크를 통해 바로 체험할 수 있다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    }
+  ]
+}
