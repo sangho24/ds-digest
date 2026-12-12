@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 12일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 12일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">전자밀도 학습</span><span class="concept">물리 기반 머신러닝</span><span class="concept">선형 스케일링 에너지 평가</span><span class="concept">모델 서빙</span><span class="concept">멀티프로세싱</span><span class="concept">작업 격리</span><span class="concept">GPU 가속</span><span class="concept">병렬 처리</span><span class="concept">디자인 트레이드오프</span><span class="concept">기술 부채 관리</span><span class="concept">모델 파인튜닝</span><span class="concept">강화학습</span><span class="concept">AI 비용 효율성</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:cs.LG</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.17340v1" target="_blank" rel="noopener">Learning Electron Densities for Quantum-Informed Modeling of Biological Systems</a>
+        </h2>
+
+        <p class="summary">전자밀도 학습으로 생물계 시뮬레이션을 양자 정확도로 가속</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>전자밀도 계산은 계산 비용이 높아 작은 시스템에만 적용되던 한계를 극복하고자 하는 연구 흐름의 일환이다. 기존에는 제한된 규모의 ab initio 방법이나 부분적인 ML 모델에 의존했지만, RhoVER는 등변 표현을 활용해 원자 좌표만으로 정확한 밀도를 예측한다. 이는 물리 기반 머신러닝이 생물학적 규모까지 확장되는 새로운 전환점이다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>RhoVER는 원자 좌표만으로 전자밀도를 예측해 ab initio 수준의 정확도를 제공한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>단일 단계 전자구조 에너지 계산이 99% 이상의 평형 구조에서 화학 정확도를 달성하고, virial theorem 기반 궤도‑프리 접근으로 선형 스케일링·밀리초 수준 평가가 가능하다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>학습된 밀도는 lenacapavir‑HIV 캡시드 결합의 비공유 상호작용, X‑ray 결정학 모델 개선, 전자 회절에서 숨겨진 수소 결합 등 실험 관측을 재현한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>등변 표현 기반 전자밀도 예측을 촉매 표면 모델링에 적용해 반응 에너지 추정을 빠르게 한다</span></li>
+            
+            <li><span class="box"></span><span>orbital‑free virial theorem 접근을 실시간 약물 도킹에 활용해 결합 포즈 스코어링을 실시간으로 수행한다</span></li>
+            
+            <li><span class="box"></span><span>학습된 전자밀도 맵을 cryo‑EM 재구성 파이프라인에 통합해 양자 계산 없이 지도 정밀도를 높인다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">RhoVER가 선형 스케일링 에너지 평가를 가능하게 하는 핵심 원리는 무엇인가?</div>
+            
+            <div class="q-opt">① virial theorem 기반 orbital‑free 접근</div>
+            
+            <div class="q-opt">② GPU 가속 전자구조 계산</div>
+            
+            <div class="q-opt">③ 사전 계산된 밀도 그리드 사용</div>
+            
+            <div class="q-opt">④ 전이 학습 기반 모델링</div>
+            
+            <div class="q-answer">
+              <div class="correct">① virial theorem 기반 orbital‑free 접근</div>
+              <div class="why">논문에서는 virial theorem을 이용한 orbital‑free 방법이 선형 스케일링과 밀리초 수준 에너지 평가를 가능하게 한다고 설명한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">RhoVER가 기존 구형 원자 모델보다 재현한 실험 관측은 무엇인가?</div>
+            
+            <div class="q-opt">① lenacapavir이 HIV 캡시드에 결합하는 비공유 상호작용</div>
+            
+            <div class="q-opt">② 전자 회절에서 발견된 수소 결합</div>
+            
+            <div class="q-opt">③ 두 관측 모두</div>
+            
+            <div class="q-opt">④ 위의 어느 것도 아니다</div>
+            
+            <div class="q-answer">
+              <div class="correct">③ 두 관측 모두</div>
+              <div class="why">본문에 따르면 RhoVER는 비공유 상호작용과 전자 회절에서의 수소 결합을 모두 재현한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">RhoVER</span><span class="tag">lenacapavir</span><span class="tag">HIV</span><span class="tag">virial theorem</span><span class="tag">electron diffraction</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">Netflix TechBlog - Medium</div>
+
+        <h2 class="title">
+          <a href="https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4" target="_blank" rel="noopener">Inference in Netflix’s Model Serving: From Classical ML to LLMs</a>
+        </h2>
+
+        <p class="summary">인퍼런스 확장·통합으로 대규모 모델 서빙 효율화</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>초기에는 인퍼런스를 JVM 내부에서 실행했지만, 컴퓨팅 무게와 스케일 제한으로 프로세스 외부로 이동이 필요했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Triton과 Open Inference Protocol 기반 통합 서비스로 클래식 ML, 딥러닝, LLM을 하나의 인퍼런스 경로로 제공한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>인퍼런스를 독립 서비스화함으로써 전체 서빙 애플리케이션을 스케일링하지 않고 인퍼런스만 확장 가능해져 비용·성능 트레이드오프가 발생한다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>실시간 사기 탐지 파이프라인에서 무거운 모델을 외부 인퍼런스 서비스로 분리해 확장성을 높인다</span></li>
+            
+            <li><span class="box"></span><span>오픈 인퍼런스 프로토콜을 도입해 전자상거래 추천 마이크로서비스 간에 클래식 ML과 LLM을 교체 가능하도록 표준화한다</span></li>
+            
+            <li><span class="box"></span><span>트리톤 기반 인퍼런스 서버를 엣지 IoT 디바이스에 배포해 클라우드와 동일한 모델 계약으로 일관된 추론을 제공한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">Netflix가 인퍼런스를 JVM 프로세스 밖으로 옮긴 주요 이유는 무엇인가?</div>
+            
+            <div class="q-opt">① 레텐시 감소</div>
+            
+            <div class="q-opt">② 런타임에 Java 구현이 없어</div>
+            
+            <div class="q-opt">③ 코드 단순화</div>
+            
+            <div class="q-opt">④ GPU 사용 가능</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 런타임에 Java 구현이 없어</div>
+              <div class="why">본문에 따르면 모델이 무거워지고 Java 구현이 없는 런타임이 필요해졌기 때문에 프로세스 외부로 이동했다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">Netflix가 구축한 통합 인퍼런스 서비스의 핵심 구성 요소는?</div>
+            
+            <div class="q-opt">① TensorFlow Serving</div>
+            
+            <div class="q-opt">② Triton과 Open Inference Protocol</div>
+            
+            <div class="q-opt">③ PyTorch Serve</div>
+            
+            <div class="q-opt">④ 맞춤형 Java 서버</div>
+            
+            <div class="q-answer">
+              <div class="correct">② Triton과 Open Inference Protocol</div>
+              <div class="why">본문에서 Triton과 Open Inference Protocol 기반의 통합 서비스라고 명시한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Triton</span><span class="tag">Open Inference Protocol</span><span class="tag">JVM</span><span class="tag">LLMs</span><span class="tag">Netflix</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">kakao tech</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/g6mmekI6SUg" target="_blank" rel="noopener">1년 만에 뒤집힌 GPU와 API 가격 | 야, 너두 GPU에 LLM 배포할 수 있어: 온프레미스 GPU 기반 k8s 환경의 LLMOps 최적화 여정 | Model & Agent</a>
+        </h2>
+
+        <p class="summary">온프레미스 GPU k8s에서 LLM 비용·성능 최적화</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>GPU 수와 양자화 수준 선택이 전체 비용에 결정적 영향을 미침</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>리소스 관리·병렬화와 KV 캐시 활용으로 응답 지연을 크게 감소시킴</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>오토스케일링과 세밀한 튜닝으로 안정적인 서비스 운영을 구현</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">GPU</span><span class="tag">Kubernetes</span><span class="tag">LLM</span><span class="tag">KV 캐시</span><span class="tag">오토스케일링</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">NAVER D2</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/2_rpxkn_8ls" target="_blank" rel="noopener">한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway</a>
+        </h2>
+
+        <p class="summary">eBPF Egress Gateway로 비용·성능 향상</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>n3r Egress Gateway를 eBPF로 재구현하며 포크 비용과 독립 eBPF 스택 구현 가능성을 검증</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>NAT 엔트리 저장소 선택(HASH vs LRU)과 GC 시점 설계 등 핵심 설계 트레이드오프를 다룸</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>이벤트 전달 메커니즘(perfbuf vs ringbuf) 성능 비교와 커널 벤치마크 기여를 소개</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">n3r</span><span class="tag">Cilium</span><span class="tag">eBPF</span><span class="tag">Kubernetes</span><span class="tag">BGP</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">HackerNews</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2509.24372" target="_blank" rel="noopener">Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning</a>
+        </h2>
+
+        <p class="summary">ES가 LLM 파인튜닝을 RL보다 안정적으로 가능하게 함</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>대규모 LLM 파인튜닝은 현재 강화학습(RL)이 주류이지만, 고차원 파라미터 공간에서의 스케일링 한계가 제기돼 왔다. 본 논문은 ES를 이용해 수십억 파라미터 LLM을 전파 없이 직접 최적화함으로써 RL의 한계를 넘어서는 새로운 파인튜닝 패러다임을 제시한다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>ES는 백프로파게이션 없이도 수십억 파라미터 규모 LLM을 전체 파라미터 수준에서 fine‑tune 할 수 있다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>ES는 긴 시간 지연 보상, 보상 해킹에 대한 내성이 높아 RL 대비 학습 안정성이 향상된다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>다양한 베이스 LLM에 대해 일관된 성능 향상을 보이며, RL 대비 구현 복잡도가 낮다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>ES 기반 전체 파라미터 최적화를 이용해 추천 시스템의 랭킹 모델을 대규모 데이터셋에 직접 fine‑tune 하면, 보상 지연이 큰 실시간 광고 입찰 시나리오에서도 안정적인 정책 학습이 가능하다</span></li>
+            
+            <li><span class="box"></span><span>ES의 장기 보상 내성을 활용해 멀티모달 생성 모델의 텍스트‑이미지 정합성을 강화하는 사후 학습 단계에 적용하면, 이미지‑텍스트 불일치 문제를 감소시킬 수 있다</span></li>
+            
+            <li><span class="box"></span><span>ES의 백프로파게이션‑프리 특성을 이용해 사내 보안 제한이 있는 환경에서 모델 파라미터만 전송해 클라우드‑오프라인 학습을 수행하면, 데이터 유출 위험을 최소화하면서도 대규모 모델 업데이트가 가능하다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">ES가 RL에 비해 논문에서 강조된 장점은 무엇인가?</div>
+            
+            <div class="q-opt">① 긴 시간 보상에 대한 내성</div>
+            
+            <div class="q-opt">② 학습 속도 향상</div>
+            
+            <div class="q-opt">③ 메모리 사용 감소</div>
+            
+            <div class="q-opt">④ 데이터 요구량 감소</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 긴 시간 보상에 대한 내성</div>
+              <div class="why">초록에서 ES가 긴‑horizon 및 지연 보상에 대한 내성이 개선됐다고 명시한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">이 논문에서 ES가 적용된 LLM 규모는 어느 정도인가?</div>
+            
+            <div class="q-opt">① 수백만 파라미터</div>
+            
+            <div class="q-opt">② 수천만 파라미터</div>
+            
+            <div class="q-opt">③ 수십억 파라미터</div>
+            
+            <div class="q-opt">④ 수백억 파라미터</div>
+            
+            <div class="q-answer">
+              <div class="correct">③ 수십억 파라미터</div>
+              <div class="why">논문은 ‘billion‑parameter scale’ LLM 전체 파라미터 fine‑tuning을 성공시켰다고 기술한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Evolution Strategies</span><span class="tag">Large Language Models</span><span class="tag">Reinforcement Learning</span><span class="tag">ICML 2026</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>

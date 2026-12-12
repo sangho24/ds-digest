@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T10:39:19.281204",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.LG",
+        "source_key": "arxiv:cs.LG",
+        "source_label": "arXiv:cs.LG",
+        "title": "Learning Electron Densities for Quantum-Informed Modeling of Biological Systems",
+        "url": "https://arxiv.org/abs/2612.17340v1",
+        "published_at": "2026-12-10T18:59:51",
+        "transcript": null,
+        "body": "All ground-state properties of a molecular system are encoded in its electron density. However, accurately predicting these properties requires computationally expensive ab initio methods to calculate the density, restricting simulations to small systems and short timescales. Machine learning offers a faster route to electron densities, but its ability to reproduce experimental observables and generalize to large systems remains largely unexplored. Here we introduce RhoVER (Rho Via Equivariant Representations), a machine-learning framework for accurate and efficient prediction of electron densities of small molecules and proteins directly from atomic coordinates. RhoVER enables rapid prediction of molecular properties with ab initio-level accuracy, quantum-informed experimental structure refinement, and electron-density calculations for systems containing billions of atoms. Single-step electronic-structure energies achieve chemical accuracy for over 99% of equilibrium structures, while an orbital-free approach based on the virial theorem enables linear-scaling, millisecond-scale energy evaluations with approximate pseudopotentials. RhoVER also reproduces the noncovalent interactions that ab initio methods find where the antiviral drug lenacapavir binds the capsid of human immunodeficiency virus, which superposed atomic densities do not. In X-ray crystallography, RhoVER densities reproduce the improvements of explicit quantum calculations over conventional spherical-atom models, while in electron diffraction they reveal a hydrogen bond absent from a previously deposited structure. These results establish electron-density learning as a physics-based framework for predicting diverse observables without property-specific training, making electronic structure accessible at biological scales.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "전자밀도 학습으로 생물계 시뮬레이션을 양자 정확도로 가속",
+        "tags": [
+          "RhoVER",
+          "lenacapavir",
+          "HIV",
+          "virial theorem",
+          "electron diffraction"
+        ],
+        "concepts": [
+          "전자밀도 학습",
+          "물리 기반 머신러닝",
+          "선형 스케일링 에너지 평가"
+        ],
+        "key_points": [
+          {
+            "point": "RhoVER는 원자 좌표만으로 전자밀도를 예측해 ab initio 수준의 정확도를 제공한다.",
+            "timestamp": null
+          },
+          {
+            "point": "단일 단계 전자구조 에너지 계산이 99% 이상의 평형 구조에서 화학 정확도를 달성하고, virial theorem 기반 궤도‑프리 접근으로 선형 스케일링·밀리초 수준 평가가 가능하다.",
+            "timestamp": null
+          },
+          {
+            "point": "학습된 밀도는 lenacapavir‑HIV 캡시드 결합의 비공유 상호작용, X‑ray 결정학 모델 개선, 전자 회절에서 숨겨진 수소 결합 등 실험 관측을 재현한다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "전자밀도 계산은 계산 비용이 높아 작은 시스템에만 적용되던 한계를 극복하고자 하는 연구 흐름의 일환이다. 기존에는 제한된 규모의 ab initio 방법이나 부분적인 ML 모델에 의존했지만, RhoVER는 등변 표현을 활용해 원자 좌표만으로 정확한 밀도를 예측한다. 이는 물리 기반 머신러닝이 생물학적 규모까지 확장되는 새로운 전환점이다.",
+        "production_ideas": [
+          "등변 표현 기반 전자밀도 예측을 촉매 표면 모델링에 적용해 반응 에너지 추정을 빠르게 한다",
+          "orbital‑free virial theorem 접근을 실시간 약물 도킹에 활용해 결합 포즈 스코어링을 실시간으로 수행한다",
+          "학습된 전자밀도 맵을 cryo‑EM 재구성 파이프라인에 통합해 양자 계산 없이 지도 정밀도를 높인다"
+        ],
+        "quiz": [
+          {
+            "question": "RhoVER가 선형 스케일링 에너지 평가를 가능하게 하는 핵심 원리는 무엇인가?",
+            "options": [
+              "virial theorem 기반 orbital‑free 접근",
+              "GPU 가속 전자구조 계산",
+              "사전 계산된 밀도 그리드 사용",
+              "전이 학습 기반 모델링"
+            ],
+            "answer_index": 0,
+            "explanation": "논문에서는 virial theorem을 이용한 orbital‑free 방법이 선형 스케일링과 밀리초 수준 에너지 평가를 가능하게 한다고 설명한다."
+          },
+          {
+            "question": "RhoVER가 기존 구형 원자 모델보다 재현한 실험 관측은 무엇인가?",
+            "options": [
+              "lenacapavir이 HIV 캡시드에 결합하는 비공유 상호작용",
+              "전자 회절에서 발견된 수소 결합",
+              "두 관측 모두",
+              "위의 어느 것도 아니다"
+            ],
+            "answer_index": 2,
+            "explanation": "본문에 따르면 RhoVER는 비공유 상호작용과 전자 회절에서의 수소 결합을 모두 재현한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.13 (source:arxiv +0.05; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "Netflix TechBlog - Medium",
+        "source_key": "https://netflixtechblog.com/feed",
+        "source_label": "Netflix TechBlog - Medium",
+        "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
+        "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+        "published_at": "2026-12-11T17:01:03",
+        "transcript": null,
+        "body": "<p><em>How inference evolved from in-process execution to a unified service built on Triton and the Open Inference Protocol</em></p><p>By <a href=\"https://www.linkedin.com/in/rajatshah/\">Rajat Shah</a>, <a href=\"https://www.linkedin.com/in/fan-yang-a15ba249/\">Fan Yang</a>, <a href=\"https://www.linkedin.com/in/xiangyuzhang90/\">Daneo Zhang</a></p><p>Historically, running a model at Netflix looked like a function call. The inference step, which executes the trained model, ran in the same JVM environment as the rest of the model serving workflow, and for a long time, that kept things simple. As models became more compute-heavy, we started to hit limits: the runtimes we needed lacked a Java implementation, models competed for the same thread pools and memory, and the only way to scale inference was to scale the entire serving application. This post covers how we moved inference out of the process, what that cost us, and how we built a single inference path for classical ML, deep learning, and LLMs.</p><p><em>This is the second post in our series on ML model serving at Netflix. The </em><a href=\"https://netflixtechblog.com/state-of-routing-in-model-serving-16e22fe18741\"><em>first post</em></a><em> covered the platform’s API abstraction and traffic routing. Machine learning use cases that power member experiences on Netflix require rapid iteration, so we built a centralized ML serving platform that lets researchers quickly experiment with new hypotheses and safely release their models into production at scale. As of 2026, it supports hundreds of model types and versions and handles about 1 million requests per second.</em></p><h3>Background</h3><h4>Recap of a Model</h4><p>At Netflix, a “model” is more than trained weights. It is a self-contained <strong>workflow</strong> that turns a request into a result: it declares the data it needs, transforms that data, encodes features/tensors, performs inference with a trained artifact, and post-processes the output into a score, a ranked list, a selected bandit arm, or LLM outputs. The workflow ships as a single versioned artifact, so the same model logic runs during both offline training and online serving.</p><p>Callers provide only standard request context, such as member, country, and device, plus domain context. The workflow then computes the final result for that request context: a ranked list of titles for the Continue Watching row, or the probability that a transaction is fraudulent for payment fraud detection.</p><h4>Inference in the Model Serving Flow</h4><p>We call the end-to-end execution of this workflow <strong>model serving</strong>. It turns an application request into a useful result for consumption by a business domain. It includes gathering data, fetching or encoding features, invoking a trained model, and processing raw inference outputs into application output. The <strong>inference step</strong> is narrower: it executes the trained model on prepared inputs through an inference engine and returns the outputs, along with the model loading, readiness, and resource management that support it.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*XiCUhwch_csf7qKEmb0XOA.png\" /><figcaption><em>Figure 1. Model serving runs the whole workflow for the Continue Watching row; inference is the step that executes the trained model.</em></figcaption></figure><p>Take the Continue Watching flow (Figure 1). The application sends a request to compute the row for a particular member context and set of candidate titles. The model workflow fetches facts about the member and each candidate title, computes features as tensors, scores each candidate with the trained neural network, filters and ranks the titles based on the scores, and logs the results. The scoring step is the inference step, and it is the focus of this post.</p><h4>The Inference Contract</h4><p>The model workflow is constructed with our internal algorithm workflow definition library and DSL. The library defines the contract for each step type in the workflow, including data fetching and transformation, feature computation, and inference. At serving time, the same library executes the defined workflow. Because steps interact only through these contracts, the workflow is self-contained: it decides what data to fetch, how to compute features, how to run inference, and how to build the final result.</p><p>For inference, the contract defines what data goes into the step and what its output looks like for later steps to consume. We support three contracts, depending on the model type:</p><ol><li><strong>Feature vector → numerical score.</strong> Classical learners, such as logistic regression and gradient-boosted trees, take a feature vector and return a score.</li><li><strong>Tensor → tensor.</strong> Deep learning models take named, typed, and shaped tensors, batched across candidates, and return named output tensors.</li><li><strong>OpenAI API.</strong> LLMs take a chat or completion request and",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "인퍼런스 확장·통합으로 대규모 모델 서빙 효율화",
+        "tags": [
+          "Triton",
+          "Open Inference Protocol",
+          "JVM",
+          "LLMs",
+          "Netflix"
+        ],
+        "concepts": [
+          "모델 서빙",
+          "멀티프로세싱",
+          "작업 격리"
+        ],
+        "key_points": [
+          {
+            "point": "초기에는 인퍼런스를 JVM 내부에서 실행했지만, 컴퓨팅 무게와 스케일 제한으로 프로세스 외부로 이동이 필요했다",
+            "timestamp": null
+          },
+          {
+            "point": "Triton과 Open Inference Protocol 기반 통합 서비스로 클래식 ML, 딥러닝, LLM을 하나의 인퍼런스 경로로 제공한다",
+            "timestamp": null
+          },
+          {
+            "point": "인퍼런스를 독립 서비스화함으로써 전체 서빙 애플리케이션을 스케일링하지 않고 인퍼런스만 확장 가능해져 비용·성능 트레이드오프가 발생한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "실시간 사기 탐지 파이프라인에서 무거운 모델을 외부 인퍼런스 서비스로 분리해 확장성을 높인다",
+          "오픈 인퍼런스 프로토콜을 도입해 전자상거래 추천 마이크로서비스 간에 클래식 ML과 LLM을 교체 가능하도록 표준화한다",
+          "트리톤 기반 인퍼런스 서버를 엣지 IoT 디바이스에 배포해 클라우드와 동일한 모델 계약으로 일관된 추론을 제공한다"
+        ],
+        "quiz": [
+          {
+            "question": "Netflix가 인퍼런스를 JVM 프로세스 밖으로 옮긴 주요 이유는 무엇인가?",
+            "options": [
+              "레텐시 감소",
+              "런타임에 Java 구현이 없어",
+              "코드 단순화",
+              "GPU 사용 가능"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 따르면 모델이 무거워지고 Java 구현이 없는 런타임이 필요해졌기 때문에 프로세스 외부로 이동했다."
+          },
+          {
+            "question": "Netflix가 구축한 통합 인퍼런스 서비스의 핵심 구성 요소는?",
+            "options": [
+              "TensorFlow Serving",
+              "Triton과 Open Inference Protocol",
+              "PyTorch Serve",
+              "맞춤형 Java 서버"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에서 Triton과 Open Inference Protocol 기반의 통합 서비스라고 명시한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "case-study",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.00 (source:https://netflixtechblog.com/feed -0.10; domain:ai-ml,systems +0.10; content_type:case-study -0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "kakao tech",
+        "source_key": "UCdQF7F6hwjSpulj_fwB9iDQ",
+        "source_label": "kakao tech",
+        "title": "1년 만에 뒤집힌 GPU와 API 가격 | 야, 너두 GPU에 LLM 배포할 수 있어: 온프레미스 GPU 기반 k8s 환경의 LLMOps 최적화 여정 | Model & Agent",
+        "url": "https://youtu.be/g6mmekI6SUg",
+        "published_at": "2026-12-11T23:00:12",
+        "transcript": null,
+        "body": "\"비싼 GPU만 도입하면 끝일까요? LLM 배포의 진짜 난관들\"\nGPU는 몇 장이 필요한지, 양자화는 어디까지 가능한지, 응답은 왜 느려지는지. \n카카오페이가 온프레미스 k8s 환경에 LLM을 배포하며 부딪힌 현실적인 문제들을 하나씩 파헤칩니다. \n리소스 관리부터 병렬화, KV 캐시, 오토스케일링까지 안정적인 서비스를 위해 치열하게 튜닝해 온  LLMOps 최적화 노하우를 공유합니다.\n\n#ifkakao26 #이프카카오 #이프카카오26 #kakao #카카오\n\n발표자료 보러 가기\nhttps://if.kakao.com/2026/session/time-table?tab=day2&amp;sessionId=97\n\n이용희 | 카카오페이\nAI플랫폼팀 개발자로, 조직의 전반적인 생산성과 업무 효율성을 높이는 시스템 개선에 집중하고 있습니다.\n\n최일지 | 카카오페이\nMLOps 업무를 담당하며, 안정적인 AI 서비스 운영을 위한 인프라 환경 구축과 고도화에 힘쓰고 있습니다.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "온프레미스 GPU k8s에서 LLM 비용·성능 최적화",
+        "tags": [
+          "GPU",
+          "Kubernetes",
+          "LLM",
+          "KV 캐시",
+          "오토스케일링"
+        ],
+        "concepts": [
+          "GPU 가속",
+          "병렬 처리",
+          "모델 서빙"
+        ],
+        "key_points": [
+          {
+            "point": "GPU 수와 양자화 수준 선택이 전체 비용에 결정적 영향을 미침",
+            "timestamp": null
+          },
+          {
+            "point": "리소스 관리·병렬화와 KV 캐시 활용으로 응답 지연을 크게 감소시킴",
+            "timestamp": null
+          },
+          {
+            "point": "오토스케일링과 세밀한 튜닝으로 안정적인 서비스 운영을 구현",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.00 (source:UCdQF7F6hwjSpulj_fwB9iDQ -0.09; domain:ai-ml,systems +0.08; tag:llm +0.02; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "NAVER D2",
+        "source_key": "UCNrehnUq7Il-J7HQxrzp7CA",
+        "source_label": "NAVER D2",
+        "title": "한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway",
+        "url": "https://youtu.be/2_rpxkn_8ls",
+        "published_at": "2026-12-09T06:55:57",
+        "transcript": null,
+        "body": "네이버 사내 기술 교류 행사인 NAVER Engineering Day 10th 에서 발표되었던 세션을 공개합니다.\n\n[발표 내용]\nn3r Egress Gateway를 eBPF로 다시 만들며 내린 설계 결정과 검증 방법, 그리고 그 과정에서 얻은 교훈을 공유합니다.\n\n[발표 대상]\n- Kubernetes 네트워크나 CNI를 운영하는 분\n- eBPF로 datapath를 직접 만들 계획이 있는 분\n- 오픈소스를 포크해서 쓰는 비용을 고민하는 분\n\n[목차]\n- n3r, Egress Gateway가 필요한 이유\n- Cilium Egress Gateway를 쓰지 않은 이유, port sharding + BGP/ECMP HA, reverse DSR\n- 오픈소스 포크 방식의 비용, 독립된 eBPF 스택과 multi-prog 실현 가능성\n- 문제 1: NAT 엔트리를 어떤 map에 둘 것인가 (HASH vs LRU)\n- 문제 2: 언제, 누가 지울 것인가 (eager GC, TCP state machine)\n- 문제 3: 빈 port를 빨리 찾는 lookup 알고리즘, 최악의 경우 보장\n- 문제 4: 이벤트 전달, perfbuf vs ringbuf 측정과 커널 벤치마크 기여",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "eBPF Egress Gateway로 비용·성능 향상",
+        "tags": [
+          "n3r",
+          "Cilium",
+          "eBPF",
+          "Kubernetes",
+          "BGP"
+        ],
+        "concepts": [
+          "디자인 트레이드오프",
+          "기술 부채 관리"
+        ],
+        "key_points": [
+          {
+            "point": "n3r Egress Gateway를 eBPF로 재구현하며 포크 비용과 독립 eBPF 스택 구현 가능성을 검증",
+            "timestamp": null
+          },
+          {
+            "point": "NAT 엔트리 저장소 선택(HASH vs LRU)과 GC 시점 설계 등 핵심 설계 트레이드오프를 다룸",
+            "timestamp": null
+          },
+          {
+            "point": "이벤트 전달 메커니즘(perfbuf vs ringbuf) 성능 비교와 커널 벤치마크 기여를 소개",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.25 (domain:systems +0.27; content_type:talk -0.02)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "HackerNews",
+        "source_key": "hackernews",
+        "source_label": "HackerNews",
+        "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+        "url": "https://arxiv.org/abs/2509.24372",
+        "published_at": null,
+        "transcript": null,
+        "body": "# Computer Science > Machine Learning\n\n**arXiv:2509.24372** (cs)\n\n[Submitted on 29 Sep 2025 ([v1](https://arxiv.org/abs/2509.24372v1)), last revised 14 Jul 2026 (this version, v3)]\n\n# Title:Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning\n\nAuthors:[Xin Qiu](https://arxiv.org/search/cs?searchtype=author&query=Qiu,+X), [Yulu Gan](https://arxiv.org/search/cs?searchtype=author&query=Gan,+Y), [Conor F. Hayes](https://arxiv.org/search/cs?searchtype=author&query=Hayes,+C+F), [Qiyao Liang](https://arxiv.org/search/cs?searchtype=author&query=Liang,+Q), [Yinggan Xu](https://arxiv.org/search/cs?searchtype=author&query=Xu,+Y), [Roberto Dailey](https://arxiv.org/search/cs?searchtype=author&query=Dailey,+R), [Elliot Meyerson](https://arxiv.org/search/cs?searchtype=author&query=Meyerson,+E), [Babak Hodjat](https://arxiv.org/search/cs?searchtype=author&query=Hodjat,+B), [Risto Miikkulainen](https://arxiv.org/search/cs?searchtype=author&query=Miikkulainen,+R)\n\nView a PDF of the paper titled Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning, by Xin Qiu and 8 other authors\n\n[View PDF](/pdf/2509.24372)\n[HTML (experimental)](https://arxiv.org/html/2509.24372v3)\n> Abstract:Fine-tuning large language models (LLMs) for downstream tasks is an essential stage of modern AI deployment. Reinforcement learning (RL) has emerged as the dominant fine-tuning paradigm, underpinning many state-of-the-art LLMs. In contrast, evolution strategies (ES) has largely been overlooked due to the widespread belief that it does not scale to modern model sizes. This paper overturns this assumption by demonstrating the first successful application of ES to full-parameter fine-tuning of LLMs at the billion-parameter scale, without dimensionality reduction. ES can indeed search over extremely high-dimensional parameter spaces and outperform established RL implementations across multiple axes, including improved tolerance to long-horizon and delayed rewards, robustness across diverse base LLMs, reduced susceptibility to reward hacking, and improved training stability. These findings suggest that ES is not merely a viable alternative to RL, but a fundamentally different and powerful backpropagation-free post-training paradigm that opens a new direction for LLM fine-tuning beyond current RL-based approaches.\n\n|  |  |\n| --- | --- |\n| Comments: | Published at ICML 2026 main conference |\n| Subjects: | Machine Learning (cs.LG); Artificial Intelligence (cs.AI); Neural and Evolutionary Computing (cs.NE) |\n| Cite as: | [arXiv:2509.24372](https://arxiv.org/abs/2509.24372) [cs.LG] |\n|  | (or  [arXiv:2509.24372v3](https://arxiv.org/abs/2509.24372v3) [cs.LG] for this version) |\n|  | <https://doi.org/10.48550/arXiv.2509.24372> Focus to learn more  arXiv-issued DOI via DataCite |\n\n## Submission history\n\nFrom: Xin Qiu [[view email](/show-email/920cb0d7/2509.24372)]   \n **[[v1]](/abs/2509.24372v1)**\nMon, 29 Sep 2025 07:19:34 UTC (1,266 KB)  \n**[[v2]](/abs/2509.24372v2)**\nFri, 6 Feb 2026 23:04:12 UTC (1,280 KB)  \n**[v3]**\nTue, 14 Jul 2026 15:11:12 UTC (1,282 KB)\n\nFull-text links:\n\n## Access Paper:\n\nView a PDF of the paper titled Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning, by Xin Qiu and 8 other authors\n\n- [View PDF](/pdf/2509.24372)\n- [HTML (experimental)](https://arxiv.org/html/2509.24372v3)\n- [TeX Source](/src/2509.24372)\n\n[![license icon](https://arxiv.org/icons/licenses/by-nc-sa-4.0.png)\nview license](http://creativecommons.org/licenses/by-nc-sa/4.0/ \"Rights to this article\")\n\n### Additional Features\n\n- [Audio Summary](/audio/2509.24372)\n\n### Current browse context:\n\ncs.LG\n\n[< prev](/prevnext?id=2509.24372&function=prev&context=cs.LG \"previous in cs.LG (accesskey p)\")\n  |   \n[next >](/prevnext?id=2509.24372&function=next&context=cs.LG \"next in cs.LG (accesskey n)\")\n\n[new](/list/cs.LG/new)\n | \n[recent](/list/cs.LG/recent)\n | [2025-09](/list/cs.LG/2025-09)\n\nChange to browse by:\n\n[cs](/abs/2509.24372?context=cs)  \n[cs.AI](/abs/2509.24372?context=cs.AI)  \n[cs.NE](/abs/2509.24372?context=cs.NE)\n\n### References & Citations\n\n- [SciX](https://scixplorer.org/abs/arXiv:2509.24372)\n- [Google Scholar](https://scholar.google.com/scholar_lookup?arxiv_id=2509.24372)\n- [Semantic Scholar](https://api.semanticscholar.org/arXiv:2509.24372)\n\nexport BibTeX citation\nLoading...\n\n## BibTeX formatted citation\n\n×\n\nloading...\n\nData provided by:\n\n### Bookmark\n\n[![BibSonomy](/static/browse/0.3.4/images/icons/social/bibsonomy.png)](http://www.bibsonomy.org/BibtexHandler?requTask=upload&url=https://arxiv.org/abs/2509.24372&description=Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning \"Bookmark on BibSonomy\")\n[![Reddit](/static/browse/0.3.4/images/icons/social/reddit.png)](https://reddit.com/submit?url=https://arxiv.org/abs/2509.24372&title=Evolution Strategies at Scale: LLM Fine-Tuning Beyond Reinforcement Learning \"Bookmark on Reddit\")\n\n\n\nBibliographic Tools\n\n# Bibliographic and Citation",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "ES가 LLM 파인튜닝을 RL보다 안정적으로 가능하게 함",
+        "tags": [
+          "Evolution Strategies",
+          "Large Language Models",
+          "Reinforcement Learning",
+          "ICML 2026"
+        ],
+        "concepts": [
+          "모델 파인튜닝",
+          "강화학습",
+          "AI 비용 효율성"
+        ],
+        "key_points": [
+          {
+            "point": "ES는 백프로파게이션 없이도 수십억 파라미터 규모 LLM을 전체 파라미터 수준에서 fine‑tune 할 수 있다.",
+            "timestamp": null
+          },
+          {
+            "point": "ES는 긴 시간 지연 보상, 보상 해킹에 대한 내성이 높아 RL 대비 학습 안정성이 향상된다.",
+            "timestamp": null
+          },
+          {
+            "point": "다양한 베이스 LLM에 대해 일관된 성능 향상을 보이며, RL 대비 구현 복잡도가 낮다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "대규모 LLM 파인튜닝은 현재 강화학습(RL)이 주류이지만, 고차원 파라미터 공간에서의 스케일링 한계가 제기돼 왔다. 본 논문은 ES를 이용해 수십억 파라미터 LLM을 전파 없이 직접 최적화함으로써 RL의 한계를 넘어서는 새로운 파인튜닝 패러다임을 제시한다.",
+        "production_ideas": [
+          "ES 기반 전체 파라미터 최적화를 이용해 추천 시스템의 랭킹 모델을 대규모 데이터셋에 직접 fine‑tune 하면, 보상 지연이 큰 실시간 광고 입찰 시나리오에서도 안정적인 정책 학습이 가능하다",
+          "ES의 장기 보상 내성을 활용해 멀티모달 생성 모델의 텍스트‑이미지 정합성을 강화하는 사후 학습 단계에 적용하면, 이미지‑텍스트 불일치 문제를 감소시킬 수 있다",
+          "ES의 백프로파게이션‑프리 특성을 이용해 사내 보안 제한이 있는 환경에서 모델 파라미터만 전송해 클라우드‑오프라인 학습을 수행하면, 데이터 유출 위험을 최소화하면서도 대규모 모델 업데이트가 가능하다"
+        ],
+        "quiz": [
+          {
+            "question": "ES가 RL에 비해 논문에서 강조된 장점은 무엇인가?",
+            "options": [
+              "긴 시간 보상에 대한 내성",
+              "학습 속도 향상",
+              "메모리 사용 감소",
+              "데이터 요구량 감소"
+            ],
+            "answer_index": 0,
+            "explanation": "초록에서 ES가 긴‑horizon 및 지연 보상에 대한 내성이 개선됐다고 명시한다."
+          },
+          {
+            "question": "이 논문에서 ES가 적용된 LLM 규모는 어느 정도인가?",
+            "options": [
+              "수백만 파라미터",
+              "수천만 파라미터",
+              "수십억 파라미터",
+              "수백억 파라미터"
+            ],
+            "answer_index": 2,
+            "explanation": "논문은 ‘billion‑parameter scale’ LLM 전체 파라미터 fine‑tuning을 성공시켰다고 기술한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.10 (source:hackernews +0.02; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}

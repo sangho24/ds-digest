@@ -1,0 +1,269 @@
+{
+  "contract_version": 1,
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T19:39:19.277290+09:00",
+  "count": 5,
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-12.html",
+  "items": [
+    {
+      "id": "def8b02a6b07",
+      "title": "Learning Electron Densities for Quantum-Informed Modeling of Biological Systems",
+      "url": "https://arxiv.org/abs/2612.17340v1",
+      "source": {
+        "type": "rss",
+        "name": "arXiv:cs.LG"
+      },
+      "published_at": "2026-12-10T18:59:51",
+      "summary": "전자밀도 학습으로 생물계 시뮬레이션을 양자 정확도로 가속",
+      "positioning": "전자밀도 계산은 계산 비용이 높아 작은 시스템에만 적용되던 한계를 극복하고자 하는 연구 흐름의 일환이다. 기존에는 제한된 규모의 ab initio 방법이나 부분적인 ML 모델에 의존했지만, RhoVER는 등변 표현을 활용해 원자 좌표만으로 정확한 밀도를 예측한다. 이는 물리 기반 머신러닝이 생물학적 규모까지 확장되는 새로운 전환점이다.",
+      "tags": [
+        "RhoVER",
+        "lenacapavir",
+        "HIV",
+        "virial theorem",
+        "electron diffraction"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "RhoVER는 원자 좌표만으로 전자밀도를 예측해 ab initio 수준의 정확도를 제공한다.",
+          "timestamp": null
+        },
+        {
+          "point": "단일 단계 전자구조 에너지 계산이 99% 이상의 평형 구조에서 화학 정확도를 달성하고, virial theorem 기반 궤도‑프리 접근으로 선형 스케일링·밀리초 수준 평가가 가능하다.",
+          "timestamp": null
+        },
+        {
+          "point": "학습된 밀도는 lenacapavir‑HIV 캡시드 결합의 비공유 상호작용, X‑ray 결정학 모델 개선, 전자 회절에서 숨겨진 수소 결합 등 실험 관측을 재현한다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "등변 표현 기반 전자밀도 예측을 촉매 표면 모델링에 적용해 반응 에너지 추정을 빠르게 한다",
+        "orbital‑free virial theorem 접근을 실시간 약물 도킹에 활용해 결합 포즈 스코어링을 실시간으로 수행한다",
+        "학습된 전자밀도 맵을 cryo‑EM 재구성 파이프라인에 통합해 양자 계산 없이 지도 정밀도를 높인다"
+      ],
+      "quiz": [
+        {
+          "question": "RhoVER가 선형 스케일링 에너지 평가를 가능하게 하는 핵심 원리는 무엇인가?",
+          "options": [
+            "virial theorem 기반 orbital‑free 접근",
+            "GPU 가속 전자구조 계산",
+            "사전 계산된 밀도 그리드 사용",
+            "전이 학습 기반 모델링"
+          ],
+          "answer_index": 0,
+          "explanation": "논문에서는 virial theorem을 이용한 orbital‑free 방법이 선형 스케일링과 밀리초 수준 에너지 평가를 가능하게 한다고 설명한다."
+        },
+        {
+          "question": "RhoVER가 기존 구형 원자 모델보다 재현한 실험 관측은 무엇인가?",
+          "options": [
+            "lenacapavir이 HIV 캡시드에 결합하는 비공유 상호작용",
+            "전자 회절에서 발견된 수소 결합",
+            "두 관측 모두",
+            "위의 어느 것도 아니다"
+          ],
+          "answer_index": 2,
+          "explanation": "본문에 따르면 RhoVER는 비공유 상호작용과 전자 회절에서의 수소 결합을 모두 재현한다."
+        }
+      ]
+    },
+    {
+      "id": "3517f505ad97",
+      "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
+      "url": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4",
+      "source": {
+        "type": "rss",
+        "name": "Netflix TechBlog - Medium"
+      },
+      "published_at": "2026-12-11T17:01:03",
+      "summary": "인퍼런스 확장·통합으로 대규모 모델 서빙 효율화",
+      "positioning": null,
+      "tags": [
+        "Triton",
+        "Open Inference Protocol",
+        "JVM",
+        "LLMs",
+        "Netflix"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "초기에는 인퍼런스를 JVM 내부에서 실행했지만, 컴퓨팅 무게와 스케일 제한으로 프로세스 외부로 이동이 필요했다",
+          "timestamp": null
+        },
+        {
+          "point": "Triton과 Open Inference Protocol 기반 통합 서비스로 클래식 ML, 딥러닝, LLM을 하나의 인퍼런스 경로로 제공한다",
+          "timestamp": null
+        },
+        {
+          "point": "인퍼런스를 독립 서비스화함으로써 전체 서빙 애플리케이션을 스케일링하지 않고 인퍼런스만 확장 가능해져 비용·성능 트레이드오프가 발생한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "실시간 사기 탐지 파이프라인에서 무거운 모델을 외부 인퍼런스 서비스로 분리해 확장성을 높인다",
+        "오픈 인퍼런스 프로토콜을 도입해 전자상거래 추천 마이크로서비스 간에 클래식 ML과 LLM을 교체 가능하도록 표준화한다",
+        "트리톤 기반 인퍼런스 서버를 엣지 IoT 디바이스에 배포해 클라우드와 동일한 모델 계약으로 일관된 추론을 제공한다"
+      ],
+      "quiz": [
+        {
+          "question": "Netflix가 인퍼런스를 JVM 프로세스 밖으로 옮긴 주요 이유는 무엇인가?",
+          "options": [
+            "레텐시 감소",
+            "런타임에 Java 구현이 없어",
+            "코드 단순화",
+            "GPU 사용 가능"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 모델이 무거워지고 Java 구현이 없는 런타임이 필요해졌기 때문에 프로세스 외부로 이동했다."
+        },
+        {
+          "question": "Netflix가 구축한 통합 인퍼런스 서비스의 핵심 구성 요소는?",
+          "options": [
+            "TensorFlow Serving",
+            "Triton과 Open Inference Protocol",
+            "PyTorch Serve",
+            "맞춤형 Java 서버"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에서 Triton과 Open Inference Protocol 기반의 통합 서비스라고 명시한다."
+        }
+      ]
+    },
+    {
+      "id": "6ce978fe7b06",
+      "title": "1년 만에 뒤집힌 GPU와 API 가격 | 야, 너두 GPU에 LLM 배포할 수 있어: 온프레미스 GPU 기반 k8s 환경의 LLMOps 최적화 여정 | Model & Agent",
+      "url": "https://youtu.be/g6mmekI6SUg",
+      "source": {
+        "type": "youtube",
+        "name": "kakao tech"
+      },
+      "published_at": "2026-12-11T23:00:12",
+      "summary": "온프레미스 GPU k8s에서 LLM 비용·성능 최적화",
+      "positioning": null,
+      "tags": [
+        "GPU",
+        "Kubernetes",
+        "LLM",
+        "KV 캐시",
+        "오토스케일링"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "GPU 수와 양자화 수준 선택이 전체 비용에 결정적 영향을 미침",
+          "timestamp": null
+        },
+        {
+          "point": "리소스 관리·병렬화와 KV 캐시 활용으로 응답 지연을 크게 감소시킴",
+          "timestamp": null
+        },
+        {
+          "point": "오토스케일링과 세밀한 튜닝으로 안정적인 서비스 운영을 구현",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "16537c40824c",
+      "title": "한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway",
+      "url": "https://youtu.be/2_rpxkn_8ls",
+      "source": {
+        "type": "youtube",
+        "name": "NAVER D2"
+      },
+      "published_at": "2026-12-09T06:55:57",
+      "summary": "eBPF Egress Gateway로 비용·성능 향상",
+      "positioning": null,
+      "tags": [
+        "n3r",
+        "Cilium",
+        "eBPF",
+        "Kubernetes",
+        "BGP"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "n3r Egress Gateway를 eBPF로 재구현하며 포크 비용과 독립 eBPF 스택 구현 가능성을 검증",
+          "timestamp": null
+        },
+        {
+          "point": "NAT 엔트리 저장소 선택(HASH vs LRU)과 GC 시점 설계 등 핵심 설계 트레이드오프를 다룸",
+          "timestamp": null
+        },
+        {
+          "point": "이벤트 전달 메커니즘(perfbuf vs ringbuf) 성능 비교와 커널 벤치마크 기여를 소개",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "33cb3a08de18",
+      "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+      "url": "https://arxiv.org/abs/2509.24372",
+      "source": {
+        "type": "rss",
+        "name": "HackerNews"
+      },
+      "published_at": null,
+      "summary": "ES가 LLM 파인튜닝을 RL보다 안정적으로 가능하게 함",
+      "positioning": "대규모 LLM 파인튜닝은 현재 강화학습(RL)이 주류이지만, 고차원 파라미터 공간에서의 스케일링 한계가 제기돼 왔다. 본 논문은 ES를 이용해 수십억 파라미터 LLM을 전파 없이 직접 최적화함으로써 RL의 한계를 넘어서는 새로운 파인튜닝 패러다임을 제시한다.",
+      "tags": [
+        "Evolution Strategies",
+        "Large Language Models",
+        "Reinforcement Learning",
+        "ICML 2026"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "ES는 백프로파게이션 없이도 수십억 파라미터 규모 LLM을 전체 파라미터 수준에서 fine‑tune 할 수 있다.",
+          "timestamp": null
+        },
+        {
+          "point": "ES는 긴 시간 지연 보상, 보상 해킹에 대한 내성이 높아 RL 대비 학습 안정성이 향상된다.",
+          "timestamp": null
+        },
+        {
+          "point": "다양한 베이스 LLM에 대해 일관된 성능 향상을 보이며, RL 대비 구현 복잡도가 낮다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "ES 기반 전체 파라미터 최적화를 이용해 추천 시스템의 랭킹 모델을 대규모 데이터셋에 직접 fine‑tune 하면, 보상 지연이 큰 실시간 광고 입찰 시나리오에서도 안정적인 정책 학습이 가능하다",
+        "ES의 장기 보상 내성을 활용해 멀티모달 생성 모델의 텍스트‑이미지 정합성을 강화하는 사후 학습 단계에 적용하면, 이미지‑텍스트 불일치 문제를 감소시킬 수 있다",
+        "ES의 백프로파게이션‑프리 특성을 이용해 사내 보안 제한이 있는 환경에서 모델 파라미터만 전송해 클라우드‑오프라인 학습을 수행하면, 데이터 유출 위험을 최소화하면서도 대규모 모델 업데이트가 가능하다"
+      ],
+      "quiz": [
+        {
+          "question": "ES가 RL에 비해 논문에서 강조된 장점은 무엇인가?",
+          "options": [
+            "긴 시간 보상에 대한 내성",
+            "학습 속도 향상",
+            "메모리 사용 감소",
+            "데이터 요구량 감소"
+          ],
+          "answer_index": 0,
+          "explanation": "초록에서 ES가 긴‑horizon 및 지연 보상에 대한 내성이 개선됐다고 명시한다."
+        },
+        {
+          "question": "이 논문에서 ES가 적용된 LLM 규모는 어느 정도인가?",
+          "options": [
+            "수백만 파라미터",
+            "수천만 파라미터",
+            "수십억 파라미터",
+            "수백억 파라미터"
+          ],
+          "answer_index": 2,
+          "explanation": "논문은 ‘billion‑parameter scale’ LLM 전체 파라미터 fine‑tuning을 성공시켰다고 기술한다."
+        }
+      ]
+    }
+  ]
+}
