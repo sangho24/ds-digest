@@ -1,0 +1,388 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T08:29:27.484211",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.CV",
+        "source_key": "arxiv:cs.CV",
+        "source_label": "arXiv:cs.CV",
+        "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+        "url": "https://arxiv.org/abs/2612.17346v1",
+        "published_at": "2026-12-10T18:59:58",
+        "transcript": null,
+        "body": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 9,
+        "one_line_summary": "픽셀 수준 제어로 이미지 합성·편집 정확도 크게 향상",
+        "tags": [
+          "Code as Pixels",
+          "Qwen-Image",
+          "Nano-Banana-Pro",
+          "MiniMax-H3-Image",
+          "diffusion"
+        ],
+        "concepts": [
+          "조건부 확률 모델링",
+          "해석 가능성을 통한 모델 제어"
+        ],
+        "key_points": [
+          {
+            "point": "정밀 제어를 잠재공간이 아닌 픽셀 공간에서 수행하고, 언어 모델 프로그램으로 픽셀을 직접 편집 후 재인코딩한다.",
+            "timestamp": null
+          },
+          {
+            "point": "단일 라운드 텍스트‑투‑이미지 생성에서 7개 벤치마크 중 6개에서 최첨단 성능을 달성한다.",
+            "timestamp": null
+          },
+          {
+            "point": "동결된 텍스트‑투‑이미지 모델을 미세조정 없이 다중 라운드 편집에 적용해 드리프트 없이 결과를 유지한다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "전통적인 컴퓨터 그래픽은 레이아웃·기하와 렌더링을 분리하지만, 최신 diffusion·flow‑matching 모델은 텍스트 프롬프트만으로 정확한 위치·갯수·문자를 지정하기 어려워 제어가 제한적이었다. 기존 연구는 잠재공간에서 역전, 속도 편집, 어텐션 조작 등으로 제어를 시도했지만 얽힌 표현을 완전히 풀기엔 부족했다. Code as Pixels는 중간 단계에서 픽셀을 직접 디코딩·수정하고 다시 인코딩해, 훈련 없이도 정밀 제어와 고품질 생성·편집을 동시에 달성한다.",
+        "production_ideas": [
+          "픽셀 수준 LLM 프로그램 편집을 의료 영상 합성에 적용해 병변 위치와 형태를 정확히 지정함으로써 데이터 증강 품질을 높인다.",
+          "동일한 픽셀‑편집 흐름을 비디오 프레임에 확장해, 프레임별 객체 삽입을 일관되게 수행해 비디오 diffusion 모델을 재학습 없이 편집한다.",
+          "UI 목업 생성에 Code as Pixels를 활용해 LLM이 레이아웃과 위젯 좌표를 지정하도록 하고, 픽셀 수준에서 정확히 배치해 프로토타이핑 속도를 높인다."
+        ],
+        "quiz": [
+          {
+            "question": "논문이 정밀 제어를 잠재공간이 아닌 픽셀 공간에서 수행해야 한다고 주장하는 이유는 무엇인가?",
+            "options": [
+              "픽셀 공간에서는 정확한 좌표와 색상을 직접 편집할 수 있기 때문이다.",
+              "잠재공간이 더 높은 해상도를 제공한다.",
+              "픽셀 공간이 계산 비용이 적다.",
+              "잠재공간은 미분 가능하지 않다."
+            ],
+            "answer_index": 0,
+            "explanation": "본문은 픽셀을 직접 디코딩·수정하고 재인코딩하는 방식을 제안하며, 이는 정확한 위치·색상 제어가 가능함을 강조한다."
+          },
+          {
+            "question": "Code as Pixels가 파인튜닝 없이 다중 라운드 편집을 가능하게 하는 핵심 메커니즘은?",
+            "options": [
+              "수정된 영역만 재인코딩·디노이즈한다.",
+              "각 라운드마다 새로운 diffusion 모델을 학습한다.",
+              "프롬프트를 강화학습으로 최적화한다.",
+              "전체 잠재 표현을 매 라운드 교체한다."
+            ],
+            "answer_index": 0,
+            "explanation": "본문에 따르면 중간 단계에서 픽셀을 수정한 뒤, 수정된 영역만 다시 인코딩하고 디노이즈함으로써 파인튜닝 없이도 연속 편집이 가능하다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.13 (source:arxiv +0.05; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "NAVER D2",
+        "source_key": "UCNrehnUq7Il-J7HQxrzp7CA",
+        "source_label": "NAVER D2",
+        "title": "GPU 노드 검증 자동화: 상시 점검부터 부하 검증까지",
+        "url": "https://youtu.be/bbIkpqdsKQg",
+        "published_at": "2026-11-23T05:21:43",
+        "transcript": null,
+        "body": "네이버 사내 기술 교류 행사인 NAVER Engineering Day 10th 에서 발표되었던 세션을 공개합니다.\n\n[발표 내용]\nGPU 노드의 하드웨어 고장을 워크로드 시작 전에 찾아내는 검증 시스템을 소개하고 상시 점검과 부하 검증을 Kubernetes Operator로 자동화한 과정을 소개합니다.\n\n[발표 대상]\n- Kubernetes 위에서 GPU 클러스터를 운영하는 플랫폼 엔지니어\n- GPU 노드 장애 탐지와 검증을 자동화하려는 MLOps / Infra 엔지니어\n- 대규모 학습 중 느린 노드나 고장 노드 때문에 고생해 본 ML 엔지니어\n\n[목차]\n- 필요성\n- 검증 설계\n   - 상시 점검\n   - 부하 검증\n   - preflight\n- 구현\n- 운영 현황과 남은 과제",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "GPU 고장 사전 탐지로 학습 중단 방지",
+        "tags": [
+          "GPU",
+          "Kubernetes",
+          "MLOps",
+          "NAVER"
+        ],
+        "concepts": [
+          "GPU 가속",
+          "Root Cause Analysis"
+        ],
+        "key_points": [
+          {
+            "point": "GPU 노드 하드웨어 고장을 워크로드 시작 전 탐지하는 검증 시스템 소개",
+            "timestamp": null
+          },
+          {
+            "point": "상시 점검과 부하 검증을 Kubernetes Operator로 자동화한 구현 과정 설명",
+            "timestamp": null
+          },
+          {
+            "point": "운영 현황과 남은 과제 공유를 통해 실무 적용 시 고려사항 제시",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "systems",
+          "data-eng"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.16 (domain:systems,data-eng +0.18; content_type:talk -0.02)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "kakao tech",
+        "source_key": "UCdQF7F6hwjSpulj_fwB9iDQ",
+        "source_label": "kakao tech",
+        "title": "먼 미래도 최근 상태로 예측 | LLM 실험 시스템으로 완성한 교통 예측 모델 전면 교체기: 정확도는 높이고 비용은 96% 줄인 9MB 경량 모델 | Model & Agent",
+        "url": "https://youtu.be/qC6jOZ7xF2w",
+        "published_at": "2026-12-12T23:00:02",
+        "transcript": null,
+        "body": "\"정확도는 높이고 비용은 96% 줄인 9MB 경량 모델\"\n\n카카오내비 교통 예측에 쓰던 예측 시점별 AutoML 모델 6개를 TFT 기반 경량 모델 하나로 전면 교체했습니다. \n전체 도로 구간의 25% 미만으로 학습해 20만 개가 넘는 구간에 적용한 모델 설계와, \nLLM 에이전트에게 실험을 맡기며 겪은 실수에서 출발한 'LLM 실험 시스템'을 실제 사례와 함께 공유합니다.\n\n#ifkakao26 #이프카카오 #이프카카오26 #kakao #카카오 #AI #Data #Agent #Map #Navigation\n\n발표자료 보러 가기\nhttps://if.kakao.com/2026/session/time-table?tab=day2&amp;sessionId=102\n\n이상준 | 카카오모빌리티\nAI연구개발팀에서 GPS 데이터로 도로의 교통 흐름을 읽어 내고, 앞으로의 교통 흐름을 예측하는 기술을 연구·개발하고 있습니다.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "교통 예측을 9MB 경량 모델로 비용96% 절감",
+        "tags": [
+          "LLM",
+          "AutoML",
+          "TFT",
+          "카카오내비",
+          "GPS"
+        ],
+        "concepts": [
+          "AI 비용 효율성",
+          "레거시 시스템 리팩터링",
+          "모델 서빙"
+        ],
+        "key_points": [
+          {
+            "point": "6개의 AutoML 모델을 9MB TFT 경량 모델 하나로 교체",
+            "timestamp": null
+          },
+          {
+            "point": "LLM 에이전트를 활용해 실험 자동화 및 비용 절감",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 4,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.00 (source:UCdQF7F6hwjSpulj_fwB9iDQ -0.09; domain:ai-ml,systems +0.08; tag:llm +0.02; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "kakao tech",
+        "source_key": "UCdQF7F6hwjSpulj_fwB9iDQ",
+        "source_label": "kakao tech",
+        "title": "같은 답 3번 나오면 추론을 멈춘다 | 동일한 GPU로 처리량 극대화하기: Kakao AI Platform의 LLM 추론 최적화 | Model & Agent",
+        "url": "https://youtu.be/tQrCKAQwTEQ",
+        "published_at": "2026-12-12T09:00:36",
+        "transcript": null,
+        "body": "\"동일한 GPU 자원으로 LLM 추론 처리량을 극대화할 수 있을까요?\"\n\n카카오 AI 플랫폼(KAP) Inference API에서 TTFT·TPOT 기준을 만족한 요청의 처리량, 즉 Goodput을 기준으로 추론을 최적화한 경험을 공유합니다.\nPrefill과 Decode를 분리하는 P/D disaggregation, 캐시와 부하를 함께 고려하는 EPP Routing, KV Cache를 CPU 메모리·Disk에 보관해 재사용하는 KV Cache Offloading, 판단 모델 Jev를 활용한 추론 조기 종료까지 네 가지 기법을 실제 GPU 환경에 적용했습니다.\nNVLink 대신 NIC를 거치던 KV 전송 경로, InfiniBand 구성 과정의 문제 등 실험 중 마주친 시행착오와 해결 과정을 함께 다룹니다.\n실측 결과와 함께, 각 기법의 이득이 추가 비용보다 커지는 조건을 이야기합니다\n\n#ifkakao26 #이프카카오 #이프카카오26 #kakao #카카오 #AI #Backend #Cloud #InferenceOptimization #llm \n\n발표자료 보러 가기\nhttps://if.kakao.com/2026/session/time-table?tab=day2&amp;sessionId=116\n\n이동준 | 카카오\nAI플랫폼팀에서 LLM 추론 서버 구축과 서빙 최적화를 담당하며,\n시스템 병목을 찾아 제한된 GPU 자원에서 더 많은 요청을 처리하는 방법을 연구하고 있습니다.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "동일 GPU로 LLM 추론 처리량 극대화",
+        "tags": [
+          "Kakao AI Platform",
+          "Inference API",
+          "KV Cache",
+          "NVLink",
+          "InfiniBand"
+        ],
+        "concepts": [
+          "모델 서빙",
+          "GPU 가속",
+          "병렬 처리"
+        ],
+        "key_points": [
+          {
+            "point": "Prefill과 Decode를 분리하는 P/D disaggregation으로 처리량 향상",
+            "timestamp": null
+          },
+          {
+            "point": "캐시와 부하를 고려한 EPP Routing 적용",
+            "timestamp": null
+          },
+          {
+            "point": "KV Cache를 CPU 메모리·디스크에 오프로드하고 재사용, Jev 모델로 조기 종료",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "systems",
+          "ai-ml"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.03 (source:UCdQF7F6hwjSpulj_fwB9iDQ -0.12; domain:systems,ai-ml +0.10; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "newsletter",
+        "source_name": "혁신의 숲",
+        "source_key": "innoforest.stibee.com",
+        "source_label": "혁신의 숲",
+        "title": "AI에이전트 기반 금융투자를 만들기까지: 퀀팃 한덕희 대표 인터뷰",
+        "url": "https://innoforest.stibee.com/p/703",
+        "published_at": "2026-12-08T00:00:00",
+        "transcript": null,
+        "body": "AI 에이전트 기반 금융투자를 만들기까지  그로스토크 #1. 퀀팃 한덕희 대표    AI가 그럴듯한 투자 전략을 내놓는 건 이제 어렵지 않습니다. 어려운 건 그 결과를 믿고 실제 돈을 맡기게 만드는 일입니다. 퀀팃(Quantit)은 이 검증에 집중해 온 회사입니다. 국민연금에 기금운용용 AI 모델을 공급했고, 올해는 AI 리서치 플랫폼 아크래프트를 내놓고 뉴욕 헤지펀드 시장 공략에 나섰습니다.  퀀팃의 한덕희 대표님이 그리는 다음 단계는 금융투자 현장에서 AI 에이전트가 실제로 일하게 만드는 것입니다. 창업부터 뉴욕까지 성장 단계마다 내린 결정과 앞으로 1년의 승부를 들었습니다. 퀀팃의 성장 이야기를 이번 콘텐츠에서 확인하세요!  [**콘텐츠 읽으러 가기**👉🏻](https://www.innoforest.co.kr/report/603)\n\n[스타트업 취직, 어떤 직군을 노리는 게 유리할까](https://www.innoforest.co.kr/report/602)  [🎙 \"캐릭터에 영혼을, 영혼에 관계를\" AI 엔터테인먼트의 다음 세대, AI 캐릭터 라이브를 만드는 언엑스](https://www.innoforest.co.kr/report/599)\n\n[출시 1년, 마케터 4만 명이 쓰는 서비스가 됐습니다](https://www.innoforest.co.kr/report/598)  [☑️ 투자자에게 보내기 전에 우리 IR자료 점검해 보세요.](https://www.innoforest.co.kr/report/597)\n\n[**더 많은 인사이트 보러가기**👉🏻](https://www.innoforest.co.kr/report/list)",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "AI 모델 검증·실제 운용으로 금융 투자 혁신",
+        "tags": [
+          "퀀팃",
+          "국민연금",
+          "아크래프트",
+          "뉴욕 헤지펀드",
+          "AI 에이전트"
+        ],
+        "concepts": [
+          "AI 기반 업무 검증",
+          "AI 에이전트 상태 관리",
+          "AI와 인간 협업"
+        ],
+        "key_points": [
+          {
+            "point": "퀀팃은 AI 모델을 국민연금 기금운용에 공급하며 검증에 집중했다.",
+            "timestamp": null
+          },
+          {
+            "point": "2023년 AI 리서치 플랫폼 아크래프트를 출시해 뉴욕 헤지펀드 시장 진출을 목표로 한다.",
+            "timestamp": null
+          },
+          {
+            "point": "향후 목표는 금융 투자 현장에서 AI 에이전트가 실제 업무를 수행하도록 하는 것이다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "AI 모델 검증 파이프라인을 핀테크 신용평가 모델에 적용해 신뢰성을 높인다",
+          "AI 리서치 플랫폼 구조를 제조 공정 최적화 R&D에 옮겨 빠른 실험과 배포를 지원한다",
+          "AI 에이전트 프레임워크를 은행의 규제·컴플라이언스 모니터링 자동화에 활용해 인력 부담을 줄인다"
+        ],
+        "quiz": [
+          {
+            "question": "왜 AI가 제시하는 투자 전략은 비교적 쉬우나 결과를 신뢰하고 실제 돈을 맡기게 하는 것이 어려운가?",
+            "options": [
+              "전략이 복잡해서",
+              "결과에 대한 검증과 신뢰 구축이 필요하기",
+              "규제 때문에",
+              "AI가 불안정하기"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에서는 AI가 그럴듯한 전략을 내놓는 것은 쉽지만, 결과를 믿고 실제 돈을 맡기게 만드는 것이 어려운 점을 검증에 집중한다고 설명한다."
+          },
+          {
+            "question": "퀀팃이 다음 단계로 설정한 목표는 무엇인가?",
+            "options": [
+              "새로운 AI 모델 개발",
+              "AI 에이전트를 금융 투자 현장에서 실제로 일하게 만들기",
+              "소비자용 투자 앱 출시",
+              "데이터 라벨링 서비스 확대"
+            ],
+            "answer_index": 1,
+            "explanation": "인터뷰에서 퀀팃의 다음 단계는 금융투자 현장에서 AI 에이전트가 실제로 일하게 만드는 것이라고 언급한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "partial",
+        "domain": [
+          "ai-ml",
+          "business"
+        ],
+        "content_type": "interview",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 4,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.06 (source:innoforest.stibee.com +0.02; domain:ai-ml,business +0.05)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}

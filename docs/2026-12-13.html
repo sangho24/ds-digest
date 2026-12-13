@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 13일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 13일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">조건부 확률 모델링</span><span class="concept">해석 가능성을 통한 모델 제어</span><span class="concept">GPU 가속</span><span class="concept">Root Cause Analysis</span><span class="concept">AI 비용 효율성</span><span class="concept">레거시 시스템 리팩터링</span><span class="concept">모델 서빙</span><span class="concept">병렬 처리</span><span class="concept">AI 기반 업무 검증</span><span class="concept">AI 에이전트 상태 관리</span><span class="concept">AI와 인간 협업</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:cs.CV</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.17346v1" target="_blank" rel="noopener">Code as Pixels: Language Model Programs for Better Image Diffusion</a>
+        </h2>
+
+        <p class="summary">픽셀 수준 제어로 이미지 합성·편집 정확도 크게 향상</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>전통적인 컴퓨터 그래픽은 레이아웃·기하와 렌더링을 분리하지만, 최신 diffusion·flow‑matching 모델은 텍스트 프롬프트만으로 정확한 위치·갯수·문자를 지정하기 어려워 제어가 제한적이었다. 기존 연구는 잠재공간에서 역전, 속도 편집, 어텐션 조작 등으로 제어를 시도했지만 얽힌 표현을 완전히 풀기엔 부족했다. Code as Pixels는 중간 단계에서 픽셀을 직접 디코딩·수정하고 다시 인코딩해, 훈련 없이도 정밀 제어와 고품질 생성·편집을 동시에 달성한다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>정밀 제어를 잠재공간이 아닌 픽셀 공간에서 수행하고, 언어 모델 프로그램으로 픽셀을 직접 편집 후 재인코딩한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>단일 라운드 텍스트‑투‑이미지 생성에서 7개 벤치마크 중 6개에서 최첨단 성능을 달성한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>동결된 텍스트‑투‑이미지 모델을 미세조정 없이 다중 라운드 편집에 적용해 드리프트 없이 결과를 유지한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>픽셀 수준 LLM 프로그램 편집을 의료 영상 합성에 적용해 병변 위치와 형태를 정확히 지정함으로써 데이터 증강 품질을 높인다.</span></li>
+            
+            <li><span class="box"></span><span>동일한 픽셀‑편집 흐름을 비디오 프레임에 확장해, 프레임별 객체 삽입을 일관되게 수행해 비디오 diffusion 모델을 재학습 없이 편집한다.</span></li>
+            
+            <li><span class="box"></span><span>UI 목업 생성에 Code as Pixels를 활용해 LLM이 레이아웃과 위젯 좌표를 지정하도록 하고, 픽셀 수준에서 정확히 배치해 프로토타이핑 속도를 높인다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">논문이 정밀 제어를 잠재공간이 아닌 픽셀 공간에서 수행해야 한다고 주장하는 이유는 무엇인가?</div>
+            
+            <div class="q-opt">① 픽셀 공간에서는 정확한 좌표와 색상을 직접 편집할 수 있기 때문이다.</div>
+            
+            <div class="q-opt">② 잠재공간이 더 높은 해상도를 제공한다.</div>
+            
+            <div class="q-opt">③ 픽셀 공간이 계산 비용이 적다.</div>
+            
+            <div class="q-opt">④ 잠재공간은 미분 가능하지 않다.</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 픽셀 공간에서는 정확한 좌표와 색상을 직접 편집할 수 있기 때문이다.</div>
+              <div class="why">본문은 픽셀을 직접 디코딩·수정하고 재인코딩하는 방식을 제안하며, 이는 정확한 위치·색상 제어가 가능함을 강조한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">Code as Pixels가 파인튜닝 없이 다중 라운드 편집을 가능하게 하는 핵심 메커니즘은?</div>
+            
+            <div class="q-opt">① 수정된 영역만 재인코딩·디노이즈한다.</div>
+            
+            <div class="q-opt">② 각 라운드마다 새로운 diffusion 모델을 학습한다.</div>
+            
+            <div class="q-opt">③ 프롬프트를 강화학습으로 최적화한다.</div>
+            
+            <div class="q-opt">④ 전체 잠재 표현을 매 라운드 교체한다.</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 수정된 영역만 재인코딩·디노이즈한다.</div>
+              <div class="why">본문에 따르면 중간 단계에서 픽셀을 수정한 뒤, 수정된 영역만 다시 인코딩하고 디노이즈함으로써 파인튜닝 없이도 연속 편집이 가능하다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Code as Pixels</span><span class="tag">Qwen-Image</span><span class="tag">Nano-Banana-Pro</span><span class="tag">MiniMax-H3-Image</span><span class="tag">diffusion</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">NAVER D2</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/bbIkpqdsKQg" target="_blank" rel="noopener">GPU 노드 검증 자동화: 상시 점검부터 부하 검증까지</a>
+        </h2>
+
+        <p class="summary">GPU 고장 사전 탐지로 학습 중단 방지</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>GPU 노드 하드웨어 고장을 워크로드 시작 전 탐지하는 검증 시스템 소개</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>상시 점검과 부하 검증을 Kubernetes Operator로 자동화한 구현 과정 설명</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>운영 현황과 남은 과제 공유를 통해 실무 적용 시 고려사항 제시</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">GPU</span><span class="tag">Kubernetes</span><span class="tag">MLOps</span><span class="tag">NAVER</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">kakao tech</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/qC6jOZ7xF2w" target="_blank" rel="noopener">먼 미래도 최근 상태로 예측 | LLM 실험 시스템으로 완성한 교통 예측 모델 전면 교체기: 정확도는 높이고 비용은 96% 줄인 9MB 경량 모델 | Model & Agent</a>
+        </h2>
+
+        <p class="summary">교통 예측을 9MB 경량 모델로 비용96% 절감</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:40%"></span></span>
+            <span class="axis-num">4</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>6개의 AutoML 모델을 9MB TFT 경량 모델 하나로 교체</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>LLM 에이전트를 활용해 실험 자동화 및 비용 절감</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">LLM</span><span class="tag">AutoML</span><span class="tag">TFT</span><span class="tag">카카오내비</span><span class="tag">GPS</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">kakao tech</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/tQrCKAQwTEQ" target="_blank" rel="noopener">같은 답 3번 나오면 추론을 멈춘다 | 동일한 GPU로 처리량 극대화하기: Kakao AI Platform의 LLM 추론 최적화 | Model & Agent</a>
+        </h2>
+
+        <p class="summary">동일 GPU로 LLM 추론 처리량 극대화</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Prefill과 Decode를 분리하는 P/D disaggregation으로 처리량 향상</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>캐시와 부하를 고려한 EPP Routing 적용</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>KV Cache를 CPU 메모리·디스크에 오프로드하고 재사용, Jev 모델로 조기 종료</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">Kakao AI Platform</span><span class="tag">Inference API</span><span class="tag">KV Cache</span><span class="tag">NVLink</span><span class="tag">InfiniBand</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">혁신의 숲</div>
+
+        <h2 class="title">
+          <a href="https://innoforest.stibee.com/p/703" target="_blank" rel="noopener">AI에이전트 기반 금융투자를 만들기까지: 퀀팃 한덕희 대표 인터뷰</a>
+        </h2>
+
+        <p class="summary">AI 모델 검증·실제 운용으로 금융 투자 혁신</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:40%"></span></span>
+            <span class="axis-num">4</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>퀀팃은 AI 모델을 국민연금 기금운용에 공급하며 검증에 집중했다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>2023년 AI 리서치 플랫폼 아크래프트를 출시해 뉴욕 헤지펀드 시장 진출을 목표로 한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>향후 목표는 금융 투자 현장에서 AI 에이전트가 실제 업무를 수행하도록 하는 것이다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>AI 모델 검증 파이프라인을 핀테크 신용평가 모델에 적용해 신뢰성을 높인다</span></li>
+            
+            <li><span class="box"></span><span>AI 리서치 플랫폼 구조를 제조 공정 최적화 R&D에 옮겨 빠른 실험과 배포를 지원한다</span></li>
+            
+            <li><span class="box"></span><span>AI 에이전트 프레임워크를 은행의 규제·컴플라이언스 모니터링 자동화에 활용해 인력 부담을 줄인다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 AI가 제시하는 투자 전략은 비교적 쉬우나 결과를 신뢰하고 실제 돈을 맡기게 하는 것이 어려운가?</div>
+            
+            <div class="q-opt">① 전략이 복잡해서</div>
+            
+            <div class="q-opt">② 결과에 대한 검증과 신뢰 구축이 필요하기</div>
+            
+            <div class="q-opt">③ 규제 때문에</div>
+            
+            <div class="q-opt">④ AI가 불안정하기</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 결과에 대한 검증과 신뢰 구축이 필요하기</div>
+              <div class="why">본문에서는 AI가 그럴듯한 전략을 내놓는 것은 쉽지만, 결과를 믿고 실제 돈을 맡기게 만드는 것이 어려운 점을 검증에 집중한다고 설명한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">퀀팃이 다음 단계로 설정한 목표는 무엇인가?</div>
+            
+            <div class="q-opt">① 새로운 AI 모델 개발</div>
+            
+            <div class="q-opt">② AI 에이전트를 금융 투자 현장에서 실제로 일하게 만들기</div>
+            
+            <div class="q-opt">③ 소비자용 투자 앱 출시</div>
+            
+            <div class="q-opt">④ 데이터 라벨링 서비스 확대</div>
+            
+            <div class="q-answer">
+              <div class="correct">② AI 에이전트를 금융 투자 현장에서 실제로 일하게 만들기</div>
+              <div class="why">인터뷰에서 퀀팃의 다음 단계는 금융투자 현장에서 AI 에이전트가 실제로 일하게 만드는 것이라고 언급한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">퀀팃</span><span class="tag">국민연금</span><span class="tag">아크래프트</span><span class="tag">뉴욕 헤지펀드</span><span class="tag">AI 에이전트</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>
