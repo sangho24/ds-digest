@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 14일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 14일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">불확실성 정량화</span><span class="concept">조건부 확률 모델링</span><span class="concept">Root Cause Analysis</span><span class="concept">서비스 메쉬</span><span class="concept">AI 에이전트 메모리 관리</span><span class="concept">AI 비용 효율성</span><span class="concept">문서 기반 지식 관리</span><span class="concept">언어 모델링</span><span class="concept">데이터 기반 벤치마킹</span><span class="concept">AI 인프라 경쟁</span><span class="concept">GPU 가속</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:stat.ML</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.19021v1" target="_blank" rel="noopener">Individualized predictive uncertainty via distributional random forests</a>
+        </h2>
+
+        <p class="summary">예측 불확실성을 개별적으로 정밀 추정해 신뢰도 향상</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>예측 신뢰구간을 제공하려면 개별 예측의 불확실성을 정확히 추정해야 하지만, 잠재 이질성을 가진 데이터에서는 기존 주변 커버리지를 목표로 하는 컨포멀 방법이 신뢰도가 낮거나 구간이 과도하게 넓어졌다. DRF-PI는 단일 분포형 랜덤 포레스트를 이용해 지역적 잔차 분포를 재보정함으로써 조건부 커버리지를 보장하고, 기존 방법보다 더 좁은 구간을 제공한다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>잠재 이질성을 가진 데이터에서 기존 컨포멀 방법은 신뢰구간이 과소·과대 평가되는 문제를 갖는다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>DRF-PI는 단일 분포형 랜덤 포레스트와 스칼라 가중치를 이용해 지역적으로 잔차 분포를 재보정, 추가 데이터 분할 없이 구간을 만든다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>이론적으로 모든 테스트 포인트에서 비대칭 미커버리지 수준에 대해 조건부 커버리지를 보장하고, 실험에서 더 좁은 구간을 제공한다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>시계열 예측 모델에 DRF-PI의 지역 재보정 방식을 적용해 각 시점별 예측 구간을 개별적으로 조정한다</span></li>
+            
+            <li><span class="box"></span><span>스트리밍 센서 데이터에서 이상 탐지 임계값을 DRF-PI의 잔차 기반 가중치로 로컬하게 보정해 장치별 오탐률을 낮춘다</span></li>
+            
+            <li><span class="box"></span><span>강화학습에서 상태별 가치 추정의 불확실성을 DRF-PI 방식으로 구간화해 정책 선택의 신뢰성을 향상시킨다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">DRF-PI가 기존 방법보다 우수한 주요 이유는 무엇인가?</div>
+            
+            <div class="q-opt">① 단일 포레스트 사용으로 추가 데이터 분할이 필요없다</div>
+            
+            <div class="q-opt">② 파라메트릭 분포 가정을 사용한다</div>
+            
+            <div class="q-opt">③ 전역 커버리지만을 보장한다</div>
+            
+            <div class="q-opt">④ 베이지안 사전 활용을 포함한다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 단일 포레스트 사용으로 추가 데이터 분할이 필요없다</div>
+              <div class="why">본문은 DRF-PI가 단일 포레스트를 사용하고 추가 데이터 분할이나 모델 재학습이 필요 없다고 설명한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">DRF-PI가 이론적으로 보장하는 것은 무엇인가?</div>
+            
+            <div class="q-opt">① 주변 커버리지</div>
+            
+            <div class="q-opt">② 조건부 커버리지</div>
+            
+            <div class="q-opt">③ 무조건적인 정확도</div>
+            
+            <div class="q-opt">④ 모델 파라미터 최적화</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 조건부 커버리지</div>
+              <div class="why">텍스트에 DRF-PI가 모든 테스트 포인트에서 조건부 커버리지를 보장한다는 내용이 있다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">distributional random forest</span><span class="tag">DRF-PI</span><span class="tag">conformal methods</span><span class="tag">foundation models</span><span class="tag">pan-cancer</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">당근 기술 블로그 - Medium</div>
+
+        <h2 class="title">
+          <a href="https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-inbound-traffic-%EC%95%88%EC%A0%95%EC%84%B1-%ED%96%A5%EC%83%81%EA%B8%B0-haproxy-nlb-istio-ingress-gateway-%EA%B5%AC%EA%B0%84%EC%9D%98-%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-ca60c01af1f1?source=rss----4505f82a2dbd---4" target="_blank" rel="noopener">당근의 Inbound Traffic 안정성 향상기: HAProxy → NLB → Istio Ingress Gateway 구간의 타임아웃 트러블슈팅</a>
+        </h2>
+
+        <p class="summary">트래픽 타임아웃 원인 분석·HAProxy/NLB 최적화</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>특정 pod에서 재사용된 HAProxy 커넥션이 응답 없이 지속돼 타임아웃 발생</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>tcp-ut·idle-ping·tcp_retries2 옵션은 ACK만 돌아오는 상황에 효과 없었고 max-reuse 로 완화</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>전체 트래픽 경로 로그·메트릭 확보와 NLB 설정 검증이 원인 파악에 핵심</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>max-reuse 개념을 데이터베이스 커넥션 풀에 적용해 장시간 재사용되는 연결이 응답 지연을 일으키는 상황을 방지한다</span></li>
+            
+            <li><span class="box"></span><span>idle-ping 방식을 WebSocket 서버에 도입해 비활성 상태가 오래된 소켓을 주기적으로 ping·pong 검사 후 끊어 실시간 채팅 서비스의 연결 누수 문제를 감소시킨다</span></li>
+            
+            <li><span class="box"></span><span>TCP_USER_TIMEOUT 설정을 고주파 트레이딩 시스템에 적용해 응답이 지연되는 TCP 스트림을 빠르게 차단, 레이턴시 위험을 최소화한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">HAProxy에서 단일 백엔드 커넥션에 보낼 수 있는 요청 수를 제한하는 옵션은 무엇인가?</div>
+            
+            <div class="q-opt">① tcp-ut</div>
+            
+            <div class="q-opt">② idle-ping</div>
+            
+            <div class="q-opt">③ max-reuse</div>
+            
+            <div class="q-opt">④ tcp_retries2</div>
+            
+            <div class="q-answer">
+              <div class="correct">③ max-reuse</div>
+              <div class="why">max-reuse 옵션은 커넥션당 허용되는 요청 수 상한을 두어 상한에 도달하면 커넥션을 닫고 새 연결을 맺게 한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">idle-ping 옵션이 해당 타임아웃 문제를 해결하지 못한 이유는?</div>
+            
+            <div class="q-opt">① 연결이 절대 idle 상태가 아니었기 때문에</div>
+            
+            <div class="q-opt">② idle-ping은 UDP에만 적용된다</div>
+            
+            <div class="q-opt">③ TLS 연결에서는 동작하지 않는다</div>
+            
+            <div class="q-opt">④ 설정이 비활성화돼 있었다</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 연결이 절대 idle 상태가 아니었기 때문에</div>
+              <div class="why">idle-ping은 idle 상태인 연결에만 ping을 보내어 응답이 없으면 끊지만, 문제의 커넥션은 타임아웃 중에도 지속적으로 요청을 받아 idle 상태가 아니었다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">HAProxy</span><span class="tag">NLB</span><span class="tag">Istio Ingress Gateway</span><span class="tag">PrivateLink</span><span class="tag">gRPC</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">NAVER D2</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/-bt-Jci53no" target="_blank" rel="noopener">뇌를 닮은 세컨드 브레인: 토큰 낭비 없는 RAG</a>
+        </h2>
+
+        <p class="summary">RAG 토큰 비용 절감으로 모델 효율성 극대화</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:20%"></span></span>
+            <span class="axis-num">2</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>기존 RAG는 텍스트 덤프와 반복 읽기로 토큰이 낭비되는 한계가 있다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>해마(Haema) 구조와 최신 인지 메모리 기법을 결합해 99% 재현율과 지식 자율 진화를 달성한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>실제 적용 결과와 팀 적용 방안을 제시해 토큰 비용을 크게 절감한다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">NAVER Engineering Day</span><span class="tag">RAG</span><span class="tag">Haema</span><span class="tag">AI 메모리 아키텍처</span><span class="tag">NAVER D2</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">HackerNews</div>
+
+        <h2 class="title">
+          <a href="https://www.sid.ai/research/llm-output-vs-human-text" target="_blank" rel="noopener">AI is writing the equivalent of the public internet every 15 days</a>
+        </h2>
+
+        <p class="summary">AI 텍스트 급증, 데이터 파이프라인 재설계 필요</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>이 연구는 기존에 Elon Musk 등 인플루언서가 제시한 AI 텍스트 급증 주장에 실증적 근거가 부족하다는 문제를 해결하고자 한다. 인구·인터넷 보급 추정치를 기반으로 인간 디지털 텍스트와 LLM 출력 토큰을 비교·추정하는 방법을 제시한다. AI 생산량 규모를 정량화하는 초기 연구 흐름에 속하며, 토큰 규모 추정 방법론을 구체화한 점이 차별점이다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>2026년 기준 LLM이 생성한 토큰량은 인간이 만든 전체 디지털 텍스트의 1.7배에 달해 15일마다 공개 웹 규모와 동등한 양을 생산한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>전 세계 LLM 토큰 볼륨은 200‑230Q이며, 그 중 약 6.5%가 실제 출력 토큰으로 약 15Q에 해당한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>현재 성장률이 유지될 경우 2028년에는 LLM 출력 토큰이 1‑2일마다 공개 웹 규모에 도달할 것으로 예측된다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>LLM 토큰 생산량 추정 방식을 기업 내부 LLM 사용량 예측에 적용해 비용 및 인프라 수요를 사전에 계획한다.</span></li>
+            
+            <li><span class="box"></span><span>오픈소스 레포지터리의 AI‑생성 코드 비중을 토큰 기반으로 추정해 인간 개발자 생산성 대비 AI 기여도를 평가한다.</span></li>
+            
+            <li><span class="box"></span><span>이미지·음성 등 멀티모달 모델의 토큰(픽셀/샘플) 생산량을 동일 방식으로 추산해 향후 스토리지·전송 인프라 요구량을 예측한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 1문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 논문에서는 LLM 출력 토큰이 인간 텍스트와 비교해 보수적으로 추정되었다고 주장하는가?</div>
+            
+            <div class="q-opt">① AI 생성 텍스트가 인간 텍스트에 포함돼 총량을 과대평가하기 때문</div>
+            
+            <div class="q-opt">② LLM 입력 토큰을 제외했기 때문</div>
+            
+            <div class="q-opt">③ AI 검출 오류가 있어 실제보다 적게 측정했기 때문</div>
+            
+            <div class="q-opt">④ 인구 성장률을 낮게 가정했기 때문</div>
+            
+            <div class="q-answer">
+              <div class="correct">① AI 생성 텍스트가 인간 텍스트에 포함돼 총량을 과대평가하기 때문</div>
+              <div class="why">논문은 인간 텍스트에 이미 포함된 AI 생성 텍스트가 인간 측량에 포함되면 LLM 측량이 보수적으로(즉, 인간 쪽이 과대평가) 되므로 교차 시점이 보수적이라고 설명한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">LLM</span><span class="tag">Elon Musk</span><span class="tag">X</span><span class="tag">ARK Invest</span><span class="tag">Winton</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">Two Minute Papers</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/9cAkSBXcPUk" target="_blank" rel="noopener">This Free AI Just Made AI Subscriptions Look Ridiculous</a>
+        </h2>
+
+        <p class="summary">무료 고성능 LLM로 비용 절감 가능</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:20%"></span></span>
+            <span class="axis-num">2</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Lambda GPU Cloud를 무료로 이용할 수 있음</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Qwen 4 35B 모델이 HuggingFace에 공개됨</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>무료 고성능 모델이 기존 유료 구독 대비 비용 절감 가능</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">Lambda</span><span class="tag">Qwen 4 35B</span><span class="tag">HuggingFace</span><span class="tag">GPU Cloud</span><span class="tag">Two Minute Papers</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>

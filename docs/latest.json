@@ -1,102 +1,166 @@
 {
   "contract_version": 1,
-  "date": "2026-12-13",
-  "generated_at": "2026-12-13T17:29:27.479305+09:00",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T18:09:53.087201+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-13.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-14.html",
   "items": [
     {
-      "id": "79f2c887967e",
-      "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
-      "url": "https://arxiv.org/abs/2612.17346v1",
+      "id": "e0aaf2fde2ce",
+      "title": "Individualized predictive uncertainty via distributional random forests",
+      "url": "https://arxiv.org/abs/2612.19021v1",
       "source": {
         "type": "rss",
-        "name": "arXiv:cs.CV"
+        "name": "arXiv:stat.ML"
       },
-      "published_at": "2026-12-10T18:59:58",
-      "summary": "픽셀 수준 제어로 이미지 합성·편집 정확도 크게 향상",
-      "positioning": "전통적인 컴퓨터 그래픽은 레이아웃·기하와 렌더링을 분리하지만, 최신 diffusion·flow‑matching 모델은 텍스트 프롬프트만으로 정확한 위치·갯수·문자를 지정하기 어려워 제어가 제한적이었다. 기존 연구는 잠재공간에서 역전, 속도 편집, 어텐션 조작 등으로 제어를 시도했지만 얽힌 표현을 완전히 풀기엔 부족했다. Code as Pixels는 중간 단계에서 픽셀을 직접 디코딩·수정하고 다시 인코딩해, 훈련 없이도 정밀 제어와 고품질 생성·편집을 동시에 달성한다.",
+      "published_at": "2026-12-11T18:57:30",
+      "summary": "예측 불확실성을 개별적으로 정밀 추정해 신뢰도 향상",
+      "positioning": "예측 신뢰구간을 제공하려면 개별 예측의 불확실성을 정확히 추정해야 하지만, 잠재 이질성을 가진 데이터에서는 기존 주변 커버리지를 목표로 하는 컨포멀 방법이 신뢰도가 낮거나 구간이 과도하게 넓어졌다. DRF-PI는 단일 분포형 랜덤 포레스트를 이용해 지역적 잔차 분포를 재보정함으로써 조건부 커버리지를 보장하고, 기존 방법보다 더 좁은 구간을 제공한다.",
       "tags": [
-        "Code as Pixels",
-        "Qwen-Image",
-        "Nano-Banana-Pro",
-        "MiniMax-H3-Image",
-        "diffusion"
+        "distributional random forest",
+        "DRF-PI",
+        "conformal methods",
+        "foundation models",
+        "pan-cancer"
       ],
       "relevance": 9,
       "key_points": [
         {
-          "point": "정밀 제어를 잠재공간이 아닌 픽셀 공간에서 수행하고, 언어 모델 프로그램으로 픽셀을 직접 편집 후 재인코딩한다.",
+          "point": "잠재 이질성을 가진 데이터에서 기존 컨포멀 방법은 신뢰구간이 과소·과대 평가되는 문제를 갖는다",
           "timestamp": null
         },
         {
-          "point": "단일 라운드 텍스트‑투‑이미지 생성에서 7개 벤치마크 중 6개에서 최첨단 성능을 달성한다.",
+          "point": "DRF-PI는 단일 분포형 랜덤 포레스트와 스칼라 가중치를 이용해 지역적으로 잔차 분포를 재보정, 추가 데이터 분할 없이 구간을 만든다",
           "timestamp": null
         },
         {
-          "point": "동결된 텍스트‑투‑이미지 모델을 미세조정 없이 다중 라운드 편집에 적용해 드리프트 없이 결과를 유지한다.",
+          "point": "이론적으로 모든 테스트 포인트에서 비대칭 미커버리지 수준에 대해 조건부 커버리지를 보장하고, 실험에서 더 좁은 구간을 제공한다",
           "timestamp": null
         }
       ],
       "ideas": [
-        "픽셀 수준 LLM 프로그램 편집을 의료 영상 합성에 적용해 병변 위치와 형태를 정확히 지정함으로써 데이터 증강 품질을 높인다.",
-        "동일한 픽셀‑편집 흐름을 비디오 프레임에 확장해, 프레임별 객체 삽입을 일관되게 수행해 비디오 diffusion 모델을 재학습 없이 편집한다.",
-        "UI 목업 생성에 Code as Pixels를 활용해 LLM이 레이아웃과 위젯 좌표를 지정하도록 하고, 픽셀 수준에서 정확히 배치해 프로토타이핑 속도를 높인다."
+        "시계열 예측 모델에 DRF-PI의 지역 재보정 방식을 적용해 각 시점별 예측 구간을 개별적으로 조정한다",
+        "스트리밍 센서 데이터에서 이상 탐지 임계값을 DRF-PI의 잔차 기반 가중치로 로컬하게 보정해 장치별 오탐률을 낮춘다",
+        "강화학습에서 상태별 가치 추정의 불확실성을 DRF-PI 방식으로 구간화해 정책 선택의 신뢰성을 향상시킨다"
       ],
       "quiz": [
         {
-          "question": "논문이 정밀 제어를 잠재공간이 아닌 픽셀 공간에서 수행해야 한다고 주장하는 이유는 무엇인가?",
+          "question": "DRF-PI가 기존 방법보다 우수한 주요 이유는 무엇인가?",
           "options": [
-            "픽셀 공간에서는 정확한 좌표와 색상을 직접 편집할 수 있기 때문이다.",
-            "잠재공간이 더 높은 해상도를 제공한다.",
-            "픽셀 공간이 계산 비용이 적다.",
-            "잠재공간은 미분 가능하지 않다."
+            "단일 포레스트 사용으로 추가 데이터 분할이 필요없다",
+            "파라메트릭 분포 가정을 사용한다",
+            "전역 커버리지만을 보장한다",
+            "베이지안 사전 활용을 포함한다"
           ],
           "answer_index": 0,
-          "explanation": "본문은 픽셀을 직접 디코딩·수정하고 재인코딩하는 방식을 제안하며, 이는 정확한 위치·색상 제어가 가능함을 강조한다."
+          "explanation": "본문은 DRF-PI가 단일 포레스트를 사용하고 추가 데이터 분할이나 모델 재학습이 필요 없다고 설명한다."
         },
         {
-          "question": "Code as Pixels가 파인튜닝 없이 다중 라운드 편집을 가능하게 하는 핵심 메커니즘은?",
+          "question": "DRF-PI가 이론적으로 보장하는 것은 무엇인가?",
           "options": [
-            "수정된 영역만 재인코딩·디노이즈한다.",
-            "각 라운드마다 새로운 diffusion 모델을 학습한다.",
-            "프롬프트를 강화학습으로 최적화한다.",
-            "전체 잠재 표현을 매 라운드 교체한다."
+            "주변 커버리지",
+            "조건부 커버리지",
+            "무조건적인 정확도",
+            "모델 파라미터 최적화"
           ],
-          "answer_index": 0,
-          "explanation": "본문에 따르면 중간 단계에서 픽셀을 수정한 뒤, 수정된 영역만 다시 인코딩하고 디노이즈함으로써 파인튜닝 없이도 연속 편집이 가능하다."
+          "answer_index": 1,
+          "explanation": "텍스트에 DRF-PI가 모든 테스트 포인트에서 조건부 커버리지를 보장한다는 내용이 있다."
         }
       ]
     },
     {
-      "id": "1a1286ac1e61",
-      "title": "GPU 노드 검증 자동화: 상시 점검부터 부하 검증까지",
-      "url": "https://youtu.be/bbIkpqdsKQg",
+      "id": "61cee0254c29",
+      "title": "당근의 Inbound Traffic 안정성 향상기: HAProxy → NLB → Istio Ingress Gateway 구간의 타임아웃 트러블슈팅",
+      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-inbound-traffic-%EC%95%88%EC%A0%95%EC%84%B1-%ED%96%A5%EC%83%81%EA%B8%B0-haproxy-nlb-istio-ingress-gateway-%EA%B5%AC%EA%B0%84%EC%9D%98-%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-ca60c01af1f1?source=rss----4505f82a2dbd---4",
+      "source": {
+        "type": "rss",
+        "name": "당근 기술 블로그 - Medium"
+      },
+      "published_at": "2026-12-14T01:50:20",
+      "summary": "트래픽 타임아웃 원인 분석·HAProxy/NLB 최적화",
+      "positioning": null,
+      "tags": [
+        "HAProxy",
+        "NLB",
+        "Istio Ingress Gateway",
+        "PrivateLink",
+        "gRPC"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "특정 pod에서 재사용된 HAProxy 커넥션이 응답 없이 지속돼 타임아웃 발생",
+          "timestamp": null
+        },
+        {
+          "point": "tcp-ut·idle-ping·tcp_retries2 옵션은 ACK만 돌아오는 상황에 효과 없었고 max-reuse 로 완화",
+          "timestamp": null
+        },
+        {
+          "point": "전체 트래픽 경로 로그·메트릭 확보와 NLB 설정 검증이 원인 파악에 핵심",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "max-reuse 개념을 데이터베이스 커넥션 풀에 적용해 장시간 재사용되는 연결이 응답 지연을 일으키는 상황을 방지한다",
+        "idle-ping 방식을 WebSocket 서버에 도입해 비활성 상태가 오래된 소켓을 주기적으로 ping·pong 검사 후 끊어 실시간 채팅 서비스의 연결 누수 문제를 감소시킨다",
+        "TCP_USER_TIMEOUT 설정을 고주파 트레이딩 시스템에 적용해 응답이 지연되는 TCP 스트림을 빠르게 차단, 레이턴시 위험을 최소화한다"
+      ],
+      "quiz": [
+        {
+          "question": "HAProxy에서 단일 백엔드 커넥션에 보낼 수 있는 요청 수를 제한하는 옵션은 무엇인가?",
+          "options": [
+            "tcp-ut",
+            "idle-ping",
+            "max-reuse",
+            "tcp_retries2"
+          ],
+          "answer_index": 2,
+          "explanation": "max-reuse 옵션은 커넥션당 허용되는 요청 수 상한을 두어 상한에 도달하면 커넥션을 닫고 새 연결을 맺게 한다."
+        },
+        {
+          "question": "idle-ping 옵션이 해당 타임아웃 문제를 해결하지 못한 이유는?",
+          "options": [
+            "연결이 절대 idle 상태가 아니었기 때문에",
+            "idle-ping은 UDP에만 적용된다",
+            "TLS 연결에서는 동작하지 않는다",
+            "설정이 비활성화돼 있었다"
+          ],
+          "answer_index": 0,
+          "explanation": "idle-ping은 idle 상태인 연결에만 ping을 보내어 응답이 없으면 끊지만, 문제의 커넥션은 타임아웃 중에도 지속적으로 요청을 받아 idle 상태가 아니었다."
+        }
+      ]
+    },
+    {
+      "id": "8e4ad6bb152c",
+      "title": "뇌를 닮은 세컨드 브레인: 토큰 낭비 없는 RAG",
+      "url": "https://youtu.be/-bt-Jci53no",
       "source": {
         "type": "youtube",
         "name": "NAVER D2"
       },
-      "published_at": "2026-11-23T05:21:43",
-      "summary": "GPU 고장 사전 탐지로 학습 중단 방지",
+      "published_at": "2026-11-23T06:15:08",
+      "summary": "RAG 토큰 비용 절감으로 모델 효율성 극대화",
       "positioning": null,
       "tags": [
-        "GPU",
-        "Kubernetes",
-        "MLOps",
-        "NAVER"
+        "NAVER Engineering Day",
+        "RAG",
+        "Haema",
+        "AI 메모리 아키텍처",
+        "NAVER D2"
       ],
       "relevance": 7,
       "key_points": [
         {
-          "point": "GPU 노드 하드웨어 고장을 워크로드 시작 전 탐지하는 검증 시스템 소개",
+          "point": "기존 RAG는 텍스트 덤프와 반복 읽기로 토큰이 낭비되는 한계가 있다",
           "timestamp": null
         },
         {
-          "point": "상시 점검과 부하 검증을 Kubernetes Operator로 자동화한 구현 과정 설명",
+          "point": "해마(Haema) 구조와 최신 인지 메모리 기법을 결합해 99% 재현율과 지식 자율 진화를 달성한다",
           "timestamp": null
         },
         {
-          "point": "운영 현황과 남은 과제 공유를 통해 실무 적용 시 고려사항 제시",
+          "point": "실제 적용 결과와 팀 적용 방안을 제시해 토큰 비용을 크게 절감한다",
           "timestamp": null
         }
       ],
@@ -104,135 +168,92 @@
       "quiz": []
     },
     {
-      "id": "44bf92ce244c",
-      "title": "먼 미래도 최근 상태로 예측 | LLM 실험 시스템으로 완성한 교통 예측 모델 전면 교체기: 정확도는 높이고 비용은 96% 줄인 9MB 경량 모델 | Model & Agent",
-      "url": "https://youtu.be/qC6jOZ7xF2w",
+      "id": "d80592ee5eb6",
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
       "source": {
-        "type": "youtube",
-        "name": "kakao tech"
+        "type": "rss",
+        "name": "HackerNews"
       },
-      "published_at": "2026-12-12T23:00:02",
-      "summary": "교통 예측을 9MB 경량 모델로 비용96% 절감",
-      "positioning": null,
+      "published_at": null,
+      "summary": "AI 텍스트 급증, 데이터 파이프라인 재설계 필요",
+      "positioning": "이 연구는 기존에 Elon Musk 등 인플루언서가 제시한 AI 텍스트 급증 주장에 실증적 근거가 부족하다는 문제를 해결하고자 한다. 인구·인터넷 보급 추정치를 기반으로 인간 디지털 텍스트와 LLM 출력 토큰을 비교·추정하는 방법을 제시한다. AI 생산량 규모를 정량화하는 초기 연구 흐름에 속하며, 토큰 규모 추정 방법론을 구체화한 점이 차별점이다.",
       "tags": [
         "LLM",
-        "AutoML",
-        "TFT",
-        "카카오내비",
-        "GPS"
+        "Elon Musk",
+        "X",
+        "ARK Invest",
+        "Winton"
       ],
       "relevance": 7,
       "key_points": [
         {
-          "point": "6개의 AutoML 모델을 9MB TFT 경량 모델 하나로 교체",
+          "point": "2026년 기준 LLM이 생성한 토큰량은 인간이 만든 전체 디지털 텍스트의 1.7배에 달해 15일마다 공개 웹 규모와 동등한 양을 생산한다.",
           "timestamp": null
         },
         {
-          "point": "LLM 에이전트를 활용해 실험 자동화 및 비용 절감",
-          "timestamp": null
-        }
-      ],
-      "ideas": [],
-      "quiz": []
-    },
-    {
-      "id": "4cd3426e4515",
-      "title": "같은 답 3번 나오면 추론을 멈춘다 | 동일한 GPU로 처리량 극대화하기: Kakao AI Platform의 LLM 추론 최적화 | Model & Agent",
-      "url": "https://youtu.be/tQrCKAQwTEQ",
-      "source": {
-        "type": "youtube",
-        "name": "kakao tech"
-      },
-      "published_at": "2026-12-12T09:00:36",
-      "summary": "동일 GPU로 LLM 추론 처리량 극대화",
-      "positioning": null,
-      "tags": [
-        "Kakao AI Platform",
-        "Inference API",
-        "KV Cache",
-        "NVLink",
-        "InfiniBand"
-      ],
-      "relevance": 7,
-      "key_points": [
-        {
-          "point": "Prefill과 Decode를 분리하는 P/D disaggregation으로 처리량 향상",
+          "point": "전 세계 LLM 토큰 볼륨은 200‑230Q이며, 그 중 약 6.5%가 실제 출력 토큰으로 약 15Q에 해당한다.",
           "timestamp": null
         },
         {
-          "point": "캐시와 부하를 고려한 EPP Routing 적용",
-          "timestamp": null
-        },
-        {
-          "point": "KV Cache를 CPU 메모리·디스크에 오프로드하고 재사용, Jev 모델로 조기 종료",
-          "timestamp": null
-        }
-      ],
-      "ideas": [],
-      "quiz": []
-    },
-    {
-      "id": "01adbc9c65cc",
-      "title": "AI에이전트 기반 금융투자를 만들기까지: 퀀팃 한덕희 대표 인터뷰",
-      "url": "https://innoforest.stibee.com/p/703",
-      "source": {
-        "type": "newsletter",
-        "name": "혁신의 숲"
-      },
-      "published_at": "2026-12-08T00:00:00",
-      "summary": "AI 모델 검증·실제 운용으로 금융 투자 혁신",
-      "positioning": null,
-      "tags": [
-        "퀀팃",
-        "국민연금",
-        "아크래프트",
-        "뉴욕 헤지펀드",
-        "AI 에이전트"
-      ],
-      "relevance": 6,
-      "key_points": [
-        {
-          "point": "퀀팃은 AI 모델을 국민연금 기금운용에 공급하며 검증에 집중했다.",
-          "timestamp": null
-        },
-        {
-          "point": "2023년 AI 리서치 플랫폼 아크래프트를 출시해 뉴욕 헤지펀드 시장 진출을 목표로 한다.",
-          "timestamp": null
-        },
-        {
-          "point": "향후 목표는 금융 투자 현장에서 AI 에이전트가 실제 업무를 수행하도록 하는 것이다.",
+          "point": "현재 성장률이 유지될 경우 2028년에는 LLM 출력 토큰이 1‑2일마다 공개 웹 규모에 도달할 것으로 예측된다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "AI 모델 검증 파이프라인을 핀테크 신용평가 모델에 적용해 신뢰성을 높인다",
-        "AI 리서치 플랫폼 구조를 제조 공정 최적화 R&D에 옮겨 빠른 실험과 배포를 지원한다",
-        "AI 에이전트 프레임워크를 은행의 규제·컴플라이언스 모니터링 자동화에 활용해 인력 부담을 줄인다"
+        "LLM 토큰 생산량 추정 방식을 기업 내부 LLM 사용량 예측에 적용해 비용 및 인프라 수요를 사전에 계획한다.",
+        "오픈소스 레포지터리의 AI‑생성 코드 비중을 토큰 기반으로 추정해 인간 개발자 생산성 대비 AI 기여도를 평가한다.",
+        "이미지·음성 등 멀티모달 모델의 토큰(픽셀/샘플) 생산량을 동일 방식으로 추산해 향후 스토리지·전송 인프라 요구량을 예측한다."
       ],
       "quiz": [
         {
-          "question": "왜 AI가 제시하는 투자 전략은 비교적 쉬우나 결과를 신뢰하고 실제 돈을 맡기게 하는 것이 어려운가?",
+          "question": "왜 논문에서는 LLM 출력 토큰이 인간 텍스트와 비교해 보수적으로 추정되었다고 주장하는가?",
           "options": [
-            "전략이 복잡해서",
-            "결과에 대한 검증과 신뢰 구축이 필요하기",
-            "규제 때문에",
-            "AI가 불안정하기"
+            "AI 생성 텍스트가 인간 텍스트에 포함돼 총량을 과대평가하기 때문",
+            "LLM 입력 토큰을 제외했기 때문",
+            "AI 검출 오류가 있어 실제보다 적게 측정했기 때문",
+            "인구 성장률을 낮게 가정했기 때문"
           ],
-          "answer_index": 1,
-          "explanation": "본문에서는 AI가 그럴듯한 전략을 내놓는 것은 쉽지만, 결과를 믿고 실제 돈을 맡기게 만드는 것이 어려운 점을 검증에 집중한다고 설명한다."
-        },
-        {
-          "question": "퀀팃이 다음 단계로 설정한 목표는 무엇인가?",
-          "options": [
-            "새로운 AI 모델 개발",
-            "AI 에이전트를 금융 투자 현장에서 실제로 일하게 만들기",
-            "소비자용 투자 앱 출시",
-            "데이터 라벨링 서비스 확대"
-          ],
-          "answer_index": 1,
-          "explanation": "인터뷰에서 퀀팃의 다음 단계는 금융투자 현장에서 AI 에이전트가 실제로 일하게 만드는 것이라고 언급한다."
+          "answer_index": 0,
+          "explanation": "논문은 인간 텍스트에 이미 포함된 AI 생성 텍스트가 인간 측량에 포함되면 LLM 측량이 보수적으로(즉, 인간 쪽이 과대평가) 되므로 교차 시점이 보수적이라고 설명한다."
         }
       ]
+    },
+    {
+      "id": "bbd41454ea3c",
+      "title": "This Free AI Just Made AI Subscriptions Look Ridiculous",
+      "url": "https://youtu.be/9cAkSBXcPUk",
+      "source": {
+        "type": "youtube",
+        "name": "Two Minute Papers"
+      },
+      "published_at": "2026-12-08T14:23:44",
+      "summary": "무료 고성능 LLM로 비용 절감 가능",
+      "positioning": null,
+      "tags": [
+        "Lambda",
+        "Qwen 4 35B",
+        "HuggingFace",
+        "GPU Cloud",
+        "Two Minute Papers"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "Lambda GPU Cloud를 무료로 이용할 수 있음",
+          "timestamp": null
+        },
+        {
+          "point": "Qwen 4 35B 모델이 HuggingFace에 공개됨",
+          "timestamp": null
+        },
+        {
+          "point": "무료 고성능 모델이 기존 유료 구독 대비 비용 절감 가능",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
     }
   ]
 }

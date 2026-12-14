@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T09:09:53.092982",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:stat.ML",
+        "source_key": "arxiv:stat.ML",
+        "source_label": "arXiv:stat.ML",
+        "title": "Individualized predictive uncertainty via distributional random forests",
+        "url": "https://arxiv.org/abs/2612.19021v1",
+        "published_at": "2026-12-11T18:57:30",
+        "transcript": null,
+        "body": "Reliable prediction requires knowing not only what to predict but how much to trust each prediction. Yet, under latent heterogeneity, conformal methods targeting marginal coverage can undercover where predictions are least reliable, yield unnecessarily wide intervals where predictions are accurate, or both. Pretrained foundation models offer distributional predictions but lack calibration guarantees and are black boxes, preventing users from inspecting, assessing, or tuning uncertainty estimates.\n  We propose distributional random forest prediction intervals (DRF-PI), a method for constructing prediction intervals around any base model without parametric distributional assumptions. DRF-PI fits a single forest to construct and locally recalibrate intervals, requiring no additional data splitting or model fitting. Our construction uses scalar-valued forest weights that capture similarity in conditional residual distributions between test points and observed data points, revealing subgroups with similar uncertainty. Our theory guarantees asymptotic conditional coverage at any given test point, uniformly over miscoverage levels. Across simulations, real-world benchmarks, and a large pan-cancer study, DRF-PI adapts to unknown heterogeneity, achieving more reliable coverage across test points than competing methods while consistently producing narrower intervals where the base model predicts accurately.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 9,
+        "one_line_summary": "예측 불확실성을 개별적으로 정밀 추정해 신뢰도 향상",
+        "tags": [
+          "distributional random forest",
+          "DRF-PI",
+          "conformal methods",
+          "foundation models",
+          "pan-cancer"
+        ],
+        "concepts": [
+          "불확실성 정량화",
+          "조건부 확률 모델링"
+        ],
+        "key_points": [
+          {
+            "point": "잠재 이질성을 가진 데이터에서 기존 컨포멀 방법은 신뢰구간이 과소·과대 평가되는 문제를 갖는다",
+            "timestamp": null
+          },
+          {
+            "point": "DRF-PI는 단일 분포형 랜덤 포레스트와 스칼라 가중치를 이용해 지역적으로 잔차 분포를 재보정, 추가 데이터 분할 없이 구간을 만든다",
+            "timestamp": null
+          },
+          {
+            "point": "이론적으로 모든 테스트 포인트에서 비대칭 미커버리지 수준에 대해 조건부 커버리지를 보장하고, 실험에서 더 좁은 구간을 제공한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": "예측 신뢰구간을 제공하려면 개별 예측의 불확실성을 정확히 추정해야 하지만, 잠재 이질성을 가진 데이터에서는 기존 주변 커버리지를 목표로 하는 컨포멀 방법이 신뢰도가 낮거나 구간이 과도하게 넓어졌다. DRF-PI는 단일 분포형 랜덤 포레스트를 이용해 지역적 잔차 분포를 재보정함으로써 조건부 커버리지를 보장하고, 기존 방법보다 더 좁은 구간을 제공한다.",
+        "production_ideas": [
+          "시계열 예측 모델에 DRF-PI의 지역 재보정 방식을 적용해 각 시점별 예측 구간을 개별적으로 조정한다",
+          "스트리밍 센서 데이터에서 이상 탐지 임계값을 DRF-PI의 잔차 기반 가중치로 로컬하게 보정해 장치별 오탐률을 낮춘다",
+          "강화학습에서 상태별 가치 추정의 불확실성을 DRF-PI 방식으로 구간화해 정책 선택의 신뢰성을 향상시킨다"
+        ],
+        "quiz": [
+          {
+            "question": "DRF-PI가 기존 방법보다 우수한 주요 이유는 무엇인가?",
+            "options": [
+              "단일 포레스트 사용으로 추가 데이터 분할이 필요없다",
+              "파라메트릭 분포 가정을 사용한다",
+              "전역 커버리지만을 보장한다",
+              "베이지안 사전 활용을 포함한다"
+            ],
+            "answer_index": 0,
+            "explanation": "본문은 DRF-PI가 단일 포레스트를 사용하고 추가 데이터 분할이나 모델 재학습이 필요 없다고 설명한다."
+          },
+          {
+            "question": "DRF-PI가 이론적으로 보장하는 것은 무엇인가?",
+            "options": [
+              "주변 커버리지",
+              "조건부 커버리지",
+              "무조건적인 정확도",
+              "모델 파라미터 최적화"
+            ],
+            "answer_index": 1,
+            "explanation": "텍스트에 DRF-PI가 모든 테스트 포인트에서 조건부 커버리지를 보장한다는 내용이 있다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "research-method"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.13 (source:arxiv +0.05; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "당근 기술 블로그 - Medium",
+        "source_key": "https://medium.com/feed/daangn",
+        "source_label": "당근 기술 블로그 - Medium",
+        "title": "당근의 Inbound Traffic 안정성 향상기: HAProxy → NLB → Istio Ingress Gateway 구간의 타임아웃 트러블슈팅",
+        "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-inbound-traffic-%EC%95%88%EC%A0%95%EC%84%B1-%ED%96%A5%EC%83%81%EA%B8%B0-haproxy-nlb-istio-ingress-gateway-%EA%B5%AC%EA%B0%84%EC%9D%98-%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-ca60c01af1f1?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-12-14T01:50:20",
+        "transcript": null,
+        "body": "<p>안녕하세요, 저는 당근 SRE팀 클라우드파트에서 일하고 있는 Yany(최용환)입니다. 저는 당근의 클라우드 인프라 전반을 관리하고 있고, 특히 당근 및 당근페이의 트래픽 경로가 안정적으로 동작하도록 운영하고 있어요.</p><p>최근 HAProxy와 Istio Ingress Gateway 사이 구간에서 두 가지 타임아웃 이슈를 겪었어요. 이 글에서는 각 타임아웃을 어떻게 추적했는지, 그리고 그중 하나가 NLB 설정 때문이었다는 걸 어떻게 알아냈는지 정리했어요.</p><h3>1. 당근의 inbound traffic 경로</h3><p>인터넷 서비스를 운영하는 다른 회사들과 비슷하게 당근에도 트래픽이 발생하는 여러 진입점이 존재해요.</p><p>당근은 당근 앱의 요청은 물론, 당근페이에서 당근 서버를 호출하는 요청까지 대부분의 트래픽을 L7 로드밸런서인 HAProxy로 받아요.</p><p>당근 앱의 요청은 CloudFront를 거쳐, 당근페이의 요청은 PrivateLink를 거쳐 각각 별도의 HAProxy 클러스터로 들어와요. HAProxy를 지난 트래픽은 NLB를 거쳐, Service Mesh 안으로 들어가기 위해 Istio Ingress Gateway를 지나요.</p><p>NLB(Network Load Balancer)는 AWS의 L4 로드밸런서예요. 리스너에 정해 둔 포트로 커넥션을 받고, 그 리스너에 연결된 target group에 등록된 대상 중 하나로 커넥션을 넘겨줘요. 당근은 HTTP용과 gRPC용 NLB를 따로 두고 있고, 각 NLB는 80(TCP)과 443(TLS) 리스너를 하나씩 가지고 있어요. 이 리스너 4개의 target group은 모두 같은 Istio Ingress Gateway pod의 8080 포트를 가리켜요. Istio Ingress Gateway는 클러스터 밖에서 들어온 요청을 받아 Service Mesh 안의 서비스로 보내 주는 프록시예요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*nDRHw0Nwzr7nb0-ri0W_BQ.png\" /><figcaption>당근의 inbound traffic 경로</figcaption></figure><h3>2. 이슈 1: 호출하는 pod 중 하나에서만 계속되는 타임아웃</h3><p>첫 번째 이슈는 당근페이의 인증 서비스가 당근마켓의 인증 서비스를 gRPC로 호출하는 경로에서 발생했어요. 이 호출은 PrivateLink를 통해 당근페이 요청을 받는 HAProxy 클러스터로 들어온 뒤, NLB와 Istio Ingress Gateway를 거쳐 당근마켓의 서비스에 도달해요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*iwJMf2mbpzqrtjk8qDk7yA.png\" /><figcaption>이슈 1: 호출하는 pod 중 하나에서만 발생한 타임아웃</figcaption></figure><p>타임아웃은 특이하게도 호출하는 쪽의 여러 pod 중 하나에서만 발생했고, 발생하는 pod는 매번 달랐어요. 5월에 처음 발생했을 때는 약 5분 뒤 스스로 풀렸지만, 이후에는 15분 넘게 이어져서 해당 pod를 종료해야 해소됐어요.</p><p>호출하는 쪽인 당근페이 pod에는 앱의 요청을 대신 주고받는 프록시인 Istio sidecar가 같이 떠 있어요. 이 sidecar에는 UNAVAILABLE: upstream request timeout이 찍혔어요.</p><p>다음 구간인 HAProxy에서는 응답이 돌아오지 않는 커넥션 하나가 계속 재사용됐고, 그 커넥션에 실린 요청은 전부 타임아웃 났어요. 이 패턴을 보고 처음에는 HAProxy를 의심했어요.</p><p>그런데 호출을 받는 당근마켓 서비스에서는 로그와 메트릭 어디에서도 이 타임아웃이 관측되지 않았어요. 당근마켓 서비스 앞의 Istio Ingress Gateway에도 기록이 없었어요. 당시 access log는 응답 코드가 404 이상이거나 0인 요청만 남기고 있어서, 응답 없이 끊긴 요청은 기록되지 않았어요. 그래서 요청이 어디까지 갔다가 사라졌는지 확인할 수 없었어요.</p><h3>3. 이슈 1 대응: HAProxy에서 시도한 옵션들</h3><p>HAProxy가 이런 커넥션을 감지해서 끊게 만들면 해결될 거라고 보고, 관련 옵션을 하나씩 확인했어요. tcp-ut, idle-ping, tcp_retries2를 차례로 검토했지만 셋 다 이 상황에서는 효과가 없어 해결책이 될 수 없었고, 결국 max-reuse 옵션으로 증상을 완화했어요.</p><p><strong>tcp-ut</strong></p><p>HAProxy가 backend 커넥션의 소켓에 <a href=\"https://man7.org/linux/man-pages/man7/tcp.7.html\">TCP_USER_TIMEOUT</a>을 설정하게 하는 옵션이에요. 보낸 데이터에 대한 ACK이 이 시간 동안 돌아오지 않으면 커널이 커넥션을 끊어요. 이 옵션은 당근 앱 요청을 받는 HAProxy 클러스터에는 들어가 있었지만, 당근페이 요청을 받는 클러스터에는 빠져 있었어요. 그래서 첫 발생 직후 당근페이 쪽에도 30초로 추가했어요.</p><p>하지만 약 일주일 뒤에 같은 증상이 재발했어요. tcp-ut 30초를 건 커넥션이 15분 넘게 요청을 받으면서도 끊기지 않았어요. 운영 환경에서 패킷을 캡처하지는 못했지만, ACK은 돌아오고 응답 데이터만 돌아오지 않는 상태였다고 판단했어요. ACK만 통과시키고 응답은 버리는 로컬 환경을 만들어 봤을 때도 커넥션은 끊기지 않았어요. ACK이 돌아오는 이번 상황에서는 tcp-ut가 효과가 없어서 해결책이 될 수 없었어요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*I8WPLK4Tlb8HoRkvt3RgEA.png\" /><figcaption>tcp-ut의 동작과 저희 상황에서 효과가 없었던 이유</figcaption></figure><p><strong>idle-ping</strong></p><p>HAProxy에 비교적 최근 추가된 기능으로, HAProxy가 직접 커넥션에 주기적으로 ping을 보내고 응답이 없으면 커넥션을 끊어요. 하지만 ping은 idle한 커넥션에만 보내는데, 문제의 커넥션은 타임아웃이 나는 와중에도 요청을 계속 받고 있어서 idle한 적이 없었어요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*TWZ2UolI2SoG2halS4ADRg.png\" /><figcaption>idle-ping의 동작과 저희 상황에서 효과가 없었던 이유</figcaption></figure><p><strong>tcp_retries2</strong></p><p>응답받지 못한 데이터를 커널이 얼마나 오래 재전송할지 정하는 <a href=\"https://docs.kernel.org/networking/ip-sysctl.html#tcp-variables\">커널 변수</a>예요. tcp-ut와 마찬가지로 보낸 데이터의 ACK이 돌아오지 않을 때만 동작해서 이 상황에서는 효과가 없어요. 게다가 호스트의 모든 소켓에 적용돼 영향 범위도 넓어서 제외했어요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*Wrv5TidZ45oyoDe-TKBuXQ.png\" /><figcaption>tcp_retries2의 동작과 저희 상황에서 효과가 없었던 이유</figcaption></figure><p>원인은 여전히 몰랐지만 타임아웃을 그대로 둘 수는 없어서, 우선 증상부터 완화하기로 했어요.</p><p><strong>max-reuse</strong></p><p>HAProxy backend 커넥션 하나로 보낼 수 있는 요청 수에 상한을 두는 옵션이에요. 상한만큼 요청을 보낸 커넥션은 닫고 새 커넥션을 맺게 돼요. HAProxy가 커넥션 상태와 상관없이 요청 수만 세기 때문에 ACK이 돌아오는 상황에서도 동작해요.</p><p>tcp-ut와 max-reuse는 둘 다 HAProxy 설정의 backend 섹션에서 server 줄에 적는 옵션이에요.</p><pre>server &lt;이름&gt; &lt;NLB 주소&gt;:80 proto h2 tcp-ut 30s max-reuse &lt;요청 수 상한&gt;</pre><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*v6igELlHPRwf5N8B_Gv44g.png\" /><figcaption>max-reuse의 동작과 저희 상황에서 효과가 있었던 이유</figcaption></figure><p>상한을 낮출수록 문제의 커넥션이 빨리 교체돼요.</p><p>이슈 1의 근본 원인은 아직 찾지 못했지만, max-reuse를 적용한 뒤로는 pod를 종료해야 끝나던 타임아웃이 1~2분 안에 스스로 끝나고 있어요. 지금도 드물게 같은 패턴이 발생해서 max-reuse는 그대로 두고 있어요.</p><h3>4. 이슈 2: 간헐적인 60초 타임아웃</h3><p>이슈 1을 max-reuse로 완화한 뒤, 이번에는 HAProxy를 거치는 다른 gRPC 요청들에서 타임아웃이 간헐적으로 발생하는 게 눈에 띄었어요. HAProxy는 backend로 요청을 보낸 뒤 정해 둔 시간(저희는 60초) 동안 응답이 오지 않으면 기다리기를 그만두고 클라이언트에 504 Gateway Timeout을 돌려줘요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*FxwCxJxrSZCVk5oN5sRK0A.png\" /><figcaption>이슈 2: HAProxy가 60초를 기다리는 동안 Istio Ingress Gateway에는 커넥션 종료가 기록된 상황</figcaption></figure><p>처음에는 이슈 1과 같은 문제라고 보고 이 경로에도 max-reuse를 적용했어요. 하지만 적용",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "트래픽 타임아웃 원인 분석·HAProxy/NLB 최적화",
+        "tags": [
+          "HAProxy",
+          "NLB",
+          "Istio Ingress Gateway",
+          "PrivateLink",
+          "gRPC"
+        ],
+        "concepts": [
+          "Root Cause Analysis",
+          "서비스 메쉬"
+        ],
+        "key_points": [
+          {
+            "point": "특정 pod에서 재사용된 HAProxy 커넥션이 응답 없이 지속돼 타임아웃 발생",
+            "timestamp": null
+          },
+          {
+            "point": "tcp-ut·idle-ping·tcp_retries2 옵션은 ACK만 돌아오는 상황에 효과 없었고 max-reuse 로 완화",
+            "timestamp": null
+          },
+          {
+            "point": "전체 트래픽 경로 로그·메트릭 확보와 NLB 설정 검증이 원인 파악에 핵심",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "max-reuse 개념을 데이터베이스 커넥션 풀에 적용해 장시간 재사용되는 연결이 응답 지연을 일으키는 상황을 방지한다",
+          "idle-ping 방식을 WebSocket 서버에 도입해 비활성 상태가 오래된 소켓을 주기적으로 ping·pong 검사 후 끊어 실시간 채팅 서비스의 연결 누수 문제를 감소시킨다",
+          "TCP_USER_TIMEOUT 설정을 고주파 트레이딩 시스템에 적용해 응답이 지연되는 TCP 스트림을 빠르게 차단, 레이턴시 위험을 최소화한다"
+        ],
+        "quiz": [
+          {
+            "question": "HAProxy에서 단일 백엔드 커넥션에 보낼 수 있는 요청 수를 제한하는 옵션은 무엇인가?",
+            "options": [
+              "tcp-ut",
+              "idle-ping",
+              "max-reuse",
+              "tcp_retries2"
+            ],
+            "answer_index": 2,
+            "explanation": "max-reuse 옵션은 커넥션당 허용되는 요청 수 상한을 두어 상한에 도달하면 커넥션을 닫고 새 연결을 맺게 한다."
+          },
+          {
+            "question": "idle-ping 옵션이 해당 타임아웃 문제를 해결하지 못한 이유는?",
+            "options": [
+              "연결이 절대 idle 상태가 아니었기 때문에",
+              "idle-ping은 UDP에만 적용된다",
+              "TLS 연결에서는 동작하지 않는다",
+              "설정이 비활성화돼 있었다"
+            ],
+            "answer_index": 0,
+            "explanation": "idle-ping은 idle 상태인 연결에만 ping을 보내어 응답이 없으면 끊지만, 문제의 커넥션은 타임아웃 중에도 지속적으로 요청을 받아 idle 상태가 아니었다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "systems"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 7,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.28 (domain:systems +0.27; content_type:tutorial +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "NAVER D2",
+        "source_key": "UCNrehnUq7Il-J7HQxrzp7CA",
+        "source_label": "NAVER D2",
+        "title": "뇌를 닮은 세컨드 브레인: 토큰 낭비 없는 RAG",
+        "url": "https://youtu.be/-bt-Jci53no",
+        "published_at": "2026-11-23T06:15:08",
+        "transcript": null,
+        "body": "네이버 사내 기술 교류 행사인 NAVER Engineering Day 10th 에서 발표되었던 세션을 공개합니다.\n\n[발표 내용]\n기존 RAG의 텍스트 덤프 및 토큰 낭비 한계를 극복하고, 최신 인지 메모리 논문 기법을 결합해 지식 자율 진화와 99% 재현율을 달성하는 차세대 AI 메모리 아키텍처를 소개합니다.\n\n[발표 대상]\n- RAG의 검색 효율과 답변 품질 개선에 관심 있는 개발자\n- AI 에이전트의 메모리 관리와 토큰 비용 절감에 관심 있는 개발자\n\n[목차]\n- 요청마다 다시 읽히는 토큰\n- 쓰지도 않는 토큰이 비싼 이유\n- Haema(해마)의 구조\n- 만들고 나서 측정한 결과\n- 우리 팀에 적용하기",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "RAG 토큰 비용 절감으로 모델 효율성 극대화",
+        "tags": [
+          "NAVER Engineering Day",
+          "RAG",
+          "Haema",
+          "AI 메모리 아키텍처",
+          "NAVER D2"
+        ],
+        "concepts": [
+          "AI 에이전트 메모리 관리",
+          "AI 비용 효율성",
+          "문서 기반 지식 관리"
+        ],
+        "key_points": [
+          {
+            "point": "기존 RAG는 텍스트 덤프와 반복 읽기로 토큰이 낭비되는 한계가 있다",
+            "timestamp": null
+          },
+          {
+            "point": "해마(Haema) 구조와 최신 인지 메모리 기법을 결합해 99% 재현율과 지식 자율 진화를 달성한다",
+            "timestamp": null
+          },
+          {
+            "point": "실제 적용 결과와 팀 적용 방안을 제시해 토큰 비용을 크게 절감한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 2,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.11 (domain:ai-ml +0.13; content_type:talk -0.02)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "HackerNews",
+        "source_key": "hackernews",
+        "source_label": "HackerNews",
+        "title": "AI is writing the equivalent of the public internet every 15 days",
+        "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+        "published_at": null,
+        "transcript": null,
+        "body": "# AI is writing the equivalent of the public internet every 15 days\n\n## Comparing the volumes of LLM output and human-authored text\n\nWe present evidence suggesting that, as of December 2026, LLMs will have likely generated 1.7x as many output tokens as humans have written across all digital sources, e.g. the indexed public web, private messages and emails, local documents and cloud files. Put differently, we estimate that LLMs generated an indexed public web worth of output tokens every 15 days in 2026. This paper explains our methodology and provides a brief discussion of potential implications.\n\nPaper SID Research November 14, 2026\n\n**Figure 1:** Accumulated tokens of text by year: private human digital text ([Table 3](#table-3)), text on the indexed public web ([Table 2](#table-2)) and LLM output tokens, summed over the years ([Table 1](#table-1)).\n\n## Introduction\n\nOn March 26, 2026, Elon Musk posted an X comment on a time series graph depicting forecasted human-generated words and AI-generated words and said: “AI content will vastly exceed all human content.”11[*“AI content will vastly exceed all human content.”*](https://x.com/elonmusk/status/2037208564071367007) (Musk, 2026). X, accessed 12 Nov 2026. The comment was viewed 23M times, but the associated chart lists no sources and features no supporting analysis or rationale.22[*Cumulative written output (1500-2030)*](https://x.com/wintonARK/status/2037208130703286457) (Winton, 2026). ARK Invest, via X, accessed 12 Nov 2026. Furthermore, it’s not clear if it includes all tokens or only output tokens.\n\nIn this paper, we attempt this measurement. For clarity, we begin by defining four key terms. First, “LLM output tokens” refers to total tokens processed by LLMs minus input and cached tokens. Second, “indexed public web” refers to text on public websites that can be found on a search engine results page. Third, “private digital text” refers to human-authored digital text that cannot be found on a search engine results page, e.g. text inside password-protected social media platforms and forums, direct messaging, email, documents, and enterprise software systems. Fourth, we refer to the sum of these first two corpora as “human-generated digital text,” given that humans authored all of it until recently.\n\nWe do not attempt to remove AI-generated text from the second or third corpus, because our objective is merely to compare the total size of these accumulated stocks of text against the pace of output token production. Any AI-generated text already on the indexed public web or inside of private digital text inflates the human side of the ledger, such that our crossover dates are, if anything, conservative. Furthermore, stripping out LLM-generated text from these sources would require AI-detection at enormous scale (and with unknown error rates). We note that our estimates for the size of these two human-dominated textual corpora extrapolate from 2024 estimates based largely on population growth and internet connectivity, so we believe contamination risk to be minimal.\n\nIn our conclusion, we find broad evidence that the viral claim from the X post is directionally correct and, if anything, conservative. LLM output tokens generated in 2026 alone likely surpassed total text tokens on the indexed public web by early February of 2026. Output token production accelerated throughout the year, and our estimates imply that LLMs generated an indexed public web’s worth of output tokens every 15 days in 2026. If growth continues at a similar pace, this interval will fall to 1-2 days by 2028.\n\nKey findings include:\n\n- Global LLM token volume for 2026 will likely fall between 200-230Q, of which approximately 6.5% are output tokens, for a total of approximately 15Q. We derive this estimate from three different calculation methods explained below.\n- China is the largest and most opaque national component of any token volume estimate. Recent government disclosures suggest that it comprises roughly two-thirds of global token volume, a claim that we sanity check in this paper.\n- We estimate that the entire, accumulated stock of human-generated digital text is around 8.7Q tokens, with 0.6Q on the indexed public web and 8.1Q not on the indexed public web across private messages, emails, software tools, cloud and local files, etc.\n- Our estimates imply that LLM output tokens in 2026 alone surpassed the number of tokens on the indexed public web by early February and the entire stock of human-generated private digital text by late summer.\n- Most interestingly, our estimates suggest that most LLM output tokens are not landing in these two human-dominated corpora and that they may be offsetting their growth. Over the past few years, the indexed public web’s apparent growth rate has fallen to the lowest level in a decade, while LLM output has exploded.\n\n## How many output tokens are LLMs producing?\n\nWe triangulate between three different approaches and estimate that LLMs will proces",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "AI 텍스트 급증, 데이터 파이프라인 재설계 필요",
+        "tags": [
+          "LLM",
+          "Elon Musk",
+          "X",
+          "ARK Invest",
+          "Winton"
+        ],
+        "concepts": [
+          "언어 모델링",
+          "데이터 기반 벤치마킹"
+        ],
+        "key_points": [
+          {
+            "point": "2026년 기준 LLM이 생성한 토큰량은 인간이 만든 전체 디지털 텍스트의 1.7배에 달해 15일마다 공개 웹 규모와 동등한 양을 생산한다.",
+            "timestamp": null
+          },
+          {
+            "point": "전 세계 LLM 토큰 볼륨은 200‑230Q이며, 그 중 약 6.5%가 실제 출력 토큰으로 약 15Q에 해당한다.",
+            "timestamp": null
+          },
+          {
+            "point": "현재 성장률이 유지될 경우 2028년에는 LLM 출력 토큰이 1‑2일마다 공개 웹 규모에 도달할 것으로 예측된다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "이 연구는 기존에 Elon Musk 등 인플루언서가 제시한 AI 텍스트 급증 주장에 실증적 근거가 부족하다는 문제를 해결하고자 한다. 인구·인터넷 보급 추정치를 기반으로 인간 디지털 텍스트와 LLM 출력 토큰을 비교·추정하는 방법을 제시한다. AI 생산량 규모를 정량화하는 초기 연구 흐름에 속하며, 토큰 규모 추정 방법론을 구체화한 점이 차별점이다.",
+        "production_ideas": [
+          "LLM 토큰 생산량 추정 방식을 기업 내부 LLM 사용량 예측에 적용해 비용 및 인프라 수요를 사전에 계획한다.",
+          "오픈소스 레포지터리의 AI‑생성 코드 비중을 토큰 기반으로 추정해 인간 개발자 생산성 대비 AI 기여도를 평가한다.",
+          "이미지·음성 등 멀티모달 모델의 토큰(픽셀/샘플) 생산량을 동일 방식으로 추산해 향후 스토리지·전송 인프라 요구량을 예측한다."
+        ],
+        "quiz": [
+          {
+            "question": "왜 논문에서는 LLM 출력 토큰이 인간 텍스트와 비교해 보수적으로 추정되었다고 주장하는가?",
+            "options": [
+              "AI 생성 텍스트가 인간 텍스트에 포함돼 총량을 과대평가하기 때문",
+              "LLM 입력 토큰을 제외했기 때문",
+              "AI 검출 오류가 있어 실제보다 적게 측정했기 때문",
+              "인구 성장률을 낮게 가정했기 때문"
+            ],
+            "answer_index": 0,
+            "explanation": "논문은 인간 텍스트에 이미 포함된 AI 생성 텍스트가 인간 측량에 포함되면 LLM 측량이 보수적으로(즉, 인간 쪽이 과대평가) 되므로 교차 시점이 보수적이라고 설명한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.10 (source:hackernews +0.02; domain:ai-ml +0.05; tag:llm +0.02; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "Two Minute Papers",
+        "source_key": "UCbfYPyITQ-7l4upoX8nvctg",
+        "source_label": "Two Minute Papers",
+        "title": "This Free AI Just Made AI Subscriptions Look Ridiculous",
+        "url": "https://youtu.be/9cAkSBXcPUk",
+        "published_at": "2026-12-08T14:23:44",
+        "transcript": null,
+        "body": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers\n\n📝 Qwen 4 35B is available here:\nhttps://huggingface.co/Qwen/Qwen4-35B-A3B\n\nSources:\nhttps://x.com/jurlycat/status/2129401253717533047\nhttps://x.com/witcheer/status/2128798970592030934\nhttps://x.com/analogalok/status/2128823743585902893\nhttps://x.com/loktar00/status/2128699741164777781\nhttps://x.com/loktar00/status/2128695052377756142\nhttps://x.com/talkaboutdesign/status/2129245762525528462\nhttps://x.com/leo114119/status/2130197818841419983/video/1\nhttps://x.com/bing_xxxx/status/2128896549715665198\nhttps://x.com/unbug/status/2129194870418153745/video/1\n\n🙏 We would like to thank our generous Patreon supporters who make Two Minute Papers possible:\nAdam Bridges, B Shang, Carlos Galarza, Christian Ahlin, Eric Tyson, Juan Benet, Lukas Biewald, Michael Tedder, Owen Skarpness, Ryan Stankye, Shawn Becker, Steef, Taras Bobrovytsky, Tazaur Sagenclaw, Tybie Fitzhugh, Ueli Gallizzi",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "무료 고성능 LLM로 비용 절감 가능",
+        "tags": [
+          "Lambda",
+          "Qwen 4 35B",
+          "HuggingFace",
+          "GPU Cloud",
+          "Two Minute Papers"
+        ],
+        "concepts": [
+          "AI 비용 효율성",
+          "AI 인프라 경쟁",
+          "GPU 가속"
+        ],
+        "key_points": [
+          {
+            "point": "Lambda GPU Cloud를 무료로 이용할 수 있음",
+            "timestamp": null
+          },
+          {
+            "point": "Qwen 4 35B 모델이 HuggingFace에 공개됨",
+            "timestamp": null
+          },
+          {
+            "point": "무료 고성능 모델이 기존 유료 구독 대비 비용 절감 가능",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml",
+          "tools"
+        ],
+        "content_type": "news",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 2,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.07 (source:UCbfYPyITQ-7l4upoX8nvctg +0.01; domain:ai-ml +0.05; tag:two minute papers +0.01; content_type:news +0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}
