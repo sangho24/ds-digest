@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 16일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 16일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">Root Cause Analysis</span><span class="concept">서비스 메쉬</span><span class="concept">비동기 처리와 트랜잭션</span><span class="concept">병렬 처리</span><span class="concept">조합 최적화</span><span class="concept">데이터 일반화</span><span class="concept">손실 함수</span><span class="concept">양자내성암호 전환 전략</span><span class="concept">키 교환 하이브리드 설계</span><span class="concept">HNDL 방어</span><span class="concept">모델 서빙</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">당근 기술 블로그 - Medium</div>
+
+        <h2 class="title">
+          <a href="https://medium.com/daangn/improving-the-reliability-of-karrots-inbound-traffic-troubleshooting-timeouts-across-haproxy-31b360e38489?source=rss----4505f82a2dbd---4" target="_blank" rel="noopener">Improving the Reliability of Karrot’s Inbound Traffic: Troubleshooting Timeouts Across HAProxy →…</a>
+        </h2>
+
+        <p class="summary">HAProxy‑Istio 타임아웃 원인 파악·가용성 향상</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>단일 호출 pod에서만 발생한 타임아웃은 HAProxy가 응답 없는 백엔드 연결을 재사용하면서 발생했으며, 해당 pod를 재시작하면 문제 해결됨</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>tcp-ut 옵션으로 TCP_USER_TIMEOUT을 설정했지만 효과가 없었고, 최종적으로 max-reuse 옵션으로 증상을 완화함</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Istio Ingress Gateway의 접근 로그가 404 이상 또는 0인 경우만 기록해, 응답 없이 끊긴 요청을 추적할 수 없었음</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>max-reuse 옵션을 Envoy 사이드카에 적용해 장기간 재사용되는 연결이 발생하면 자동으로 재설정함으로써 마이크로서비스 간 연결 안정성을 높인다</span></li>
+            
+            <li><span class="box"></span><span>TCP_USER_TIMEOUT 설정을 데이터베이스 커넥션 풀에 도입해 응답 지연 시 연결을 강제 종료, 서비스 전체의 지연 전파를 방지한다</span></li>
+            
+            <li><span class="box"></span><span>API 게이트웨이 로그 정책을 수정해 응답 코드가 없거나 0인 요청도 기록하도록 하면 장애 원인 파악 시간을 단축한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 특정 호출 pod만 지속적으로 타임아웃이 발생했는가?</div>
+            
+            <div class="q-opt">① Istio 사이드카가 요청을 차단했기 때문</div>
+            
+            <div class="q-opt">② HAProxy가 응답 없는 백엔드 연결을 재사용했기 때문</div>
+            
+            <div class="q-opt">③ NLB가 포트 매핑을 잘못했기 때문</div>
+            
+            <div class="q-opt">④ gRPC 클라이언트 설정 오류 때문</div>
+            
+            <div class="q-answer">
+              <div class="correct">② HAProxy가 응답 없는 백엔드 연결을 재사용했기 때문</div>
+              <div class="why">본문에 따르면 HAProxy에서 응답을 받지 못한 단일 연결이 재사용돼 해당 pod의 모든 요청이 타임아웃됐으며, pod를 재시작하면 해결되었다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">Istio Ingress Gateway의 접근 로그가 타임아웃 요청을 놓친 이유는?</div>
+            
+            <div class="q-opt">① 로그 레벨이 DEBUG가 아니었다</div>
+            
+            <div class="q-opt">② 로그는 404 이상 또는 0인 응답 코드만 기록하도록 설정돼 있었다</div>
+            
+            <div class="q-opt">③ 로그 파일이 디스크 용량 초과로 회전되었다</div>
+            
+            <div class="q-opt">④ Istio가 로그를 비활성화했다</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 로그는 404 이상 또는 0인 응답 코드만 기록하도록 설정돼 있었다</div>
+              <div class="why">본문에 따르면 게이트웨이 접근 로그는 응답 코드가 404 이상이거나 0인 경우만 기록했기 때문에, 응답 없이 끊긴 요청은 로그에 남지 않았다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">HAProxy</span><span class="tag">NLB</span><span class="tag">Istio Ingress Gateway</span><span class="tag">CloudFront</span><span class="tag">gRPC</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">토스 기술 블로그, 토스 테크</div>
+
+        <h2 class="title">
+          <a href="https://toss.tech/article/nfs-open-close-timeout" target="_blank" rel="noopener">같은 파일을 몇 ms 차이로 열고 닫았을 뿐인데: 2년 묵은 NFS 타임아웃 추적기</a>
+        </h2>
+
+        <p class="summary">NFS 파일 열·닫기 경쟁조건이 타임아웃을 유발</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>같은 파일을 짧은 간격으로 열고 닫는 패턴이 커널과 NAS 사이에 파일 열림 상태 불일치를 만들고 9초 타임아웃을 초래한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>NAS 자체 성능 문제는 아니었으며, NFS 클라이언트가 세는 open count와 NAS가 기억하는 상태가 경쟁조건에 걸릴 때 발생한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>문제 완화를 위해 NFS 마운트 옵션 조정, 파드 수 확대, 상태 불일치 감지를 위한 로깅·모니터링을 도입해야 한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>NFS 클라이언트의 open/close 경쟁조건 감시 로직을 클라우드 객체 스토리지 SDK에 적용해 요청 지연 급증을 사전에 탐지한다</span></li>
+            
+            <li><span class="box"></span><span>고빈도 데이터 파이프라인에서 NFS 마운트 옵션과 타임아웃 설정을 최적화해 일시적 정지 현상을 최소화한다</span></li>
+            
+            <li><span class="box"></span><span>컨테이너 오케스트레이션 단계에서 파일 핸들 수 일관성 검사를 추가해 오래된 파일 디스크립터가 남는 것을 방지한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">NFS 타임아웃이 발생한 근본 원인은 무엇인가?</div>
+            
+            <div class="q-opt">① NAS 디스크 고장</div>
+            
+            <div class="q-opt">② 네트워크 병목</div>
+            
+            <div class="q-opt">③ 커널과 NAS 사이의 파일 열림 상태 경쟁조건</div>
+            
+            <div class="q-opt">④ 파일 서버 파드 수 부족</div>
+            
+            <div class="q-answer">
+              <div class="correct">③ 커널과 NAS 사이의 파일 열림 상태 경쟁조건</div>
+              <div class="why">본문에서는 커널이 세는 파일 열림 횟수와 NAS가 기억하는 상태가 몇 ms 차이로 어긋나는 경쟁조건이 원인이라고 명시한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">다음 중 NFS 타임아웃을 완화하기 위해 직접 적용할 수 없는 방법은?</div>
+            
+            <div class="q-opt">① NFS 마운트 옵션 rsize·wsize 조정</div>
+            
+            <div class="q-opt">② 파드 수 확대</div>
+            
+            <div class="q-opt">③ NAS 대시보드 지표 확인</div>
+            
+            <div class="q-opt">④ 파일을 장시간 열어두기</div>
+            
+            <div class="q-answer">
+              <div class="correct">④ 파일을 장시간 열어두기</div>
+              <div class="why">파일을 장시간 열어두는 것은 타임아웃 원인인 짧은 간격의 open/close 패턴을 악화시킬 뿐이며, 완화 방법으로 제시되지 않았다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">NFS</span><span class="tag">NAS</span><span class="tag">Kubernetes</span><span class="tag">Linux kernel</span><span class="tag">race condition</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:stat.ML</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.22799v1" target="_blank" rel="noopener">Synthetic Outcome-Augmented Recursive Learning as a Checkpoint Ensemble: Optimal Weight Selection and Oracle Prediction</a>
+        </h2>
+
+        <p class="summary">자기생성 데이터로 앙상블해 예측 정확도 크게 향상</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>자기 피드백 학습에서 합성 결과가 실제 정보를 추가하지 않음에도 성능이 향상되는 메커니즘이 불명확했다. 기존 연구는 단일 조기 종료 시점을 선택하거나 단순 데이터 증강에 머물렀다. 본 논문은 이를 암묵적 앙상블로 해석하고, 가중치를 leave‑one‑out으로 최적화하는 AWARE를 제안해 이론적 최적성을 제공한다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>합성 결과는 새로운 측정을 제공하지 않지만 훈련 경로의 여러 시점 예측을 부호화된 앙상블로 결합해 오류를 상쇄한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>재귀 예측기를 원래 훈련 경로의 다양한 시간에서 얻은 예측들의 서명 앙상블로 정확히 표현한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AWARE는 leave‑one‑out 기준으로 각 시점 예측에 가중치를 jointly 선택해 최적의 유한 서명 앙상블을 달성한다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>시계열 예측 모델에서 현재 모델이 생성한 가상 미래 데이터를 훈련 시점별 예측에 앙상블해 예측 변동성을 줄인다</span></li>
+            
+            <li><span class="box"></span><span>AutoML 파이프라인에서 서로 다른 조기 종료 시점 모델들을 AWARE 방식으로 가중합해 전체 성능을 향상시킨다</span></li>
+            
+            <li><span class="box"></span><span>강화학습에서 현재 정책이 만든 합성 롤아웃을 여러 학습 단계 예측과 결합해 가치 추정의 편향을 감소시킨다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">합성 결과가 새로운 측정을 제공하지 않음에도 예측을 개선할 수 있는 이유는 무엇인가?</div>
+            
+            <div class="q-opt">① 정규화 효과</div>
+            
+            <div class="q-opt">② 암묵적 앙상블 효과</div>
+            
+            <div class="q-opt">③ 데이터 양 증가</div>
+            
+            <div class="q-opt">④ 손실 함수 변경</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 암묵적 앙상블 효과</div>
+              <div class="why">논문은 합성 결과가 훈련 경로의 다양한 시점 예측을 서명 앙상블로 결합해 오류를 상쇄한다는 암묵적 앙상블 메커니즘을 제시한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">AWARE가 가중치를 선택할 때 사용하는 기준은 무엇인가?</div>
+            
+            <div class="q-opt">① 별도 검증 세트 교차 검증</div>
+            
+            <div class="q-opt">② leave‑one‑out 기준</div>
+            
+            <div class="q-opt">③ 베이지안 정보 기준</div>
+            
+            <div class="q-opt">④ 무작위 탐색</div>
+            
+            <div class="q-answer">
+              <div class="correct">② leave‑one‑out 기준</div>
+              <div class="why">AWARE는 leave‑one‑out 기준을 사용해 각 시점 예측에 최적 가중치를 jointly 선택한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">recursive learning</span><span class="tag">synthetic outcome</span><span class="tag">AWARE</span><span class="tag">DNA methylation</span><span class="tag">B-cell</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">D2 Blog</div>
+
+        <h2 class="title">
+          <a href="https://d2.naver.com/helloworld/8385956" target="_blank" rel="noopener">선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정</a>
+        </h2>
+
+        <p class="summary">양자내성암호 전환으로 보안·시스템 설계 교훈</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>nFront 하나만 교체하면 네이버 전 서비스에 양자내성키 교환을 일괄 적용할 수 있다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>X25519MLKEM768은 기존 ECC와 NIST ML‑KEM을 결합한 하이브리드 방식으로 양자 공격에 대비한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>HNDL 공격은 현재 트래픽을 저장해 두었다가 Q‑day 이후 양자컴퓨터로 복호화하는 위협이다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>중앙 인증·키 교환 플랫폼을 도입해 사내 마이크로서비스 전체에 새로운 암호 알고리즘을 일괄 적용하면 업데이트 비용과 다운타임을 크게 줄일 수 있다</span></li>
+            
+            <li><span class="box"></span><span>하이브리드 키 교환 방식을 데이터베이스 복제 채널에 적용해 기존 RSA 기반 인증과 포스트‑퀀텀 알고리즘을 동시에 사용하면 미래 양자 위협에 대비하면서 현재 성능 저하를 최소화한다</span></li>
+            
+            <li><span class="box"></span><span>HNDL 위협 모델을 데이터 레이크 보존 정책에 적용해, 장기 보관되는 민감 로그를 일정 기간 이후 포스트‑퀀텀 암호화된 형태로 재암호화하도록 설계하면 향후 양자 해독 위험을 감소시킨다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">HNDL 공격의 핵심 단계는 무엇인가?</div>
+            
+            <div class="q-opt">① 즉시 트래픽 복호화</div>
+            
+            <div class="q-opt">② 트래픽 수집 후 양자컴퓨터 등장 시 복호화</div>
+            
+            <div class="q-opt">③ TLS 핸드쉐이크 방해</div>
+            
+            <div class="q-opt">④ 인증서 위조</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 트래픽 수집 후 양자컴퓨터 등장 시 복호화</div>
+              <div class="why">본문에 따르면 HNDL은 현재 트래픽을 수집하고 Q‑day 이후 양자컴퓨터로 복호화하는 공격이다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">하이브리드 키 교환 X25519MLKEM768이 양자 내성에 도움이 되는 이유는?</div>
+            
+            <div class="q-opt">① 클래식 알고리즘만 사용해 성능 유지</div>
+            
+            <div class="q-opt">② 포스트‑퀀텀 알고리즘만 사용해 완전 보호</div>
+            
+            <div class="q-opt">③ 클래식과 포스트‑퀀텀 두 알고리즘을 동시에 사용해 둘 중 하나가 깨져도 전체 보안 유지</div>
+            
+            <div class="q-opt">④ 암호화 지연을 1 ms 이하로 감소시켜서</div>
+            
+            <div class="q-answer">
+              <div class="correct">③ 클래식과 포스트‑퀀텀 두 알고리즘을 동시에 사용해 둘 중 하나가 깨져도 전체 보안 유지</div>
+              <div class="why">하이브리드 방식은 기존 ECC와 ML‑KEM을 결합해, 공격자가 양자 컴퓨터로 둘 중 하나만 깨도 전체 키 교환을 복구할 수 없게 만든다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">X25519MLKEM768</span><span class="tag">nFront</span><span class="tag">TLS 1.3</span><span class="tag">HNDL</span><span class="tag">ML-KEM</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">토스 기술 블로그, 토스 테크</div>
+
+        <h2 class="title">
+          <a href="https://toss.tech/article/securities-llm-gateway" target="_blank" rel="noopener">폭발하는 수요를 감당하는 토스증권 LLM 게이트웨이 구축기</a>
+        </h2>
+
+        <p class="summary">LLM 게이트웨이로 장애 원인 파악·복구 가용성 99%</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>내부와 클라우드 모델을 하나의 LLM 게이트웨이로 통합해 호출 경로를 단일화했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>장애 발생 시 전체 서비스 중단을 방지하기 위해 실패 원인 별 기록과 맞춤형 대비책을 구축했다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>운영 개선으로 클라우드 모델을 통한 정상 요청 성공률을 99.99% 이상으로 끌어올렸다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>게이트웨이 중심의 장애 로그와 자동 페일오버를 전자상거래 주문 API에 적용해 결제 중단 위험을 최소화한다</span></li>
+            
+            <li><span class="box"></span><span>데이터 파이프라인에서 실패 원인 별 카운팅을 도입해 병목을 우선 순위화하고 처리 지연을 감소시킨다</span></li>
+            
+            <li><span class="box"></span><span>내부 추천 모델과 외부 AI 서비스의 듀얼 호출 구조를 게이트웨이로 묶어, 외부 서비스 장애 시 내부 모델로 자동 전환하도록 설계한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">게이트웨이가 멈추면 어떤 결과가 발생하는가?</div>
+            
+            <div class="q-opt">① 클라우드 모델 호출만 실패한다</div>
+            
+            <div class="q-opt">② 모든 서비스가 멈춘다</div>
+            
+            <div class="q-opt">③ 내부 모델만 영향을 받는다</div>
+            
+            <div class="q-opt">④ 트래픽이 자동으로 다른 서버로 이동한다</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 모든 서비스가 멈춘다</div>
+              <div class="why">본문에 따르면 게이트웨이가 멈추면 그곳을 지나는 모든 서비스가 멈춘다</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">토스증권이 장애 대응을 위해 사용한 주요 방법은 무엇인가?</div>
+            
+            <div class="q-opt">① 무작위 재시도</div>
+            
+            <div class="q-opt">② 실패 원인 별 기록 및 맞춤형 대비책 구축</div>
+            
+            <div class="q-opt">③ 모델 재학습</div>
+            
+            <div class="q-opt">④ 트래픽 차단</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 실패 원인 별 기록 및 맞춤형 대비책 구축</div>
+              <div class="why">텍스트에서 실패를 원인별로 세고 대비책을 두었다고 명시한다</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Toss증권</span><span class="tag">GPU 클러스터</span><span class="tag">LLM</span><span class="tag">Cloud Service Provider</span><span class="tag">AI 어닝콜</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>

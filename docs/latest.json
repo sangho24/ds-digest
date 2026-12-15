@@ -1,259 +1,324 @@
 {
   "contract_version": 1,
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T18:09:53.087201+09:00",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T03:32:55.599225+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-14.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-16.html",
   "items": [
     {
-      "id": "e0aaf2fde2ce",
-      "title": "Individualized predictive uncertainty via distributional random forests",
-      "url": "https://arxiv.org/abs/2612.19021v1",
-      "source": {
-        "type": "rss",
-        "name": "arXiv:stat.ML"
-      },
-      "published_at": "2026-12-11T18:57:30",
-      "summary": "예측 불확실성을 개별적으로 정밀 추정해 신뢰도 향상",
-      "positioning": "예측 신뢰구간을 제공하려면 개별 예측의 불확실성을 정확히 추정해야 하지만, 잠재 이질성을 가진 데이터에서는 기존 주변 커버리지를 목표로 하는 컨포멀 방법이 신뢰도가 낮거나 구간이 과도하게 넓어졌다. DRF-PI는 단일 분포형 랜덤 포레스트를 이용해 지역적 잔차 분포를 재보정함으로써 조건부 커버리지를 보장하고, 기존 방법보다 더 좁은 구간을 제공한다.",
-      "tags": [
-        "distributional random forest",
-        "DRF-PI",
-        "conformal methods",
-        "foundation models",
-        "pan-cancer"
-      ],
-      "relevance": 9,
-      "key_points": [
-        {
-          "point": "잠재 이질성을 가진 데이터에서 기존 컨포멀 방법은 신뢰구간이 과소·과대 평가되는 문제를 갖는다",
-          "timestamp": null
-        },
-        {
-          "point": "DRF-PI는 단일 분포형 랜덤 포레스트와 스칼라 가중치를 이용해 지역적으로 잔차 분포를 재보정, 추가 데이터 분할 없이 구간을 만든다",
-          "timestamp": null
-        },
-        {
-          "point": "이론적으로 모든 테스트 포인트에서 비대칭 미커버리지 수준에 대해 조건부 커버리지를 보장하고, 실험에서 더 좁은 구간을 제공한다",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "시계열 예측 모델에 DRF-PI의 지역 재보정 방식을 적용해 각 시점별 예측 구간을 개별적으로 조정한다",
-        "스트리밍 센서 데이터에서 이상 탐지 임계값을 DRF-PI의 잔차 기반 가중치로 로컬하게 보정해 장치별 오탐률을 낮춘다",
-        "강화학습에서 상태별 가치 추정의 불확실성을 DRF-PI 방식으로 구간화해 정책 선택의 신뢰성을 향상시킨다"
-      ],
-      "quiz": [
-        {
-          "question": "DRF-PI가 기존 방법보다 우수한 주요 이유는 무엇인가?",
-          "options": [
-            "단일 포레스트 사용으로 추가 데이터 분할이 필요없다",
-            "파라메트릭 분포 가정을 사용한다",
-            "전역 커버리지만을 보장한다",
-            "베이지안 사전 활용을 포함한다"
-          ],
-          "answer_index": 0,
-          "explanation": "본문은 DRF-PI가 단일 포레스트를 사용하고 추가 데이터 분할이나 모델 재학습이 필요 없다고 설명한다."
-        },
-        {
-          "question": "DRF-PI가 이론적으로 보장하는 것은 무엇인가?",
-          "options": [
-            "주변 커버리지",
-            "조건부 커버리지",
-            "무조건적인 정확도",
-            "모델 파라미터 최적화"
-          ],
-          "answer_index": 1,
-          "explanation": "텍스트에 DRF-PI가 모든 테스트 포인트에서 조건부 커버리지를 보장한다는 내용이 있다."
-        }
-      ]
-    },
-    {
-      "id": "61cee0254c29",
-      "title": "당근의 Inbound Traffic 안정성 향상기: HAProxy → NLB → Istio Ingress Gateway 구간의 타임아웃 트러블슈팅",
-      "url": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-inbound-traffic-%EC%95%88%EC%A0%95%EC%84%B1-%ED%96%A5%EC%83%81%EA%B8%B0-haproxy-nlb-istio-ingress-gateway-%EA%B5%AC%EA%B0%84%EC%9D%98-%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-ca60c01af1f1?source=rss----4505f82a2dbd---4",
+      "id": "08ec3a9a552f",
+      "title": "Improving the Reliability of Karrot’s Inbound Traffic: Troubleshooting Timeouts Across HAProxy →…",
+      "url": "https://medium.com/daangn/improving-the-reliability-of-karrots-inbound-traffic-troubleshooting-timeouts-across-haproxy-31b360e38489?source=rss----4505f82a2dbd---4",
       "source": {
         "type": "rss",
         "name": "당근 기술 블로그 - Medium"
       },
-      "published_at": "2026-12-14T01:50:20",
-      "summary": "트래픽 타임아웃 원인 분석·HAProxy/NLB 최적화",
+      "published_at": "2026-12-14T01:52:14",
+      "summary": "HAProxy‑Istio 타임아웃 원인 파악·가용성 향상",
       "positioning": null,
       "tags": [
         "HAProxy",
         "NLB",
         "Istio Ingress Gateway",
-        "PrivateLink",
+        "CloudFront",
         "gRPC"
       ],
-      "relevance": 7,
+      "relevance": 8,
       "key_points": [
         {
-          "point": "특정 pod에서 재사용된 HAProxy 커넥션이 응답 없이 지속돼 타임아웃 발생",
+          "point": "단일 호출 pod에서만 발생한 타임아웃은 HAProxy가 응답 없는 백엔드 연결을 재사용하면서 발생했으며, 해당 pod를 재시작하면 문제 해결됨",
           "timestamp": null
         },
         {
-          "point": "tcp-ut·idle-ping·tcp_retries2 옵션은 ACK만 돌아오는 상황에 효과 없었고 max-reuse 로 완화",
+          "point": "tcp-ut 옵션으로 TCP_USER_TIMEOUT을 설정했지만 효과가 없었고, 최종적으로 max-reuse 옵션으로 증상을 완화함",
           "timestamp": null
         },
         {
-          "point": "전체 트래픽 경로 로그·메트릭 확보와 NLB 설정 검증이 원인 파악에 핵심",
+          "point": "Istio Ingress Gateway의 접근 로그가 404 이상 또는 0인 경우만 기록해, 응답 없이 끊긴 요청을 추적할 수 없었음",
           "timestamp": null
         }
       ],
       "ideas": [
-        "max-reuse 개념을 데이터베이스 커넥션 풀에 적용해 장시간 재사용되는 연결이 응답 지연을 일으키는 상황을 방지한다",
-        "idle-ping 방식을 WebSocket 서버에 도입해 비활성 상태가 오래된 소켓을 주기적으로 ping·pong 검사 후 끊어 실시간 채팅 서비스의 연결 누수 문제를 감소시킨다",
-        "TCP_USER_TIMEOUT 설정을 고주파 트레이딩 시스템에 적용해 응답이 지연되는 TCP 스트림을 빠르게 차단, 레이턴시 위험을 최소화한다"
+        "max-reuse 옵션을 Envoy 사이드카에 적용해 장기간 재사용되는 연결이 발생하면 자동으로 재설정함으로써 마이크로서비스 간 연결 안정성을 높인다",
+        "TCP_USER_TIMEOUT 설정을 데이터베이스 커넥션 풀에 도입해 응답 지연 시 연결을 강제 종료, 서비스 전체의 지연 전파를 방지한다",
+        "API 게이트웨이 로그 정책을 수정해 응답 코드가 없거나 0인 요청도 기록하도록 하면 장애 원인 파악 시간을 단축한다"
       ],
       "quiz": [
         {
-          "question": "HAProxy에서 단일 백엔드 커넥션에 보낼 수 있는 요청 수를 제한하는 옵션은 무엇인가?",
+          "question": "왜 특정 호출 pod만 지속적으로 타임아웃이 발생했는가?",
           "options": [
-            "tcp-ut",
-            "idle-ping",
-            "max-reuse",
-            "tcp_retries2"
+            "Istio 사이드카가 요청을 차단했기 때문",
+            "HAProxy가 응답 없는 백엔드 연결을 재사용했기 때문",
+            "NLB가 포트 매핑을 잘못했기 때문",
+            "gRPC 클라이언트 설정 오류 때문"
           ],
-          "answer_index": 2,
-          "explanation": "max-reuse 옵션은 커넥션당 허용되는 요청 수 상한을 두어 상한에 도달하면 커넥션을 닫고 새 연결을 맺게 한다."
+          "answer_index": 1,
+          "explanation": "본문에 따르면 HAProxy에서 응답을 받지 못한 단일 연결이 재사용돼 해당 pod의 모든 요청이 타임아웃됐으며, pod를 재시작하면 해결되었다."
         },
         {
-          "question": "idle-ping 옵션이 해당 타임아웃 문제를 해결하지 못한 이유는?",
+          "question": "Istio Ingress Gateway의 접근 로그가 타임아웃 요청을 놓친 이유는?",
           "options": [
-            "연결이 절대 idle 상태가 아니었기 때문에",
-            "idle-ping은 UDP에만 적용된다",
-            "TLS 연결에서는 동작하지 않는다",
-            "설정이 비활성화돼 있었다"
+            "로그 레벨이 DEBUG가 아니었다",
+            "로그는 404 이상 또는 0인 응답 코드만 기록하도록 설정돼 있었다",
+            "로그 파일이 디스크 용량 초과로 회전되었다",
+            "Istio가 로그를 비활성화했다"
           ],
-          "answer_index": 0,
-          "explanation": "idle-ping은 idle 상태인 연결에만 ping을 보내어 응답이 없으면 끊지만, 문제의 커넥션은 타임아웃 중에도 지속적으로 요청을 받아 idle 상태가 아니었다."
+          "answer_index": 1,
+          "explanation": "본문에 따르면 게이트웨이 접근 로그는 응답 코드가 404 이상이거나 0인 경우만 기록했기 때문에, 응답 없이 끊긴 요청은 로그에 남지 않았다."
         }
       ]
     },
     {
-      "id": "8e4ad6bb152c",
-      "title": "뇌를 닮은 세컨드 브레인: 토큰 낭비 없는 RAG",
-      "url": "https://youtu.be/-bt-Jci53no",
-      "source": {
-        "type": "youtube",
-        "name": "NAVER D2"
-      },
-      "published_at": "2026-11-23T06:15:08",
-      "summary": "RAG 토큰 비용 절감으로 모델 효율성 극대화",
-      "positioning": null,
-      "tags": [
-        "NAVER Engineering Day",
-        "RAG",
-        "Haema",
-        "AI 메모리 아키텍처",
-        "NAVER D2"
-      ],
-      "relevance": 7,
-      "key_points": [
-        {
-          "point": "기존 RAG는 텍스트 덤프와 반복 읽기로 토큰이 낭비되는 한계가 있다",
-          "timestamp": null
-        },
-        {
-          "point": "해마(Haema) 구조와 최신 인지 메모리 기법을 결합해 99% 재현율과 지식 자율 진화를 달성한다",
-          "timestamp": null
-        },
-        {
-          "point": "실제 적용 결과와 팀 적용 방안을 제시해 토큰 비용을 크게 절감한다",
-          "timestamp": null
-        }
-      ],
-      "ideas": [],
-      "quiz": []
-    },
-    {
-      "id": "d80592ee5eb6",
-      "title": "AI is writing the equivalent of the public internet every 15 days",
-      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "id": "13c6dae506f2",
+      "title": "같은 파일을 몇 ms 차이로 열고 닫았을 뿐인데: 2년 묵은 NFS 타임아웃 추적기",
+      "url": "https://toss.tech/article/nfs-open-close-timeout",
       "source": {
         "type": "rss",
-        "name": "HackerNews"
+        "name": "토스 기술 블로그, 토스 테크"
       },
-      "published_at": null,
-      "summary": "AI 텍스트 급증, 데이터 파이프라인 재설계 필요",
-      "positioning": "이 연구는 기존에 Elon Musk 등 인플루언서가 제시한 AI 텍스트 급증 주장에 실증적 근거가 부족하다는 문제를 해결하고자 한다. 인구·인터넷 보급 추정치를 기반으로 인간 디지털 텍스트와 LLM 출력 토큰을 비교·추정하는 방법을 제시한다. AI 생산량 규모를 정량화하는 초기 연구 흐름에 속하며, 토큰 규모 추정 방법론을 구체화한 점이 차별점이다.",
+      "published_at": "2026-12-15T01:57:00",
+      "summary": "NFS 파일 열·닫기 경쟁조건이 타임아웃을 유발",
+      "positioning": null,
       "tags": [
-        "LLM",
-        "Elon Musk",
-        "X",
-        "ARK Invest",
-        "Winton"
+        "NFS",
+        "NAS",
+        "Kubernetes",
+        "Linux kernel",
+        "race condition"
       ],
-      "relevance": 7,
+      "relevance": 8,
       "key_points": [
         {
-          "point": "2026년 기준 LLM이 생성한 토큰량은 인간이 만든 전체 디지털 텍스트의 1.7배에 달해 15일마다 공개 웹 규모와 동등한 양을 생산한다.",
+          "point": "같은 파일을 짧은 간격으로 열고 닫는 패턴이 커널과 NAS 사이에 파일 열림 상태 불일치를 만들고 9초 타임아웃을 초래한다.",
           "timestamp": null
         },
         {
-          "point": "전 세계 LLM 토큰 볼륨은 200‑230Q이며, 그 중 약 6.5%가 실제 출력 토큰으로 약 15Q에 해당한다.",
+          "point": "NAS 자체 성능 문제는 아니었으며, NFS 클라이언트가 세는 open count와 NAS가 기억하는 상태가 경쟁조건에 걸릴 때 발생한다.",
           "timestamp": null
         },
         {
-          "point": "현재 성장률이 유지될 경우 2028년에는 LLM 출력 토큰이 1‑2일마다 공개 웹 규모에 도달할 것으로 예측된다.",
+          "point": "문제 완화를 위해 NFS 마운트 옵션 조정, 파드 수 확대, 상태 불일치 감지를 위한 로깅·모니터링을 도입해야 한다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "LLM 토큰 생산량 추정 방식을 기업 내부 LLM 사용량 예측에 적용해 비용 및 인프라 수요를 사전에 계획한다.",
-        "오픈소스 레포지터리의 AI‑생성 코드 비중을 토큰 기반으로 추정해 인간 개발자 생산성 대비 AI 기여도를 평가한다.",
-        "이미지·음성 등 멀티모달 모델의 토큰(픽셀/샘플) 생산량을 동일 방식으로 추산해 향후 스토리지·전송 인프라 요구량을 예측한다."
+        "NFS 클라이언트의 open/close 경쟁조건 감시 로직을 클라우드 객체 스토리지 SDK에 적용해 요청 지연 급증을 사전에 탐지한다",
+        "고빈도 데이터 파이프라인에서 NFS 마운트 옵션과 타임아웃 설정을 최적화해 일시적 정지 현상을 최소화한다",
+        "컨테이너 오케스트레이션 단계에서 파일 핸들 수 일관성 검사를 추가해 오래된 파일 디스크립터가 남는 것을 방지한다"
       ],
       "quiz": [
         {
-          "question": "왜 논문에서는 LLM 출력 토큰이 인간 텍스트와 비교해 보수적으로 추정되었다고 주장하는가?",
+          "question": "NFS 타임아웃이 발생한 근본 원인은 무엇인가?",
           "options": [
-            "AI 생성 텍스트가 인간 텍스트에 포함돼 총량을 과대평가하기 때문",
-            "LLM 입력 토큰을 제외했기 때문",
-            "AI 검출 오류가 있어 실제보다 적게 측정했기 때문",
-            "인구 성장률을 낮게 가정했기 때문"
+            "NAS 디스크 고장",
+            "네트워크 병목",
+            "커널과 NAS 사이의 파일 열림 상태 경쟁조건",
+            "파일 서버 파드 수 부족"
           ],
-          "answer_index": 0,
-          "explanation": "논문은 인간 텍스트에 이미 포함된 AI 생성 텍스트가 인간 측량에 포함되면 LLM 측량이 보수적으로(즉, 인간 쪽이 과대평가) 되므로 교차 시점이 보수적이라고 설명한다."
+          "answer_index": 2,
+          "explanation": "본문에서는 커널이 세는 파일 열림 횟수와 NAS가 기억하는 상태가 몇 ms 차이로 어긋나는 경쟁조건이 원인이라고 명시한다."
+        },
+        {
+          "question": "다음 중 NFS 타임아웃을 완화하기 위해 직접 적용할 수 없는 방법은?",
+          "options": [
+            "NFS 마운트 옵션 rsize·wsize 조정",
+            "파드 수 확대",
+            "NAS 대시보드 지표 확인",
+            "파일을 장시간 열어두기"
+          ],
+          "answer_index": 3,
+          "explanation": "파일을 장시간 열어두는 것은 타임아웃 원인인 짧은 간격의 open/close 패턴을 악화시킬 뿐이며, 완화 방법으로 제시되지 않았다."
         }
       ]
     },
     {
-      "id": "bbd41454ea3c",
-      "title": "This Free AI Just Made AI Subscriptions Look Ridiculous",
-      "url": "https://youtu.be/9cAkSBXcPUk",
+      "id": "5f02c36fd6f4",
+      "title": "Synthetic Outcome-Augmented Recursive Learning as a Checkpoint Ensemble: Optimal Weight Selection and Oracle Prediction",
+      "url": "https://arxiv.org/abs/2612.22799v1",
       "source": {
-        "type": "youtube",
-        "name": "Two Minute Papers"
+        "type": "rss",
+        "name": "arXiv:stat.ML"
       },
-      "published_at": "2026-12-08T14:23:44",
-      "summary": "무료 고성능 LLM로 비용 절감 가능",
-      "positioning": null,
+      "published_at": "2026-12-14T17:52:34",
+      "summary": "자기생성 데이터로 앙상블해 예측 정확도 크게 향상",
+      "positioning": "자기 피드백 학습에서 합성 결과가 실제 정보를 추가하지 않음에도 성능이 향상되는 메커니즘이 불명확했다. 기존 연구는 단일 조기 종료 시점을 선택하거나 단순 데이터 증강에 머물렀다. 본 논문은 이를 암묵적 앙상블로 해석하고, 가중치를 leave‑one‑out으로 최적화하는 AWARE를 제안해 이론적 최적성을 제공한다.",
       "tags": [
-        "Lambda",
-        "Qwen 4 35B",
-        "HuggingFace",
-        "GPU Cloud",
-        "Two Minute Papers"
+        "recursive learning",
+        "synthetic outcome",
+        "AWARE",
+        "DNA methylation",
+        "B-cell"
       ],
-      "relevance": 7,
+      "relevance": 8,
       "key_points": [
         {
-          "point": "Lambda GPU Cloud를 무료로 이용할 수 있음",
+          "point": "합성 결과는 새로운 측정을 제공하지 않지만 훈련 경로의 여러 시점 예측을 부호화된 앙상블로 결합해 오류를 상쇄한다",
           "timestamp": null
         },
         {
-          "point": "Qwen 4 35B 모델이 HuggingFace에 공개됨",
+          "point": "재귀 예측기를 원래 훈련 경로의 다양한 시간에서 얻은 예측들의 서명 앙상블로 정확히 표현한다",
           "timestamp": null
         },
         {
-          "point": "무료 고성능 모델이 기존 유료 구독 대비 비용 절감 가능",
+          "point": "AWARE는 leave‑one‑out 기준으로 각 시점 예측에 가중치를 jointly 선택해 최적의 유한 서명 앙상블을 달성한다",
           "timestamp": null
         }
       ],
-      "ideas": [],
-      "quiz": []
+      "ideas": [
+        "시계열 예측 모델에서 현재 모델이 생성한 가상 미래 데이터를 훈련 시점별 예측에 앙상블해 예측 변동성을 줄인다",
+        "AutoML 파이프라인에서 서로 다른 조기 종료 시점 모델들을 AWARE 방식으로 가중합해 전체 성능을 향상시킨다",
+        "강화학습에서 현재 정책이 만든 합성 롤아웃을 여러 학습 단계 예측과 결합해 가치 추정의 편향을 감소시킨다"
+      ],
+      "quiz": [
+        {
+          "question": "합성 결과가 새로운 측정을 제공하지 않음에도 예측을 개선할 수 있는 이유는 무엇인가?",
+          "options": [
+            "정규화 효과",
+            "암묵적 앙상블 효과",
+            "데이터 양 증가",
+            "손실 함수 변경"
+          ],
+          "answer_index": 1,
+          "explanation": "논문은 합성 결과가 훈련 경로의 다양한 시점 예측을 서명 앙상블로 결합해 오류를 상쇄한다는 암묵적 앙상블 메커니즘을 제시한다."
+        },
+        {
+          "question": "AWARE가 가중치를 선택할 때 사용하는 기준은 무엇인가?",
+          "options": [
+            "별도 검증 세트 교차 검증",
+            "leave‑one‑out 기준",
+            "베이지안 정보 기준",
+            "무작위 탐색"
+          ],
+          "answer_index": 1,
+          "explanation": "AWARE는 leave‑one‑out 기준을 사용해 각 시점 예측에 최적 가중치를 jointly 선택한다."
+        }
+      ]
+    },
+    {
+      "id": "3db7f260fa48",
+      "title": "선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정",
+      "url": "https://d2.naver.com/helloworld/8385956",
+      "source": {
+        "type": "rss",
+        "name": "D2 Blog"
+      },
+      "published_at": null,
+      "summary": "양자내성암호 전환으로 보안·시스템 설계 교훈",
+      "positioning": null,
+      "tags": [
+        "X25519MLKEM768",
+        "nFront",
+        "TLS 1.3",
+        "HNDL",
+        "ML-KEM"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "nFront 하나만 교체하면 네이버 전 서비스에 양자내성키 교환을 일괄 적용할 수 있다",
+          "timestamp": null
+        },
+        {
+          "point": "X25519MLKEM768은 기존 ECC와 NIST ML‑KEM을 결합한 하이브리드 방식으로 양자 공격에 대비한다",
+          "timestamp": null
+        },
+        {
+          "point": "HNDL 공격은 현재 트래픽을 저장해 두었다가 Q‑day 이후 양자컴퓨터로 복호화하는 위협이다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "중앙 인증·키 교환 플랫폼을 도입해 사내 마이크로서비스 전체에 새로운 암호 알고리즘을 일괄 적용하면 업데이트 비용과 다운타임을 크게 줄일 수 있다",
+        "하이브리드 키 교환 방식을 데이터베이스 복제 채널에 적용해 기존 RSA 기반 인증과 포스트‑퀀텀 알고리즘을 동시에 사용하면 미래 양자 위협에 대비하면서 현재 성능 저하를 최소화한다",
+        "HNDL 위협 모델을 데이터 레이크 보존 정책에 적용해, 장기 보관되는 민감 로그를 일정 기간 이후 포스트‑퀀텀 암호화된 형태로 재암호화하도록 설계하면 향후 양자 해독 위험을 감소시킨다"
+      ],
+      "quiz": [
+        {
+          "question": "HNDL 공격의 핵심 단계는 무엇인가?",
+          "options": [
+            "즉시 트래픽 복호화",
+            "트래픽 수집 후 양자컴퓨터 등장 시 복호화",
+            "TLS 핸드쉐이크 방해",
+            "인증서 위조"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 HNDL은 현재 트래픽을 수집하고 Q‑day 이후 양자컴퓨터로 복호화하는 공격이다."
+        },
+        {
+          "question": "하이브리드 키 교환 X25519MLKEM768이 양자 내성에 도움이 되는 이유는?",
+          "options": [
+            "클래식 알고리즘만 사용해 성능 유지",
+            "포스트‑퀀텀 알고리즘만 사용해 완전 보호",
+            "클래식과 포스트‑퀀텀 두 알고리즘을 동시에 사용해 둘 중 하나가 깨져도 전체 보안 유지",
+            "암호화 지연을 1 ms 이하로 감소시켜서"
+          ],
+          "answer_index": 2,
+          "explanation": "하이브리드 방식은 기존 ECC와 ML‑KEM을 결합해, 공격자가 양자 컴퓨터로 둘 중 하나만 깨도 전체 키 교환을 복구할 수 없게 만든다."
+        }
+      ]
+    },
+    {
+      "id": "c5d5eebf5c32",
+      "title": "폭발하는 수요를 감당하는 토스증권 LLM 게이트웨이 구축기",
+      "url": "https://toss.tech/article/securities-llm-gateway",
+      "source": {
+        "type": "rss",
+        "name": "토스 기술 블로그, 토스 테크"
+      },
+      "published_at": "2026-12-15T08:29:00",
+      "summary": "LLM 게이트웨이로 장애 원인 파악·복구 가용성 99%",
+      "positioning": null,
+      "tags": [
+        "Toss증권",
+        "GPU 클러스터",
+        "LLM",
+        "Cloud Service Provider",
+        "AI 어닝콜"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "내부와 클라우드 모델을 하나의 LLM 게이트웨이로 통합해 호출 경로를 단일화했다",
+          "timestamp": null
+        },
+        {
+          "point": "장애 발생 시 전체 서비스 중단을 방지하기 위해 실패 원인 별 기록과 맞춤형 대비책을 구축했다",
+          "timestamp": null
+        },
+        {
+          "point": "운영 개선으로 클라우드 모델을 통한 정상 요청 성공률을 99.99% 이상으로 끌어올렸다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "게이트웨이 중심의 장애 로그와 자동 페일오버를 전자상거래 주문 API에 적용해 결제 중단 위험을 최소화한다",
+        "데이터 파이프라인에서 실패 원인 별 카운팅을 도입해 병목을 우선 순위화하고 처리 지연을 감소시킨다",
+        "내부 추천 모델과 외부 AI 서비스의 듀얼 호출 구조를 게이트웨이로 묶어, 외부 서비스 장애 시 내부 모델로 자동 전환하도록 설계한다"
+      ],
+      "quiz": [
+        {
+          "question": "게이트웨이가 멈추면 어떤 결과가 발생하는가?",
+          "options": [
+            "클라우드 모델 호출만 실패한다",
+            "모든 서비스가 멈춘다",
+            "내부 모델만 영향을 받는다",
+            "트래픽이 자동으로 다른 서버로 이동한다"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 게이트웨이가 멈추면 그곳을 지나는 모든 서비스가 멈춘다"
+        },
+        {
+          "question": "토스증권이 장애 대응을 위해 사용한 주요 방법은 무엇인가?",
+          "options": [
+            "무작위 재시도",
+            "실패 원인 별 기록 및 맞춤형 대비책 구축",
+            "모델 재학습",
+            "트래픽 차단"
+          ],
+          "answer_index": 1,
+          "explanation": "텍스트에서 실패를 원인별로 세고 대비책을 두었다고 명시한다"
+        }
+      ]
     }
   ]
 }
