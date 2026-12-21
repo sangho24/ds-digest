@@ -1,322 +1,267 @@
 {
   "contract_version": 1,
-  "date": "2026-12-16",
-  "generated_at": "2026-12-16T03:32:55.599225+09:00",
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T12:24:31.689990+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-16.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-21.html",
   "items": [
     {
-      "id": "08ec3a9a552f",
-      "title": "Improving the Reliability of Karrot’s Inbound Traffic: Troubleshooting Timeouts Across HAProxy →…",
-      "url": "https://medium.com/daangn/improving-the-reliability-of-karrots-inbound-traffic-troubleshooting-timeouts-across-haproxy-31b360e38489?source=rss----4505f82a2dbd---4",
+      "id": "356fd500ae13",
+      "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+      "url": "https://arxiv.org/abs/2612.29447v1",
       "source": {
         "type": "rss",
-        "name": "당근 기술 블로그 - Medium"
+        "name": "arXiv:cs.LG"
       },
-      "published_at": "2026-12-14T01:52:14",
-      "summary": "HAProxy‑Istio 타임아웃 원인 파악·가용성 향상",
-      "positioning": null,
+      "published_at": "2026-12-17T18:59:58",
+      "summary": "극단적 희소성에서도 라벨 없이 효율적 표현 학습 가능",
+      "positioning": "JEPA는 공동 임베딩 예측 구조에서 표현을 학습하지만, 고희소성 적용 시 최적화가 어려워졌다. 기존 연구는 고정된 희소성으로 학습했으며, S²-JEPA는 라벨 없이 손실 곡률 기반으로 희소성을 점진적으로 조절해 이 문제를 해결한다. 이는 자기조절 희소 표현 학습 흐름의 새로운 단계이다.",
       "tags": [
-        "HAProxy",
-        "NLB",
-        "Istio Ingress Gateway",
-        "CloudFront",
-        "gRPC"
+        "JEPA",
+        "S²-JEPA",
+        "ResNet",
+        "ViT",
+        "ImageNet"
       ],
-      "relevance": 8,
+      "relevance": 9,
       "key_points": [
         {
-          "point": "단일 호출 pod에서만 발생한 타임아웃은 HAProxy가 응답 없는 백엔드 연결을 재사용하면서 발생했으며, 해당 pod를 재시작하면 문제 해결됨",
+          "point": "극단적인 희소성은 최적화 비용(그래디언트 축소) 때문에 성능이 떨어진다.",
           "timestamp": null
         },
         {
-          "point": "tcp-ut 옵션으로 TCP_USER_TIMEOUT을 설정했지만 효과가 없었고, 최종적으로 max-reuse 옵션으로 증상을 완화함",
+          "point": "S²-JEPA는 손실 곡률과 코드 밀도를 이용해 학습 중 희소화를 자동 조절한다.",
           "timestamp": null
         },
         {
-          "point": "Istio Ingress Gateway의 접근 로그가 404 이상 또는 0인 경우만 기록해, 응답 없이 끊긴 요청을 추적할 수 없었음",
+          "point": "96% 수준의 희소성에서도 CIFAR‑100·ImageNet 등에서 밀집 모델과 동등하거나 더 높은 정확도를 달성한다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "max-reuse 옵션을 Envoy 사이드카에 적용해 장기간 재사용되는 연결이 발생하면 자동으로 재설정함으로써 마이크로서비스 간 연결 안정성을 높인다",
-        "TCP_USER_TIMEOUT 설정을 데이터베이스 커넥션 풀에 도입해 응답 지연 시 연결을 강제 종료, 서비스 전체의 지연 전파를 방지한다",
-        "API 게이트웨이 로그 정책을 수정해 응답 코드가 없거나 0인 요청도 기록하도록 하면 장애 원인 파악 시간을 단축한다"
+        "손실 곡률 기반 희소화 스케줄을 트랜스포머 언어 모델에 적용해 토큰 임베딩 저장량을 줄이고 추론 지연 시간을 단축한다.",
+        "그래프 신경망의 노드 임베딩에 코드 밀도 조절을 도입해 대규모 그래프에서도 메모리 사용을 최소화하면서 성능을 유지한다.",
+        "추천 시스템의 임베딩 테이블에 자기‑희소화 메커니즘을 적용해 저장 비용을 낮추고 최근접 이웃 검색 속도를 높인다."
       ],
       "quiz": [
         {
-          "question": "왜 특정 호출 pod만 지속적으로 타임아웃이 발생했는가?",
+          "question": "JEPA에서 극단적인 희소성을 적용하면 성능이 떨어지는 주요 원인은 무엇인가?",
           "options": [
-            "Istio 사이드카가 요청을 차단했기 때문",
-            "HAProxy가 응답 없는 백엔드 연결을 재사용했기 때문",
-            "NLB가 포트 매핑을 잘못했기 때문",
-            "gRPC 클라이언트 설정 오류 때문"
+            "데이터 부족",
+            "최적화 비용 증가로 그래디언트 감소",
+            "모델 용량 초과",
+            "라벨 노이즈"
           ],
           "answer_index": 1,
-          "explanation": "본문에 따르면 HAProxy에서 응답을 받지 못한 단일 연결이 재사용돼 해당 pod의 모든 요청이 타임아웃됐으며, pod를 재시작하면 해결되었다."
+          "explanation": "본문에 따르면 희소성이 커지면 그래디언트가 축소되어 초기 유용한 특징 형성이 제한돼 최적화 비용이 증가한다."
         },
         {
-          "question": "Istio Ingress Gateway의 접근 로그가 타임아웃 요청을 놓친 이유는?",
+          "question": "S²-JEPA가 희소화 속도를 조절하는 데 사용하는 핵심 신호는 무엇인가?",
           "options": [
-            "로그 레벨이 DEBUG가 아니었다",
-            "로그는 404 이상 또는 0인 응답 코드만 기록하도록 설정돼 있었다",
-            "로그 파일이 디스크 용량 초과로 회전되었다",
-            "Istio가 로그를 비활성화했다"
+            "학습률",
+            "손실 곡률",
+            "배치 크기",
+            "파라미터 수"
           ],
           "answer_index": 1,
-          "explanation": "본문에 따르면 게이트웨이 접근 로그는 응답 코드가 404 이상이거나 0인 경우만 기록했기 때문에, 응답 없이 끊긴 요청은 로그에 남지 않았다."
+          "explanation": "S²-JEPA는 손실 곡률과 코드 밀도를 기반으로 희소화를 단계적으로 진행한다."
         }
       ]
     },
     {
-      "id": "13c6dae506f2",
-      "title": "같은 파일을 몇 ms 차이로 열고 닫았을 뿐인데: 2년 묵은 NFS 타임아웃 추적기",
-      "url": "https://toss.tech/article/nfs-open-close-timeout",
+      "id": "27e08b379d34",
+      "title": "Generative Recommendation at Netflix with Semantic IDs",
+      "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
       "source": {
         "type": "rss",
-        "name": "토스 기술 블로그, 토스 테크"
+        "name": "Netflix TechBlog - Medium"
       },
-      "published_at": "2026-12-15T01:57:00",
-      "summary": "NFS 파일 열·닫기 경쟁조건이 타임아웃을 유발",
+      "published_at": "2026-12-19T11:16:31",
+      "summary": "LLM에 의미 ID 연결로 신작 추천 품질·비용 개선",
       "positioning": null,
       "tags": [
-        "NFS",
-        "NAS",
-        "Kubernetes",
-        "Linux kernel",
-        "race condition"
-      ],
-      "relevance": 8,
-      "key_points": [
-        {
-          "point": "같은 파일을 짧은 간격으로 열고 닫는 패턴이 커널과 NAS 사이에 파일 열림 상태 불일치를 만들고 9초 타임아웃을 초래한다.",
-          "timestamp": null
-        },
-        {
-          "point": "NAS 자체 성능 문제는 아니었으며, NFS 클라이언트가 세는 open count와 NAS가 기억하는 상태가 경쟁조건에 걸릴 때 발생한다.",
-          "timestamp": null
-        },
-        {
-          "point": "문제 완화를 위해 NFS 마운트 옵션 조정, 파드 수 확대, 상태 불일치 감지를 위한 로깅·모니터링을 도입해야 한다.",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "NFS 클라이언트의 open/close 경쟁조건 감시 로직을 클라우드 객체 스토리지 SDK에 적용해 요청 지연 급증을 사전에 탐지한다",
-        "고빈도 데이터 파이프라인에서 NFS 마운트 옵션과 타임아웃 설정을 최적화해 일시적 정지 현상을 최소화한다",
-        "컨테이너 오케스트레이션 단계에서 파일 핸들 수 일관성 검사를 추가해 오래된 파일 디스크립터가 남는 것을 방지한다"
-      ],
-      "quiz": [
-        {
-          "question": "NFS 타임아웃이 발생한 근본 원인은 무엇인가?",
-          "options": [
-            "NAS 디스크 고장",
-            "네트워크 병목",
-            "커널과 NAS 사이의 파일 열림 상태 경쟁조건",
-            "파일 서버 파드 수 부족"
-          ],
-          "answer_index": 2,
-          "explanation": "본문에서는 커널이 세는 파일 열림 횟수와 NAS가 기억하는 상태가 몇 ms 차이로 어긋나는 경쟁조건이 원인이라고 명시한다."
-        },
-        {
-          "question": "다음 중 NFS 타임아웃을 완화하기 위해 직접 적용할 수 없는 방법은?",
-          "options": [
-            "NFS 마운트 옵션 rsize·wsize 조정",
-            "파드 수 확대",
-            "NAS 대시보드 지표 확인",
-            "파일을 장시간 열어두기"
-          ],
-          "answer_index": 3,
-          "explanation": "파일을 장시간 열어두는 것은 타임아웃 원인인 짧은 간격의 open/close 패턴을 악화시킬 뿐이며, 완화 방법으로 제시되지 않았다."
-        }
-      ]
-    },
-    {
-      "id": "5f02c36fd6f4",
-      "title": "Synthetic Outcome-Augmented Recursive Learning as a Checkpoint Ensemble: Optimal Weight Selection and Oracle Prediction",
-      "url": "https://arxiv.org/abs/2612.22799v1",
-      "source": {
-        "type": "rss",
-        "name": "arXiv:stat.ML"
-      },
-      "published_at": "2026-12-14T17:52:34",
-      "summary": "자기생성 데이터로 앙상블해 예측 정확도 크게 향상",
-      "positioning": "자기 피드백 학습에서 합성 결과가 실제 정보를 추가하지 않음에도 성능이 향상되는 메커니즘이 불명확했다. 기존 연구는 단일 조기 종료 시점을 선택하거나 단순 데이터 증강에 머물렀다. 본 논문은 이를 암묵적 앙상블로 해석하고, 가중치를 leave‑one‑out으로 최적화하는 AWARE를 제안해 이론적 최적성을 제공한다.",
-      "tags": [
-        "recursive learning",
-        "synthetic outcome",
-        "AWARE",
-        "DNA methylation",
-        "B-cell"
-      ],
-      "relevance": 8,
-      "key_points": [
-        {
-          "point": "합성 결과는 새로운 측정을 제공하지 않지만 훈련 경로의 여러 시점 예측을 부호화된 앙상블로 결합해 오류를 상쇄한다",
-          "timestamp": null
-        },
-        {
-          "point": "재귀 예측기를 원래 훈련 경로의 다양한 시간에서 얻은 예측들의 서명 앙상블로 정확히 표현한다",
-          "timestamp": null
-        },
-        {
-          "point": "AWARE는 leave‑one‑out 기준으로 각 시점 예측에 가중치를 jointly 선택해 최적의 유한 서명 앙상블을 달성한다",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "시계열 예측 모델에서 현재 모델이 생성한 가상 미래 데이터를 훈련 시점별 예측에 앙상블해 예측 변동성을 줄인다",
-        "AutoML 파이프라인에서 서로 다른 조기 종료 시점 모델들을 AWARE 방식으로 가중합해 전체 성능을 향상시킨다",
-        "강화학습에서 현재 정책이 만든 합성 롤아웃을 여러 학습 단계 예측과 결합해 가치 추정의 편향을 감소시킨다"
-      ],
-      "quiz": [
-        {
-          "question": "합성 결과가 새로운 측정을 제공하지 않음에도 예측을 개선할 수 있는 이유는 무엇인가?",
-          "options": [
-            "정규화 효과",
-            "암묵적 앙상블 효과",
-            "데이터 양 증가",
-            "손실 함수 변경"
-          ],
-          "answer_index": 1,
-          "explanation": "논문은 합성 결과가 훈련 경로의 다양한 시점 예측을 서명 앙상블로 결합해 오류를 상쇄한다는 암묵적 앙상블 메커니즘을 제시한다."
-        },
-        {
-          "question": "AWARE가 가중치를 선택할 때 사용하는 기준은 무엇인가?",
-          "options": [
-            "별도 검증 세트 교차 검증",
-            "leave‑one‑out 기준",
-            "베이지안 정보 기준",
-            "무작위 탐색"
-          ],
-          "answer_index": 1,
-          "explanation": "AWARE는 leave‑one‑out 기준을 사용해 각 시점 예측에 최적 가중치를 jointly 선택한다."
-        }
-      ]
-    },
-    {
-      "id": "3db7f260fa48",
-      "title": "선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정",
-      "url": "https://d2.naver.com/helloworld/8385956",
-      "source": {
-        "type": "rss",
-        "name": "D2 Blog"
-      },
-      "published_at": null,
-      "summary": "양자내성암호 전환으로 보안·시스템 설계 교훈",
-      "positioning": null,
-      "tags": [
-        "X25519MLKEM768",
-        "nFront",
-        "TLS 1.3",
-        "HNDL",
-        "ML-KEM"
-      ],
-      "relevance": 8,
-      "key_points": [
-        {
-          "point": "nFront 하나만 교체하면 네이버 전 서비스에 양자내성키 교환을 일괄 적용할 수 있다",
-          "timestamp": null
-        },
-        {
-          "point": "X25519MLKEM768은 기존 ECC와 NIST ML‑KEM을 결합한 하이브리드 방식으로 양자 공격에 대비한다",
-          "timestamp": null
-        },
-        {
-          "point": "HNDL 공격은 현재 트래픽을 저장해 두었다가 Q‑day 이후 양자컴퓨터로 복호화하는 위협이다",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "중앙 인증·키 교환 플랫폼을 도입해 사내 마이크로서비스 전체에 새로운 암호 알고리즘을 일괄 적용하면 업데이트 비용과 다운타임을 크게 줄일 수 있다",
-        "하이브리드 키 교환 방식을 데이터베이스 복제 채널에 적용해 기존 RSA 기반 인증과 포스트‑퀀텀 알고리즘을 동시에 사용하면 미래 양자 위협에 대비하면서 현재 성능 저하를 최소화한다",
-        "HNDL 위협 모델을 데이터 레이크 보존 정책에 적용해, 장기 보관되는 민감 로그를 일정 기간 이후 포스트‑퀀텀 암호화된 형태로 재암호화하도록 설계하면 향후 양자 해독 위험을 감소시킨다"
-      ],
-      "quiz": [
-        {
-          "question": "HNDL 공격의 핵심 단계는 무엇인가?",
-          "options": [
-            "즉시 트래픽 복호화",
-            "트래픽 수집 후 양자컴퓨터 등장 시 복호화",
-            "TLS 핸드쉐이크 방해",
-            "인증서 위조"
-          ],
-          "answer_index": 1,
-          "explanation": "본문에 따르면 HNDL은 현재 트래픽을 수집하고 Q‑day 이후 양자컴퓨터로 복호화하는 공격이다."
-        },
-        {
-          "question": "하이브리드 키 교환 X25519MLKEM768이 양자 내성에 도움이 되는 이유는?",
-          "options": [
-            "클래식 알고리즘만 사용해 성능 유지",
-            "포스트‑퀀텀 알고리즘만 사용해 완전 보호",
-            "클래식과 포스트‑퀀텀 두 알고리즘을 동시에 사용해 둘 중 하나가 깨져도 전체 보안 유지",
-            "암호화 지연을 1 ms 이하로 감소시켜서"
-          ],
-          "answer_index": 2,
-          "explanation": "하이브리드 방식은 기존 ECC와 ML‑KEM을 결합해, 공격자가 양자 컴퓨터로 둘 중 하나만 깨도 전체 키 교환을 복구할 수 없게 만든다."
-        }
-      ]
-    },
-    {
-      "id": "c5d5eebf5c32",
-      "title": "폭발하는 수요를 감당하는 토스증권 LLM 게이트웨이 구축기",
-      "url": "https://toss.tech/article/securities-llm-gateway",
-      "source": {
-        "type": "rss",
-        "name": "토스 기술 블로그, 토스 테크"
-      },
-      "published_at": "2026-12-15T08:29:00",
-      "summary": "LLM 게이트웨이로 장애 원인 파악·복구 가용성 99%",
-      "positioning": null,
-      "tags": [
-        "Toss증권",
-        "GPU 클러스터",
+        "Netflix",
         "LLM",
-        "Cloud Service Provider",
-        "AI 어닝콜"
+        "Semantic IDs",
+        "SID",
+        "beam search"
       ],
       "relevance": 8,
       "key_points": [
         {
-          "point": "내부와 클라우드 모델을 하나의 LLM 게이트웨이로 통합해 호출 경로를 단일화했다",
+          "point": "Semantic ID는 콘텐츠를 4개의 토큰으로 압축해 LLM이 내용 기반으로 새로운 타이틀을 연결·추천하도록 한다.",
           "timestamp": null
         },
         {
-          "point": "장애 발생 시 전체 서비스 중단을 방지하기 위해 실패 원인 별 기록과 맞춤형 대비책을 구축했다",
+          "point": "자동회귀 방식으로 SID 토큰을 순차 생성하면 추천 품질이 높고 학습 비용이 낮으며, 다중 토큰 병렬 예측은 처리량은 높지만 정확도가 떨어진다.",
           "timestamp": null
         },
         {
-          "point": "운영 개선으로 클라우드 모델을 통한 정상 요청 성공률을 99.99% 이상으로 끌어올렸다",
+          "point": "SID 토큰을 LLM 어휘에 추가해 기존 카탈로그‑크기 랭킹 헤드를 대체함으로써 텍스트와 추천을 하나의 모델로 통합한다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "게이트웨이 중심의 장애 로그와 자동 페일오버를 전자상거래 주문 API에 적용해 결제 중단 위험을 최소화한다",
-        "데이터 파이프라인에서 실패 원인 별 카운팅을 도입해 병목을 우선 순위화하고 처리 지연을 감소시킨다",
-        "내부 추천 모델과 외부 AI 서비스의 듀얼 호출 구조를 게이트웨이로 묶어, 외부 서비스 장애 시 내부 모델로 자동 전환하도록 설계한다"
+        "e‑커머스 상품에 SID를 도입해 신규 상품을 기존 상품과 내용 유사성으로 연결, 추천 정확도 향상",
+        "뉴스 기사에 SID를 적용해 내용 기반 콜드 스타트 기사 추천을 자동회귀 방식으로 수행, 품질 개선과 학습 비용 절감",
+        "검색 엔진에서 다중 토큰 병렬 예측을 활용해 실시간 쿼리 제안 서비스를 고처리량으로 제공, 약간의 정확도 손실을 허용"
       ],
       "quiz": [
         {
-          "question": "게이트웨이가 멈추면 어떤 결과가 발생하는가?",
+          "question": "자동회귀 방식과 다중 토큰 병렬 예측 중 어느 방법이 추천 품질이 더 높았나요?",
           "options": [
-            "클라우드 모델 호출만 실패한다",
-            "모든 서비스가 멈춘다",
-            "내부 모델만 영향을 받는다",
-            "트래픽이 자동으로 다른 서버로 이동한다"
+            "자동회귀 방식",
+            "다중 토큰 병렬 예측",
+            "두 방법이 동일",
+            "둘 다 낮음"
           ],
-          "answer_index": 1,
-          "explanation": "본문에 따르면 게이트웨이가 멈추면 그곳을 지나는 모든 서비스가 멈춘다"
+          "answer_index": 0,
+          "explanation": "본문에 따르면 자동회귀 SID 예측이 더 나은 추천 품질을 제공한다."
         },
         {
-          "question": "토스증권이 장애 대응을 위해 사용한 주요 방법은 무엇인가?",
+          "question": "Semantic ID가 콜드 스타트 타이틀에 주는 주요 이점은 무엇인가요?",
           "options": [
-            "무작위 재시도",
-            "실패 원인 별 기록 및 맞춤형 대비책 구축",
-            "모델 재학습",
-            "트래픽 차단"
+            "장르 라벨 제공",
+            "토큰 접두사를 통한 내용 유사성 캡처",
+            "모델 크기 감소",
+            "이미지 생성 지원"
           ],
           "answer_index": 1,
-          "explanation": "텍스트에서 실패를 원인별로 세고 대비책을 두었다고 명시한다"
+          "explanation": "SID는 콘텐츠에서 학습된 코드를 토큰 접두사 형태로 표현해, 새로운 타이틀을 기존 유사 타이틀과 연결한다."
+        }
+      ]
+    },
+    {
+      "id": "6820dc348c2d",
+      "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
+      "url": "https://youtu.be/WsdgTvE8N4A",
+      "source": {
+        "type": "youtube",
+        "name": "Two Minute Papers"
+      },
+      "published_at": "2026-12-16T10:26:22",
+      "summary": "새 DeepSeek 모델로 고성능 AI 실험 가능",
+      "positioning": null,
+      "tags": [
+        "DeepSeek V4.1",
+        "Lambda",
+        "GPU Cloud",
+        "Patreon"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "DeepSeek V4.1 Flash 모델이 공개돼 최신 AI 성능을 체험할 수 있다",
+          "timestamp": null
+        },
+        {
+          "point": "Lambda GPU Cloud를 통해 대규모 모델을 손쉽게 실행할 수 있다",
+          "timestamp": null
+        },
+        {
+          "point": "Patreon 후원자들의 지원으로 Two Minute Papers가 지속 가능하다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "d76c4f67a340",
+      "title": "신호 끊긴 에이전트는 자동 퇴출 | 하나의 AI 를 넘어, 도메인 전문가를 연결하는 Workmate: A2A로 협업하고 확장하는 사내 AI 비서 | Model & Agent",
+      "url": "https://youtu.be/qp5gY_sxJFU",
+      "source": {
+        "type": "youtube",
+        "name": "kakao tech"
+      },
+      "published_at": "2026-12-10T23:00:12",
+      "summary": "도메인 전문가와 AI 에이전트 협업 설계 노하우 제공",
+      "positioning": null,
+      "tags": [
+        "Workmate",
+        "A2A",
+        "Konnect",
+        "MCP",
+        "Kakao"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "도메인 전문가와 AI 에이전트를 연결하는 멀티에이전트 플랫폼 설계 고민 공유",
+          "timestamp": null
+        },
+        {
+          "point": "A2A(Agent-to-Agent) 확장 방식과 안전한 실행 환경 구축 방법 제시",
+          "timestamp": null
+        },
+        {
+          "point": "품질 운영 및 자동 퇴출 메커니즘을 통한 시스템 신뢰성 확보 전략",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "b80fe5c5ddc9",
+      "title": "스마트 글래스가 극복해야 할 난제들",
+      "url": "https://deepdaiv.stibee.com/p/176",
+      "source": {
+        "type": "newsletter",
+        "name": "Weekly deep daiv."
+      },
+      "published_at": "2026-12-15T00:00:00",
+      "summary": "Proactive AI로 스마트 글래스 실시간 인식",
+      "positioning": null,
+      "tags": [
+        "Qualcomm",
+        "Proactive AI",
+        "System 1",
+        "System 2",
+        "TinyCLIP"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "Proactive AI를 위해 스마트 글래스는 항상 이벤트를 탐지하는 always‑on 시스템이 필요하다",
+          "timestamp": null
+        },
+        {
+          "point": "Qualcomm은 빠른 판단을 위한 System 1(경량 인코더)과 깊은 추론을 위한 System 2(소형 VLM + RAG) 구조를 제안한다",
+          "timestamp": null
+        },
+        {
+          "point": "메모리에는 사용자 정의 Cue와 System 2가 만든 컨텍스트 기록이 저장되며, 벡터 DB와 대조 학습을 통해 트리거를 결정한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "System 1 경량 인코더를 모바일 로봇에 적용해 실시간 환경 변화 감지를 구현, 배터리 소모 최소화",
+        "GCL 기반 융합 임베딩을 기업 내부 문서 검색에 도입해 멀티모달 쿼리 지원 및 검색 정확도 향상",
+        "RAG와 소형 VLM을 결합해 스마트 스피커가 상황을 인식하고 맞춤형 대화를 생성하도록 하여 사용자 경험을 개선"
+      ],
+      "quiz": [
+        {
+          "question": "Proactive AI가 스마트 글래스에서 언제 개입을 결정하기 위해 필요한 전제 조건은?",
+          "options": [
+            "Wake Word 감지만 필요한다",
+            "연속적인 시각·청각 데이터를 실시간으로 처리한다",
+            "사용자가 버튼을 눌러야 한다",
+            "사전 정의된 스케줄만 사용한다"
+          ],
+          "answer_index": 1,
+          "explanation": "Proactive AI는 사용자를 자동으로 도와야 하므로 멀티모달 데이터를 실시간으로 처리해야 한다."
+        },
+        {
+          "question": "Qualcomm이 제안한 System 1의 주요 역할은?",
+          "options": [
+            "전체 영상 분석 후 고성능 추론 수행",
+            "작은 인코더로 임베딩 생성 및 활동 경계 탐지",
+            "대규모 언어 모델 학습",
+            "벡터 DB에 저장된 기억 검색"
+          ],
+          "answer_index": 1,
+          "explanation": "System 1은 경량 인코더로 영상 프레임을 임베딩하고 활동 구간을 잡아 다음 단계인 System 2에 전달한다."
         }
       ]
     }

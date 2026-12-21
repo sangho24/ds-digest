@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 21일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 21일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">멀티모달 표현 학습</span><span class="concept">신경망 기하학 및 개념 매니폴드</span><span class="concept">개인화 추천</span><span class="concept">semantic query processing</span><span class="concept">병렬 처리</span><span class="concept">AI 비용 효율성</span><span class="concept">GPU 가속</span><span class="concept">AI 인프라 경쟁</span><span class="concept">멀티에이전트 시스템</span><span class="concept">AI와 인간 협업</span><span class="concept">AI 안전 및 비밀 과제 회피</span><span class="concept">AI 에이전트 메모리 관리</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:cs.LG</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.29447v1" target="_blank" rel="noopener">Self-Sparsifying Representations in Joint-Embedding Predictive Architectures</a>
+        </h2>
+
+        <p class="summary">극단적 희소성에서도 라벨 없이 효율적 표현 학습 가능</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>JEPA는 공동 임베딩 예측 구조에서 표현을 학습하지만, 고희소성 적용 시 최적화가 어려워졌다. 기존 연구는 고정된 희소성으로 학습했으며, S²-JEPA는 라벨 없이 손실 곡률 기반으로 희소성을 점진적으로 조절해 이 문제를 해결한다. 이는 자기조절 희소 표현 학습 흐름의 새로운 단계이다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>극단적인 희소성은 최적화 비용(그래디언트 축소) 때문에 성능이 떨어진다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>S²-JEPA는 손실 곡률과 코드 밀도를 이용해 학습 중 희소화를 자동 조절한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>96% 수준의 희소성에서도 CIFAR‑100·ImageNet 등에서 밀집 모델과 동등하거나 더 높은 정확도를 달성한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>손실 곡률 기반 희소화 스케줄을 트랜스포머 언어 모델에 적용해 토큰 임베딩 저장량을 줄이고 추론 지연 시간을 단축한다.</span></li>
+            
+            <li><span class="box"></span><span>그래프 신경망의 노드 임베딩에 코드 밀도 조절을 도입해 대규모 그래프에서도 메모리 사용을 최소화하면서 성능을 유지한다.</span></li>
+            
+            <li><span class="box"></span><span>추천 시스템의 임베딩 테이블에 자기‑희소화 메커니즘을 적용해 저장 비용을 낮추고 최근접 이웃 검색 속도를 높인다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">JEPA에서 극단적인 희소성을 적용하면 성능이 떨어지는 주요 원인은 무엇인가?</div>
+            
+            <div class="q-opt">① 데이터 부족</div>
+            
+            <div class="q-opt">② 최적화 비용 증가로 그래디언트 감소</div>
+            
+            <div class="q-opt">③ 모델 용량 초과</div>
+            
+            <div class="q-opt">④ 라벨 노이즈</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 최적화 비용 증가로 그래디언트 감소</div>
+              <div class="why">본문에 따르면 희소성이 커지면 그래디언트가 축소되어 초기 유용한 특징 형성이 제한돼 최적화 비용이 증가한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">S²-JEPA가 희소화 속도를 조절하는 데 사용하는 핵심 신호는 무엇인가?</div>
+            
+            <div class="q-opt">① 학습률</div>
+            
+            <div class="q-opt">② 손실 곡률</div>
+            
+            <div class="q-opt">③ 배치 크기</div>
+            
+            <div class="q-opt">④ 파라미터 수</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 손실 곡률</div>
+              <div class="why">S²-JEPA는 손실 곡률과 코드 밀도를 기반으로 희소화를 단계적으로 진행한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">JEPA</span><span class="tag">S²-JEPA</span><span class="tag">ResNet</span><span class="tag">ViT</span><span class="tag">ImageNet</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">Netflix TechBlog - Medium</div>
+
+        <h2 class="title">
+          <a href="https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4" target="_blank" rel="noopener">Generative Recommendation at Netflix with Semantic IDs</a>
+        </h2>
+
+        <p class="summary">LLM에 의미 ID 연결로 신작 추천 품질·비용 개선</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Semantic ID는 콘텐츠를 4개의 토큰으로 압축해 LLM이 내용 기반으로 새로운 타이틀을 연결·추천하도록 한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>자동회귀 방식으로 SID 토큰을 순차 생성하면 추천 품질이 높고 학습 비용이 낮으며, 다중 토큰 병렬 예측은 처리량은 높지만 정확도가 떨어진다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>SID 토큰을 LLM 어휘에 추가해 기존 카탈로그‑크기 랭킹 헤드를 대체함으로써 텍스트와 추천을 하나의 모델로 통합한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>e‑커머스 상품에 SID를 도입해 신규 상품을 기존 상품과 내용 유사성으로 연결, 추천 정확도 향상</span></li>
+            
+            <li><span class="box"></span><span>뉴스 기사에 SID를 적용해 내용 기반 콜드 스타트 기사 추천을 자동회귀 방식으로 수행, 품질 개선과 학습 비용 절감</span></li>
+            
+            <li><span class="box"></span><span>검색 엔진에서 다중 토큰 병렬 예측을 활용해 실시간 쿼리 제안 서비스를 고처리량으로 제공, 약간의 정확도 손실을 허용</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">자동회귀 방식과 다중 토큰 병렬 예측 중 어느 방법이 추천 품질이 더 높았나요?</div>
+            
+            <div class="q-opt">① 자동회귀 방식</div>
+            
+            <div class="q-opt">② 다중 토큰 병렬 예측</div>
+            
+            <div class="q-opt">③ 두 방법이 동일</div>
+            
+            <div class="q-opt">④ 둘 다 낮음</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 자동회귀 방식</div>
+              <div class="why">본문에 따르면 자동회귀 SID 예측이 더 나은 추천 품질을 제공한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">Semantic ID가 콜드 스타트 타이틀에 주는 주요 이점은 무엇인가요?</div>
+            
+            <div class="q-opt">① 장르 라벨 제공</div>
+            
+            <div class="q-opt">② 토큰 접두사를 통한 내용 유사성 캡처</div>
+            
+            <div class="q-opt">③ 모델 크기 감소</div>
+            
+            <div class="q-opt">④ 이미지 생성 지원</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 토큰 접두사를 통한 내용 유사성 캡처</div>
+              <div class="why">SID는 콘텐츠에서 학습된 코드를 토큰 접두사 형태로 표현해, 새로운 타이틀을 기존 유사 타이틀과 연결한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Netflix</span><span class="tag">LLM</span><span class="tag">Semantic IDs</span><span class="tag">SID</span><span class="tag">beam search</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">Two Minute Papers</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/WsdgTvE8N4A" target="_blank" rel="noopener">DeepSeek’s New AI: This Is Where It Gets Insane</a>
+        </h2>
+
+        <p class="summary">새 DeepSeek 모델로 고성능 AI 실험 가능</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:50%"></span></span>
+            <span class="axis-num">5</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:20%"></span></span>
+            <span class="axis-num">2</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>DeepSeek V4.1 Flash 모델이 공개돼 최신 AI 성능을 체험할 수 있다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Lambda GPU Cloud를 통해 대규모 모델을 손쉽게 실행할 수 있다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Patreon 후원자들의 지원으로 Two Minute Papers가 지속 가능하다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">DeepSeek V4.1</span><span class="tag">Lambda</span><span class="tag">GPU Cloud</span><span class="tag">Patreon</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">kakao tech</div>
+
+        <h2 class="title">
+          <a href="https://youtu.be/qp5gY_sxJFU" target="_blank" rel="noopener">신호 끊긴 에이전트는 자동 퇴출 | 하나의 AI 를 넘어, 도메인 전문가를 연결하는 Workmate: A2A로 협업하고 확장하는 사내 AI 비서 | Model & Agent</a>
+        </h2>
+
+        <p class="summary">도메인 전문가와 AI 에이전트 협업 설계 노하우 제공</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:40%"></span></span>
+            <span class="axis-num">4</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:30%"></span></span>
+            <span class="axis-num">3</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>도메인 전문가와 AI 에이전트를 연결하는 멀티에이전트 플랫폼 설계 고민 공유</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>A2A(Agent-to-Agent) 확장 방식과 안전한 실행 환경 구축 방법 제시</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>품질 운영 및 자동 퇴출 메커니즘을 통한 시스템 신뢰성 확보 전략</span>
+          </li>
+          
+        </ul>
+        
+
+        
+
+        
+
+        
+        <div class="tags">
+          <span class="tag">Workmate</span><span class="tag">A2A</span><span class="tag">Konnect</span><span class="tag">MCP</span><span class="tag">Kakao</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">Weekly deep daiv.</div>
+
+        <h2 class="title">
+          <a href="https://deepdaiv.stibee.com/p/176" target="_blank" rel="noopener">스마트 글래스가 극복해야 할 난제들</a>
+        </h2>
+
+        <p class="summary">Proactive AI로 스마트 글래스 실시간 인식</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Proactive AI를 위해 스마트 글래스는 항상 이벤트를 탐지하는 always‑on 시스템이 필요하다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Qualcomm은 빠른 판단을 위한 System 1(경량 인코더)과 깊은 추론을 위한 System 2(소형 VLM + RAG) 구조를 제안한다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>메모리에는 사용자 정의 Cue와 System 2가 만든 컨텍스트 기록이 저장되며, 벡터 DB와 대조 학습을 통해 트리거를 결정한다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>System 1 경량 인코더를 모바일 로봇에 적용해 실시간 환경 변화 감지를 구현, 배터리 소모 최소화</span></li>
+            
+            <li><span class="box"></span><span>GCL 기반 융합 임베딩을 기업 내부 문서 검색에 도입해 멀티모달 쿼리 지원 및 검색 정확도 향상</span></li>
+            
+            <li><span class="box"></span><span>RAG와 소형 VLM을 결합해 스마트 스피커가 상황을 인식하고 맞춤형 대화를 생성하도록 하여 사용자 경험을 개선</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">Proactive AI가 스마트 글래스에서 언제 개입을 결정하기 위해 필요한 전제 조건은?</div>
+            
+            <div class="q-opt">① Wake Word 감지만 필요한다</div>
+            
+            <div class="q-opt">② 연속적인 시각·청각 데이터를 실시간으로 처리한다</div>
+            
+            <div class="q-opt">③ 사용자가 버튼을 눌러야 한다</div>
+            
+            <div class="q-opt">④ 사전 정의된 스케줄만 사용한다</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 연속적인 시각·청각 데이터를 실시간으로 처리한다</div>
+              <div class="why">Proactive AI는 사용자를 자동으로 도와야 하므로 멀티모달 데이터를 실시간으로 처리해야 한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">Qualcomm이 제안한 System 1의 주요 역할은?</div>
+            
+            <div class="q-opt">① 전체 영상 분석 후 고성능 추론 수행</div>
+            
+            <div class="q-opt">② 작은 인코더로 임베딩 생성 및 활동 경계 탐지</div>
+            
+            <div class="q-opt">③ 대규모 언어 모델 학습</div>
+            
+            <div class="q-opt">④ 벡터 DB에 저장된 기억 검색</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 작은 인코더로 임베딩 생성 및 활동 경계 탐지</div>
+              <div class="why">System 1은 경량 인코더로 영상 프레임을 임베딩하고 활동 구간을 잡아 다음 단계인 System 2에 전달한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Qualcomm</span><span class="tag">Proactive AI</span><span class="tag">System 1</span><span class="tag">System 2</span><span class="tag">TinyCLIP</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>

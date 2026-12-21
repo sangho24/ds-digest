@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T03:24:31.695764",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.LG",
+        "source_key": "arxiv:cs.LG",
+        "source_label": "arXiv:cs.LG",
+        "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+        "url": "https://arxiv.org/abs/2612.29447v1",
+        "published_at": "2026-12-17T18:59:58",
+        "transcript": null,
+        "body": "Rectified LpJEPA enables direct control over representation sparsity in joint-embedding predictive architectures (JEPA), yet its performance degrades as representations approach extreme sparsity. We show that much of this degradation is an optimization cost rather than a limit of the sparse code, as aggressive sparsity shrinks gradients and limits early formation of informative features. We therefore introduce S$^2$-JEPA, a self-sparsifying JEPA that paces sparsification from loss curvature and corrects optimization strength from code density, adapting both throughout learning without labels or reference runs. At $\\sim 96\\%$ sparsity, reference-free S$^2$-JEPA improves frozen encoder and sparse projector accuracy over fixed-sparse training by up to $14.4$ and $14.5$ points, and exceeds its dense counterpart on CIFAR-100 and STL-10, while retaining $97.2\\%$ of its accuracy on ImageNet-100. On ImageNet-1K, it improves encoder accuracy by $10.0$ points over fixed-sparse training at the same $95\\%$ sparsity, with gains consistent across ResNet and ViT backbones and four optimizers. Pretrained on CIFAR-100, S$^2$-JEPA improves mean transfer accuracy across five datasets by $8.7$ points over fixed-sparse training, matches dense transfer accuracy, and outperforms dense JEPA codes in nearest-neighbor retrieval while using $12\\times$ less storage. On the full ImageNet-1K gallery, its codes enable $11.4\\times$ faster exact search on CPU and $3.1\\times$ faster on GPU, with a $10\\times$ smaller index.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 9,
+        "one_line_summary": "극단적 희소성에서도 라벨 없이 효율적 표현 학습 가능",
+        "tags": [
+          "JEPA",
+          "S²-JEPA",
+          "ResNet",
+          "ViT",
+          "ImageNet"
+        ],
+        "concepts": [
+          "멀티모달 표현 학습",
+          "신경망 기하학 및 개념 매니폴드"
+        ],
+        "key_points": [
+          {
+            "point": "극단적인 희소성은 최적화 비용(그래디언트 축소) 때문에 성능이 떨어진다.",
+            "timestamp": null
+          },
+          {
+            "point": "S²-JEPA는 손실 곡률과 코드 밀도를 이용해 학습 중 희소화를 자동 조절한다.",
+            "timestamp": null
+          },
+          {
+            "point": "96% 수준의 희소성에서도 CIFAR‑100·ImageNet 등에서 밀집 모델과 동등하거나 더 높은 정확도를 달성한다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "JEPA는 공동 임베딩 예측 구조에서 표현을 학습하지만, 고희소성 적용 시 최적화가 어려워졌다. 기존 연구는 고정된 희소성으로 학습했으며, S²-JEPA는 라벨 없이 손실 곡률 기반으로 희소성을 점진적으로 조절해 이 문제를 해결한다. 이는 자기조절 희소 표현 학습 흐름의 새로운 단계이다.",
+        "production_ideas": [
+          "손실 곡률 기반 희소화 스케줄을 트랜스포머 언어 모델에 적용해 토큰 임베딩 저장량을 줄이고 추론 지연 시간을 단축한다.",
+          "그래프 신경망의 노드 임베딩에 코드 밀도 조절을 도입해 대규모 그래프에서도 메모리 사용을 최소화하면서 성능을 유지한다.",
+          "추천 시스템의 임베딩 테이블에 자기‑희소화 메커니즘을 적용해 저장 비용을 낮추고 최근접 이웃 검색 속도를 높인다."
+        ],
+        "quiz": [
+          {
+            "question": "JEPA에서 극단적인 희소성을 적용하면 성능이 떨어지는 주요 원인은 무엇인가?",
+            "options": [
+              "데이터 부족",
+              "최적화 비용 증가로 그래디언트 감소",
+              "모델 용량 초과",
+              "라벨 노이즈"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 따르면 희소성이 커지면 그래디언트가 축소되어 초기 유용한 특징 형성이 제한돼 최적화 비용이 증가한다."
+          },
+          {
+            "question": "S²-JEPA가 희소화 속도를 조절하는 데 사용하는 핵심 신호는 무엇인가?",
+            "options": [
+              "학습률",
+              "손실 곡률",
+              "배치 크기",
+              "파라미터 수"
+            ],
+            "answer_index": 1,
+            "explanation": "S²-JEPA는 손실 곡률과 코드 밀도를 기반으로 희소화를 단계적으로 진행한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.13 (source:arxiv +0.05; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "Netflix TechBlog - Medium",
+        "source_key": "https://netflixtechblog.com/feed",
+        "source_label": "Netflix TechBlog - Medium",
+        "title": "Generative Recommendation at Netflix with Semantic IDs",
+        "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
+        "published_at": "2026-12-19T11:16:31",
+        "transcript": null,
+        "body": "<p>By Sejoon Oh, Fernando Amat Gil, Evan Smothers, Dan Iter, Mark Thornburg, Dawit Mureja Argaw, Sourabh Medapati, Thea Wang, Ria Verma, Qiuling Xu, Harshit Syal, Ehsan Gholami, Moumita Bhattacharya, and Ashish Rastogi</p><p>A newly released show arrives with a synopsis, a cast, and plenty of information about its story. What it does not yet have is much viewing history. For a recommender, that makes finding the right audience harder. At Netflix, we are exploring how a large language model (LLM) can recommend titles and answer questions about them. Semantic IDs (SIDs) connect the model’s understanding of content to specific catalog entries, including titles without viewing history. In this post, we compare two ways of integrating SIDs into the LLM. In our offline experiments across diverse global users, autoregressive SID prediction (i.e., generating one SID token at a time) offered better recommendation quality and lower training cost. Multi-token SID prediction (i.e., generating all its tokens in parallel) served more requests per second &amp; lower recommendation accuracy.</p><h3>Giving titles a meaningful identifier: Semantic IDs</h3><p>A conventional catalog ID is a lookup key. The number itself tells a model nothing about how one title relates to another. A semantic ID (SID) [1] represents a title as a short sequence of learned codes derived from its content. In our experiments, each ID contains four tokens, which the language model can learn to generate.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*1M8jOLbOfP4tG3IfWwV1GQ.png\" /><figcaption>Figure 1. Content metadata becomes a four-token semantic ID. Similar titles can share a prefix, giving a new release a connection to titles the model already knows. The codes shown are illustrative.</figcaption></figure><p>Early codes capture broad similarities; later codes refine the representation. Two related thrillers might therefore share the beginning of their IDs, as Figure 1 illustrates. These codes are learned from content representations (e.g., embeddings), rather than assigned as genre labels.</p><p>This helps with cold start: recommending titles before they accumulate viewing history. A new title receives a SID from its content, connecting it to similar titles the model already knows. Therefore, we can recommend this new title to users based on the prefix similarities with existing titles.</p><h3>A shared model for recommendations and content questions</h3><p>We add SID tokens to the LLM’s vocabulary and train it on recommendation examples, questions about titles, and general instructions. For a recommendation request, the model reads a member’s interaction history and context, then generates the SID of a relevant title. For a content question, it produces a hybrid answer of text and SIDs.</p><p>Our content questions are generated from title metadata and cover tasks such as describing a movie or comparing two shows. The training examples refer to titles using both their names and their SIDs, connecting the representations used for language and recommendations.</p><p>The model uses its standard text-generation output layer for recommendations, replacing a previous catalog-sized ranking layer (i.e., an auxiliary retrieval head). We still evaluate recommendation, content, and language quality separately.</p><h3>Generating a single SID token at a time or all at once</h3><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*KgGGUT4I3CQ7oLFcmfqXbQ.png\" /><figcaption>Figure 2. Autoregressive generation conditions each new token on the existing prefix. MTP predicts the codes in parallel from a shared context. Beam search retains several candidates; only one path is shown.</figcaption></figure><p>The first approach uses autoregressive generation, the same basic process an LLM uses to write text. It predicts the first SID token, then predicts the next SID token using the ones that came before it. Beam search keeps several possible SID prefixes in play, comparing them as the sequence grows. The model can explore multiple candidate titles before returning recommendations.</p><p>Multi-token prediction (MTP) [2] adds separate output layers that predict all four codes in parallel, as shown on the right of Figure 2. Each prediction uses the same context without seeing the other predicted codes. That is faster to serve, but individually plausible choices may form a poor complete SID, as it does not enforce any dependencies between SID tokens.</p><p>To strengthen MTP, we add a training objective that rewards ranking the correct title above alternatives. This evaluates the score of the complete SID, helping the parallel predictions work together. We compare this improved version of MTP with autoregressive generation.</p><p>For autoregressive retrieval, we also conduct constrained decoding, which constrains every step to valid SIDs in the eligible catalog for that request. This keeps the model from producing SIDs that cannot be resol",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "LLM에 의미 ID 연결로 신작 추천 품질·비용 개선",
+        "tags": [
+          "Netflix",
+          "LLM",
+          "Semantic IDs",
+          "SID",
+          "beam search"
+        ],
+        "concepts": [
+          "개인화 추천",
+          "semantic query processing",
+          "병렬 처리"
+        ],
+        "key_points": [
+          {
+            "point": "Semantic ID는 콘텐츠를 4개의 토큰으로 압축해 LLM이 내용 기반으로 새로운 타이틀을 연결·추천하도록 한다.",
+            "timestamp": null
+          },
+          {
+            "point": "자동회귀 방식으로 SID 토큰을 순차 생성하면 추천 품질이 높고 학습 비용이 낮으며, 다중 토큰 병렬 예측은 처리량은 높지만 정확도가 떨어진다.",
+            "timestamp": null
+          },
+          {
+            "point": "SID 토큰을 LLM 어휘에 추가해 기존 카탈로그‑크기 랭킹 헤드를 대체함으로써 텍스트와 추천을 하나의 모델로 통합한다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "e‑커머스 상품에 SID를 도입해 신규 상품을 기존 상품과 내용 유사성으로 연결, 추천 정확도 향상",
+          "뉴스 기사에 SID를 적용해 내용 기반 콜드 스타트 기사 추천을 자동회귀 방식으로 수행, 품질 개선과 학습 비용 절감",
+          "검색 엔진에서 다중 토큰 병렬 예측을 활용해 실시간 쿼리 제안 서비스를 고처리량으로 제공, 약간의 정확도 손실을 허용"
+        ],
+        "quiz": [
+          {
+            "question": "자동회귀 방식과 다중 토큰 병렬 예측 중 어느 방법이 추천 품질이 더 높았나요?",
+            "options": [
+              "자동회귀 방식",
+              "다중 토큰 병렬 예측",
+              "두 방법이 동일",
+              "둘 다 낮음"
+            ],
+            "answer_index": 0,
+            "explanation": "본문에 따르면 자동회귀 SID 예측이 더 나은 추천 품질을 제공한다."
+          },
+          {
+            "question": "Semantic ID가 콜드 스타트 타이틀에 주는 주요 이점은 무엇인가요?",
+            "options": [
+              "장르 라벨 제공",
+              "토큰 접두사를 통한 내용 유사성 캡처",
+              "모델 크기 감소",
+              "이미지 생성 지원"
+            ],
+            "answer_index": 1,
+            "explanation": "SID는 콘텐츠에서 학습된 코드를 토큰 접두사 형태로 표현해, 새로운 타이틀을 기존 유사 타이틀과 연결한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "case-study",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.01 (source:https://netflixtechblog.com/feed -0.08; domain:ai-ml +0.05; tag:llm +0.02; content_type:case-study -0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "Two Minute Papers",
+        "source_key": "UCbfYPyITQ-7l4upoX8nvctg",
+        "source_label": "Two Minute Papers",
+        "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
+        "url": "https://youtu.be/WsdgTvE8N4A",
+        "published_at": "2026-12-16T10:26:22",
+        "transcript": null,
+        "body": "❤️ Check out Lambda here and sign up for their GPU Cloud: https://lambda.com/papers\n\n📝 DeepSeek V4.1 Flash 1214:\nhttps://api-docs.deepseek.com/news/news261214/\n\nSources:\n https://x.com/stevibe/status/2132463675219091664\n https://x.com/Dav338876/status/2132498350578581585\n https://x.com/Super_Nius/status/2132460434422960298/video/1\n https://x.com/RezAIT00/status/2132462759807795390/video/1\n https://x.com/RezAIT00/status/2132468432788468024\n https://x.com/likka_ailive/status/2132467715428254043  \n\n🙏 We would like to thank our generous Patreon supporters who make Two Minute Papers possible:\nAdam Bridges, B Shang, Carlos Galarza, Christian Ahlin, Eric Tyson, Juan Benet, Lukas Biewald, Michael Tedder, Owen Skarpness, Ryan Stankye, Shawn Becker, Steef, Taras Bobrovytsky, Tazaur Sagenclaw, Tybie Fitzhugh, Ueli Gallizzi",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "새 DeepSeek 모델로 고성능 AI 실험 가능",
+        "tags": [
+          "DeepSeek V4.1",
+          "Lambda",
+          "GPU Cloud",
+          "Patreon"
+        ],
+        "concepts": [
+          "AI 비용 효율성",
+          "GPU 가속",
+          "AI 인프라 경쟁"
+        ],
+        "key_points": [
+          {
+            "point": "DeepSeek V4.1 Flash 모델이 공개돼 최신 AI 성능을 체험할 수 있다",
+            "timestamp": null
+          },
+          {
+            "point": "Lambda GPU Cloud를 통해 대규모 모델을 손쉽게 실행할 수 있다",
+            "timestamp": null
+          },
+          {
+            "point": "Patreon 후원자들의 지원으로 Two Minute Papers가 지속 가능하다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 2,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.07 (source:UCbfYPyITQ-7l4upoX8nvctg +0.01; domain:ai-ml +0.06; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "kakao tech",
+        "source_key": "UCdQF7F6hwjSpulj_fwB9iDQ",
+        "source_label": "kakao tech",
+        "title": "신호 끊긴 에이전트는 자동 퇴출 | 하나의 AI 를 넘어, 도메인 전문가를 연결하는 Workmate: A2A로 협업하고 확장하는 사내 AI 비서 | Model & Agent",
+        "url": "https://youtu.be/qp5gY_sxJFU",
+        "published_at": "2026-12-10T23:00:12",
+        "transcript": null,
+        "body": "\"만능 AI 하나 대신, 각 시스템을 가장 잘 아는 전문가들을 연결했습니다.\"\n\n단순한 기능 나열이 아닌, 단일 AI를 여러 도메인 전문가의 협업 플랫폼으로 진화시키며 겪은 설계 고민과 시행착오를 공유합니다. \n도메인 경계 설정부터 A2A(Agent-to-Agent) 확장, 안전한 실행 환경, 그리고 품질 운영까지. \n사내 시스템을 AI 에이전트와 연결하려는 개발자와 설계자를 위한 'Workmate' 멀티에이전트 실전 가이드를 만나보세요.\n\n#ifkakao26 #이프카카오 #이프카카오26 #kakao #카카오\n\n발표자료 보러 가기\nhttps://if.kakao.com/2026/session/time-table?tab=day2&amp;sessionId=62\n\n김동훈 | 카카오\n사내 통합 인증 플랫폼 'Konnect'를 구축했으며, \n현재는 MCP와 A2A 기반 Workmate의 멀티에이전트 오케스트레이션 및 품질 운영을 이끌고 있습니다.\n\n윤호세 | 카카오\n전자결재 등 주요 사내 시스템을 담당하며, \n기존 업무 환경에 AI를 접목(AX)해 복잡한 사내 업무를 쉽게 처리하는 사용자 경험을 설계하고 있습니다.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "도메인 전문가와 AI 에이전트 협업 설계 노하우 제공",
+        "tags": [
+          "Workmate",
+          "A2A",
+          "Konnect",
+          "MCP",
+          "Kakao"
+        ],
+        "concepts": [
+          "멀티에이전트 시스템",
+          "AI와 인간 협업",
+          "AI 안전 및 비밀 과제 회피"
+        ],
+        "key_points": [
+          {
+            "point": "도메인 전문가와 AI 에이전트를 연결하는 멀티에이전트 플랫폼 설계 고민 공유",
+            "timestamp": null
+          },
+          {
+            "point": "A2A(Agent-to-Agent) 확장 방식과 안전한 실행 환경 구축 방법 제시",
+            "timestamp": null
+          },
+          {
+            "point": "품질 운영 및 자동 퇴출 메커니즘을 통한 시스템 신뢰성 확보 전략",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 4,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.03 (source:UCdQF7F6hwjSpulj_fwB9iDQ -0.12; domain:ai-ml,systems +0.10; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "newsletter",
+        "source_name": "Weekly deep daiv.",
+        "source_key": "deepdaiv.stibee.com",
+        "source_label": "Weekly deep daiv.",
+        "title": "스마트 글래스가 극복해야 할 난제들",
+        "url": "https://deepdaiv.stibee.com/p/176",
+        "published_at": "2026-12-15T00:00:00",
+        "transcript": null,
+        "body": "[이 메일이 잘 안 보이시나요?](https://stib.ee/RtgP)\n\n#174 위클리 딥 다이브 | 2026년 12월 16일 에디터 배니\n\n💡 이번 주 뉴스레터에는 이런 내용을 담았어요!\n\n- Qualcomm 스마트 글래스에 적용되는 Proactive AI의 구성 원리를 요약했습니다.\n- Qualcomm 연구를 바탕으로 System 1 - System 2 구조를 정리했습니다.\n- Proactive AI를 동작시키는 Qualcomm의 하드웨어 구성을 소개했습니다.\n\n🕶️ 스마트 글래스가 극복해야 할 난제들\n\n안녕하세요, 에디터 배니입니다.    지난주, NeurIPS에 참여하기 위해 호주 시드니에 다녀왔습니다. 세계 최고의 학회인 만큼 행사 규모가 엄청났습니다. 시드니를 기준으로 스폰서 기업만 해도 150개 가까이 됐고, 채용을 위한 기업 부스도 매우 활발했습니다. Expo Day로 기업마다 연구하고 있는 주제로 발표도 진행했고, 네트워킹 활동도 매우 치열했습니다. Workshop도 더 많이 열려 복도에서까지 포스터 세션을 진행했을 정도입니다.\n\n호주 시드니 ICC TikTok Entertainment Centre에서 열린 NeurIPS 2026 Invited Talk에 모인 연구자들 © deep daiv.\n\n메인 컨퍼런스 프로그램인 포스터 세션만 해도 한 타임에 3시간이었는데, 이 3시간마저도 둘러보기에 부족할 정도였습니다. 그만큼 연구 주제도 다양했습니다. LLM 에이전트뿐만 아니라, 기존의 머신러닝부터 3D 생성 모델까지 갖가지 분야의 연구 트렌드를 살펴볼 수 있는 시간이었습니다.    AI 산업은 연구 결과가 직접적으로 프로덕트와 밀접하게 연관되어 있는 경우가 많습니다. 보통 연구(Research)는 산업(Industry)보다 앞서기 때문에 연구의 트렌드를 살펴보면 산업계의 동향을 추측해볼 수 있습니다. 이런 관점에서 이번 NeurIPS에서 인상 깊게 느낀 키워드는 Proactive AI(선제적 AI)였습니다.    이미 저희 뉴스레터에서도 Proactive AI ([🔗 #166 뉴스레터 링크](https://www.deepdaiv.com/newsletter/166))를 다룬 적이 있었죠. 그러나 관점이 조금 다릅니다. 기존에는 선행 연구 수준으로 LLM과 함께 상황을 시뮬레이션했다면, 이제는 현실 세계(Real-world)에 적용할 수 있는 방법을 모색하고 있습니다.\n\nQualcomm의 NeurIPS 2026 Expo Talk 발표 현장 © deep daiv.\n\n이런 흐름은 스마트 글래스의 상용화와도 맞닿아 있는데요. 점차 스마트 글래스의 실용성이 입증되면서 이에 맞춘 하드웨어와 소프트웨어 기술이 공진화하고 있습니다. 이번 뉴스레터는 Qualcomm의 Expo Talk <Beyond Chat: Always-On Context Engines for Proactive AI Assistants>를 중심으로 Proactive AI와 스마트 글래스가 어떻게 발전하고 있는지 알아보도록 하겠습니다.    해당 발표는 NeurIPS 2026 참석자 대상으로 공개된 자료로, 발표 원문 슬라이드는 싣지 않은 점 양해 부탁드립니다.\n\n스마트 글래스는 항-시 판단해야 한다\n\nProactive AI 모델은 보통 언제 개입하여 사용자를 도울지 판단하는 역할을 합니다. 하지만, 실제 서비스를 구현하기 위해서는 그 전에 한 가지 작업이 더 필요합니다. 바로 항상 사건(Event)을 탐지해야 한다는 점입니다.    일상 사용하는 AI 어시스턴트 모델들의 경우에는 호출음, 즉 Wake Word만 듣고 반응하면 됩니다. 하지만 Proactive AI의 목표는 ‘알아서’ 개입하는 것입니다. 개입 시점을 판단하기 위해서는 시각 / 청각 데이터가 연속적으로 입력되어, 멀티모달 모델이 이를 실시간으로 처리해야 합니다.    Qualcomm은 Always-on 상태를 구현하기 위해 처리 과정을 두 단계로 구분합니다. 빠르게 사고를 처리하는 System 1과 느리지만 깊게 생각하는 System 2입니다. 노벨경제학상 수상자인 대니얼 카너먼의 명저 <생각에 관한 생각>에서 나오는 사고의 두 단계를 빌려온 것입니다.    System 1은 아주 작은 인코더입니다. 들어오는 소리와 장면을 임베딩으로 바꾸고, 사용자가 등록한 관심사와 비교하는 일만 합니다. 장소와 활동, 대화 주제를 저전력으로 계속 파악합니다. Qualcomm은 System 1의 기술적 구성을 구체적으로 설명하진 않았지만, Qualcomm의 기존 연구를 살펴보면 어떤 구성으로 이뤄져 있는지 예상해볼 수 있습니다.    우선, 판단할 영상의 구간을 결정해야 합니다. Qualcomm은 System 1이 아주 작은 시각 임베딩으로 활동의 경계를 먼저 잡고, 그 구간을 대표하는 프레임 몇 장만 고른다고 설명했는데요. 영상은 이미지 프레임의 연속입니다. 작은 이미지 인코더가 일정 간격으로 들어오는 프레임을 하나씩 임베딩으로 바꾸면, 영상은 임베딩의 흐름이 됩니다. 같은 활동 안에서는 임베딩이 비슷하게 유지되다가 활동이 바뀌면 크게 달라지죠. 이 변화를 보고 활동이 시작되고 끝나는 행동 경계를 찾아야, 구간마다 대표 프레임 몇 장만 골라 다음 단계로 넘길 수 있습니다.\n\n이미지와 텍스트를 합친 임베딩(Fused Image-Text Embedding)까지 더해, 모든 조합에 대조 학습을 적용한다. 출처: [<Generalized Contrastive Learning for Universal Multimodal Retrieval>](https://arxiv.org/abs/2509.25638) (Lee et al., 2025)\n\n다음은 나눈 구간이 메모리와 관련 있는지 판단하는 단계입니다. 이와 관련된 연구가 NeurIPS 2025에서 발표된 [GCL](https://arxiv.org/abs/2509.25638)입니다. 이미지와 텍스트를 같은 임베딩 공간에 놓는 CLIP 계열 인코더를 경량화한 TinyCLIP에 새 학습법을 적용한 것인데요. CLIP 모델은 이미지와 텍스트를 매칭하는 역할을 합니다. GCL은 기존 이미지-텍스트 쌍 데이터셋을 그대로 씁니다. 대신 이미지와 텍스트를 합친 융합 임베딩(Fused Embedding)을 하나 더 만들고, 이미지·텍스트·융합 임베딩 사이의 모든 조합을 한 번에 대조 학습(Contrastive Learning)합니다. 쉽게 말하면, 어떤 형태로 질문이 들어와도 어떤 형태로 저장된 기억이든 찾아낼 수 있도록 학습한 것입니다.    구간의 대표 프레임 임베딩을 메모리에 저장된 임베딩과 비교해 충분히 가까운 항목이 있으면 System 2를 깨웁니다. Qualcomm은 모든 트리거를 비전 인코더 하나와 텍스트 인코더 하나로 처리하기 때문에 이 구조가 동작하려면 메모리도 같은 인코더로 임베딩돼 있어야 합니다.    메모리에 저장되는 항목은 크게 두 가지입니다. 하나는 사용자가 직접 등록한 단서(Cue)이고, 다른 하나는 System 2가 정리한 맥락 기록입니다. 장소, 함께 있는 사람, 활동, 눈앞의 물체 같은 맥락 정보는 텍스트로 전환되어 기록되고 원본 영상과 음성은 지워 버립니다. 또한, 자주 반복되는 단조로운 장면과 모르는 사람은 아예 기록하지 않고, 사용자가 기록할 것과 기록하지 않을 것을 직접 정할 수 있습니다. 물론, 이를 구분하는 것도 어려운 태스크이기도 합니다.\n\n작은 모델로도 ‘샤-하고 빵-하게’ 만들어주세요\n\nSystem 2는 기기 안의 소형 VLM에 검색 증강 생성(RAG) 기능을 붙인 구조에 가깝습니다. 이번 발표 중 공개한 데모 영상에서는 스마트 글래스를 착용하고 시장에 간 상황을 소개했는데요. 아무런 맥락 없이 바나나를 집는다면 그냥 사용자가 바나나를 먹고 싶어서 산다고 생각할 수 있습니다. 하지만 \"집에 바나나가 아직 남아 있다\"는 기억을 연결한다면 판단 결과는 달라질 것입니다. Qualcomm은 벡터 데이터베이스에서 관련 기억을 검색해 작은 모델의 입력으로 넣는 구조를 전제로 합니다. 이를 바탕으로 System 2의 동작을 세 단계로 나눠볼 수 있습니다.    첫 번째는 관련 기억을 찾는 단계입니다. 실제 사람들의 대화 내용은 많은 정보들이 생략되어 있습니다. 직장 상사가 ‘어제 그거 했어?’라고 하면 기억을 더듬어 맥락상 어제 시킨 ‘그것’이 무엇인지 알 수 있지만, 스마트 글래스는 일반적인 정보들을 중심으로 찾아볼 수밖에 없습니다. 기계적으로 맥락 없이 마지막 질문만으로 답변한다면 정확한 답변이 어려울 것입니다. 이런 경우 에이전트 모델은 보통 질의를 다시 써서 해결합니다. 하지만 스마트 글래스가 질의를 재생성하는 과정을 반복 실행하기 부담스럽죠.\n\n강건한 검색을 목표로 Contextual Retrieval을 위한 Rewriting 결과와 유사한 임베딩을 학습해 재작성 없이 맥락에 맞게 검색한다. 출처: [<Learning Contextual Retrieval for Robust Conversational Search>](https://aclanthology.org/2025.emnlp-main.602.pdf) (Yang et al., 2025)\n\n때문에 질의를 생성하지 않고, 문맥에 따라서 바로 검색이 가능한 구조가 필요합니다. Qualcomm의 [Contextual Retrieval (EMNLP 2025)](https://aclanthology.org/2025.emnlp-main.602.pdf) 연구에서는 맥락에 맞춰 질의를 재작성하는 법을 학습시킨 것이 아니라, 재작성된 질의와 유사한 임베딩을 만드는 방법을 학습했습니다. 덕분에 추론할 때는 질의를 재작성하지 않고도 검색기가 대화 전체를 읽으면서 현재 질의에 맞는 임베딩을 바로 찾아낼 수 있습니다.    두 번째는 기억을 갱신하는 단계입니다. 일반적으로 메모리 에이전트는 다음 순서로 기억을 관리합니다. 대화나 맥락에서 기억할 만한 사실을 뽑아내고, 데이터베이스에서 비슷한 기존 기억을 검색한 뒤, 언어 모델이 둘을 비교해 새로 추가할지, 기존 기억을 고칠지, 지울지, 그대로 둘지 결정합니다. 문제는 기존 에이전트가 이 판단을 하나의 긴 프롬프트에 몰아넣는다는 점입니다. 사실을 뽑는 규칙이나 충돌을 판단하는 기준, 출력 형식까지 한 지시문에 담겨 있어서 사실상 프론티어 언어 모델 수준에서나 가능합니다.\n\nsLM이 복잡한 요청을 이행할 수 있도록 프롬프트를 나누고 스캐폴드를 덧붙여 프론티어 모델과 유사한 성능을 유지한다.  출처: [<From Monolithic Prompts to Scaffolded Execution for Memory Agents with Small Language Models>](https://aclanthology.org/2026.findings-emnlp.968.pdf) (Yang et al., 2026)\n\n[CAST (EMNLP 2026 Findings)](https://aclanthology.org/2026.findings-emnlp.968.pdf)는 동일한 프롬프트로 4B 모델이 같은 성능을 낼 수 있도록 단계를 구분했습니다. 기존 프롬프트를 그대로 4B 모델에 주면 당연히 프론티어 모델보다 성능이 떨어지고, 추론 모델(Thinking Model)을 쓰면 성능이 오르지만 한 번 처리하는 데 5분 넘게 걸렸습니다. 이 두 사이의 절충적인 수준을 구현하기 위해 프롬프트 구조를 분해한 것입니다.    CAST는 큰 언어 모델에게 작은 모델이 따라 할 작업 순서를 미리 구성하도록 합니다. 큰 언어 모델은 예시 50개를 보면서 세 단계로 이 순서를 만들었는데요. 먼저 원래 프롬프트의 문장은 그대로 두고, 여러 개의 작은 작업으로 나눕니다. 다음으로 각 작업 앞에 판단을 돕는 짧은 준비 단계(Scaffolding)를 넣습니다.    예를 들어 기억의 삭제 여부를 결정하는 작업이라면, 지울 후보가 되는 기억을 먼저 나열하고, 그중 새 정보와 맞지 않는 기억을 골라낸 뒤, 왜 맞지 않는지 근거를 적게 합니다. 작은 모델은 이렇게 정리한 결과를 보고 나서야 지울지 말지 정합니다. 마지막으로 작은 모델이 이 순서대로 실제로 일해 본 결과를 보며 준비 단계를 다듬고, 결과가 좋아질 때만 바꿉니다. 기존의 작업과 같은 순서이지만, 4B 모델도 이해할 수 있는 수준으로 과정을 구분한 것이죠.    이렇게 분해된 프롬프트 구조가 완성되면 실제 기기에서는 큰 언어 모델 없이 작은 모델 혼자 이 순서를 따라 실행합니다. 긴 대화와 기억 정보는 매번 다시 읽지 않고, 캐싱된 내용을 재활용하여 처리 시간과 연산 비용도 줄였습니다. 그 결과 Qualcomm의 플래그십 칩셋인 Snapdragon 8 Elite Gen 5 스마트폰에서 추론한 4B 모델의 답이 GPT-4o보다 낫다고 평가된 비율이 약 60%에 달했고, 처리 시간은 약 1분으로 추론 모델의 약 5분의 1 수준이었습니다.    세 번째는 틀린 기억을 바로잡는 단계입니다. 사용자가 \"바나나는 어제 다 먹었어\"라고 고쳐 줘도, 어시스턴트가 다음 날 또 \"집에 바나나가 있어요\"라고 답할 수 있습니다. 일반적으로는 이런 교정을 모아 두었다가 검색기나 언어 모델을 다시 학습시켜 반영합니다. 문제는 다시 학습하기까지 시간이 걸린다는 점입니다. 그동안 어시스턴트는 같은 실수를 며칠씩 반복하면서 사용자 경험은 악화됩니다. 게다가 연산 비용도 만만치 않기 때문에 스마트폰에서 사용자의 교정이 들어올 때마다 모델을 다시 학습시키기는 더욱 어렵습니다.\n\n재학습 없이 교정 내용을 패치로 저장해 오류를 바로 수정한다.  출처: [<Feedback Adaptation for Retrieval-Augmented Generation>](https://aclanthology.org/2026.findings-acl.1419.pdf) (Bang et al., 2026)\n\n[PatchRAG (ACL 2026 Findings)](https://aclanthology.org/2026.findings-acl.1419.pdf)는 모델을 다시 학습하지 않고, 교정 내용을 패치(Patch)로 저장해 바로 다음 답변부터 반영하도록 했습니다. 먼저 교정이 들어오면 원래 질문, 고친 답, 그 답을 뒷받침하는 근거를 하나로 묶어 저장합니다. 다음으로 새 질문이 들어오면 저장해 둔 패치 중 관련 있는 것을 찾습니다. 이때 새 질문이 과거 질문과 얼마나 비슷한지와, 패치의 근거와 얼마나 맞닿아 있는지를 함께 봅니다. 그래서 \"바나나 사야 해?\"처럼 표현이 달라도 같은 의도의 질문이라면 \"바나나는 다 먹었다\"는 패치를 찾아낼 수 있습니다. 마지막으로 찾은 패치를 \"이전에 이렇게 고쳐졌다\"는 예시로 프롬프트에 함께 넣어 답하게 합니다.    그 결과 교정은 저장하는 즉시 반영되고, 반영하는 데 추가 학습이 필요하지 않습니다. 물론 패치가 누적되면서 서로 모순되는 교정 내용이 함께 남을 수 있습니다. 연구진도 쌓인 패치를 정리하고 조정하는 방법은 남은 과제로 꼽았습니다.\n\n이렇게 작은(누추한 X) 하드웨어에 커다란 모델이 와도 되는 걸까\n\n지금까지 살펴본 System 1과 System 2는 더 나은 Proactive 구조를 만들기 위한 모델 연구였습니다. 여러 모델이 얽혀 있어, 언뜻 듣기에도 훨씬 복잡하고 무거운 과정입니다. 실제로 아직 이 과정에서 발생하는 배터리 소모량과 발열을 감당할 수 있는 스마트 글래스는 없습니다. 세계 최고 수준의 칩셋을 개발하는 Qualcomm도 아직 완전히 극복하지 못했는데요. 때문에 Qualcomm은 스마트 글래스와 스마트폰을 연동하여 필요에 따라 적절하게 처리할 수 있는 구조를 만들고 있습니다.    실제로 Qualcomm이 공개한 데모 영상에서도 스마트 글래스는 카메라와 마이크로 사용자가 보고 듣는 것을 인식하고, 알림을 띄우는 화면 역할을 하고, 실제 연산은 글래스와 연결된 Snapdragon 8 Elite Gen 5 스마트폰에서 처리합니다.    스마트폰 칩에는 CPU와 GPU 외에 신경망 연산만 전담하는 가속기 NPU(Neural Processing Unit)가 들어 있습니다. NPU는 같은 연산을 CPU나 GPU보다 훨씬 적은 전력으로 처리하기 때문에, 온디바이스 AI는 대부분 NPU를 사용합니다.    하지만 아무리 NPU라도 반복적으로 추론하게 되면 발열과 배터리 이슈에서 자유로울 수 없습니다. 그래서 Qualcomm에서는 Always-on을 위해 따로 설계된 소형 임베디드 가속기 eNPU를 개발했습니다. eNPU는 큰 모델을 돌리지 못하는 대신, 작은 모델을 NPU보다 더 오래 처리할 수 있는 높은 전력 효율을 가지고 있습니다. 이 구분을 앞의 구조와 겹쳐 본다면, System 1은 eNPU에, System 2는 NPU에 어울립니다.\n\n2025년 6월 공개된 Qualcomm AR1+ Gen 1  출처: Qualcomm Blog, [<A world’s first on-glass GenAI demonstration: Qualcomm’s vision for the future of smart glasses>](https://www.qualcomm.com/news/onq/2025/06/a-worlds-first-on-glass-gen-ai-demo-qualcomms-vision-for-smart-glasses)    또한 Qualcomm은 스마트 글래스용 칩을 따로 만들고 있는데요. Ray-Ban Meta 글래스에 들어간 Snapdragon AR1이 대표적입니다. 후속작 AR1+ Gen 1은 글래스용 칩에도 NPU를 넣어, 글래스에서 Llama 3.2 1B 모델을 동작시키는 데모를 선보인 바 있습니다. 그러나 Qualcomm에서 공식적으로 스마트 글래스에 eNPU를 넣었다고 밝힌 적은 없는데요. 장기적으로 본다면 스마트 글래스에 eNPU가 탑재되는 것은 시간 문제인 것으로 보입니다.    NPU 쪽의 과제는 메모리입니다. System 2의 작은 언어 모델도 대화가 길어질수록 앞서 읽은 내용을 저장해 두는 KV 캐시가 커지고, 스마트폰의 메모리는 이를 모두 담기에 부족합니다. 그래서 일부를 버려야 하는데요. 보통은 모델이 어떤 토큰에 주의를 많이 기울였는지 Attention Score를 보고 버릴 토큰을 고릅니다.\n\n키(Key) 벡터를 기준으로 KV 캐시를 제거하여 성능 열화를 최소화하고 지연 시간을 줄였다. 출처: [<KeyDiff: Key Similarity-Based KV Cache Eviction for Long-Context LLM Inference in Resource-Constrained Environments>](https://arxiv.org/abs/2504.15364) (Park et al., 2025)    하지만 기기에서는 긴 입력을 블록 단위로 나눠 처리하기 때문에 이 점수를 제대로 얻기 어렵고, 빠른 연산 커널과도 잘 맞지 않습니다. [KeyDiff (NeurIPS 2025)](https://arxiv.org/abs/2504.15364)는 Attention Score 대신 키(Key) 벡터끼리의 유사도만 봅니다. 평균과 가장 다른 키, 즉 독특한 토큰일수록 남기는 방식입니다. 캐시를 약 23% 줄여도 긴 문서 벤치마크에서 성능 하락이 0.04% 이하에 그쳤고, 다른 방법보다 지연 시간이 최대 30% 낮았습니다.    게다가 NPU는 보통 모델을 한 번 올리면 가중치를 바꾸기 어렵습니다. 클라우드에서 학습한 모델을 스마트폰을 통해 전달받는 방법도 있지만, 개인화된 모델로 학습하기 위해서는 개인 정보를 사용할 수밖에 없습니다. 스마트 글래스를 사용할 때 가장 중요한 것은 개인 정보가 보호된다는 신뢰입니다. 아무리 기술이 뛰어나도 이 신뢰를 잃는다면 사용자들은 사용을 꺼리게 됩니다.    이에 Qualcomm은 Snapdragon에서 동작하는 온디바이스 모델 적응 툴킷을 개발해, 개인 데이터를 클라우드로 보내지 않고 기기 안에서 가중치를 업데이트할 수 있게 했다고 밝혔습니다. 그밖에도 어떤 작업을 언제 eNPU와 NPU에 나눠 맡길지, 사용자의 행동에 따라 이를 어떻게 바꿀지는 앞으로 연구해야 할 주제로 꼽았습니다.\n\nPickle, Muse, Dots 등 개인형 에이전트가 성행하고 있습니다. 마치 Proactive AI인 것처럼 스케줄링된 메시지가 전달되는데요. 이것만으로도 가끔 큰 효용을 느낄 때가 있습니다. 하지만 이 에이전트의 한계가 있다면 실시간으로 움직이는 사용자의 상황과 맥락 정보를 이해하지 못하고 있다는 것입니다. 즉, 물리 세계와 격리된 채 판단하고 있는 것이죠.    이번 NeurIPS에서 자주 관찰된 단어 중 하나는 ‘Egocentric’입니다. 이제는 스마트 글래스와 같이 1인칭으로 보는 시점의 영상과 그와 관련된 상황 판단이 더욱 중요해지고 있고, 앞으로 관련 연구는 더욱 많이 보일 것으로 전망됩니다. 현재 속도로 봐서는 머지않은 것 같습니다. 하드웨어가 병목이지만, 개인형 에이전트에 필요한 소프트웨어 연구는 이미 충분히 따라온 수준이고, 아마도 지금의 개인형 에이전트가 스마트 글래스를 만난다면 그 파급력은 더욱 클 것입니다. 아직 연구 단계처럼 보일지 몰라도, Proactive AI는 우리 생각보다 더 가까이 다가와 있는지도 모릅니다.\n\n[🕶️ 스마트 글래스는 어디까지 발전할까?](https://padlet.com/deepdaiv/padlet-1nbu1kt9xio0b4y9)  딥 다이브 뉴스레터 잘 보고 계신가요? 여러분의 의견과 피드백을 받습니다 :) 로그인 없이도 댓글을 남길 수 있어요!\n\n[**📬 <위클리 딥 다이브> 구독하기**](https://page.stibee.com/subscriptions/161970)\n\n[공유하기](https://www.linkedin.com/sharing/share-offsite/?url=https://stib.ee/RtgP \"공유하기\")[게시하기](https://twitter.com/intent/tweet?text=https://stib.ee/RtgP \"게시하기\")[웹에서 보기](https://stib.ee/RtgP \"웹에서 보기\")",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 5,
+        "one_line_summary": "Proactive AI로 스마트 글래스 실시간 인식",
+        "tags": [
+          "Qualcomm",
+          "Proactive AI",
+          "System 1",
+          "System 2",
+          "TinyCLIP"
+        ],
+        "concepts": [
+          "멀티모달 표현 학습",
+          "AI 에이전트 메모리 관리",
+          "AI와 인간 협업"
+        ],
+        "key_points": [
+          {
+            "point": "Proactive AI를 위해 스마트 글래스는 항상 이벤트를 탐지하는 always‑on 시스템이 필요하다",
+            "timestamp": null
+          },
+          {
+            "point": "Qualcomm은 빠른 판단을 위한 System 1(경량 인코더)과 깊은 추론을 위한 System 2(소형 VLM + RAG) 구조를 제안한다",
+            "timestamp": null
+          },
+          {
+            "point": "메모리에는 사용자 정의 Cue와 System 2가 만든 컨텍스트 기록이 저장되며, 벡터 DB와 대조 학습을 통해 트리거를 결정한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "System 1 경량 인코더를 모바일 로봇에 적용해 실시간 환경 변화 감지를 구현, 배터리 소모 최소화",
+          "GCL 기반 융합 임베딩을 기업 내부 문서 검색에 도입해 멀티모달 쿼리 지원 및 검색 정확도 향상",
+          "RAG와 소형 VLM을 결합해 스마트 스피커가 상황을 인식하고 맞춤형 대화를 생성하도록 하여 사용자 경험을 개선"
+        ],
+        "quiz": [
+          {
+            "question": "Proactive AI가 스마트 글래스에서 언제 개입을 결정하기 위해 필요한 전제 조건은?",
+            "options": [
+              "Wake Word 감지만 필요한다",
+              "연속적인 시각·청각 데이터를 실시간으로 처리한다",
+              "사용자가 버튼을 눌러야 한다",
+              "사전 정의된 스케줄만 사용한다"
+            ],
+            "answer_index": 1,
+            "explanation": "Proactive AI는 사용자를 자동으로 도와야 하므로 멀티모달 데이터를 실시간으로 처리해야 한다."
+          },
+          {
+            "question": "Qualcomm이 제안한 System 1의 주요 역할은?",
+            "options": [
+              "전체 영상 분석 후 고성능 추론 수행",
+              "작은 인코더로 임베딩 생성 및 활동 경계 탐지",
+              "대규모 언어 모델 학습",
+              "벡터 DB에 저장된 기억 검색"
+            ],
+            "answer_index": 1,
+            "explanation": "System 1은 경량 인코더로 영상 프레임을 임베딩하고 활동 구간을 잡아 다음 단계인 System 2에 전달한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.18 (domain:ai-ml,systems +0.20; content_type:talk -0.02)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}

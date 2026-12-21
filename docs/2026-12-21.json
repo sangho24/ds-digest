@@ -1,0 +1,269 @@
+{
+  "contract_version": 1,
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T12:24:31.689990+09:00",
+  "count": 5,
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-21.html",
+  "items": [
+    {
+      "id": "356fd500ae13",
+      "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+      "url": "https://arxiv.org/abs/2612.29447v1",
+      "source": {
+        "type": "rss",
+        "name": "arXiv:cs.LG"
+      },
+      "published_at": "2026-12-17T18:59:58",
+      "summary": "극단적 희소성에서도 라벨 없이 효율적 표현 학습 가능",
+      "positioning": "JEPA는 공동 임베딩 예측 구조에서 표현을 학습하지만, 고희소성 적용 시 최적화가 어려워졌다. 기존 연구는 고정된 희소성으로 학습했으며, S²-JEPA는 라벨 없이 손실 곡률 기반으로 희소성을 점진적으로 조절해 이 문제를 해결한다. 이는 자기조절 희소 표현 학습 흐름의 새로운 단계이다.",
+      "tags": [
+        "JEPA",
+        "S²-JEPA",
+        "ResNet",
+        "ViT",
+        "ImageNet"
+      ],
+      "relevance": 9,
+      "key_points": [
+        {
+          "point": "극단적인 희소성은 최적화 비용(그래디언트 축소) 때문에 성능이 떨어진다.",
+          "timestamp": null
+        },
+        {
+          "point": "S²-JEPA는 손실 곡률과 코드 밀도를 이용해 학습 중 희소화를 자동 조절한다.",
+          "timestamp": null
+        },
+        {
+          "point": "96% 수준의 희소성에서도 CIFAR‑100·ImageNet 등에서 밀집 모델과 동등하거나 더 높은 정확도를 달성한다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "손실 곡률 기반 희소화 스케줄을 트랜스포머 언어 모델에 적용해 토큰 임베딩 저장량을 줄이고 추론 지연 시간을 단축한다.",
+        "그래프 신경망의 노드 임베딩에 코드 밀도 조절을 도입해 대규모 그래프에서도 메모리 사용을 최소화하면서 성능을 유지한다.",
+        "추천 시스템의 임베딩 테이블에 자기‑희소화 메커니즘을 적용해 저장 비용을 낮추고 최근접 이웃 검색 속도를 높인다."
+      ],
+      "quiz": [
+        {
+          "question": "JEPA에서 극단적인 희소성을 적용하면 성능이 떨어지는 주요 원인은 무엇인가?",
+          "options": [
+            "데이터 부족",
+            "최적화 비용 증가로 그래디언트 감소",
+            "모델 용량 초과",
+            "라벨 노이즈"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 희소성이 커지면 그래디언트가 축소되어 초기 유용한 특징 형성이 제한돼 최적화 비용이 증가한다."
+        },
+        {
+          "question": "S²-JEPA가 희소화 속도를 조절하는 데 사용하는 핵심 신호는 무엇인가?",
+          "options": [
+            "학습률",
+            "손실 곡률",
+            "배치 크기",
+            "파라미터 수"
+          ],
+          "answer_index": 1,
+          "explanation": "S²-JEPA는 손실 곡률과 코드 밀도를 기반으로 희소화를 단계적으로 진행한다."
+        }
+      ]
+    },
+    {
+      "id": "27e08b379d34",
+      "title": "Generative Recommendation at Netflix with Semantic IDs",
+      "url": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4?source=rss----2615bd06b42e---4",
+      "source": {
+        "type": "rss",
+        "name": "Netflix TechBlog - Medium"
+      },
+      "published_at": "2026-12-19T11:16:31",
+      "summary": "LLM에 의미 ID 연결로 신작 추천 품질·비용 개선",
+      "positioning": null,
+      "tags": [
+        "Netflix",
+        "LLM",
+        "Semantic IDs",
+        "SID",
+        "beam search"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "Semantic ID는 콘텐츠를 4개의 토큰으로 압축해 LLM이 내용 기반으로 새로운 타이틀을 연결·추천하도록 한다.",
+          "timestamp": null
+        },
+        {
+          "point": "자동회귀 방식으로 SID 토큰을 순차 생성하면 추천 품질이 높고 학습 비용이 낮으며, 다중 토큰 병렬 예측은 처리량은 높지만 정확도가 떨어진다.",
+          "timestamp": null
+        },
+        {
+          "point": "SID 토큰을 LLM 어휘에 추가해 기존 카탈로그‑크기 랭킹 헤드를 대체함으로써 텍스트와 추천을 하나의 모델로 통합한다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "e‑커머스 상품에 SID를 도입해 신규 상품을 기존 상품과 내용 유사성으로 연결, 추천 정확도 향상",
+        "뉴스 기사에 SID를 적용해 내용 기반 콜드 스타트 기사 추천을 자동회귀 방식으로 수행, 품질 개선과 학습 비용 절감",
+        "검색 엔진에서 다중 토큰 병렬 예측을 활용해 실시간 쿼리 제안 서비스를 고처리량으로 제공, 약간의 정확도 손실을 허용"
+      ],
+      "quiz": [
+        {
+          "question": "자동회귀 방식과 다중 토큰 병렬 예측 중 어느 방법이 추천 품질이 더 높았나요?",
+          "options": [
+            "자동회귀 방식",
+            "다중 토큰 병렬 예측",
+            "두 방법이 동일",
+            "둘 다 낮음"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에 따르면 자동회귀 SID 예측이 더 나은 추천 품질을 제공한다."
+        },
+        {
+          "question": "Semantic ID가 콜드 스타트 타이틀에 주는 주요 이점은 무엇인가요?",
+          "options": [
+            "장르 라벨 제공",
+            "토큰 접두사를 통한 내용 유사성 캡처",
+            "모델 크기 감소",
+            "이미지 생성 지원"
+          ],
+          "answer_index": 1,
+          "explanation": "SID는 콘텐츠에서 학습된 코드를 토큰 접두사 형태로 표현해, 새로운 타이틀을 기존 유사 타이틀과 연결한다."
+        }
+      ]
+    },
+    {
+      "id": "6820dc348c2d",
+      "title": "DeepSeek’s New AI: This Is Where It Gets Insane",
+      "url": "https://youtu.be/WsdgTvE8N4A",
+      "source": {
+        "type": "youtube",
+        "name": "Two Minute Papers"
+      },
+      "published_at": "2026-12-16T10:26:22",
+      "summary": "새 DeepSeek 모델로 고성능 AI 실험 가능",
+      "positioning": null,
+      "tags": [
+        "DeepSeek V4.1",
+        "Lambda",
+        "GPU Cloud",
+        "Patreon"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "DeepSeek V4.1 Flash 모델이 공개돼 최신 AI 성능을 체험할 수 있다",
+          "timestamp": null
+        },
+        {
+          "point": "Lambda GPU Cloud를 통해 대규모 모델을 손쉽게 실행할 수 있다",
+          "timestamp": null
+        },
+        {
+          "point": "Patreon 후원자들의 지원으로 Two Minute Papers가 지속 가능하다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "d76c4f67a340",
+      "title": "신호 끊긴 에이전트는 자동 퇴출 | 하나의 AI 를 넘어, 도메인 전문가를 연결하는 Workmate: A2A로 협업하고 확장하는 사내 AI 비서 | Model & Agent",
+      "url": "https://youtu.be/qp5gY_sxJFU",
+      "source": {
+        "type": "youtube",
+        "name": "kakao tech"
+      },
+      "published_at": "2026-12-10T23:00:12",
+      "summary": "도메인 전문가와 AI 에이전트 협업 설계 노하우 제공",
+      "positioning": null,
+      "tags": [
+        "Workmate",
+        "A2A",
+        "Konnect",
+        "MCP",
+        "Kakao"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "도메인 전문가와 AI 에이전트를 연결하는 멀티에이전트 플랫폼 설계 고민 공유",
+          "timestamp": null
+        },
+        {
+          "point": "A2A(Agent-to-Agent) 확장 방식과 안전한 실행 환경 구축 방법 제시",
+          "timestamp": null
+        },
+        {
+          "point": "품질 운영 및 자동 퇴출 메커니즘을 통한 시스템 신뢰성 확보 전략",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "b80fe5c5ddc9",
+      "title": "스마트 글래스가 극복해야 할 난제들",
+      "url": "https://deepdaiv.stibee.com/p/176",
+      "source": {
+        "type": "newsletter",
+        "name": "Weekly deep daiv."
+      },
+      "published_at": "2026-12-15T00:00:00",
+      "summary": "Proactive AI로 스마트 글래스 실시간 인식",
+      "positioning": null,
+      "tags": [
+        "Qualcomm",
+        "Proactive AI",
+        "System 1",
+        "System 2",
+        "TinyCLIP"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "Proactive AI를 위해 스마트 글래스는 항상 이벤트를 탐지하는 always‑on 시스템이 필요하다",
+          "timestamp": null
+        },
+        {
+          "point": "Qualcomm은 빠른 판단을 위한 System 1(경량 인코더)과 깊은 추론을 위한 System 2(소형 VLM + RAG) 구조를 제안한다",
+          "timestamp": null
+        },
+        {
+          "point": "메모리에는 사용자 정의 Cue와 System 2가 만든 컨텍스트 기록이 저장되며, 벡터 DB와 대조 학습을 통해 트리거를 결정한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "System 1 경량 인코더를 모바일 로봇에 적용해 실시간 환경 변화 감지를 구현, 배터리 소모 최소화",
+        "GCL 기반 융합 임베딩을 기업 내부 문서 검색에 도입해 멀티모달 쿼리 지원 및 검색 정확도 향상",
+        "RAG와 소형 VLM을 결합해 스마트 스피커가 상황을 인식하고 맞춤형 대화를 생성하도록 하여 사용자 경험을 개선"
+      ],
+      "quiz": [
+        {
+          "question": "Proactive AI가 스마트 글래스에서 언제 개입을 결정하기 위해 필요한 전제 조건은?",
+          "options": [
+            "Wake Word 감지만 필요한다",
+            "연속적인 시각·청각 데이터를 실시간으로 처리한다",
+            "사용자가 버튼을 눌러야 한다",
+            "사전 정의된 스케줄만 사용한다"
+          ],
+          "answer_index": 1,
+          "explanation": "Proactive AI는 사용자를 자동으로 도와야 하므로 멀티모달 데이터를 실시간으로 처리해야 한다."
+        },
+        {
+          "question": "Qualcomm이 제안한 System 1의 주요 역할은?",
+          "options": [
+            "전체 영상 분석 후 고성능 추론 수행",
+            "작은 인코더로 임베딩 생성 및 활동 경계 탐지",
+            "대규모 언어 모델 학습",
+            "벡터 DB에 저장된 기억 검색"
+          ],
+          "answer_index": 1,
+          "explanation": "System 1은 경량 인코더로 영상 프레임을 임베딩하고 활동 구간을 잡아 다음 단계인 System 2에 전달한다."
+        }
+      ]
+    }
+  ]
+}
