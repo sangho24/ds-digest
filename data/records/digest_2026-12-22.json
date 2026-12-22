@@ -1,0 +1,460 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T04:32:05.695366",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.DB",
+        "source_key": "arxiv:cs.DB",
+        "source_label": "arXiv:cs.DB",
+        "title": "Tracing Semantic Table Annotations at Scale with MammoTab 2026",
+        "url": "https://arxiv.org/abs/2612.31350v1",
+        "published_at": "2026-12-18T18:55:17",
+        "transcript": null,
+        "body": "We present MammoTab 2026 (v3.0 alpha), a dataset of 1,640,075 English Wikipedia tables for semantic table interpretation. Its annotations link 43,244,466 cells to Wikidata entities, assign classes to 1,903,853 columns and specify Wikidata properties for 524,932 ordered pairs of columns. The dataset contains 1.67 times as many tables as the 2022 edition and 1.95 times as many as the 2025 edition. Earlier editions relied on Wikipedia links spanning entire cells to identify entities. The 2026 edition also uses repeated mentions and column context to resolve unlinked or ambiguous names. Each table record includes the cell text, retained links, entity resolution decisions and direct type information. We used these records to examine whether agreement with Wikipedia and Wikidata is sufficient to establish semantic correctness. In a retrospective experiment, we masked Wikipedia links on validation pages. Using other occurrences of the same name, we predicted entities for 34.83% of eligible repeated mentions. Of these predictions, 99.94% matched the hidden entities and all coincided with direct title lookup. In a separate AI-assisted review, we judged 46 of 301 previously flagged property assignments incompatible with the roles of the columns, even though Wikidata supported each property for a majority of eligible entity pairs. MammoTab thus enables researchers to examine where annotations agree with the source data yet misrepresent the table's meaning. Estimating accuracy across the dataset requires independent human assessment.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "대규모 테이블에 의미 주석을 정확히 연결하는 방법 제공",
+        "tags": [
+          "MammoTab 2026",
+          "Wikipedia",
+          "Wikidata",
+          "AI-assisted review"
+        ],
+        "concepts": [
+          "semantic query processing",
+          "metadata 활용 검색"
+        ],
+        "key_points": [
+          {
+            "point": "MammoTab 2026은 1,640,075개의 위키피디아 테이블에 43,244,466개의 셀을 Wikidata 엔터티와 연결하고, 1,903,853개의 열에 클래스를 할당한다.",
+            "timestamp": null
+          },
+          {
+            "point": "반복 언급과 열 컨텍스트를 활용해 미연결·모호한 이름을 해결해 34.83%의 후보를 예측했으며, 이 중 99.94%가 숨겨진 엔터티와 일치한다.",
+            "timestamp": null
+          },
+          {
+            "point": "AI‑지원 검토에서 Wikidata가 지원하더라도 열 역할과 맞지 않는 속성 할당이 존재함을 밝혀, 의미 정확도 평가에 인간 검증이 필요함을 강조한다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "기존 MammoTab 버전은 셀 전체에 걸친 위키링크만 이용해 엔터티를 식별했지만, 의미적 정확도가 제한적이었다. 2026판은 반복 언급과 열 컨텍스트를 추가해 모호성을 해소하고, 대규모 의미 테이블 해석 연구의 최신 데이터셋으로 자리 잡는다.",
+        "production_ideas": [
+          "반복 언급과 열 컨텍스트 기반 엔터티 해결 방식을 의료 논문 표에 적용해, 약물‑질병 매핑 정확도를 높인다.",
+          "마스크된 링크 예측 방식을 전자상거래 제품 카탈로그의 자동 속성 추출에 도입해, 누락된 속성 자동 복구를 가능하게 한다",
+          "스프레드시트 내부 검색 엔진에 셀‑엔터티 연결 정보를 활용해 의미 기반 검색 정확도를 향상시킨다"
+        ],
+        "quiz": [
+          {
+            "question": "반복 언급과 열 컨텍스트를 활용하면 기존 위키링크만 사용할 때보다 어떤 이점이 있는가?",
+            "options": [
+              "데이터셋 크기가 감소한다",
+              "추가 증거를 제공해 엔터티 해석 정확도가 상승한다",
+              "언어를 다국어로 변환한다",
+              "이미지 정보를 포함한다"
+            ],
+            "answer_index": 1,
+            "explanation": "반복 언급과 열 컨텍스트는 같은 이름이 다른 위치에 나타나는 사례를 활용해 추가 증거를 제공하므로 엔터티 예측 정확도가 크게 향상된다."
+          },
+          {
+            "question": "AI‑지원 검토 결과, Wikidata가 지원하더라도 어떤 경우에 속성 할당이 부적합한가?",
+            "options": [
+              "모든 속성 할당이 정확했다",
+              "열 역할과 맞지 않아 부적합한 경우가 있었다",
+              "속성 할당이 무작위로 이루어졌다",
+              "속성 할당이 전혀 이루어지지 않았다"
+            ],
+            "answer_index": 1,
+            "explanation": "검토에서 열의 역할과 맞지 않는 속성 할당이 발견되었으며, 이는 Wikidata 지원 여부와 무관하게 의미적 부적합성을 나타낸다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.13 (source:arxiv +0.05; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "Netflix TechBlog - Medium",
+        "source_key": "https://netflixtechblog.com/feed",
+        "source_label": "Netflix TechBlog - Medium",
+        "title": "Building a Real-Time Ads Entity Graph",
+        "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4",
+        "published_at": "2026-12-21T18:20:37",
+        "transcript": null,
+        "body": "<p>By: <a href=\"https://www.linkedin.com/in/thegerardtaylor/\"><em>Gerard Taylor</em></a><em>, </em><a href=\"https://www.linkedin.com/in/gpesma/\"><em>George Pesmazoglou</em></a><em>, </em><a href=\"https://www.linkedin.com/in/quesadaalejandro/\"><em>Alejandro Quesada</em></a><em> and </em><a href=\"https://www.linkedin.com/in/nathaniel-navarro/\"><em>Nathaniel Navarro</em></a></p><p>Everything in Netflix Ads today hangs off a chain of ~100M relationships between 245 entity types and ~65M entity instances. An advertiser buys through one or more ad accounts, each account holds campaigns (the contracts that say what the advertiser has bought), and each campaign breaks down into line items, the units that are targeted, priced and delivered. Any one of these entities is easy to describe on their own. Often the most important questions span across them:</p><ul><li><em>Which line items under this advertiser are pacing behind plan this quarter?</em></li><li><em>Which advertisers have line items at risk of under-delivering this quarter?</em></li><li><em>If a campaign changes, what else changes with it?</em></li></ul><p>These entities all live and are owned and operated by various teams contributing to Netflix’s <a href=\"https://netflixtechblog.com/how-netflix-scales-its-api-with-graphql-federation-part-1-ae3557c187e2\">Federated GraphQL (GQL) Gateway</a>. This presents several advantages, but a few drawbacks as well. For example, if we want to be able to answer the aforementioned questions, we are bound by service boundary constraints and the unidirectional nature of GQL, which may make “<em>which advertisers have line items at risk of under-delivering this quarter</em>” difficult given its inversion of the entity hierarchy posed below.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*nYYOGO6f_et4tF7_Q3IQ4g.png\" /><figcaption><strong>Figure 1. </strong><em>Today the entity tree in GQL only points downward (left). Questions like “which advertisers have line items at risk?” need edges that can be walked in both directions (right).</em></figcaption></figure><p>For a client, or agent, to identify where to start can be challenging, compute intensive due to the N+1 associated with the query engine, and sometimes not possible without playing a metaphorical game of <a href=\"https://www.netflix.com/games/81984005\">Boggle</a> or Twister (as depicted going from line item to advertiser). What we needed is a way to <em>traverse </em>our entities in any direction, filter, aggregate, and search across a precomputed graph representation of the Ads subgraph slice of our Federated GQL Gateway.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*YNZJzJUU6Abbu-eO8YRuSw.png\" /><figcaption><strong>Figure 2.</strong> <em>Walking the red edges answers the inverted question in one traversal.</em></figcaption></figure><p>You may be asking yourself why we are prevented from extending advertisers with a line item reference or vice versa given the federated schema? While technically possible, in many cases, when entities are hops apart, the human coordination overhead, implied hidden layer contracts, and the new found couplings in storage and service can make this prohibitively expensive; and in an environment where the business evolves quickly, as our ads space does, the aforementioned way of expressing an intentional and usable ontology does not scale well and works against one of Netflix’s core tenets of being highly aligned and loosely coupled.</p><p>Enter Ads Entity Graph. It is an entity-centric platform that facilitates read and write over an <a href=\"https://aws.amazon.com/neptune/\">Amazon Neptune</a> cluster with other bells and whistles (which we will explore in future blog posts — look forward!). Today the graph holds 245 entity types, ~65M<strong> </strong>vertices and ~100M<strong> </strong>edges (or ~165M graph elements), absorbing up to ~8k element upserts a second across all entities and staying seconds behind their sources; we anticipate it will grow 10x. Ads Entity Graph is a queryable mirror of the source-of-truth datastore rather than a replacement for them; it is optimized for traversal and secure access, similar to our <a href=\"https://netflixtechblog.com/how-netflix-content-engineering-makes-a-federated-graph-searchable-5c0c1c7d7eaf\">solution in the search space</a>. This post is one of 2, and covers how we built the real-time graph. In our next post, we will cover the query layer on top of it that lets people and agents ask questions in natural language.</p><h3><strong>Building The Graph</strong></h3><p>As mentioned we store our Ads Entity Graph in Amazon Neptune as a labeled property graph (LPG) and query it with <a href=\"https://tinkerpop.apache.org/gremlin.html\">Gremlin</a>. Neptune has a single-writer architecture so it must scale vertically; its readers can scale horizontally to 15 read replicas. This fits our current workload and future forecast. Writes are a steady stream of CDC ",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "광고 데이터의 양방향 그래프화로 실시간 분석·운영 효율화",
+        "tags": [
+          "Amazon Neptune",
+          "Federated GraphQL",
+          "Netflix Ads",
+          "Ads Entity Graph",
+          "GraphQL"
+        ],
+        "concepts": [
+          "graph analysis",
+          "semantic query processing"
+        ],
+        "key_points": [
+          {
+            "point": "Federated GraphQL은 단방향 트리 구조라 역방향 질의 시 N+1 문제와 서비스 경계 제약이 발생한다.",
+            "timestamp": null
+          },
+          {
+            "point": "Ads Entity Graph는 Amazon Neptune에 245개 엔터티 타입, 65M 정점·100M 엣지를 저장해 초당 8k upsert를 지원한다.",
+            "timestamp": null
+          },
+          {
+            "point": "양방향 그래프를 통해 광고주·라인아이템 등 역관계 질문을 한 번의 트래버스로 해결한다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "Ads Entity Graph의 양방향 그래프 구조를 전자상거래 플랫폼에 적용해 고객‑상품 역관계(‘어떤 고객이 특정 상품을 구매했는가’)를 빠르게 조회한다.",
+          "실시간 IoT 텔레메트리 데이터를 그래프 형태로 저장해 디바이스→알림 및 알림→디바이스 역방향 탐색을 가능하게 하여 이상 탐지를 가속화한다.",
+          "HR 마이크로서비스 환경에서 직원‑관리자 관계를 그래프 레이어에 두어 조직도 역방향(‘누가 특정 직원의 매니저인가’) 질의를 효율적으로 수행한다."
+        ],
+        "quiz": [
+          {
+            "question": "왜 기존 Federated GraphQL에서 “어떤 광고주가 라인 아이템을 과소 전달하고 있는가” 질문이 어려운가?",
+            "options": [
+              "서비스 경계와 단방향 스키마 제한",
+              "데이터 양이 너무 많",
+              "GraphQL은 실시간 업데이트를 지원하지 않는다",
+              "인증 문제"
+            ],
+            "answer_index": 0,
+            "explanation": "GraphQL 스키마가 엔터티 트리를 아래쪽으로만 연결하므로 역방향 탐색이 불가능하고, 서비스 경계가 이를 제한한다."
+          },
+          {
+            "question": "Ads Entity Graph가 제공하는 주요 장점은 무엇인가?",
+            "options": [
+              "데이터 저장 비용 절감",
+              "양방향 트래버스로 역관계 질의 가능",
+              "자동 머신러닝 모델 생성",
+              "프론트엔드 UI 자동 생성"
+            ],
+            "answer_index": 1,
+            "explanation": "그래프에 양방향 엣지를 두어 역관계 질의를 한 번의 탐색으로 해결한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "data-eng",
+          "systems"
+        ],
+        "content_type": "case-study",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.01 (source:https://netflixtechblog.com/feed -0.10; domain:data-eng,systems +0.09; content_type:case-study -0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "HackerNews",
+        "source_key": "hackernews",
+        "source_label": "HackerNews",
+        "title": "Upload your agent logs to accelerate open-source LLM research",
+        "url": "https://commontraces.org/",
+        "published_at": null,
+        "transcript": null,
+        "body": "# Contribute your agent logs to accelerate open-source LLM development.\n\ncommontraces is a crowdsourced collection of real coding agent traces. Contributors upload their agent traces under CC0 (public domain), after which any person or organization can [download and use](/download-data) them for free.\n\nCurrent closed-source AI labs see an enormous number of real sessions through their own products, and can mine them for training data. The open-source community and the open-weight labs have almost none of these real sessions. The goal of commontraces is to give everyone access to that data to accelerate open-source LLM research.\n\n**Privacy.** Our upload CLI redacts keys and personal details locally, on your device. You can also flag sessions that shouldn't be uploaded at all using your own coding agent. You don't need an email to start contributing, and you can publish anonymously, in which case we don't store who the author was at all.\n\nThe [FAQ](/faq#cleaning) has more on how we protect your privacy. commontraces is fully [open-source](https://github.com/MonliH/commontraces).\n\n## Contribute your own traces\n\n1. [Make an account](/login#signup). No email needed.\n2. Install the cli and log in\n\n   curl\n   uv\n   PowerShell\n\n   ```\n   curl -fsSL https://commontraces.org/install.sh | sh\n   ```\n\n   ```\n   uv tool install commontraces && commontraces login\n   ```\n\n   ```\n   irm https://commontraces.org/install.ps1 | iex\n   ```\n3. Contribute\n\n   You can ask your agent by pasting this into Claude Code, Codex, Pi, or any other:\n\n   ```\n   Help me share my coding-agent sessions on commontraces.org, using the installed commontraces CLI. Read commontraces.org/skill.md first. Suggest which sessions to share, and wait for my answer before you clean or upload anything.\n   ```\n\n   Or upload manually by running the TUI\n\n   ```\n   commontraces\n   ```\n\n   where you can pick the sessions you want to contribute. Each session you select is redacted on your machine. After you review and publish, the trace will be in the public domain.\n\n## Latest contributions (12 minutes ago)\n\n1. [I'd like to creatw an open-source, easily customixable versionf of the \"AI](/item/vbcb4wunhm)\n   claude-code · claude-opus-5-5 · 649 steps\n\n   12 minutes ago | [0 feedback](/item/vbcb4wunhm#comments)\n2. [Using the plan @PLAN.md, please make the requested changes.](/item/kqu3vnym88)\n   claude-code · claude-opus-5-5 · 964 steps\n\n   15 minutes ago | [0 feedback](/item/kqu3vnym88#comments)\n3. [What would be required to make this installer application work on Apple Silicon](/item/q34ch2pn5h)\n   claude-code · claude-opus-5-5 · 101 steps\n\n   16 minutes ago | [0 feedback](/item/q34ch2pn5h#comments)\n4. [Clone https://github.com/[PERSON\\_5]/[USER\\_16]-live2d-studio and follow the](/item/fqgn99juh2)\n   antigravity · gemini-4-neon-high · 225 steps\n\n   17 minutes ago | [0 feedback](/item/fqgn99juh2#comments)\n5. [Review this application, and suggest changes that would improve it. Changes to](/item/fqd7up6hps)\n   claude-code · claude-opus-5-5 · 281 steps\n\n   18 minutes ago | [0 feedback](/item/fqd7up6hps#comments)\n\n[More](/browse)",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "실제 코딩 세션 로그로 오픈소스 LLM 학습 데이터 확보",
+        "tags": [
+          "commontraces",
+          "Claude Code",
+          "Codex",
+          "uv",
+          "curl"
+        ],
+        "concepts": [
+          "AI 기반 개발 도구",
+          "개발자 경험 개선",
+          "데이터 사용 투명성"
+        ],
+        "key_points": [
+          {
+            "point": "commontraces는 실제 코딩 에이전트 트레이스를 CC0 라이선스로 공개해 오픈소스 LLM 연구에 활용하도록 한다.",
+            "timestamp": null
+          },
+          {
+            "point": "업로드 CLI가 로컬에서 키와 개인 정보를 자동으로 삭제·익명화해 프라이버시를 보호한다.",
+            "timestamp": null
+          },
+          {
+            "point": "계정 생성·CLI 설치·TUI 선택 순서로 손쉽게 로그를 기여할 수 있다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "실제 사용자 대화 로그를 로컬에서 익명화해 고객지원 챗봇 학습 데이터로 제공한다",
+          "IoT 디바이스에서 수집한 센서 데이터를 로컬에서 개인정보를 삭제하고 예측 유지보수 모델에 활용한다",
+          "의료 영상 전문가가 TUI를 통해 선택적으로 익명화된 케이스를 업로드해 공개 의료 데이터셋을 구축한다"
+        ],
+        "quiz": [
+          {
+            "question": "commontraces 업로드 CLI가 제공하는 주요 프라이버시 보호 방법은 무엇인가?",
+            "options": [
+              "서버에서 데이터 암호화",
+              "로컬에서 키와 개인 정보를 삭제",
+              "이메일 인증 요구",
+              "작성자 신원 저장"
+            ],
+            "answer_index": 1,
+            "explanation": "텍스트에 따르면 CLI는 로컬에서 키와 개인 정보를 자동으로 삭제·익명화한다."
+          },
+          {
+            "question": "오픈소스 LLM 연구에 commontraces 데이터가 중요한 이유는?",
+            "options": [
+              "더 큰 모델 크기 제공",
+              "폐쇄형 연구소가 보유한 실제 코딩 세션 데이터를 오픈소스에 제공",
+              "전용 학습 알고리즘 제공",
+              "자동으로 높은 정확도 보장"
+            ],
+            "answer_index": 1,
+            "explanation": "폐쇄형 AI 연구소는 실제 세션 데이터를 많이 보유하지만 오픈소스 커뮤니티는 거의 없으며, commontraces는 그 격차를 메운다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 8,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.09 (source:hackernews +0.02; domain:ai-ml +0.06; content_type:tutorial +0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "HackerNews",
+        "source_key": "hackernews",
+        "source_label": "HackerNews",
+        "title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
+        "url": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
+        "published_at": null,
+        "transcript": null,
+        "body": "![](/sites/default/files/styles/content-885x432/public/2026-12/THIRD_THUMB_2024_2%20dp.jpg.webp?h=8af6b9d0&itok=hcmq0kmd)\n\nThe brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.\n\nResearchers at the University of Cambridge had more than 100 participants wear a 3D-printed robotic thumb, and found the brain could quickly interpret touch signals coming through it – even though the robotic thumb contains no touch sensors and participants were all beginners at wearing the device. Instead, the brain relied on sensory signals naturally transmitted through the contact between the robotic thumb and the wearer's hand.\n\nStudy participants took part in different tasks, such as telling different materials apart while blindfolded, or picking up and moving objects of different sizes and shapes. After a week of training, functional magnetic resource imaging (fMRI) scans showed the brain treated the robotic thumb more like a real finger, incorporating it into its map of the body.\n\nProsthetics and other artificial limbs are usually assumed to be disconnected from the body’s sense of touch, but the Cambridge-led study suggests this isn’t the case. The results, reported in the journal [*Nature Communications*](https://www.nature.com/articles/s41467-026-79436-2), could have important implications for prosthetics and brain-computer interfaces.\n\n“It was surprising to see just how quickly people could make sense of the information coming through the Third Thumb. They were completely new to using it, but almost straightaway they could tell us things about what they were touching,” said first author Dr Lucy Dowdall, from Cambridge's Mind and Brain Institute.\n\nOur brains hold a map of the body in an area known as the somatosensory cortex, with different regions corresponding to different body parts. These maps are responsible for processing sensory information, such as touch, temperature and pain, as well as body position.\n\nDowdall and her colleagues investigated whether indirect feedback – like when we bump into something with a ring or how we feel the ground through our shoes – could be incorporated into these maps while wearing the Third Thumb.\n\nThe Third Thumb was designed by Dani Clode, a designer and collaborator working with Professor Tamar Makin’s lab. It is an extra robotic thumb worn on the opposite side of the palm to the biological thumb and controlled by a pressure sensor placed under each big toe or foot.\n\nStudy participants were split into different groups. Some sat blindfolded and judged pairs of objects through the Thumb alone — telling apart materials by how squishy they were, or textures by how coarse they felt. Others went through a series of judgement tasks on the timing of vibrations felt through the Thumb versus their real fingers.\n\nA separate group went through seven days of hands-on training, using the Thumb alongside their real fingers to pick up and move objects of different shapes and sizes, both in supervised sessions and at home in daily life. A control group did not wear the Third Thumb, but instead spent the same week learning to play the piano, to rule out that any brain changes were just down to a week of intensive hand practice rather than something specific to the robotic thumb.\n\nThe groups that wore the Third Thumb also filled in a questionnaire before and after training asking how much the Thumb felt like part of their own body, and had their hand movements tracked by cameras and their brain activity scanned by fMRI before and after the training week.\n\n“The brain just knows what to do with this information from scratch, and we can see it instantly organising in a meaningful way,” said Makin, also from the Mind and Brain Institute, who led the research. “We also found that after the training period, the brain assimilates the representation of the Thumb to be more similar to the biological fingers.”\n\nThe perception of the Third Thumb comes purely from it being worn against the skin. This information is enough for the brain to know what to do with it.\n\n“It’s not like we have this new representation growing in the somatosensory cortex: instead, the way that the brain relates the information coming from the Third Thumb to the information coming through the fingers is now more closely tied,” said Makin.\n\n“The brain seems to be really good at taking this information from the skin, working out what it means, and integrating it in a meaningful way,” said Dowdall. “It’s amazing just how quickly this is able to happen. People didn’t need lots of training, they could easily adapt and make sense of something completely new.”  \n\nThe researchers are now investigating how the brain actually builds this new representation.\n\nThe research was supported in part by UK Research and Innovation (UKRI), the Engineering and Physical Sciences Research Council (EPSRC), the Medical Researc",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "뇌, 로봇 손가락을 즉시 몸 지도에 통합",
+        "tags": [
+          "Third Thumb",
+          "fMRI",
+          "Nature Communications",
+          "University of Cambridge",
+          "Mind and Brain Institute"
+        ],
+        "concepts": [
+          "뇌 가소성",
+          "감각 피드백 통합",
+          "보조 기기 적응 학습"
+        ],
+        "key_points": [
+          {
+            "point": "참가자들은 센서가 없는 로봇 엄지로도 즉시 촉각 정보를 해석했으며, 이는 손과 엄지 사이의 직접적인 접촉을 통한 간접 피드백 덕분이었다",
+            "timestamp": null
+          },
+          {
+            "point": "1주간 훈련 후 fMRI 결과, 뇌는 로봇 엄지를 실제 손가락과 유사하게 체감 영역에 포함시켰다",
+            "timestamp": null
+          },
+          {
+            "point": "피아노 연습을 한 대조군은 뇌 변화가 없었으며, 이는 로봇 엄지 사용이 신경 적응을 일으킨다는 증거가 된다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "발바닥 압력 센서를 이용해 VR 손동작을 전달하는 착용형 햅틱 장갑에 간접 감각 피드백을 적용하면 몰입감과 학습 속도가 향상될 수 있다",
+          "사용자 행동 로그를 기반으로 일일 학습으로 UI 요소의 선호도를 빠르게 매핑해 맞춤형 인터페이스를 자동 생성한다",
+          "새로운 데이터 파이프라인 도입 효과를 기존 작업(예: 피아노 연습)과 비교하는 대조군 실험 설계로 효과 검증을 체계화한다"
+        ],
+        "quiz": [
+          {
+            "question": "왜 참가자들은 로봇 엄지에 센서가 없어도 촉각을 인식할 수 있었나요?",
+            "options": [
+              "시각 정보를 활용했기 때문",
+              "손과 엄지 사이의 직접적인 접촉을 통한 간접 피드백",
+              "청각 신호를 변환했기 때문",
+              "뇌가 사전에 학습된 모델을 사용했기 때문"
+            ],
+            "answer_index": 1,
+            "explanation": "연구에서는 로봇 엄지가 손에 닿는 물리적 접촉을 통해 전달되는 간접 감각 피드백을 뇌가 이용해 즉시 정보를 해석했다고 보고했다"
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "research-method"
+        ],
+        "content_type": "news",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.04 (source:hackernews +0.04; content_type:news +0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "토스 기술 블로그, 토스 테크",
+        "source_key": "https://toss.tech/rss.xml",
+        "source_label": "토스 기술 블로그, 토스 테크",
+        "title": "페이퍼 제로 #3: 팩스로 온 서류도 종이 없이, 받는 순간부터 화면에서 처리까지",
+        "url": "https://toss.tech/article/paper-zero-3",
+        "published_at": "2026-12-21T08:48:00",
+        "transcript": null,
+        "body": "<div class=\"css-1vn47db\"><p class=\"css-14on8x8\" id=\"c2998965-4012-46c7-bba8-6a7b5e6a0553\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">인터넷 은행에도 팩스는 매일 들어와요. 법원의 압류 명령문부터 수사기관의 금융거래정보제공 요구서, 다른 금융회사의 서류까지 아직 팩스로 오고 있어요. 이런 서류들은 대부분 처리해야 하는 법적 기한이 정해져 있어서 웹팩스 시스템이 멈추면 곧 은행의 업무도 함께 멈춥니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"431a360d-33e3-81e8-b118-ea7d1f2add40\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">팩스가 도착한 뒤에도 사람이 해야 할 일은 많아요. 팩스함을 열어 새 팩스가 왔는지 확인하고, 받은 팩스를 하나씩 열어 어떤 서류인지 판단합니다. 그런 다음 받은 팩스를 담당 업무 시스템으로 옮겨 서류를 등록하고, 서류의 값을 옮겨 적어 처리해요.</span></span></span></p><p class=\"css-14on8x8\" id=\"431a360d-33e3-81bb-8d76-e655a9046793\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">페이퍼제로는 이 일을 시스템이 대신하도록 바꾸려고 해요. 금융거래정보제공 요구서가 도착하면, 담당자가 팩스함을 열지 않아도 금융거래정보제공 업무 시스템에 그 서류가 이미 등록돼 있는 거죠. 서류에서 읽어 낸 값이 입력해야 하는 칸에 미리 채워져 있고요. 담당자는 팩스함과 업무 시스템을 오갈 필요 없이, 업무 시스템 하나에서 서류와 채워진 값을 검토하고 바로 업무를 끝냅니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"431a360d-33e3-81f8-a187-d3fa9f083232\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">이렇게 하려면 팩스가 도착하자마자 서류를 읽고 업무 시스템에 등록하는 다음 단계가 자동으로 시작돼야 해요. 그런데 팩스를 실제로 주고받는 일은 외부에서 도입한 송수신 시스템이 맡고 있어서, 저희는 그 시스템에서 팩스를 손으로 가져와 보기 전까지 팩스가 도착했다는 사실을 알 수 없었습니다. 팩스가 도착한 순간부터 서류 등록까지의 단계를 끊김 없이 이으려면, 팩스를 주고받는 단계부터 저희가 다루는 시스템 안에 있어야 했어요.</span></span></span></p><p class=\"css-14on8x8\" id=\"431a360d-33e3-8141-8ab3-f8f28aaa927c\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">그래서 팩스를 주고받는 시스템을 직접 만들었습니다. 하던 운영 업무가 멈추지 않도록 팩스번호를 하나씩 새 시스템으로 옮겼고, 옮긴 뒤에도 발신과 수신 성공률은 약 99%로 기존 수준을 지켰어요.</span></span></span></p><p class=\"css-14on8x8\" id=\"42aa360d-33e3-81b0-8e75-cd285983c917\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><a class=\"css-iynyr0\" href=\"https://toss.tech/article/paper-zero-1\" rel=\"noreferrer noopener\" target=\"_blank\">1편</a><span class=\"css-1kxrhf3\">에서 소개한 것처럼 페이퍼제로에서 서류는 고객접수메이커, 웹팩스, 스캐너 프로그램, 자료반출 네 가지 수단으로 들어와요. 이 글은 그 가운데 웹팩스에 대한 이야기입니다. 웹팩스는 담당자가 웹 화면에서 팩스를 받고 보내는 시스템으로, 팩스로 받은 서류는 OCR(Optical Character Recognition)을 거쳐 필요한 업무 시스템에 등록돼요.</span></span></span></p><figure class=\"css-of5acw\" id=\"43aa360d-33e3-8176-b3fe-efc3277312d8\"><img alt=\"\" class=\"css-1pgssrp\" src=\"https://static.toss.im/ipd-tcs/toss_core/live/5dbbe620-fba8-4258-bc15-e298d6997561/route-webfax.png\" /></figure><p class=\"css-14on8x8\" id=\"42ca360d-33e3-81a4-b5be-f45498b1ca21\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">이 글에서는 웹팩스 시스템을 만들어 팩스를 직접 주고받기 위해 어떤 방법을 왜 골랐고, 기존 업무를 멈추지 않으며 어떻게 시스템을 옮겼는지 순서대로 설명해보겠습니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"42ca360d-33e3-81e5-8f5d-d78415e832a4\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">옮기면서 지켜야 할 조건도 분명했어요. 옮기는 동안 담당자가 쓰는 웹팩스 화면은 그대로여야 했고, 팩스를 주고받을 전화 통신 인프라도 있어야 했어요. 팩스가 도착하는 순간을 바로 알아야 하고, 받은 팩스와 보낸 팩스는 한 건도 유실하면 안 됐습니다. 새 시스템으로 옮긴 뒤에도 기존 성능으로 주고받고, 문제가 생기면 그 팩스번호만 되돌릴 수 있어야 했고요.</span></span></span></p><p class=\"css-14on8x8\" id=\"43da360d-33e3-80e2-9321-f8c126f27d20\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><h2 class=\"css-1c1qox8\" id=\"8166b1c8-4802-4e69-b40b-061c4c38a4af\"><span class=\"css-1r3ko7u\"><span class=\"css-p4abj2\"><span class=\"css-1kxrhf3\">웹팩스 화면 먼저, 송수신은 나중에</span></span></span></h2><p class=\"css-14on8x8\" id=\"42ca360d-33e3-810c-bb79-d6378edf5d0e\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">저희가 만든 웹팩스는 화면, 서버, 송수신 시스템 세 부분으로 이뤄져 있고 아래 그림처럼 두 단계로 나눠 만들었어요.</span></span></span></p><figure class=\"css-of5acw\" id=\"43aa360d-33e3-8149-947b-dd02a1f3792a\"><img alt=\"\" class=\"css-1pgssrp\" src=\"https://static.toss.im/ipd-tcs/toss_core/live/a0edb410-0f40-446f-9ce4-c5f5d1df7cf8/webfax-g02.png\" /></figure><p class=\"css-14on8x8\" id=\"42ca360d-33e3-816a-ba46-f6c9a7a8e9d2\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">기관과 고객은 지금 쓰는 토스뱅크 팩스번호로 계속 팩스를 보내고 있어요. 그래서 팩스번호와 통신사 회선은 그대로 유지하고, 담당자가 화면에서 처리하는 업무도 멈추지 않도록 두 단계에 걸쳐 웹팩스 시스템을 만들었어요. 1단계에서는 업무 담당자가 볼 화면과 서버를 먼저 만들고, 웹팩스 서버가 기존 송수신 시스템에서 받은 팩스를 주기적으로 가져와 저희 데이터베이스에 저장했어요. 2단계에서는 회선과 연결된 송수신 시스템까지 만들어, 팩스가 도착하면 바로 서버에 알리도록 했어요. 화면을 먼저 바꿔 둔 덕분에, 송수신 시스템이 바뀌는 동안 담당자는 변경 없이 똑같은 웹팩스 화면을 그대로 썼어요.</span></span></span></p><p class=\"css-14on8x8\" id=\"43da360d-33e3-80b2-b143-ebdc574b4351\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><h2 class=\"css-1c1qox8\" id=\"42ca360d-33e3-81f8-83f4-ca866a017c1c\"><span class=\"css-1r3ko7u\"><span class=\"css-p4abj2\"><span class=\"css-1kxrhf3\">팩스 송수신은 상담센터의 전화 교환기로</span></span></span></h2><p class=\"css-14on8x8\" id=\"431a360d-33e3-8134-b779-d7207ba879b6\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">팩스는 서류를 흑백 이미지로 바꿔 전화선으로 주고받는 기술입니다. 상대 팩스기에서 출발한 팩스는 통신사 전화망을 타고 들어와, 게이트웨이에서 인터넷 전화 신호로 바뀌어요. 그 뒤, 전화 교환기가 전화를 받아 팩스를 이미지로 바꾸고 웹팩스 화면에서 담당자에게 보여줘요.</span></span></span></p><p class=\"css-14on8x8\" id=\"431a360d-33e3-81aa-b48c-cb1",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "팩스 OCR 자동화로 업무 흐름을 끊김 없이 연결",
+        "tags": [
+          "OCR",
+          "웹팩스",
+          "토스뱅크",
+          "스캐너 프로그램",
+          "송수신 시스템"
+        ],
+        "concepts": [
+          "레거시 시스템 리팩터링",
+          "스트림 파이프라인",
+          "비동기 처리와 트랜잭션"
+        ],
+        "key_points": [
+          {
+            "point": "외부 송수신 시스템을 자체 웹팩스 시스템으로 이전해 팩스 도착 즉시 실시간 처리 가능",
+            "timestamp": null
+          },
+          {
+            "point": "OCR을 이용해 팩스 문서 데이터를 자동 추출·업무 시스템에 바로 입력해 수작업을 최소화",
+            "timestamp": null
+          },
+          {
+            "point": "99% 성공률을 유지하면서 기존 화면·통신 인프라를 보존해 무중단 마이그레이션을 구현",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "이메일 첨부 파일에 대한 실시간 OCR 파이프라인을 구축해 청구서를 자동으로 회계 시스템에 등록함으로써 수작업 입력을 없앤다",
+          "레거시 CRM을 교체할 때 기존 UI를 그대로 유지하고 백엔드만 교체하는 무중단 마이그레이션 방식을 적용해 서비스 중단 없이 기능을 업그레이드한다",
+          "채팅 로그 스트림에 NLP 기반 엔티티 추출 파이프라인을 연결해 실시간으로 작업 항목을 추출·업무 관리 시스템에 자동 등록한다"
+        ],
+        "quiz": [
+          {
+            "question": "웹팩스 시스템에서 팩스가 도착했을 때 자동으로 수행되는 첫 번째 단계는 무엇인가?",
+            "options": [
+              "화면에 알림 표시",
+              "OCR을 통해 문서 내용 추출",
+              "담당자에게 전화 알림",
+              "팩스 번호 재배정"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 따르면 팩스가 도착하면 바로 서류를 읽고 OCR을 거쳐 업무 시스템에 등록하는 단계가 시작된다."
+          },
+          {
+            "question": "시스템을 새 웹팩스로 옮길 때 유지해야 했던 조건이 아닌 것은?",
+            "options": [
+              "기존 웹팩스 화면 유지",
+              "전화 통신 인프라 유지",
+              "팩스 번호를 완전히 새로 부여",
+              "받은·보낸 팩스 유실 방지"
+            ],
+            "answer_index": 2,
+            "explanation": "마이그레이션 과정에서 기존 팩스 번호를 그대로 유지해야 했으며, 화면·통신 인프라와 무유실 전송을 보장해야 했다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "systems",
+          "data-eng"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.19 (domain:systems,data-eng +0.18; content_type:tutorial +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}

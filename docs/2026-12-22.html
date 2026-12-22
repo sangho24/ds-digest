@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Digest — 2026년 12월 22일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@600;700&display=swap">
+<style>
+  /* ── 토큰 ────────────────────────────────────────────────────────────
+     이 문서는 이메일과 공개 아카이브를 겸한다. 그래서 색을 변수로 두되
+     본문 배경·글자색만은 var()에 리터럴 폴백을 함께 준다 — 커스텀 속성을
+     버리는 메일 클라이언트에서 색 없는 페이지가 나오는 것을 막는다. */
+  :root {
+    color-scheme: light dark;
+    --paper:      #F2F4F6;
+    --surface:    #FFFFFF;
+    --ink:        #131A22;
+    --muted:      #59636F;
+    --faint:      #8B96A2;
+    --rule:       #DFE4E9;
+    --rule-soft:  #EDF0F3;
+    --accent:     #0F6E78;   /* 측정·신호 */
+    --accent-dim: #E2EFF0;
+    --idea:       #8A5A16;   /* 적용 아이디어 — 이 문서의 결과물 */
+    --idea-dim:   #EAEDF1;
+    --shadow:     0 1px 2px rgba(19, 26, 34, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0F1317;
+      --surface:    #171D23;
+      --ink:        #E7EBEF;
+      --muted:      #97A3AF;
+      --faint:      #6D7986;
+      --rule:       #28313A;
+      --rule-soft:  #1F262D;
+      --accent:     #52BEC8;
+      --accent-dim: #10333A;
+      --idea:       #DCA765;
+      --idea-dim:   #1C232B;
+      --shadow:     none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper:      #0F1317;
+    --surface:    #171D23;
+    --ink:        #E7EBEF;
+    --muted:      #97A3AF;
+    --faint:      #6D7986;
+    --rule:       #28313A;
+    --rule-soft:  #1F262D;
+    --accent:     #52BEC8;
+    --accent-dim: #10333A;
+    --idea:       #DCA765;
+    --idea-dim:   #1C232B;
+    --shadow:     none;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #F2F4F6;
+    background: var(--paper, #F2F4F6);
+    color: #131A22;
+    color: var(--ink, #131A22);
+    font-family: 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 680px; margin: 0 auto; padding: 32px 20px 56px; }
+
+  /* ── 머리말 ───────────────────────────────────────────────────────── */
+  .masthead { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+  .masthead-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .masthead h1 {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 26px; font-weight: 700; letter-spacing: -.01em;
+    margin: 0; color: var(--ink);
+  }
+  .masthead .stamp {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  /* 오늘 다룬 개념 — 하루를 한 줄로 요약한다. 개념은 태그와 달리 다음 날에도
+     다시 등장하는 층이라, 여기 반복해서 뜨는 말이 곧 내 관심사의 형태다. */
+  .today { margin-top: 14px; }
+  /* 구역 표시는 전부 이 활자다 — 모노 대문자. 본문(산세리프)·제목(세리프)과
+     활자부터 달라서, 선이나 색으로 칸을 나누지 않아도 구역이 읽힌다. */
+  .label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-weight: 500; color: var(--faint);
+  }
+  .today-label { margin-bottom: 7px; }
+  .today-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .concept {
+    font-size: 12.5px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 3px; padding: 3px 9px;
+  }
+
+  /* ── 아이템 ───────────────────────────────────────────────────────── */
+  .item { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .item:last-of-type { border-bottom: none; }
+
+  .item-head { display: flex; align-items: flex-start; gap: 14px; }
+  .rank {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px; font-weight: 500; color: var(--faint);
+    padding-top: 4px; min-width: 22px; font-variant-numeric: tabular-nums;
+  }
+  .item-body { flex: 1; min-width: 0; }
+
+  .source {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); letter-spacing: .01em;
+    word-break: break-all;
+  }
+
+  .title {
+    font-family: 'Noto Serif KR', Georgia, serif;
+    font-size: 19px; font-weight: 600; line-height: 1.45;
+    margin: 6px 0 8px; text-wrap: balance;
+  }
+  .title a { color: var(--ink); text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .summary { margin: 0 0 14px; color: var(--ink); }
+
+  /* 논문의 배경·위치. 요약은 결론만, 핵심 포인트는 세부만 담아서
+     "이 논문이 어느 흐름의 어디에 있는가"가 빠져 있었다. */
+  .placing { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+  /* 두 축 계기 — 이 다이제스트가 실제로 채점하는 값이다.
+     실행가능성과 깊이를 따로 재고 그 배합으로 관련도가 나온다. */
+  /* 두 축을 각각 다른 행에 쌓는다. 라벨 폭이 달라서(실행가능성 / 깊이)
+     라벨 열을 고정 폭으로 잡아야 막대 시작점이 세로로 맞는다. */
+  .gauge { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin: 0 0 16px; }
+  .axis { display: flex; align-items: center; gap: 8px; }
+  .axis-name { flex: none; width: 62px; font-size: 11.5px; color: var(--faint); }
+  .axis-track {
+    width: 62px; height: 4px; border-radius: 2px;
+    background: var(--rule); overflow: hidden;
+  }
+  .axis-fill { display: block; height: 4px; background: var(--accent); border-radius: 2px; }
+  .axis-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums;
+  }
+
+  .points { margin: 0 0 16px; padding: 0; list-style: none; }
+  .points li {
+    display: flex; gap: 9px; align-items: baseline;
+    font-size: 14.5px; padding: 3px 0; color: var(--ink);
+  }
+  .points .ts {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11.5px; color: var(--accent); white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .points .dot { color: var(--faint); }
+
+  /* 이 문서에서 유일하게 채워진 블록. 아이디어를 얻으려고 읽는 것이므로
+     여기가 결과물이다. 나머지는 조용히 둔다.
+     구분은 색 띠가 아니라 **형태**로 한다 — 실제로 체크박스가 붙은 할 일
+     목록이라, 다른 블록과 생긴 것 자체가 다르다. */
+  .ideas {
+    background: var(--idea-dim); border-radius: 4px;
+    padding: 14px 16px; margin: 0 0 16px;
+  }
+  .ideas-label { color: var(--idea); display: block; margin-bottom: 9px; }
+  .ideas ul { margin: 0; padding: 0; list-style: none; }
+  .ideas li {
+    display: flex; gap: 10px; align-items: flex-start;
+    font-size: 14.5px; line-height: 1.6; padding: 3px 0;
+  }
+  /* 글자(☐)가 아니라 그린 사각형이다 — 폰트에 따라 안 나오거나 크기가
+     제각각인 문자에 기대지 않는다. */
+  .ideas .box {
+    flex: none; width: 9px; height: 9px; margin-top: 7px;
+    border: 1.5px solid var(--idea); border-radius: 2px;
+  }
+
+  .quiz { margin: 0 0 14px; }
+  .quiz summary {
+    font-size: 12.5px; color: var(--accent); cursor: pointer;
+    list-style: none; display: inline-block;
+    border: 1px solid var(--rule); border-radius: 4px; padding: 4px 11px;
+  }
+  .quiz summary::-webkit-details-marker { display: none; }
+  .quiz summary:hover { border-color: var(--accent); }
+  .quiz[open] summary { margin-bottom: 12px; }
+  .q { margin-bottom: 14px; }
+  .q:last-child { margin-bottom: 0; }
+  .q-text { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; line-height: 1.5; }
+  .q-opt {
+    font-size: 13.5px; color: var(--muted); padding: 2px 0 2px 18px;
+    text-indent: -18px;
+  }
+  .q-answer {
+    margin-top: 8px; padding: 9px 12px;
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .q-answer .correct { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+  .q-answer .why { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px; color: var(--faint);
+    border: 1px solid var(--rule); border-radius: 3px; padding: 1px 7px;
+  }
+
+  /* ── 꼬리말 ───────────────────────────────────────────────────────── */
+  .colophon {
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--rule);
+    font-size: 12.5px; color: var(--faint); line-height: 1.7;
+  }
+  .colophon b { color: var(--muted); font-weight: 500; }
+
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 16px 40px; }
+    .item-head { gap: 10px; }
+    .rank { min-width: 18px; }
+    .title { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="masthead-row">
+      <h1>DS Digest</h1>
+      <span class="stamp">2026년 12월 22일 · 5건</span>
+    </div>
+    
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+    
+    <div class="today">
+      <div class="label today-label">오늘의 개념</div>
+      <div class="today-list">
+        <span class="concept">semantic query processing</span><span class="concept">metadata 활용 검색</span><span class="concept">graph analysis</span><span class="concept">AI 기반 개발 도구</span><span class="concept">개발자 경험 개선</span><span class="concept">데이터 사용 투명성</span><span class="concept">뇌 가소성</span><span class="concept">감각 피드백 통합</span><span class="concept">보조 기기 적응 학습</span><span class="concept">레거시 시스템 리팩터링</span><span class="concept">스트림 파이프라인</span><span class="concept">비동기 처리와 트랜잭션</span>
+      </div>
+    </div>
+    
+  </header>
+
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">01</div>
+      <div class="item-body">
+
+        <div class="source">arXiv:cs.DB</div>
+
+        <h2 class="title">
+          <a href="https://arxiv.org/abs/2612.31350v1" target="_blank" rel="noopener">Tracing Semantic Table Annotations at Scale with MammoTab 2026</a>
+        </h2>
+
+        <p class="summary">대규모 테이블에 의미 주석을 정확히 연결하는 방법 제공</p>
+
+        
+        <div class="placing">
+          <span class="label">배경과 위치</span>
+          <div>기존 MammoTab 버전은 셀 전체에 걸친 위키링크만 이용해 엔터티를 식별했지만, 의미적 정확도가 제한적이었다. 2026판은 반복 언급과 열 컨텍스트를 추가해 모호성을 해소하고, 대규모 의미 테이블 해석 연구의 최신 데이터셋으로 자리 잡는다.</div>
+        </div>
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>MammoTab 2026은 1,640,075개의 위키피디아 테이블에 43,244,466개의 셀을 Wikidata 엔터티와 연결하고, 1,903,853개의 열에 클래스를 할당한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>반복 언급과 열 컨텍스트를 활용해 미연결·모호한 이름을 해결해 34.83%의 후보를 예측했으며, 이 중 99.94%가 숨겨진 엔터티와 일치한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>AI‑지원 검토에서 Wikidata가 지원하더라도 열 역할과 맞지 않는 속성 할당이 존재함을 밝혀, 의미 정확도 평가에 인간 검증이 필요함을 강조한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>반복 언급과 열 컨텍스트 기반 엔터티 해결 방식을 의료 논문 표에 적용해, 약물‑질병 매핑 정확도를 높인다.</span></li>
+            
+            <li><span class="box"></span><span>마스크된 링크 예측 방식을 전자상거래 제품 카탈로그의 자동 속성 추출에 도입해, 누락된 속성 자동 복구를 가능하게 한다</span></li>
+            
+            <li><span class="box"></span><span>스프레드시트 내부 검색 엔진에 셀‑엔터티 연결 정보를 활용해 의미 기반 검색 정확도를 향상시킨다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">반복 언급과 열 컨텍스트를 활용하면 기존 위키링크만 사용할 때보다 어떤 이점이 있는가?</div>
+            
+            <div class="q-opt">① 데이터셋 크기가 감소한다</div>
+            
+            <div class="q-opt">② 추가 증거를 제공해 엔터티 해석 정확도가 상승한다</div>
+            
+            <div class="q-opt">③ 언어를 다국어로 변환한다</div>
+            
+            <div class="q-opt">④ 이미지 정보를 포함한다</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 추가 증거를 제공해 엔터티 해석 정확도가 상승한다</div>
+              <div class="why">반복 언급과 열 컨텍스트는 같은 이름이 다른 위치에 나타나는 사례를 활용해 추가 증거를 제공하므로 엔터티 예측 정확도가 크게 향상된다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">AI‑지원 검토 결과, Wikidata가 지원하더라도 어떤 경우에 속성 할당이 부적합한가?</div>
+            
+            <div class="q-opt">① 모든 속성 할당이 정확했다</div>
+            
+            <div class="q-opt">② 열 역할과 맞지 않아 부적합한 경우가 있었다</div>
+            
+            <div class="q-opt">③ 속성 할당이 무작위로 이루어졌다</div>
+            
+            <div class="q-opt">④ 속성 할당이 전혀 이루어지지 않았다</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 열 역할과 맞지 않아 부적합한 경우가 있었다</div>
+              <div class="why">검토에서 열의 역할과 맞지 않는 속성 할당이 발견되었으며, 이는 Wikidata 지원 여부와 무관하게 의미적 부적합성을 나타낸다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">MammoTab 2026</span><span class="tag">Wikipedia</span><span class="tag">Wikidata</span><span class="tag">AI-assisted review</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">02</div>
+      <div class="item-body">
+
+        <div class="source">Netflix TechBlog - Medium</div>
+
+        <h2 class="title">
+          <a href="https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4" target="_blank" rel="noopener">Building a Real-Time Ads Entity Graph</a>
+        </h2>
+
+        <p class="summary">광고 데이터의 양방향 그래프화로 실시간 분석·운영 효율화</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Federated GraphQL은 단방향 트리 구조라 역방향 질의 시 N+1 문제와 서비스 경계 제약이 발생한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>Ads Entity Graph는 Amazon Neptune에 245개 엔터티 타입, 65M 정점·100M 엣지를 저장해 초당 8k upsert를 지원한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>양방향 그래프를 통해 광고주·라인아이템 등 역관계 질문을 한 번의 트래버스로 해결한다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>Ads Entity Graph의 양방향 그래프 구조를 전자상거래 플랫폼에 적용해 고객‑상품 역관계(‘어떤 고객이 특정 상품을 구매했는가’)를 빠르게 조회한다.</span></li>
+            
+            <li><span class="box"></span><span>실시간 IoT 텔레메트리 데이터를 그래프 형태로 저장해 디바이스→알림 및 알림→디바이스 역방향 탐색을 가능하게 하여 이상 탐지를 가속화한다.</span></li>
+            
+            <li><span class="box"></span><span>HR 마이크로서비스 환경에서 직원‑관리자 관계를 그래프 레이어에 두어 조직도 역방향(‘누가 특정 직원의 매니저인가’) 질의를 효율적으로 수행한다.</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 기존 Federated GraphQL에서 “어떤 광고주가 라인 아이템을 과소 전달하고 있는가” 질문이 어려운가?</div>
+            
+            <div class="q-opt">① 서비스 경계와 단방향 스키마 제한</div>
+            
+            <div class="q-opt">② 데이터 양이 너무 많</div>
+            
+            <div class="q-opt">③ GraphQL은 실시간 업데이트를 지원하지 않는다</div>
+            
+            <div class="q-opt">④ 인증 문제</div>
+            
+            <div class="q-answer">
+              <div class="correct">① 서비스 경계와 단방향 스키마 제한</div>
+              <div class="why">GraphQL 스키마가 엔터티 트리를 아래쪽으로만 연결하므로 역방향 탐색이 불가능하고, 서비스 경계가 이를 제한한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">Ads Entity Graph가 제공하는 주요 장점은 무엇인가?</div>
+            
+            <div class="q-opt">① 데이터 저장 비용 절감</div>
+            
+            <div class="q-opt">② 양방향 트래버스로 역관계 질의 가능</div>
+            
+            <div class="q-opt">③ 자동 머신러닝 모델 생성</div>
+            
+            <div class="q-opt">④ 프론트엔드 UI 자동 생성</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 양방향 트래버스로 역관계 질의 가능</div>
+              <div class="why">그래프에 양방향 엣지를 두어 역관계 질의를 한 번의 탐색으로 해결한다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Amazon Neptune</span><span class="tag">Federated GraphQL</span><span class="tag">Netflix Ads</span><span class="tag">Ads Entity Graph</span><span class="tag">GraphQL</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">03</div>
+      <div class="item-body">
+
+        <div class="source">HackerNews</div>
+
+        <h2 class="title">
+          <a href="https://commontraces.org/" target="_blank" rel="noopener">Upload your agent logs to accelerate open-source LLM research</a>
+        </h2>
+
+        <p class="summary">실제 코딩 세션 로그로 오픈소스 LLM 학습 데이터 확보</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:80%"></span></span>
+            <span class="axis-num">8</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>commontraces는 실제 코딩 에이전트 트레이스를 CC0 라이선스로 공개해 오픈소스 LLM 연구에 활용하도록 한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>업로드 CLI가 로컬에서 키와 개인 정보를 자동으로 삭제·익명화해 프라이버시를 보호한다.</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>계정 생성·CLI 설치·TUI 선택 순서로 손쉽게 로그를 기여할 수 있다.</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>실제 사용자 대화 로그를 로컬에서 익명화해 고객지원 챗봇 학습 데이터로 제공한다</span></li>
+            
+            <li><span class="box"></span><span>IoT 디바이스에서 수집한 센서 데이터를 로컬에서 개인정보를 삭제하고 예측 유지보수 모델에 활용한다</span></li>
+            
+            <li><span class="box"></span><span>의료 영상 전문가가 TUI를 통해 선택적으로 익명화된 케이스를 업로드해 공개 의료 데이터셋을 구축한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">commontraces 업로드 CLI가 제공하는 주요 프라이버시 보호 방법은 무엇인가?</div>
+            
+            <div class="q-opt">① 서버에서 데이터 암호화</div>
+            
+            <div class="q-opt">② 로컬에서 키와 개인 정보를 삭제</div>
+            
+            <div class="q-opt">③ 이메일 인증 요구</div>
+            
+            <div class="q-opt">④ 작성자 신원 저장</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 로컬에서 키와 개인 정보를 삭제</div>
+              <div class="why">텍스트에 따르면 CLI는 로컬에서 키와 개인 정보를 자동으로 삭제·익명화한다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">오픈소스 LLM 연구에 commontraces 데이터가 중요한 이유는?</div>
+            
+            <div class="q-opt">① 더 큰 모델 크기 제공</div>
+            
+            <div class="q-opt">② 폐쇄형 연구소가 보유한 실제 코딩 세션 데이터를 오픈소스에 제공</div>
+            
+            <div class="q-opt">③ 전용 학습 알고리즘 제공</div>
+            
+            <div class="q-opt">④ 자동으로 높은 정확도 보장</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 폐쇄형 연구소가 보유한 실제 코딩 세션 데이터를 오픈소스에 제공</div>
+              <div class="why">폐쇄형 AI 연구소는 실제 세션 데이터를 많이 보유하지만 오픈소스 커뮤니티는 거의 없으며, commontraces는 그 격차를 메운다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">commontraces</span><span class="tag">Claude Code</span><span class="tag">Codex</span><span class="tag">uv</span><span class="tag">curl</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">04</div>
+      <div class="item-body">
+
+        <div class="source">HackerNews</div>
+
+        <h2 class="title">
+          <a href="https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds" target="_blank" rel="noopener">Brain adapts to robotic 'Third Thumb' almost instantly, study finds</a>
+        </h2>
+
+        <p class="summary">뇌, 로봇 손가락을 즉시 몸 지도에 통합</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>참가자들은 센서가 없는 로봇 엄지로도 즉시 촉각 정보를 해석했으며, 이는 손과 엄지 사이의 직접적인 접촉을 통한 간접 피드백 덕분이었다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>1주간 훈련 후 fMRI 결과, 뇌는 로봇 엄지를 실제 손가락과 유사하게 체감 영역에 포함시켰다</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>피아노 연습을 한 대조군은 뇌 변화가 없었으며, 이는 로봇 엄지 사용이 신경 적응을 일으킨다는 증거가 된다</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>발바닥 압력 센서를 이용해 VR 손동작을 전달하는 착용형 햅틱 장갑에 간접 감각 피드백을 적용하면 몰입감과 학습 속도가 향상될 수 있다</span></li>
+            
+            <li><span class="box"></span><span>사용자 행동 로그를 기반으로 일일 학습으로 UI 요소의 선호도를 빠르게 매핑해 맞춤형 인터페이스를 자동 생성한다</span></li>
+            
+            <li><span class="box"></span><span>새로운 데이터 파이프라인 도입 효과를 기존 작업(예: 피아노 연습)과 비교하는 대조군 실험 설계로 효과 검증을 체계화한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 1문항</summary>
+          
+          <div class="q">
+            <div class="q-text">왜 참가자들은 로봇 엄지에 센서가 없어도 촉각을 인식할 수 있었나요?</div>
+            
+            <div class="q-opt">① 시각 정보를 활용했기 때문</div>
+            
+            <div class="q-opt">② 손과 엄지 사이의 직접적인 접촉을 통한 간접 피드백</div>
+            
+            <div class="q-opt">③ 청각 신호를 변환했기 때문</div>
+            
+            <div class="q-opt">④ 뇌가 사전에 학습된 모델을 사용했기 때문</div>
+            
+            <div class="q-answer">
+              <div class="correct">② 손과 엄지 사이의 직접적인 접촉을 통한 간접 피드백</div>
+              <div class="why">연구에서는 로봇 엄지가 손에 닿는 물리적 접촉을 통해 전달되는 간접 감각 피드백을 뇌가 이용해 즉시 정보를 해석했다고 보고했다</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">Third Thumb</span><span class="tag">fMRI</span><span class="tag">Nature Communications</span><span class="tag">University of Cambridge</span><span class="tag">Mind and Brain Institute</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+  <article class="item">
+    <div class="item-head">
+      <div class="rank">05</div>
+      <div class="item-body">
+
+        <div class="source">토스 기술 블로그, 토스 테크</div>
+
+        <h2 class="title">
+          <a href="https://toss.tech/article/paper-zero-3" target="_blank" rel="noopener">페이퍼 제로 #3: 팩스로 온 서류도 종이 없이, 받는 순간부터 화면에서 처리까지</a>
+        </h2>
+
+        <p class="summary">팩스 OCR 자동화로 업무 흐름을 끊김 없이 연결</p>
+
+        
+
+        <div class="gauge">
+          <div class="axis">
+            <span class="axis-name">실행가능성</span>
+            <span class="axis-track"><span class="axis-fill" style="width:70%"></span></span>
+            <span class="axis-num">7</span>
+          </div>
+          <div class="axis">
+            <span class="axis-name">깊이</span>
+            <span class="axis-track"><span class="axis-fill" style="width:60%"></span></span>
+            <span class="axis-num">6</span>
+          </div>
+        </div>
+
+        
+        <ul class="points">
+          
+          <li>
+            <span class="dot">·</span>
+            <span>외부 송수신 시스템을 자체 웹팩스 시스템으로 이전해 팩스 도착 즉시 실시간 처리 가능</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>OCR을 이용해 팩스 문서 데이터를 자동 추출·업무 시스템에 바로 입력해 수작업을 최소화</span>
+          </li>
+          
+          <li>
+            <span class="dot">·</span>
+            <span>99% 성공률을 유지하면서 기존 화면·통신 인프라를 보존해 무중단 마이그레이션을 구현</span>
+          </li>
+          
+        </ul>
+        
+
+        
+        <div class="ideas">
+          <span class="label ideas-label">Action&nbsp;Items</span>
+          <ul>
+            
+            <li><span class="box"></span><span>이메일 첨부 파일에 대한 실시간 OCR 파이프라인을 구축해 청구서를 자동으로 회계 시스템에 등록함으로써 수작업 입력을 없앤다</span></li>
+            
+            <li><span class="box"></span><span>레거시 CRM을 교체할 때 기존 UI를 그대로 유지하고 백엔드만 교체하는 무중단 마이그레이션 방식을 적용해 서비스 중단 없이 기능을 업그레이드한다</span></li>
+            
+            <li><span class="box"></span><span>채팅 로그 스트림에 NLP 기반 엔티티 추출 파이프라인을 연결해 실시간으로 작업 항목을 추출·업무 관리 시스템에 자동 등록한다</span></li>
+            
+          </ul>
+        </div>
+        
+
+        
+        
+        <details class="quiz">
+          <summary>퀴즈 2문항</summary>
+          
+          <div class="q">
+            <div class="q-text">웹팩스 시스템에서 팩스가 도착했을 때 자동으로 수행되는 첫 번째 단계는 무엇인가?</div>
+            
+            <div class="q-opt">① 화면에 알림 표시</div>
+            
+            <div class="q-opt">② OCR을 통해 문서 내용 추출</div>
+            
+            <div class="q-opt">③ 담당자에게 전화 알림</div>
+            
+            <div class="q-opt">④ 팩스 번호 재배정</div>
+            
+            <div class="q-answer">
+              <div class="correct">② OCR을 통해 문서 내용 추출</div>
+              <div class="why">본문에 따르면 팩스가 도착하면 바로 서류를 읽고 OCR을 거쳐 업무 시스템에 등록하는 단계가 시작된다.</div>
+            </div>
+          </div>
+          
+          <div class="q">
+            <div class="q-text">시스템을 새 웹팩스로 옮길 때 유지해야 했던 조건이 아닌 것은?</div>
+            
+            <div class="q-opt">① 기존 웹팩스 화면 유지</div>
+            
+            <div class="q-opt">② 전화 통신 인프라 유지</div>
+            
+            <div class="q-opt">③ 팩스 번호를 완전히 새로 부여</div>
+            
+            <div class="q-opt">④ 받은·보낸 팩스 유실 방지</div>
+            
+            <div class="q-answer">
+              <div class="correct">③ 팩스 번호를 완전히 새로 부여</div>
+              <div class="why">마이그레이션 과정에서 기존 팩스 번호를 그대로 유지해야 했으며, 화면·통신 인프라와 무유실 전송을 보장해야 했다.</div>
+            </div>
+          </div>
+          
+        </details>
+        
+
+        
+        <div class="tags">
+          <span class="tag">OCR</span><span class="tag">웹팩스</span><span class="tag">토스뱅크</span><span class="tag">스캐너 프로그램</span><span class="tag">송수신 시스템</span>
+        </div>
+        
+
+      </div>
+    </div>
+  </article>
+  
+
+  <footer class="colophon">
+    <b>피드백은 Discord에서 받습니다.</b>
+    아이템에 👍 👎 를 누르면 다음 큐레이션의 순서가 바뀌고, 채널에 한국말로
+    쓰면 지시로 접수됩니다. 퀴즈는 투표로 답하면 다음 날 아침에 채점 결과가
+    돌아옵니다.
+  </footer>
+
+</div>
+</body>
+</html>
