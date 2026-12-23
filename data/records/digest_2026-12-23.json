@@ -1,0 +1,473 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T05:40:09.350753",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.LG",
+        "source_key": "arxiv:cs.LG",
+        "source_label": "arXiv:cs.LG",
+        "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
+        "url": "https://arxiv.org/abs/2612.35527v1",
+        "published_at": "2026-12-21T18:59:57",
+        "transcript": null,
+        "body": "Query-aware KV cache retrieval enables long-context inference by keeping the full KV cache in CPU memory and maintaining a small GPU-resident working set per query, yet repeated selection and loading can dominate decoding time--up to 77.1% of the critical path at 60K context. We study how often retrieval is needed in synchronous batched decoding. Adaptive reuse reuses a working set and triggers a correction only when the query shifts substantially, but faces two bottlenecks in large batches of distinct requests: (1) unaligned per-request corrections amplify batch-level correction rates sharply with batch size (13.98% to 83.50% from B=1 to B=32 at 15K in a ShadowKV-based adaptive port, and 15.87% to 88.97% at 60K in FreeKV); and (2) in FreeKV, speculative recall overlap with computation collapses from 71.50% (B=1) to 3.60% (B=32), exposing 96.40% of recall on the critical path. Meanwhile, adjacent queries select largely overlapping tokens, and retrieving every other step matches per-step top-1 predictions on 99.4% of decoding steps. We introduce StrideKV, which retrieves KV entries once every s steps on a fixed schedule shared across the batch. Retrieval steps select entries using the current query, while intervening steps reuse the GPU-resident working set across all requests simultaneously, eliminating selection, CPU-to-GPU transfer, and synchronization stalls. Across four models on 128K RULER and LongBench v2, StrideKV (s=2) matches ShadowKV accuracy closely (within 0.60 points on average on RULER and 0.34 points on LongBench v2), while improving A100 decoding throughput by 34.4-66.0% over ShadowKV across 60K-244K contexts and outperforming same-backend adaptations of LServe, TokenSelect, RefreshKV, and FreeKV by 4.5-26.2x at 60K (B=48).",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 9,
+        "one_line_summary": "GPU 메모리 절약과 디코딩 속도 2배 향상",
+        "tags": [
+          "StrideKV",
+          "ShadowKV",
+          "FreeKV",
+          "LServe",
+          "LongBench"
+        ],
+        "concepts": [
+          "GPU 가속",
+          "병렬 처리",
+          "AI 에이전트 메모리 관리"
+        ],
+        "key_points": [
+          {
+            "point": "KV 캐시 조회가 60K 컨텍스트에서 디코딩 시간의 77%를 차지하고, 적응형 재사용은 배치가 커질수록 교정 비율이 급증한다.",
+            "timestamp": null
+          },
+          {
+            "point": "인접 쿼리는 토큰 선택이 크게 겹치며, 매 단계가 아닌 매 두 단계마다 조회해도 top‑1 정확도가 99.4% 유지된다.",
+            "timestamp": null
+          },
+          {
+            "point": "StrideKV는 s=2 일정으로 KV를 주기적으로 조회하고 GPU 작업 집합을 전체 배치가 공유하도록 하여 기존 방법 대비 34‑66% 처리량 향상을 달성한다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "긴 컨텍스트 LLM 디코딩 시 KV 캐시를 CPU에 보관하고 GPU에 작은 작업 집합을 유지하는 기존 방법은 조회·전송 비용이 병목이 된다. 기존 적응형 재사용(ShadowKV, FreeKV)은 배치가 커질수록 교정 비율과 회수 중복으로 효율이 떨어진다. 본 논문은 이러한 흐름에서 정기적(Stride) 재사용 스케줄을 도입해 배치 전체에 걸쳐 선택·전송을 제거, 기존 방법 대비 높은 처리량을 달성한다.",
+        "production_ideas": [
+          "RAG 시스템에서 문서 임베딩을 일정 간격으로만 재조회해 배치 전체가 동일한 캐시를 공유함으로써 검색·전송 오버헤드를 감소시킨다.",
+          "실시간 비디오 스트리밍에서 프레임 특징 맵을 매 몇 프레임마다만 새로 계산하고 나머지는 GPU에 남은 작업 집합을 재사용해 처리량을 높인다.",
+          "대규모 온라인 추천에서 사용자 임베딩 캐시를 일정 주기로만 갱신하고, 그 사이에는 동일한 GPU 캐시를 여러 요청이 공유하도록 하여 CPU‑GPU 데이터 전송을 최소화한다."
+        ],
+        "quiz": [
+          {
+            "question": "StrideKV가 CPU‑GPU 전송 오버헤드를 감소시키는 핵심 이유는 무엇인가?",
+            "options": [
+              "매 단계마다 선택을 없애고 고정 스케줄로 KV를 조회한다",
+              "GPU 메모리를 크게 확장한다",
+              "KV 엔트리를 압축한다",
+              "CPU 전용으로 실행한다"
+            ],
+            "answer_index": 0,
+            "explanation": "StrideKV는 고정된 s 간격으로만 KV를 조회하고 그 사이에는 GPU‑상주 작업 집합을 배치 전체가 재사용하므로 매 단계 발생하던 선택·전송·동기화 비용이 사라진다."
+          },
+          {
+            "question": "FreeKV에서 배치 크기가 커질수록 성능이 크게 저하되는 주요 원인은?",
+            "options": [
+              "예측 회수와 연산이 겹쳐 회수 중복이 거의 사라져 회수가 전체 경로에 노출된다",
+              "모델 크기가 커지기 때문이다",
+              "CPU 대역폭이 부족해진다",
+              "메모리 단편화가 발생한다"
+            ],
+            "answer_index": 0,
+            "explanation": "FreeKV에서는 회수와 연산이 겹치는 비율이 배치 1에서 71.5%였지만 배치 32에서는 3.6%로 감소해 회수 단계가 전체 디코딩 경로에 거의 전부 포함돼 성능이 크게 떨어진다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "systems"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 7,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.16 (source:arxiv +0.05; domain:ai-ml,systems +0.10; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "토스 기술 블로그, 토스 테크",
+        "source_key": "https://toss.tech/rss.xml",
+        "source_label": "토스 기술 블로그, 토스 테크",
+        "title": "사람 손을 덜 타는 데이터 파이프라인",
+        "url": "https://toss.tech/article/dw-pipeline-automation",
+        "published_at": "2026-12-21T08:08:00",
+        "transcript": null,
+        "body": "<div class=\"css-1vn47db\"><h2 class=\"css-1c1qox8\" id=\"41da360d-33e3-8029-a9f2-cff223f3a4ce\"><span class=\"css-1r3ko7u\"><span class=\"css-p4abj2\"><span class=\"css-1kxrhf3\">들어가며</span></span></span></h2><p class=\"css-14on8x8\" id=\"41da360d-33e3-8016-992b-f4f84e009f49\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">안녕하세요, 토스 Data Warehouse 팀에서 Data Analytics Engineer로 일하고 있는 김문수입니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"41da360d-33e3-80ad-acdb-f8682d1e5104\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><a class=\"css-iynyr0\" href=\"https://toss.tech/article/dw-airflow-migration\" rel=\"noreferrer noopener\" target=\"_blank\">첫 글</a><span class=\"css-1kxrhf3\">에서는 단일 DW Airflow를 멈추지 않고 도메인별 클러스터와 dbt 기반의 선언적 파이프라인으로 옮긴 이야기를 했습니다. 실행 순서를 일일이 적지 않고, 테이블이 어디서 만들어지는지는 Source yml에 적어 두면 Wrapper가 Sensor와 Task를 알아서 만들어 주는 구조였습니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"41da360d-33e3-80cc-89b8-d2b8f483dbcd\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">그런데 이 구조는 yml에 적힌 것이 틀리면 실행도 그대로 틀리게 돕니다. 원천 테이블은 계속 바뀌고 클러스터는 계속 늘어나는데, 사람이 손으로 맞춰 두는 값은 언젠가 어긋나기 마련이고요. 이번 글은 그 어긋남을 사람이 매번 수정하지 않아도 되게 만든 작업 이야기입니다. 먼저 레포 하나로 클러스터 여럿을 띄우는 구조와 Airflow Connection과 Pool을 코드로 관리하는 방법을 소개하고, 이어서 Source yml을 원천에 맞춰 두는 동기화, 원천 적재가 끝났는지 확인하는 Sensor, 원천을 읽는 Stage Layer와 마트 사용처 추적을 차례로 소개하겠습니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"41da360d-33e3-80f8-8f19-f5ef3f2cf220\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">원천 테이블의 Source 동기화는 26일 동안 </span><span class=\"css-q3ktjb\">700건 가까이</span><span class=\"css-1kxrhf3\"> 반영했는데, 그사이 사람에게 PR로 넘어간 건 </span><span class=\"css-q3ktjb\">1건</span><span class=\"css-1kxrhf3\">이었습니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"41da360d-33e3-8038-a29d-dad048cd4f08\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><h2 class=\"css-1c1qox8\" id=\"41da360d-33e3-80d4-8945-ecc0103a5a71\"><span class=\"css-1r3ko7u\"><span class=\"css-p4abj2\"><span class=\"css-1kxrhf3\">레포 하나로 클러스터 여러 개를 띄웁니다</span></span></span></h2><p class=\"css-14on8x8\" id=\"41da360d-33e3-80fd-850b-ed17409d260d\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">1편에서 클러스터를 도메인별로 나눴다고 말씀드렸는데, 코드는 나누지 않았습니다. 도메인 폴더, 공통 모듈, 공용 Source 선언이 모두 한 레포에 있고, 지금 도메인 클러스터 5개가 모두 이 레포의 main 브랜치를 바라봅니다. Airflow 클러스터마다 git-sync가 주기적으로 레포를 받아 DAG 폴더에 풀어 두기 때문에, 머지하면 따로 배포하지 않아도 모든 클러스터에 코드가 들어갑니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"41da360d-33e3-800a-ad79-ea37c6cc2c23\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">레포를 나누면 공통 모듈을 패키지로 만들어 버전을 붙여 배포해야 하고, 도메인마다 서로 다른 버전에 머물게 됩니다. 한 레포에 두면 머지가 곧 모든 클러스터 반영이라, 공통 모듈을 고치면 바로 모든 도메인에 닿습니다. 누가 무엇을 맡는지는 코드 오너로 나눕니다. 공통 모듈은 플랫폼을 만드는 저희 팀이, 도메인 폴더는 각 도메인 팀이 리뷰합니다. 테스트 클러스터는 바라보는 브랜치만 바꾸면 PR 브랜치를 그대로 올려 볼 수 있습니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"41da360d-33e3-80a5-8673-e645fa685889\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">다만 클러스터가 레포 전체를 받지는 않습니다. git-sync에 Sparse Checkout을 걸어서 다른 도메인 폴더는 빼고 받습니다. 광고 도메인의 클러스터가 다른 도메인의 DAG까지 파싱할 이유가 없으니까요. DAG Import 오류 같은 건 머지 전에 CI에서 잡고 있습니다. 정리하면 광고 클러스터에는 도메인 폴더가 광고 도메인 하나뿐이고, 루트에 둔 공통 모듈과 공용 Source 선언, 플랫폼 운영 DAG는 모든 클러스터에 똑같이 깔립니다. 뒤에서 이야기할 공용 선언 직접 읽기나 클러스터별 설정 점검이 코드 한 벌로 되는 것도 이 배치 덕분입니다. 점검 DAG는 모든 클러스터에서 같은 코드로 돌고, 지금 어느 클러스터에서 도는지는 실행할 때 클러스터 이름을 보고 판단합니다.</span></span></span></p><figure class=\"css-of5acw\" id=\"43da360d-33e3-80a0-8244-c838b11fa5a4\"><img alt=\"\" class=\"css-1pgssrp\" src=\"https://static.toss.im/ipd-tcs/toss_core/live/0012cb27-11b7-45d6-a9bc-e62d905801b0/part2-01-repo-clusters-toss.png\" /><figcaption class=\"css-wgpbp3\"><span class=\"css-jfs1hr\">레포 하나를 git-sync로 받되, 클러스터마다 루트 공통과 자기 도메인 폴더만 받습니다.</span></figcaption></figure><p class=\"css-14on8x8\" id=\"437a360d-33e3-8024-af7b-d90fbce09420\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><h2 class=\"css-1c1qox8\" id=\"41da360d-33e3-8052-81b0-e95b3f39fe0a\"><span class=\"css-1r3ko7u\"><span class=\"css-p4abj2\"><span class=\"css-1kxrhf3\">Airflow 설정도 코드로</span></span></span></h2><p class=\"css-14on8x8\" id=\"41da360d-33e3-80e6-bdca-f27d56dd2a49\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">클러스터를 도메인별로 나누면 Airflow Connection과 Pool도 클러스터마다 필요합니다. 도메인마다 운영과 테스트 클러스터가 있고, Connection마다 계정 정보가 클러스터별로 달라서 클러스터마다 전부 따로 넣어야 합니다. UI에서 손으로 관리하면 세 가지가 불편했습니다.</span></span></span></p><aside class=\"css-nv7vyi\" id=\"41da360d-33e3-80e5-ace7-f82ffa09f33a\"><div class=\"css-1vn47db\"><ul class=\"css-uswsmm\"><li class=\"css-1hwiibq\" id=\"41da360d-33e3-808e-8520-e0e96e7fbd43\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">어느 클러스터 값이 언제 누구 때문에 달라졌는지 알 수 없습니다.</span></span></span></li><li class=\"css-1hwiibq\" id=\"41da360d-33e3-8052-9c63-c5e2ff23ee77\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">새 클러스터를 띄울 때마다 기존 클러스터에서 값을 복사해 와야 합니다.</span></span></span></li><li class=\"css-1hwiibq\" id=\"41d",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "다중 클러스터를 단일 레포로 관리해 파이프라인 자동화",
+        "tags": [
+          "Airflow",
+          "dbt",
+          "git-sync",
+          "Sparse Checkout",
+          "DAG"
+        ],
+        "concepts": [
+          "스트림 파이프라인",
+          "기술 부채 관리",
+          "스케줄링"
+        ],
+        "key_points": [
+          {
+            "point": "단일 레포를 여러 클러스터가 git‑sync와 Sparse Checkout으로 공유해 배포 효율성을 높인다",
+            "timestamp": null
+          },
+          {
+            "point": "Source yml을 원천 테이블과 동기화해 PR 수를 700건→1건으로 최소화한다",
+            "timestamp": null
+          },
+          {
+            "point": "공통 모듈을 한 레포에 두어 버전 관리와 코드 반영을 즉시 적용한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "다중 지역 Kubernetes 클러스터에 동일 레포를 sparse checkout으로 배포해 환경별 설정만 분리한다",
+          "데이터 카탈로그 메타데이터를 yml에 선언하고 CI 파이프라인에서 원천 스키마와 자동 동기화해 변경 검증을 자동화한다",
+          "CI 파이프라인의 비밀 및 리소스 풀 정의를 코드화해 여러 빌드 서버에 일관적으로 적용한다"
+        ],
+        "quiz": [
+          {
+            "question": "왜 단일 레포와 git‑sync·Sparse Checkout을 사용하면 클러스터 간 배포 작업이 줄어드는가?",
+            "options": [
+              "각 클러스터가 전체 레포를 받아 필요 없는 DAG를 파싱한다",
+              "변경을 한 번 머지하면 모든 클러스터에 자동으로 반영된다",
+              "Airflow 자체가 필요 없어져서",
+              "각 클러스터가 별도 브랜치를 유지한다"
+            ],
+            "answer_index": 1,
+            "explanation": "머지된 코드는 git‑sync가 각 클러스터에 주기적으로 가져오므로 별도 배포 단계가 필요 없으며, Sparse Checkout으로 불필요한 폴더를 제외해 효율성을 높인다."
+          },
+          {
+            "question": "Source yml을 원천 테이블과 동기화할 때 얻는 주요 이점은?",
+            "options": [
+              "PR 수가 증가한다",
+              "파이프라인 정의가 수동 수정 없이 일관성을 유지한다",
+              "센서가 필요 없어진다",
+              "각 테이블에 별도 버전을 부여한다"
+            ],
+            "answer_index": 1,
+            "explanation": "yml이 원천 스키마와 자동 동기화되면 정의가 틀릴 위험이 사라져 사람이 직접 수정할 필요가 없어진다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "data-eng"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 8,
+        "depth": 7,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.10 (domain:data-eng +0.09; content_type:tutorial +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "당근 기술 블로그 - Medium",
+        "source_key": "https://medium.com/feed/daangn",
+        "source_label": "당근 기술 블로그 - Medium",
+        "title": "Building a Data Monitoring System Where Anyone Can Create Monitors",
+        "url": "https://medium.com/daangn/building-a-data-monitoring-system-where-anyone-can-create-monitors-3c5a65539c4a?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-12-22T01:52:09",
+        "transcript": null,
+        "body": "<p>Hi, I’m <a href=\"https://www.linkedin.com/in/%EA%B2%BD%EB%A5%A0-%EB%B0%95-547a333b1?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios\">Leo (Leo.park)</a> from the Data Value Creation team.</p><p>In this post, I’d like to walk through what data quality is and why it’s hard to maintain, how we built our monitoring system, and how we went a step further and used agents to make creating monitors easy. If you’re wondering where to start with data monitoring, I hope this helps.</p><p>Let me start with a case from last September, when behavior events from a new version of our iOS app went missing for 12 days. The pipeline that processes the events showed no anomalies or errors, so at first nobody noticed. As more users moved to the new version, the gap in event counts widened little by little, and another team discovered the missing events while validating data before a release. By the time it was found, 3 out of 10 iOS users were already on the new version.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*WBCx7ZHgjA4jl7HLq9fGOw.png\" /></figure><p>Had it gone unnoticed, we might have shipped features trusting data that was missing the behavior of new-version users. The area that deals with this question, “Can I trust the data I’m looking at right now?”, is data quality. Our team built a data monitoring system so that the system catches problems like this before a person does.</p><h4>What is data quality?</h4><p>Data quality is about how much you can trust data for the purpose you’re using it for.</p><p>In the data quality field, this perspective is often called “<strong>fitness for use</strong>.” The same data is viewed differently depending on where it’s used.</p><p>Here are a couple of examples.</p><ul><li>For a dashboard that tracks monthly trends, a few records arriving late isn’t a big problem.</li><li>For real-time settlement or revenue aggregation, not a single record can be missing.</li></ul><p>So data quality isn’t judged as “good” or “bad,” but by whether the data meets the conditions needed to make a decision. Those conditions are usually broken down into six categories that the data field calls quality dimensions.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*wjSZMXTvfO7W0w6IbzWVZQ.png\" /><figcaption>Quality dimensions</figcaption></figure><p>Breaking it down this way lets you turn the question “Is something wrong with this data?” into questions you can answer by running a query, like these:</p><ul><li>“Are there NULLs in user_id?&quot;</li><li>“Has the same event come in twice?”</li><li>“Did all of yesterday’s data arrive before 9 AM?”</li></ul><h4>Why is data quality hard to maintain?</h4><p>The missing-event case above is enough to show that data quality matters. But actually maintaining it isn’t easy. Here are a few reasons we think it’s hard.</p><ul><li>When a new app version has a problem, data goes missing little by little in step with the gradual rollout, which makes it hard to notice.</li><li>Even if some data is missing or double-counted, it’s easy to move on as long as the pipeline is marked as successful.</li><li>When data volume changes, it’s hard to tell whether a feature launch or a loading problem caused it.</li><li>When a downstream table has a problem, it’s hard to know which upstream table the data came from, or the dependencies are so complex that finding the cause takes time.</li></ul><p>As these problems pile up, they affect the downstream tables and dashboards that depend on the source tables, and can eventually lead to wrong decisions. We can’t prevent all of them, but a monitoring system can quickly detect some. So we decided to build a monitoring system that provides these four things:</p><ul><li>It should check whether data arrived as intended, not whether the pipeline succeeded.</li><li>It should notice when incoming data volume drifts even slightly from normal.</li><li>It should keep running checks on a set schedule without anyone having to look.</li><li>When a problem occurs, it should send an alert that says which check on which table failed.</li></ul><h4>Building the monitoring system</h4><p>Here’s how we turned those four requirements into something concrete.</p><p><strong>Express checks as queries and run them</strong></p><p>As we saw above, the answer to “Is something wrong with this data?” can usually be found with a query. So we decided to write the checks we need as queries and run them periodically to confirm the data is fine. If a query result falls outside a predefined threshold, the check is marked as failed.</p><p>The three checks below are the most common. They cover three of the dimensions above: timeliness (freshness), completeness (not_null), and uniqueness. Any table can have these monitors added.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*Nv-NIyzYQNGU33QsXdjdmQ.png\" /></figure><p>Beyond these, any check that can be expressed as a query can be added as a mon",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "데이터 품질 모니터링으로 신뢰성 문제를 사전 차단하는 방법",
+        "tags": [
+          "iOS",
+          "Data Monitoring",
+          "Agents",
+          "Pipeline",
+          "Data Quality"
+        ],
+        "concepts": [
+          "Root Cause Analysis",
+          "데이터 사용 투명성",
+          "스케줄링"
+        ],
+        "key_points": [
+          {
+            "point": "데이터 품질은 ‘사용 적합성’으로 정의되며 6가지 품질 차원으로 구체화된다",
+            "timestamp": null
+          },
+          {
+            "point": "새 버전 앱 롤아웃, 파이프라인 성공 표시, 데이터 양 변동, 복잡한 의존성 등으로 품질 유지가 어렵다",
+            "timestamp": null
+          },
+          {
+            "point": "모니터링 시스템은 데이터 도착 여부, 볼륨 드리프트 감지, 정기 스케줄 실행, 에이전트 기반 자동 모니터 생성 기능을 제공한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "에이전트를 활용해 클라우드 인프라 메트릭 모니터를 자동 생성해 서버 상태 이상을 조기에 감지한다",
+          "ML 피처 스토어에 정기 데이터 품질 검사를 스케줄링해 피처 최신성 및 결측을 실시간으로 보장한다",
+          "거래 로그의 볼륨 드리프트 감지를 이용해 이커머스 트래픽 급증을 빠르게 알림으로 전환한다"
+        ],
+        "quiz": [
+          {
+            "question": "새 버전 iOS 앱에서 데이터가 점진적으로 누락되는 것이 감지하기 어려운 주요 이유는?",
+            "options": [
+              "파이프라인이 성공으로 표시돼 문제를 숨긴다",
+              "데이터가 실시간으로 처리되지 않는다",
+              "로그가 암호화되어 있다",
+              "데이터 스키마가 변경된다"
+            ],
+            "answer_index": 0,
+            "explanation": "본문에서는 파이프라인이 성공으로 표시돼도 데이터 누락을 놓치기 쉽다고 설명한다."
+          },
+          {
+            "question": "‘fitness for use’가 데이터 품질 평가에서 의미하는 것은?",
+            "options": [
+              "데이터가 최신인지 여부",
+              "데이터가 사용 목적에 적합한지 여부",
+              "데이터 양이 충분한지 여부",
+              "데이터가 암호화된 여부"
+            ],
+            "answer_index": 1,
+            "explanation": "‘fitness for use’는 데이터를 현재 사용 목적에 얼마나 신뢰하고 활용할 수 있는지를 의미한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "data-eng"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.10 (domain:data-eng +0.09; content_type:tutorial +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "HackerNews",
+        "source_key": "hackernews",
+        "source_label": "HackerNews",
+        "title": "A map of almost 40k places in the US that have been renamed",
+        "url": "https://www.beautifulpublicdata.com/places-renamed/",
+        "published_at": null,
+        "transcript": null,
+        "body": "[USGS](/tag/usgs/)\n\n# Places, renamed\n\nAmerica's system for naming (and renaming) places and natural features like lakes, mountains, and rivers can be thoughtful and collaborative — but it can also be bypassed with the stroke of a pen.\n\n- [![Jon Keegan](https://storage.ghost.io/c/7e/ed/7eed3692-c4ce-47fb-af77-6293d8e19002/content/images/size/w100/2025/03/RobinhoodHeadshots-307-1.jpg)](/author/jonkeegan/)\n\n#### [Jon Keegan](/author/jonkeegan/)\n\nDec 7, 2026\n• 11 min read\n\n![](https://storage.ghost.io/c/7e/ed/7eed3692-c4ce-47fb-af77-6293d8e19002/content/images/2026/12/BPD-places-renamed-screenhsot-0.png)\n\nExplore the map [below](#widget).\n\n*⚠️ Content warning: This story discusses several racial and ethnic slurs, which have been partially redacted.*\n\n*This post* was *updated, Dec. 7th*.\n\nThe Koyukon Athabascan people long called the majestic snow-covered mountain near their ancestral lands [Deenaalee](https://akplacenames.org/history/?ref=beautifulpublicdata.com), “the high one.” In 1896, a gold prospector named William A. Dickey [decided](https://edits.nationalmap.gov/apps/gaz-domestic/public/search/names/1414314?ref=beautifulpublicdata.com) that the mountain  — the tallest in North America — should be named “Mount McKinley,” in honor of America’s 25th president. Congress affirmed the name in 1917, when it created Mount McKinley National Park. In 1975, the state of Alaska officially recognized the mountain as “Denali”, and [petitioned](https://www.nps.gov/dena/learn/historyculture/mountain-name.htm?ref=beautifulpublicdata.com) the federal government to make the name official, but was blocked by lawmakers from McKinley’s native Ohio.\n\nFast forward to 2015, when the Obama administration [changed it](https://www.doi.gov/pressreleases/secretary-jewell-announces-nation%E2%80%99s-highest-peak-will-now-bear-native?ref=beautifulpublicdata.com) to Denali by order of the Secretary of the Interior Sally Jewell — the first time since 1947 an Interior secretary had overridden the board to rename a feature. Then in January 2025, President Trump [ordered](https://www.whitehouse.gov/presidential-actions/2025/01/restoring-names-that-honor-american-greatness/?ref=beautifulpublicdata.com) the Interior Secretary to change the name back to Mount McKinley within 30 days. The executive order read:\n\n> “The naming of our national treasures, including breathtaking natural wonders and historic works of art, should honor the contributions of visionary and patriotic Americans in our Nation’s rich past.”\n\n![Clear view of Mount Denali - Alaska](https://storage.ghost.io/c/7e/ed/7eed3692-c4ce-47fb-af77-6293d8e19002/content/images/2026/12/joris-beugels-k7OXTFtpjlc-unsplash.jpg)\n\nDenali / Mt. McKinley. Photo by [Joris Beugels](https://unsplash.com/@jorisbeugels?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/photos/snow-covered-mountain-k7OXTFtpjlc?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)\n\nThe names of America’s towns, rivers, mountains, and lakes contain deep layers of history. A story lies behind every name that has been changed. Indigenous place names used for centuries have been replaced by names given by settlers. Early maps reveal names inspired by local lore, as well as a surprising variety of spellings. Sometimes places were branded with hateful racial or ethnic slurs of the day.\n\nRecently, it’s been a busy time for renaming things. In January 2025, when Trump renamed Denali, he also ordered that the Gulf of Mexico be renamed the “Gulf of America”, and in August 2026, he renamed Lake Ontario to “Lake America” for federal use — though Canada, which shares the lake, has [rejected](https://www.pbs.org/newshour/world/ontario-premier-answers-trumps-lake-america-with-giant-lake-ontario-sign?ref=beautifulpublicdata.com) the new name. Could these names just change with the stroke of a Sharpie? On federal maps, yes.\n\nCreated in 1890, the [US Board on Geographic Names](https://www.usgs.gov/us-board-on-geographic-names?ref=beautifulpublicdata.com) (BGN) is an interagency board that operates under the Secretary of the Interior. It oversees the official names of nearly a million features —  towns, lakes, rivers, creeks, and peaks. The USGS maintains the board’s database — the [Geographic Names Information System](https://www.usgs.gov/us-board-on-geographic-names/domestic-names?ref=beautifulpublicdata.com) (GNIS), a fascinating dataset of all of these names, which is constantly evolving, while preserving the complicated history of place names.\n\nI took the current names from the GNIS, and merged them with the old names, and filtered out the places that did not have any previous names listed. The gives us about 38,000 places and their 80,000 former names.\n\n**🔎 I built an interactive map of places whose official names have changed. You can explore by state, browse selections by category, or search for a term.**\n\n*NOTE: Names come from federal records of every name a place",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "지명 변천 데이터가 정책·문화 분석에 활용 가능",
+        "tags": [
+          "Denali",
+          "Mount McKinley",
+          "US Board on Geographic Names",
+          "Gulf of America",
+          "Lake Ontario"
+        ],
+        "concepts": [
+          "지명 정책",
+          "문화적 민감도",
+          "데이터 거버넌스"
+        ],
+        "key_points": [
+          {
+            "point": "원주민 고유 지명이 정착민 이름과 때때로 인종적 비방어로 대체돼 왔다",
+            "timestamp": null
+          },
+          {
+            "point": "연방 정부는 행정명령으로 기존 지명(예: Denali)을 빠르게 바꿀 수 있다",
+            "timestamp": null
+          },
+          {
+            "point": "US Board on Geographic Names가 4만 개 이상의 이름 변경 기록을 관리하며 데이터 분석에 활용 가능하다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "지명 변경 추적 방식을 전자상거래 제품명 리브랜딩 모니터링에 적용해 브랜드 변동을 실시간 파악한다",
+          "API 엔드포인트 버전·폐기 정보를 지명 데이터베이스와 유사한 구조로 관리해 서비스 호환성을 자동 검증한다",
+          "기업 법인명 변경 기록을 지명 변천 데이터와 연동해 규제·컴플라이언스 위험을 사전 탐지한다"
+        ],
+        "quiz": [
+          {
+            "question": "연방 지도상의 지명은 왜 행정명령으로 빠르게 바뀔 수 있는가?",
+            "options": [
+              "US Board on Geographic Names가 절대 권한을 갖고 있기 때문",
+              "대통령의 행정명령이 보드 결정을 무시할 수 있기 때문",
+              "주 정부가 직접 이름을 지정하기 때문",
+              "지역 주민 투표가 필수이기 때문"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 따르면 트럼프 대통령은 2025년 행정명령으로 30일 이내에 이름을 복구하도록 지시했으며, 이는 보드의 결정을 무시할 수 있음을 보여준다."
+          },
+          {
+            "question": "역사적으로 원주민 지명이 정착민 이름으로 대체된 주요 이유는 무엇인가?",
+            "options": [
+              "현지 식생을 반영하기 위해",
+              "정착민의 관점과 권력을 반영하기 위해",
+              "표준 철자 규칙을 적용하기 위해",
+              "인종적 비방어를 피하기 위해"
+            ],
+            "answer_index": 1,
+            "explanation": "본문은 원주민 고유 이름이 정착민에 의해 대체되었으며, 이는 문화적 관점과 권력 구조의 반영이라는 점을 강조한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "data-eng"
+        ],
+        "content_type": "news",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 5,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.07 (source:hackernews +0.02; domain:data-eng +0.05; content_type:news +0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "당근 기술 블로그 - Medium",
+        "source_key": "https://medium.com/feed/daangn",
+        "source_label": "당근 기술 블로그 - Medium",
+        "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+        "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-12-21T02:34:11",
+        "transcript": null,
+        "body": "<p>안녕하세요, 데이터가치화팀 <a href=\"https://www.linkedin.com/in/%EA%B2%BD%EB%A5%A0-%EB%B0%95-547a333b1?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios\">레오(Leo.park)</a>예요.</p><p>오늘은 데이터 품질이 무엇이고 왜 챙기기 어려운지, 모니터링 시스템을 어떻게 구축했는지, 더 나아가 에이전트를 활용해 쉽게 모니터링을 만들 수 있게 한 과정을 소개해 보려고 해요. 데이터 모니터링을 어떻게 시작해야 할지 고민 중이라면 도움이 될 거라고 생각해요.</p><p>지난 9월, iOS 앱 새 버전의 행동 이벤트가 12일 동안 누락되었던 사례를 이야기하면서 시작해 볼게요. 이벤트를 처리하는 파이프라인에서는 아무런 이상이나 오류가 발견되지 않아, 처음에는 문제를 알아차리지 못했어요. 새 버전을 사용하는 이용자가 늘면서 이벤트 수의 차이가 조금씩 벌어졌고, 다른 팀이 배포 전에 데이터를 검증하다가 이벤트가 누락되었다는 걸 알게 됐어요. 발견했을 때는 iOS 이용자 10명 중 3명이 이미 새 버전을 쓰고 있었어요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*qtNd72Qh3lxsWmj76_kiaw.png\" /><figcaption>이벤트 누락 사례</figcaption></figure><p>누락된 걸 모른 채 지나갔다면, 새 버전 이용자의 행동이 빠진 데이터를 그대로 믿고 서비스를 내보냈을 수도 있어요. 이렇게 “지금 보고 있는 데이터를 믿을 수 있나?”를 다루는 영역이 데이터 품질이에요. 팀에서는 이런 문제를 사람이 발견하기 전에 시스템이 먼저 감지할 수 있도록 데이터 모니터링 시스템을 만들었어요.</p><h4>데이터 품질(Data Quality)이란?</h4><p>데이터 품질은 데이터를 사용 목적에 맞게 얼마나 믿고 쓸 수 있는지를 뜻해요.</p><p>데이터 품질 분야에서는 이런 관점을 흔히 ‘<strong>목적 적합성</strong>’이라고도 불러요. 같은 데이터라도 어디에 쓰느냐에 따라 데이터를 바라보는 관점이 달라져요.</p><p>몇 가지 예를 들어 볼게요.</p><ul><li>월간 트렌드를 보는 대시보드라면 몇 건쯤 늦게 들어와도 큰 문제가 없어요.</li><li>실시간 정산이나 매출 집계라면 한 건의 누락이라도 생겨서는 안 돼요.</li></ul><p>그래서 데이터 품질은 “좋다/나쁘다”로 판정하지 않고, 의사결정에 활용할 조건을 충족하는지로 판단해요. 이때 확인하는 조건은 데이터 분야에서 품질 차원이라고 부르는 여섯 가지로 나눠서 봐요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*g1WH5ZVRoLyH-9ik4dTrdA.png\" /><figcaption>품질 차원 리스트</figcaption></figure><p>이렇게 나누면 “이 데이터에 문제가 있나?”라는 질문을 아래처럼 쿼리 실행으로 확인할 수 있는 질문으로 바꿔 볼 수 있어요.</p><ul><li>“user_id에 NULL이 있는가?”</li><li>“같은 이벤트가 두 번 들어오지 않았는가?”</li><li>“오전 9시 전에 어제 데이터가 다 들어왔는가?”</li></ul><h4>데이터 품질은 왜 챙기기 어려울까?</h4><p>데이터 품질이 중요하다는 건 앞에서 본 이벤트 누락 사례만 봐도 알 수 있어요. 그런데 막상 챙기는 건 쉽지 않아요. 챙기기 어렵다고 생각되는 이유 몇 가지를 가져왔어요.</p><ul><li>앱 새 버전에 문제가 있으면 점진적으로 이루어지는 배포 속도에 맞춰 데이터가 조금씩 누락돼서 알아차리기 어려워요.</li><li>일부 데이터가 누락되거나 중복 집계됐더라도 파이프라인이 성공으로 표시되면 넘어가기 쉬워요.</li><li>데이터양이 변했을 때 기능 출시 때문인지, 적재에 문제가 있는 것인지 구분하기 어려워요.</li><li>하위 테이블에서 문제가 생겼을 때, 어떤 상위 테이블에서 온 데이터인지 알기 어렵거나 의존 관계가 복잡해서 원인을 찾는 데 시간이 걸려요.</li></ul><p>이런 문제가 쌓이면 원천 테이블을 바라보는 하위 테이블과 대시보드까지 영향을 받고, 결국 잘못된 의사결정으로 이어질 수 있어요. 이 문제들을 모두 막을 수는 없지만, 일부는 모니터링 시스템으로 빠르게 감지할 수 있어요. 그래서 저희는 아래 네 가지를 제공하는 모니터링 시스템을 만들기로 했어요.</p><ul><li>파이프라인의 성공 여부가 아니라 데이터가 의도대로 들어왔는지를 검사해야 해요.</li><li>들어오는 데이터의 양이 평소와 조금씩 달라져도 알 수 있어야 해요.</li><li>사람이 직접 들여다보지 않아도 정해진 주기로 계속 검사를 할 수 있어야 해요.</li><li>문제가 생기면 어떤 테이블의 어떤 검사에서 생겼는지 알림으로 받아볼 수 있어야 해요.</li></ul><h4>모니터링 시스템 구축 과정</h4><p>앞에서 정리한 네 가지를 어떻게 구체화했는지 소개해 볼게요.</p><p><strong>쿼리로 검사를 표현하고 실행해요</strong></p><p>앞에서 본 것처럼 “이 데이터에 문제가 있나?”라는 질문에 대한 답은 대부분 쿼리로 확인할 수 있어요. 그래서 필요한 검사를 쿼리로 작성하고, 해당 쿼리를 주기적으로 실행해 데이터에 문제가 없는지 확인하기로 했어요. 만약 쿼리 결과가 미리 정해 둔 임계값을 벗어나면 검사는 실패로 처리돼요.</p><p>대표적인 검사는 아래 세 가지예요. 앞에서 본 여러 관점 중에서 최신 데이터가 잘 들어왔는지(freshness), 있어야 할 데이터가 있는지(not_null), 중복은 없는지(uniqueness)를 확인하고 어떤 테이블에든 모니터링을 추가할 수 있어요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*nXrPjux5tpOfObVYpfYzAQ.png\" /></figure><p>이 외에도 쿼리로 표현할 수 있는 검사라면 모니터링으로 추가할 수 있어요.</p><p>실제로 아래는 테이블 이름이 정해진 형식을 따르는지 검사하는 쿼리문인데요. 사소한 규칙까지도 모니터링으로 걸어 두고 있어요.</p><pre>DECLARE test_time TIMESTAMP DEFAULT TIMESTAMP('{{ test_time }}');<br />WITH<br />  invalid_tables AS (<br />    SELECT<br />      {{ vars.column_name }} AS table_name<br />    FROM<br />      `{{ project }}.{{ dataset }}.{{ table }}`<br />    WHERE<br />      {{ vars.time_column }} &gt;= TIMESTAMP_SUB(test_time, INTERVAL {{ vars.lookback_hours | default(24) }} HOUR)<br />      AND {{ vars.time_column }} &lt; test_time<br />      AND {{ vars.column_name }} IS NOT NULL<br />      AND (<br />        ARRAY_LENGTH(SPLIT(SPLIT({{ vars.column_name }}, '$') [OFFSET(0)], '.')) != 3<br />        OR '' IN UNNEST (SPLIT(SPLIT({{ vars.column_name }}, '$') [OFFSET(0)], '.'))<br />      )<br />  )<br />SELECT<br />  COUNT(*) AS invalid_table_count,<br />  ARRAY_AGG(<br />    DISTINCT table_name<br />    LIMIT<br />      10<br />  ) AS sample_invalid_tables,<br />  (COUNT(*) = 0) AS passed<br />FROM<br />  invalid_tables;</pre><p>이렇게 하면 이벤트 처리나 데이터 적재 파이프라인이 성공으로 끝났더라도, 데이터가 의도대로 들어왔는지를 쿼리 검사로 따로 확인할 수 있어요.</p><p><strong>평소와 다른 변화를 감지해요</strong></p><p>데이터가 평소만큼 들어왔는지 판단하려면 평소 데이터양이 어느 정도인지부터 알아야 해요. 저희는 두 가지 방식을 함께 쓰고 있어요.</p><ul><li>규칙 기반(Rule-based): 테이블마다 “평소 대비 N% 이상 차이 나면 실패”처럼 기준을 직접 정해요. 테이블의 특성을 잘 아는 담당자가 경험을 바탕으로 세운 기준이에요.</li><li>이상 탐지(Anomaly Detection): Prophet 알고리즘으로 최근 데이터의 추세와 시간대, 요일에 따른 패턴을 학습해서, 예상 범위를 벗어나면 실패로 처리해요. 전날하고만 비교하면 주말이나 공휴일마다 알림이 울리기 때문에 주 단위 패턴까지 함께 봐요.</li></ul><p>아래는 이상 탐지를 적용한 모니터링 화면이에요. 색이 칠해진 띠가 예상 범위이고, 빨간 점이 그 범위를 벗어난 지점이에요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*ciQmCL4oCarB9BtirmhhFA.png\" /></figure><p>규칙 기반은 기준이 분명한 검사에 쓰고, 이상 탐지는 기준을 숫자로 정하기 어렵거나 조금씩 달라지는 변화를 잡을 때 활용해요. 글 처음에 소개한 사례처럼 데이터가 며칠에 걸쳐 조금씩 줄어드는 경우에도, 요일별 패턴을 반영한 예상 범위와 비교하기 때문에 고정된 기준보다 빨리 알아차릴 수 있어요.</p><p><strong>스케줄링으로 일정 주기마다 실행해요</strong></p><p>사람이 직접 실행하지 않아도 일정 주기마다 검사를 실행해 줄 주체가 필요했어요. 팀에서 이미 스케줄링 용도로 Airfl",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "데이터 누락을 조기에 감지해 품질 위험을 줄인다",
+        "tags": [
+          "iOS",
+          "SQL",
+          "BigQuery",
+          "Data Quality",
+          "Data Monitoring"
+        ],
+        "concepts": [
+          "Root Cause Analysis",
+          "데이터 품질 관리",
+          "데이터 모니터링"
+        ],
+        "key_points": [
+          {
+            "point": "데이터 파이프라인 성공 여부가 아니라 실제 데이터 적재 상태를 쿼리로 검증한다",
+            "timestamp": null
+          },
+          {
+            "point": "freshness, not_null, uniqueness 등 3가지 기본 검사를 정의하고 임계값 초과 시 알림을 발생시킨다",
+            "timestamp": null
+          },
+          {
+            "point": "주기적인 실행과 에이전트 활용으로 사람 개입 없이 자동 모니터링을 구현한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "쿼리 기반 신선도 검사를 특징 스토어에 적용해 오래된 피처 사용을 방지하고 모델 신뢰성을 높인다",
+          "거래 로그에 null·중복 검사 쿼리를 정기 실행해 재무 데이터 정합성을 확보한다",
+          "클라우드 자원 태그 규칙을 SQL 검증으로 자동화해 인프라 거버넌스와 비용 관리 효율을 개선한다"
+        ],
+        "quiz": [
+          {
+            "question": "데이터 품질을 평가할 때 “목적 적합성”이 의미하는 것은?",
+            "options": [
+              "데이터가 최신인지",
+              "데이터가 사용 목적에 맞는 신뢰성을 갖는지",
+              "데이터 양이 충분한지",
+              "데이터가 정형화된 형식인지"
+            ],
+            "answer_index": 1,
+            "explanation": "목적 적합성은 데이터가 특정 비즈니스 목적에 적합하고 신뢰할 수 있는지를 평가하는 개념이다."
+          },
+          {
+            "question": "다음 중 “uniqueness” 검사가 확인하는 내용은?",
+            "options": [
+              "데이터가 최신인지",
+              "NULL 값 존재 여부",
+              "중복 레코드 존재 여부",
+              "스키마 일관성"
+            ],
+            "answer_index": 2,
+            "explanation": "uniqueness 검사는 동일 키가 중복되지 않았는지 확인하여 중복 레코드 여부를 판단한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "data-eng"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.10 (domain:data-eng +0.09; content_type:tutorial +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}

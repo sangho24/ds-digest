@@ -1,310 +1,322 @@
 {
   "contract_version": 1,
-  "date": "2026-12-22",
-  "generated_at": "2026-12-22T13:32:05.689590+09:00",
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T14:40:09.345892+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-22.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-23.html",
   "items": [
     {
-      "id": "84ed5a03540f",
-      "title": "Tracing Semantic Table Annotations at Scale with MammoTab 2026",
-      "url": "https://arxiv.org/abs/2612.31350v1",
+      "id": "1a62cf4c2786",
+      "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
+      "url": "https://arxiv.org/abs/2612.35527v1",
       "source": {
         "type": "rss",
-        "name": "arXiv:cs.DB"
+        "name": "arXiv:cs.LG"
       },
-      "published_at": "2026-12-18T18:55:17",
-      "summary": "대규모 테이블에 의미 주석을 정확히 연결하는 방법 제공",
-      "positioning": "기존 MammoTab 버전은 셀 전체에 걸친 위키링크만 이용해 엔터티를 식별했지만, 의미적 정확도가 제한적이었다. 2026판은 반복 언급과 열 컨텍스트를 추가해 모호성을 해소하고, 대규모 의미 테이블 해석 연구의 최신 데이터셋으로 자리 잡는다.",
+      "published_at": "2026-12-21T18:59:57",
+      "summary": "GPU 메모리 절약과 디코딩 속도 2배 향상",
+      "positioning": "긴 컨텍스트 LLM 디코딩 시 KV 캐시를 CPU에 보관하고 GPU에 작은 작업 집합을 유지하는 기존 방법은 조회·전송 비용이 병목이 된다. 기존 적응형 재사용(ShadowKV, FreeKV)은 배치가 커질수록 교정 비율과 회수 중복으로 효율이 떨어진다. 본 논문은 이러한 흐름에서 정기적(Stride) 재사용 스케줄을 도입해 배치 전체에 걸쳐 선택·전송을 제거, 기존 방법 대비 높은 처리량을 달성한다.",
       "tags": [
-        "MammoTab 2026",
-        "Wikipedia",
-        "Wikidata",
-        "AI-assisted review"
+        "StrideKV",
+        "ShadowKV",
+        "FreeKV",
+        "LServe",
+        "LongBench"
       ],
-      "relevance": 8,
+      "relevance": 9,
       "key_points": [
         {
-          "point": "MammoTab 2026은 1,640,075개의 위키피디아 테이블에 43,244,466개의 셀을 Wikidata 엔터티와 연결하고, 1,903,853개의 열에 클래스를 할당한다.",
+          "point": "KV 캐시 조회가 60K 컨텍스트에서 디코딩 시간의 77%를 차지하고, 적응형 재사용은 배치가 커질수록 교정 비율이 급증한다.",
           "timestamp": null
         },
         {
-          "point": "반복 언급과 열 컨텍스트를 활용해 미연결·모호한 이름을 해결해 34.83%의 후보를 예측했으며, 이 중 99.94%가 숨겨진 엔터티와 일치한다.",
+          "point": "인접 쿼리는 토큰 선택이 크게 겹치며, 매 단계가 아닌 매 두 단계마다 조회해도 top‑1 정확도가 99.4% 유지된다.",
           "timestamp": null
         },
         {
-          "point": "AI‑지원 검토에서 Wikidata가 지원하더라도 열 역할과 맞지 않는 속성 할당이 존재함을 밝혀, 의미 정확도 평가에 인간 검증이 필요함을 강조한다.",
+          "point": "StrideKV는 s=2 일정으로 KV를 주기적으로 조회하고 GPU 작업 집합을 전체 배치가 공유하도록 하여 기존 방법 대비 34‑66% 처리량 향상을 달성한다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "반복 언급과 열 컨텍스트 기반 엔터티 해결 방식을 의료 논문 표에 적용해, 약물‑질병 매핑 정확도를 높인다.",
-        "마스크된 링크 예측 방식을 전자상거래 제품 카탈로그의 자동 속성 추출에 도입해, 누락된 속성 자동 복구를 가능하게 한다",
-        "스프레드시트 내부 검색 엔진에 셀‑엔터티 연결 정보를 활용해 의미 기반 검색 정확도를 향상시킨다"
+        "RAG 시스템에서 문서 임베딩을 일정 간격으로만 재조회해 배치 전체가 동일한 캐시를 공유함으로써 검색·전송 오버헤드를 감소시킨다.",
+        "실시간 비디오 스트리밍에서 프레임 특징 맵을 매 몇 프레임마다만 새로 계산하고 나머지는 GPU에 남은 작업 집합을 재사용해 처리량을 높인다.",
+        "대규모 온라인 추천에서 사용자 임베딩 캐시를 일정 주기로만 갱신하고, 그 사이에는 동일한 GPU 캐시를 여러 요청이 공유하도록 하여 CPU‑GPU 데이터 전송을 최소화한다."
       ],
       "quiz": [
         {
-          "question": "반복 언급과 열 컨텍스트를 활용하면 기존 위키링크만 사용할 때보다 어떤 이점이 있는가?",
+          "question": "StrideKV가 CPU‑GPU 전송 오버헤드를 감소시키는 핵심 이유는 무엇인가?",
           "options": [
-            "데이터셋 크기가 감소한다",
-            "추가 증거를 제공해 엔터티 해석 정확도가 상승한다",
-            "언어를 다국어로 변환한다",
-            "이미지 정보를 포함한다"
-          ],
-          "answer_index": 1,
-          "explanation": "반복 언급과 열 컨텍스트는 같은 이름이 다른 위치에 나타나는 사례를 활용해 추가 증거를 제공하므로 엔터티 예측 정확도가 크게 향상된다."
-        },
-        {
-          "question": "AI‑지원 검토 결과, Wikidata가 지원하더라도 어떤 경우에 속성 할당이 부적합한가?",
-          "options": [
-            "모든 속성 할당이 정확했다",
-            "열 역할과 맞지 않아 부적합한 경우가 있었다",
-            "속성 할당이 무작위로 이루어졌다",
-            "속성 할당이 전혀 이루어지지 않았다"
-          ],
-          "answer_index": 1,
-          "explanation": "검토에서 열의 역할과 맞지 않는 속성 할당이 발견되었으며, 이는 Wikidata 지원 여부와 무관하게 의미적 부적합성을 나타낸다."
-        }
-      ]
-    },
-    {
-      "id": "1f11647ec4fa",
-      "title": "Building a Real-Time Ads Entity Graph",
-      "url": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4",
-      "source": {
-        "type": "rss",
-        "name": "Netflix TechBlog - Medium"
-      },
-      "published_at": "2026-12-21T18:20:37",
-      "summary": "광고 데이터의 양방향 그래프화로 실시간 분석·운영 효율화",
-      "positioning": null,
-      "tags": [
-        "Amazon Neptune",
-        "Federated GraphQL",
-        "Netflix Ads",
-        "Ads Entity Graph",
-        "GraphQL"
-      ],
-      "relevance": 8,
-      "key_points": [
-        {
-          "point": "Federated GraphQL은 단방향 트리 구조라 역방향 질의 시 N+1 문제와 서비스 경계 제약이 발생한다.",
-          "timestamp": null
-        },
-        {
-          "point": "Ads Entity Graph는 Amazon Neptune에 245개 엔터티 타입, 65M 정점·100M 엣지를 저장해 초당 8k upsert를 지원한다.",
-          "timestamp": null
-        },
-        {
-          "point": "양방향 그래프를 통해 광고주·라인아이템 등 역관계 질문을 한 번의 트래버스로 해결한다.",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "Ads Entity Graph의 양방향 그래프 구조를 전자상거래 플랫폼에 적용해 고객‑상품 역관계(‘어떤 고객이 특정 상품을 구매했는가’)를 빠르게 조회한다.",
-        "실시간 IoT 텔레메트리 데이터를 그래프 형태로 저장해 디바이스→알림 및 알림→디바이스 역방향 탐색을 가능하게 하여 이상 탐지를 가속화한다.",
-        "HR 마이크로서비스 환경에서 직원‑관리자 관계를 그래프 레이어에 두어 조직도 역방향(‘누가 특정 직원의 매니저인가’) 질의를 효율적으로 수행한다."
-      ],
-      "quiz": [
-        {
-          "question": "왜 기존 Federated GraphQL에서 “어떤 광고주가 라인 아이템을 과소 전달하고 있는가” 질문이 어려운가?",
-          "options": [
-            "서비스 경계와 단방향 스키마 제한",
-            "데이터 양이 너무 많",
-            "GraphQL은 실시간 업데이트를 지원하지 않는다",
-            "인증 문제"
+            "매 단계마다 선택을 없애고 고정 스케줄로 KV를 조회한다",
+            "GPU 메모리를 크게 확장한다",
+            "KV 엔트리를 압축한다",
+            "CPU 전용으로 실행한다"
           ],
           "answer_index": 0,
-          "explanation": "GraphQL 스키마가 엔터티 트리를 아래쪽으로만 연결하므로 역방향 탐색이 불가능하고, 서비스 경계가 이를 제한한다."
+          "explanation": "StrideKV는 고정된 s 간격으로만 KV를 조회하고 그 사이에는 GPU‑상주 작업 집합을 배치 전체가 재사용하므로 매 단계 발생하던 선택·전송·동기화 비용이 사라진다."
         },
         {
-          "question": "Ads Entity Graph가 제공하는 주요 장점은 무엇인가?",
+          "question": "FreeKV에서 배치 크기가 커질수록 성능이 크게 저하되는 주요 원인은?",
           "options": [
-            "데이터 저장 비용 절감",
-            "양방향 트래버스로 역관계 질의 가능",
-            "자동 머신러닝 모델 생성",
-            "프론트엔드 UI 자동 생성"
+            "예측 회수와 연산이 겹쳐 회수 중복이 거의 사라져 회수가 전체 경로에 노출된다",
+            "모델 크기가 커지기 때문이다",
+            "CPU 대역폭이 부족해진다",
+            "메모리 단편화가 발생한다"
           ],
-          "answer_index": 1,
-          "explanation": "그래프에 양방향 엣지를 두어 역관계 질의를 한 번의 탐색으로 해결한다."
+          "answer_index": 0,
+          "explanation": "FreeKV에서는 회수와 연산이 겹치는 비율이 배치 1에서 71.5%였지만 배치 32에서는 3.6%로 감소해 회수 단계가 전체 디코딩 경로에 거의 전부 포함돼 성능이 크게 떨어진다."
         }
       ]
     },
     {
-      "id": "71764760ee5e",
-      "title": "Upload your agent logs to accelerate open-source LLM research",
-      "url": "https://commontraces.org/",
-      "source": {
-        "type": "rss",
-        "name": "HackerNews"
-      },
-      "published_at": null,
-      "summary": "실제 코딩 세션 로그로 오픈소스 LLM 학습 데이터 확보",
-      "positioning": null,
-      "tags": [
-        "commontraces",
-        "Claude Code",
-        "Codex",
-        "uv",
-        "curl"
-      ],
-      "relevance": 7,
-      "key_points": [
-        {
-          "point": "commontraces는 실제 코딩 에이전트 트레이스를 CC0 라이선스로 공개해 오픈소스 LLM 연구에 활용하도록 한다.",
-          "timestamp": null
-        },
-        {
-          "point": "업로드 CLI가 로컬에서 키와 개인 정보를 자동으로 삭제·익명화해 프라이버시를 보호한다.",
-          "timestamp": null
-        },
-        {
-          "point": "계정 생성·CLI 설치·TUI 선택 순서로 손쉽게 로그를 기여할 수 있다.",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "실제 사용자 대화 로그를 로컬에서 익명화해 고객지원 챗봇 학습 데이터로 제공한다",
-        "IoT 디바이스에서 수집한 센서 데이터를 로컬에서 개인정보를 삭제하고 예측 유지보수 모델에 활용한다",
-        "의료 영상 전문가가 TUI를 통해 선택적으로 익명화된 케이스를 업로드해 공개 의료 데이터셋을 구축한다"
-      ],
-      "quiz": [
-        {
-          "question": "commontraces 업로드 CLI가 제공하는 주요 프라이버시 보호 방법은 무엇인가?",
-          "options": [
-            "서버에서 데이터 암호화",
-            "로컬에서 키와 개인 정보를 삭제",
-            "이메일 인증 요구",
-            "작성자 신원 저장"
-          ],
-          "answer_index": 1,
-          "explanation": "텍스트에 따르면 CLI는 로컬에서 키와 개인 정보를 자동으로 삭제·익명화한다."
-        },
-        {
-          "question": "오픈소스 LLM 연구에 commontraces 데이터가 중요한 이유는?",
-          "options": [
-            "더 큰 모델 크기 제공",
-            "폐쇄형 연구소가 보유한 실제 코딩 세션 데이터를 오픈소스에 제공",
-            "전용 학습 알고리즘 제공",
-            "자동으로 높은 정확도 보장"
-          ],
-          "answer_index": 1,
-          "explanation": "폐쇄형 AI 연구소는 실제 세션 데이터를 많이 보유하지만 오픈소스 커뮤니티는 거의 없으며, commontraces는 그 격차를 메운다."
-        }
-      ]
-    },
-    {
-      "id": "bd1888c24de1",
-      "title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
-      "url": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
-      "source": {
-        "type": "rss",
-        "name": "HackerNews"
-      },
-      "published_at": null,
-      "summary": "뇌, 로봇 손가락을 즉시 몸 지도에 통합",
-      "positioning": null,
-      "tags": [
-        "Third Thumb",
-        "fMRI",
-        "Nature Communications",
-        "University of Cambridge",
-        "Mind and Brain Institute"
-      ],
-      "relevance": 7,
-      "key_points": [
-        {
-          "point": "참가자들은 센서가 없는 로봇 엄지로도 즉시 촉각 정보를 해석했으며, 이는 손과 엄지 사이의 직접적인 접촉을 통한 간접 피드백 덕분이었다",
-          "timestamp": null
-        },
-        {
-          "point": "1주간 훈련 후 fMRI 결과, 뇌는 로봇 엄지를 실제 손가락과 유사하게 체감 영역에 포함시켰다",
-          "timestamp": null
-        },
-        {
-          "point": "피아노 연습을 한 대조군은 뇌 변화가 없었으며, 이는 로봇 엄지 사용이 신경 적응을 일으킨다는 증거가 된다",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "발바닥 압력 센서를 이용해 VR 손동작을 전달하는 착용형 햅틱 장갑에 간접 감각 피드백을 적용하면 몰입감과 학습 속도가 향상될 수 있다",
-        "사용자 행동 로그를 기반으로 일일 학습으로 UI 요소의 선호도를 빠르게 매핑해 맞춤형 인터페이스를 자동 생성한다",
-        "새로운 데이터 파이프라인 도입 효과를 기존 작업(예: 피아노 연습)과 비교하는 대조군 실험 설계로 효과 검증을 체계화한다"
-      ],
-      "quiz": [
-        {
-          "question": "왜 참가자들은 로봇 엄지에 센서가 없어도 촉각을 인식할 수 있었나요?",
-          "options": [
-            "시각 정보를 활용했기 때문",
-            "손과 엄지 사이의 직접적인 접촉을 통한 간접 피드백",
-            "청각 신호를 변환했기 때문",
-            "뇌가 사전에 학습된 모델을 사용했기 때문"
-          ],
-          "answer_index": 1,
-          "explanation": "연구에서는 로봇 엄지가 손에 닿는 물리적 접촉을 통해 전달되는 간접 감각 피드백을 뇌가 이용해 즉시 정보를 해석했다고 보고했다"
-        }
-      ]
-    },
-    {
-      "id": "063b58ac6e5a",
-      "title": "페이퍼 제로 #3: 팩스로 온 서류도 종이 없이, 받는 순간부터 화면에서 처리까지",
-      "url": "https://toss.tech/article/paper-zero-3",
+      "id": "c59247fe6d6a",
+      "title": "사람 손을 덜 타는 데이터 파이프라인",
+      "url": "https://toss.tech/article/dw-pipeline-automation",
       "source": {
         "type": "rss",
         "name": "토스 기술 블로그, 토스 테크"
       },
-      "published_at": "2026-12-21T08:48:00",
-      "summary": "팩스 OCR 자동화로 업무 흐름을 끊김 없이 연결",
+      "published_at": "2026-12-21T08:08:00",
+      "summary": "다중 클러스터를 단일 레포로 관리해 파이프라인 자동화",
       "positioning": null,
       "tags": [
-        "OCR",
-        "웹팩스",
-        "토스뱅크",
-        "스캐너 프로그램",
-        "송수신 시스템"
+        "Airflow",
+        "dbt",
+        "git-sync",
+        "Sparse Checkout",
+        "DAG"
       ],
-      "relevance": 6,
+      "relevance": 7,
       "key_points": [
         {
-          "point": "외부 송수신 시스템을 자체 웹팩스 시스템으로 이전해 팩스 도착 즉시 실시간 처리 가능",
+          "point": "단일 레포를 여러 클러스터가 git‑sync와 Sparse Checkout으로 공유해 배포 효율성을 높인다",
           "timestamp": null
         },
         {
-          "point": "OCR을 이용해 팩스 문서 데이터를 자동 추출·업무 시스템에 바로 입력해 수작업을 최소화",
+          "point": "Source yml을 원천 테이블과 동기화해 PR 수를 700건→1건으로 최소화한다",
           "timestamp": null
         },
         {
-          "point": "99% 성공률을 유지하면서 기존 화면·통신 인프라를 보존해 무중단 마이그레이션을 구현",
+          "point": "공통 모듈을 한 레포에 두어 버전 관리와 코드 반영을 즉시 적용한다",
           "timestamp": null
         }
       ],
       "ideas": [
-        "이메일 첨부 파일에 대한 실시간 OCR 파이프라인을 구축해 청구서를 자동으로 회계 시스템에 등록함으로써 수작업 입력을 없앤다",
-        "레거시 CRM을 교체할 때 기존 UI를 그대로 유지하고 백엔드만 교체하는 무중단 마이그레이션 방식을 적용해 서비스 중단 없이 기능을 업그레이드한다",
-        "채팅 로그 스트림에 NLP 기반 엔티티 추출 파이프라인을 연결해 실시간으로 작업 항목을 추출·업무 관리 시스템에 자동 등록한다"
+        "다중 지역 Kubernetes 클러스터에 동일 레포를 sparse checkout으로 배포해 환경별 설정만 분리한다",
+        "데이터 카탈로그 메타데이터를 yml에 선언하고 CI 파이프라인에서 원천 스키마와 자동 동기화해 변경 검증을 자동화한다",
+        "CI 파이프라인의 비밀 및 리소스 풀 정의를 코드화해 여러 빌드 서버에 일관적으로 적용한다"
       ],
       "quiz": [
         {
-          "question": "웹팩스 시스템에서 팩스가 도착했을 때 자동으로 수행되는 첫 번째 단계는 무엇인가?",
+          "question": "왜 단일 레포와 git‑sync·Sparse Checkout을 사용하면 클러스터 간 배포 작업이 줄어드는가?",
           "options": [
-            "화면에 알림 표시",
-            "OCR을 통해 문서 내용 추출",
-            "담당자에게 전화 알림",
-            "팩스 번호 재배정"
+            "각 클러스터가 전체 레포를 받아 필요 없는 DAG를 파싱한다",
+            "변경을 한 번 머지하면 모든 클러스터에 자동으로 반영된다",
+            "Airflow 자체가 필요 없어져서",
+            "각 클러스터가 별도 브랜치를 유지한다"
           ],
           "answer_index": 1,
-          "explanation": "본문에 따르면 팩스가 도착하면 바로 서류를 읽고 OCR을 거쳐 업무 시스템에 등록하는 단계가 시작된다."
+          "explanation": "머지된 코드는 git‑sync가 각 클러스터에 주기적으로 가져오므로 별도 배포 단계가 필요 없으며, Sparse Checkout으로 불필요한 폴더를 제외해 효율성을 높인다."
         },
         {
-          "question": "시스템을 새 웹팩스로 옮길 때 유지해야 했던 조건이 아닌 것은?",
+          "question": "Source yml을 원천 테이블과 동기화할 때 얻는 주요 이점은?",
           "options": [
-            "기존 웹팩스 화면 유지",
-            "전화 통신 인프라 유지",
-            "팩스 번호를 완전히 새로 부여",
-            "받은·보낸 팩스 유실 방지"
+            "PR 수가 증가한다",
+            "파이프라인 정의가 수동 수정 없이 일관성을 유지한다",
+            "센서가 필요 없어진다",
+            "각 테이블에 별도 버전을 부여한다"
+          ],
+          "answer_index": 1,
+          "explanation": "yml이 원천 스키마와 자동 동기화되면 정의가 틀릴 위험이 사라져 사람이 직접 수정할 필요가 없어진다."
+        }
+      ]
+    },
+    {
+      "id": "9800e51f0a9c",
+      "title": "Building a Data Monitoring System Where Anyone Can Create Monitors",
+      "url": "https://medium.com/daangn/building-a-data-monitoring-system-where-anyone-can-create-monitors-3c5a65539c4a?source=rss----4505f82a2dbd---4",
+      "source": {
+        "type": "rss",
+        "name": "당근 기술 블로그 - Medium"
+      },
+      "published_at": "2026-12-22T01:52:09",
+      "summary": "데이터 품질 모니터링으로 신뢰성 문제를 사전 차단하는 방법",
+      "positioning": null,
+      "tags": [
+        "iOS",
+        "Data Monitoring",
+        "Agents",
+        "Pipeline",
+        "Data Quality"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "데이터 품질은 ‘사용 적합성’으로 정의되며 6가지 품질 차원으로 구체화된다",
+          "timestamp": null
+        },
+        {
+          "point": "새 버전 앱 롤아웃, 파이프라인 성공 표시, 데이터 양 변동, 복잡한 의존성 등으로 품질 유지가 어렵다",
+          "timestamp": null
+        },
+        {
+          "point": "모니터링 시스템은 데이터 도착 여부, 볼륨 드리프트 감지, 정기 스케줄 실행, 에이전트 기반 자동 모니터 생성 기능을 제공한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "에이전트를 활용해 클라우드 인프라 메트릭 모니터를 자동 생성해 서버 상태 이상을 조기에 감지한다",
+        "ML 피처 스토어에 정기 데이터 품질 검사를 스케줄링해 피처 최신성 및 결측을 실시간으로 보장한다",
+        "거래 로그의 볼륨 드리프트 감지를 이용해 이커머스 트래픽 급증을 빠르게 알림으로 전환한다"
+      ],
+      "quiz": [
+        {
+          "question": "새 버전 iOS 앱에서 데이터가 점진적으로 누락되는 것이 감지하기 어려운 주요 이유는?",
+          "options": [
+            "파이프라인이 성공으로 표시돼 문제를 숨긴다",
+            "데이터가 실시간으로 처리되지 않는다",
+            "로그가 암호화되어 있다",
+            "데이터 스키마가 변경된다"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에서는 파이프라인이 성공으로 표시돼도 데이터 누락을 놓치기 쉽다고 설명한다."
+        },
+        {
+          "question": "‘fitness for use’가 데이터 품질 평가에서 의미하는 것은?",
+          "options": [
+            "데이터가 최신인지 여부",
+            "데이터가 사용 목적에 적합한지 여부",
+            "데이터 양이 충분한지 여부",
+            "데이터가 암호화된 여부"
+          ],
+          "answer_index": 1,
+          "explanation": "‘fitness for use’는 데이터를 현재 사용 목적에 얼마나 신뢰하고 활용할 수 있는지를 의미한다."
+        }
+      ]
+    },
+    {
+      "id": "594106058c2d",
+      "title": "A map of almost 40k places in the US that have been renamed",
+      "url": "https://www.beautifulpublicdata.com/places-renamed/",
+      "source": {
+        "type": "rss",
+        "name": "HackerNews"
+      },
+      "published_at": null,
+      "summary": "지명 변천 데이터가 정책·문화 분석에 활용 가능",
+      "positioning": null,
+      "tags": [
+        "Denali",
+        "Mount McKinley",
+        "US Board on Geographic Names",
+        "Gulf of America",
+        "Lake Ontario"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "원주민 고유 지명이 정착민 이름과 때때로 인종적 비방어로 대체돼 왔다",
+          "timestamp": null
+        },
+        {
+          "point": "연방 정부는 행정명령으로 기존 지명(예: Denali)을 빠르게 바꿀 수 있다",
+          "timestamp": null
+        },
+        {
+          "point": "US Board on Geographic Names가 4만 개 이상의 이름 변경 기록을 관리하며 데이터 분석에 활용 가능하다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "지명 변경 추적 방식을 전자상거래 제품명 리브랜딩 모니터링에 적용해 브랜드 변동을 실시간 파악한다",
+        "API 엔드포인트 버전·폐기 정보를 지명 데이터베이스와 유사한 구조로 관리해 서비스 호환성을 자동 검증한다",
+        "기업 법인명 변경 기록을 지명 변천 데이터와 연동해 규제·컴플라이언스 위험을 사전 탐지한다"
+      ],
+      "quiz": [
+        {
+          "question": "연방 지도상의 지명은 왜 행정명령으로 빠르게 바뀔 수 있는가?",
+          "options": [
+            "US Board on Geographic Names가 절대 권한을 갖고 있기 때문",
+            "대통령의 행정명령이 보드 결정을 무시할 수 있기 때문",
+            "주 정부가 직접 이름을 지정하기 때문",
+            "지역 주민 투표가 필수이기 때문"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 트럼프 대통령은 2025년 행정명령으로 30일 이내에 이름을 복구하도록 지시했으며, 이는 보드의 결정을 무시할 수 있음을 보여준다."
+        },
+        {
+          "question": "역사적으로 원주민 지명이 정착민 이름으로 대체된 주요 이유는 무엇인가?",
+          "options": [
+            "현지 식생을 반영하기 위해",
+            "정착민의 관점과 권력을 반영하기 위해",
+            "표준 철자 규칙을 적용하기 위해",
+            "인종적 비방어를 피하기 위해"
+          ],
+          "answer_index": 1,
+          "explanation": "본문은 원주민 고유 이름이 정착민에 의해 대체되었으며, 이는 문화적 관점과 권력 구조의 반영이라는 점을 강조한다."
+        }
+      ]
+    },
+    {
+      "id": "4809151d6199",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4",
+      "source": {
+        "type": "rss",
+        "name": "당근 기술 블로그 - Medium"
+      },
+      "published_at": "2026-12-21T02:34:11",
+      "summary": "데이터 누락을 조기에 감지해 품질 위험을 줄인다",
+      "positioning": null,
+      "tags": [
+        "iOS",
+        "SQL",
+        "BigQuery",
+        "Data Quality",
+        "Data Monitoring"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "데이터 파이프라인 성공 여부가 아니라 실제 데이터 적재 상태를 쿼리로 검증한다",
+          "timestamp": null
+        },
+        {
+          "point": "freshness, not_null, uniqueness 등 3가지 기본 검사를 정의하고 임계값 초과 시 알림을 발생시킨다",
+          "timestamp": null
+        },
+        {
+          "point": "주기적인 실행과 에이전트 활용으로 사람 개입 없이 자동 모니터링을 구현한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "쿼리 기반 신선도 검사를 특징 스토어에 적용해 오래된 피처 사용을 방지하고 모델 신뢰성을 높인다",
+        "거래 로그에 null·중복 검사 쿼리를 정기 실행해 재무 데이터 정합성을 확보한다",
+        "클라우드 자원 태그 규칙을 SQL 검증으로 자동화해 인프라 거버넌스와 비용 관리 효율을 개선한다"
+      ],
+      "quiz": [
+        {
+          "question": "데이터 품질을 평가할 때 “목적 적합성”이 의미하는 것은?",
+          "options": [
+            "데이터가 최신인지",
+            "데이터가 사용 목적에 맞는 신뢰성을 갖는지",
+            "데이터 양이 충분한지",
+            "데이터가 정형화된 형식인지"
+          ],
+          "answer_index": 1,
+          "explanation": "목적 적합성은 데이터가 특정 비즈니스 목적에 적합하고 신뢰할 수 있는지를 평가하는 개념이다."
+        },
+        {
+          "question": "다음 중 “uniqueness” 검사가 확인하는 내용은?",
+          "options": [
+            "데이터가 최신인지",
+            "NULL 값 존재 여부",
+            "중복 레코드 존재 여부",
+            "스키마 일관성"
           ],
           "answer_index": 2,
-          "explanation": "마이그레이션 과정에서 기존 팩스 번호를 그대로 유지해야 했으며, 화면·통신 인프라와 무유실 전송을 보장해야 했다."
+          "explanation": "uniqueness 검사는 동일 키가 중복되지 않았는지 확인하여 중복 레코드 여부를 판단한다."
         }
       ]
     }

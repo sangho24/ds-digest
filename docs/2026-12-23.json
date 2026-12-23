@@ -1,0 +1,324 @@
+{
+  "contract_version": 1,
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T14:40:09.345892+09:00",
+  "count": 5,
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-23.html",
+  "items": [
+    {
+      "id": "1a62cf4c2786",
+      "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
+      "url": "https://arxiv.org/abs/2612.35527v1",
+      "source": {
+        "type": "rss",
+        "name": "arXiv:cs.LG"
+      },
+      "published_at": "2026-12-21T18:59:57",
+      "summary": "GPU 메모리 절약과 디코딩 속도 2배 향상",
+      "positioning": "긴 컨텍스트 LLM 디코딩 시 KV 캐시를 CPU에 보관하고 GPU에 작은 작업 집합을 유지하는 기존 방법은 조회·전송 비용이 병목이 된다. 기존 적응형 재사용(ShadowKV, FreeKV)은 배치가 커질수록 교정 비율과 회수 중복으로 효율이 떨어진다. 본 논문은 이러한 흐름에서 정기적(Stride) 재사용 스케줄을 도입해 배치 전체에 걸쳐 선택·전송을 제거, 기존 방법 대비 높은 처리량을 달성한다.",
+      "tags": [
+        "StrideKV",
+        "ShadowKV",
+        "FreeKV",
+        "LServe",
+        "LongBench"
+      ],
+      "relevance": 9,
+      "key_points": [
+        {
+          "point": "KV 캐시 조회가 60K 컨텍스트에서 디코딩 시간의 77%를 차지하고, 적응형 재사용은 배치가 커질수록 교정 비율이 급증한다.",
+          "timestamp": null
+        },
+        {
+          "point": "인접 쿼리는 토큰 선택이 크게 겹치며, 매 단계가 아닌 매 두 단계마다 조회해도 top‑1 정확도가 99.4% 유지된다.",
+          "timestamp": null
+        },
+        {
+          "point": "StrideKV는 s=2 일정으로 KV를 주기적으로 조회하고 GPU 작업 집합을 전체 배치가 공유하도록 하여 기존 방법 대비 34‑66% 처리량 향상을 달성한다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "RAG 시스템에서 문서 임베딩을 일정 간격으로만 재조회해 배치 전체가 동일한 캐시를 공유함으로써 검색·전송 오버헤드를 감소시킨다.",
+        "실시간 비디오 스트리밍에서 프레임 특징 맵을 매 몇 프레임마다만 새로 계산하고 나머지는 GPU에 남은 작업 집합을 재사용해 처리량을 높인다.",
+        "대규모 온라인 추천에서 사용자 임베딩 캐시를 일정 주기로만 갱신하고, 그 사이에는 동일한 GPU 캐시를 여러 요청이 공유하도록 하여 CPU‑GPU 데이터 전송을 최소화한다."
+      ],
+      "quiz": [
+        {
+          "question": "StrideKV가 CPU‑GPU 전송 오버헤드를 감소시키는 핵심 이유는 무엇인가?",
+          "options": [
+            "매 단계마다 선택을 없애고 고정 스케줄로 KV를 조회한다",
+            "GPU 메모리를 크게 확장한다",
+            "KV 엔트리를 압축한다",
+            "CPU 전용으로 실행한다"
+          ],
+          "answer_index": 0,
+          "explanation": "StrideKV는 고정된 s 간격으로만 KV를 조회하고 그 사이에는 GPU‑상주 작업 집합을 배치 전체가 재사용하므로 매 단계 발생하던 선택·전송·동기화 비용이 사라진다."
+        },
+        {
+          "question": "FreeKV에서 배치 크기가 커질수록 성능이 크게 저하되는 주요 원인은?",
+          "options": [
+            "예측 회수와 연산이 겹쳐 회수 중복이 거의 사라져 회수가 전체 경로에 노출된다",
+            "모델 크기가 커지기 때문이다",
+            "CPU 대역폭이 부족해진다",
+            "메모리 단편화가 발생한다"
+          ],
+          "answer_index": 0,
+          "explanation": "FreeKV에서는 회수와 연산이 겹치는 비율이 배치 1에서 71.5%였지만 배치 32에서는 3.6%로 감소해 회수 단계가 전체 디코딩 경로에 거의 전부 포함돼 성능이 크게 떨어진다."
+        }
+      ]
+    },
+    {
+      "id": "c59247fe6d6a",
+      "title": "사람 손을 덜 타는 데이터 파이프라인",
+      "url": "https://toss.tech/article/dw-pipeline-automation",
+      "source": {
+        "type": "rss",
+        "name": "토스 기술 블로그, 토스 테크"
+      },
+      "published_at": "2026-12-21T08:08:00",
+      "summary": "다중 클러스터를 단일 레포로 관리해 파이프라인 자동화",
+      "positioning": null,
+      "tags": [
+        "Airflow",
+        "dbt",
+        "git-sync",
+        "Sparse Checkout",
+        "DAG"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "단일 레포를 여러 클러스터가 git‑sync와 Sparse Checkout으로 공유해 배포 효율성을 높인다",
+          "timestamp": null
+        },
+        {
+          "point": "Source yml을 원천 테이블과 동기화해 PR 수를 700건→1건으로 최소화한다",
+          "timestamp": null
+        },
+        {
+          "point": "공통 모듈을 한 레포에 두어 버전 관리와 코드 반영을 즉시 적용한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "다중 지역 Kubernetes 클러스터에 동일 레포를 sparse checkout으로 배포해 환경별 설정만 분리한다",
+        "데이터 카탈로그 메타데이터를 yml에 선언하고 CI 파이프라인에서 원천 스키마와 자동 동기화해 변경 검증을 자동화한다",
+        "CI 파이프라인의 비밀 및 리소스 풀 정의를 코드화해 여러 빌드 서버에 일관적으로 적용한다"
+      ],
+      "quiz": [
+        {
+          "question": "왜 단일 레포와 git‑sync·Sparse Checkout을 사용하면 클러스터 간 배포 작업이 줄어드는가?",
+          "options": [
+            "각 클러스터가 전체 레포를 받아 필요 없는 DAG를 파싱한다",
+            "변경을 한 번 머지하면 모든 클러스터에 자동으로 반영된다",
+            "Airflow 자체가 필요 없어져서",
+            "각 클러스터가 별도 브랜치를 유지한다"
+          ],
+          "answer_index": 1,
+          "explanation": "머지된 코드는 git‑sync가 각 클러스터에 주기적으로 가져오므로 별도 배포 단계가 필요 없으며, Sparse Checkout으로 불필요한 폴더를 제외해 효율성을 높인다."
+        },
+        {
+          "question": "Source yml을 원천 테이블과 동기화할 때 얻는 주요 이점은?",
+          "options": [
+            "PR 수가 증가한다",
+            "파이프라인 정의가 수동 수정 없이 일관성을 유지한다",
+            "센서가 필요 없어진다",
+            "각 테이블에 별도 버전을 부여한다"
+          ],
+          "answer_index": 1,
+          "explanation": "yml이 원천 스키마와 자동 동기화되면 정의가 틀릴 위험이 사라져 사람이 직접 수정할 필요가 없어진다."
+        }
+      ]
+    },
+    {
+      "id": "9800e51f0a9c",
+      "title": "Building a Data Monitoring System Where Anyone Can Create Monitors",
+      "url": "https://medium.com/daangn/building-a-data-monitoring-system-where-anyone-can-create-monitors-3c5a65539c4a?source=rss----4505f82a2dbd---4",
+      "source": {
+        "type": "rss",
+        "name": "당근 기술 블로그 - Medium"
+      },
+      "published_at": "2026-12-22T01:52:09",
+      "summary": "데이터 품질 모니터링으로 신뢰성 문제를 사전 차단하는 방법",
+      "positioning": null,
+      "tags": [
+        "iOS",
+        "Data Monitoring",
+        "Agents",
+        "Pipeline",
+        "Data Quality"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "데이터 품질은 ‘사용 적합성’으로 정의되며 6가지 품질 차원으로 구체화된다",
+          "timestamp": null
+        },
+        {
+          "point": "새 버전 앱 롤아웃, 파이프라인 성공 표시, 데이터 양 변동, 복잡한 의존성 등으로 품질 유지가 어렵다",
+          "timestamp": null
+        },
+        {
+          "point": "모니터링 시스템은 데이터 도착 여부, 볼륨 드리프트 감지, 정기 스케줄 실행, 에이전트 기반 자동 모니터 생성 기능을 제공한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "에이전트를 활용해 클라우드 인프라 메트릭 모니터를 자동 생성해 서버 상태 이상을 조기에 감지한다",
+        "ML 피처 스토어에 정기 데이터 품질 검사를 스케줄링해 피처 최신성 및 결측을 실시간으로 보장한다",
+        "거래 로그의 볼륨 드리프트 감지를 이용해 이커머스 트래픽 급증을 빠르게 알림으로 전환한다"
+      ],
+      "quiz": [
+        {
+          "question": "새 버전 iOS 앱에서 데이터가 점진적으로 누락되는 것이 감지하기 어려운 주요 이유는?",
+          "options": [
+            "파이프라인이 성공으로 표시돼 문제를 숨긴다",
+            "데이터가 실시간으로 처리되지 않는다",
+            "로그가 암호화되어 있다",
+            "데이터 스키마가 변경된다"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에서는 파이프라인이 성공으로 표시돼도 데이터 누락을 놓치기 쉽다고 설명한다."
+        },
+        {
+          "question": "‘fitness for use’가 데이터 품질 평가에서 의미하는 것은?",
+          "options": [
+            "데이터가 최신인지 여부",
+            "데이터가 사용 목적에 적합한지 여부",
+            "데이터 양이 충분한지 여부",
+            "데이터가 암호화된 여부"
+          ],
+          "answer_index": 1,
+          "explanation": "‘fitness for use’는 데이터를 현재 사용 목적에 얼마나 신뢰하고 활용할 수 있는지를 의미한다."
+        }
+      ]
+    },
+    {
+      "id": "594106058c2d",
+      "title": "A map of almost 40k places in the US that have been renamed",
+      "url": "https://www.beautifulpublicdata.com/places-renamed/",
+      "source": {
+        "type": "rss",
+        "name": "HackerNews"
+      },
+      "published_at": null,
+      "summary": "지명 변천 데이터가 정책·문화 분석에 활용 가능",
+      "positioning": null,
+      "tags": [
+        "Denali",
+        "Mount McKinley",
+        "US Board on Geographic Names",
+        "Gulf of America",
+        "Lake Ontario"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "원주민 고유 지명이 정착민 이름과 때때로 인종적 비방어로 대체돼 왔다",
+          "timestamp": null
+        },
+        {
+          "point": "연방 정부는 행정명령으로 기존 지명(예: Denali)을 빠르게 바꿀 수 있다",
+          "timestamp": null
+        },
+        {
+          "point": "US Board on Geographic Names가 4만 개 이상의 이름 변경 기록을 관리하며 데이터 분석에 활용 가능하다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "지명 변경 추적 방식을 전자상거래 제품명 리브랜딩 모니터링에 적용해 브랜드 변동을 실시간 파악한다",
+        "API 엔드포인트 버전·폐기 정보를 지명 데이터베이스와 유사한 구조로 관리해 서비스 호환성을 자동 검증한다",
+        "기업 법인명 변경 기록을 지명 변천 데이터와 연동해 규제·컴플라이언스 위험을 사전 탐지한다"
+      ],
+      "quiz": [
+        {
+          "question": "연방 지도상의 지명은 왜 행정명령으로 빠르게 바뀔 수 있는가?",
+          "options": [
+            "US Board on Geographic Names가 절대 권한을 갖고 있기 때문",
+            "대통령의 행정명령이 보드 결정을 무시할 수 있기 때문",
+            "주 정부가 직접 이름을 지정하기 때문",
+            "지역 주민 투표가 필수이기 때문"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 트럼프 대통령은 2025년 행정명령으로 30일 이내에 이름을 복구하도록 지시했으며, 이는 보드의 결정을 무시할 수 있음을 보여준다."
+        },
+        {
+          "question": "역사적으로 원주민 지명이 정착민 이름으로 대체된 주요 이유는 무엇인가?",
+          "options": [
+            "현지 식생을 반영하기 위해",
+            "정착민의 관점과 권력을 반영하기 위해",
+            "표준 철자 규칙을 적용하기 위해",
+            "인종적 비방어를 피하기 위해"
+          ],
+          "answer_index": 1,
+          "explanation": "본문은 원주민 고유 이름이 정착민에 의해 대체되었으며, 이는 문화적 관점과 권력 구조의 반영이라는 점을 강조한다."
+        }
+      ]
+    },
+    {
+      "id": "4809151d6199",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4",
+      "source": {
+        "type": "rss",
+        "name": "당근 기술 블로그 - Medium"
+      },
+      "published_at": "2026-12-21T02:34:11",
+      "summary": "데이터 누락을 조기에 감지해 품질 위험을 줄인다",
+      "positioning": null,
+      "tags": [
+        "iOS",
+        "SQL",
+        "BigQuery",
+        "Data Quality",
+        "Data Monitoring"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "데이터 파이프라인 성공 여부가 아니라 실제 데이터 적재 상태를 쿼리로 검증한다",
+          "timestamp": null
+        },
+        {
+          "point": "freshness, not_null, uniqueness 등 3가지 기본 검사를 정의하고 임계값 초과 시 알림을 발생시킨다",
+          "timestamp": null
+        },
+        {
+          "point": "주기적인 실행과 에이전트 활용으로 사람 개입 없이 자동 모니터링을 구현한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "쿼리 기반 신선도 검사를 특징 스토어에 적용해 오래된 피처 사용을 방지하고 모델 신뢰성을 높인다",
+        "거래 로그에 null·중복 검사 쿼리를 정기 실행해 재무 데이터 정합성을 확보한다",
+        "클라우드 자원 태그 규칙을 SQL 검증으로 자동화해 인프라 거버넌스와 비용 관리 효율을 개선한다"
+      ],
+      "quiz": [
+        {
+          "question": "데이터 품질을 평가할 때 “목적 적합성”이 의미하는 것은?",
+          "options": [
+            "데이터가 최신인지",
+            "데이터가 사용 목적에 맞는 신뢰성을 갖는지",
+            "데이터 양이 충분한지",
+            "데이터가 정형화된 형식인지"
+          ],
+          "answer_index": 1,
+          "explanation": "목적 적합성은 데이터가 특정 비즈니스 목적에 적합하고 신뢰할 수 있는지를 평가하는 개념이다."
+        },
+        {
+          "question": "다음 중 “uniqueness” 검사가 확인하는 내용은?",
+          "options": [
+            "데이터가 최신인지",
+            "NULL 값 존재 여부",
+            "중복 레코드 존재 여부",
+            "스키마 일관성"
+          ],
+          "answer_index": 2,
+          "explanation": "uniqueness 검사는 동일 키가 중복되지 않았는지 확인하여 중복 레코드 여부를 판단한다."
+        }
+      ]
+    }
+  ]
+}
