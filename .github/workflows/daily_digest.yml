@@ -56,6 +56,10 @@ jobs:
         run: python scripts/preflight.py
 
       - name: Run daily digest
+        # 작업 제한(6시간)에 걸리면 cancelled 로 끝나 아래 실패 알림이 나가지 않는다
+        # (2026-11-27~12-26 사이 12회). 스텝 제한은 실패로 처리되므로 그보다 먼저 멈춘다.
+        # 평소 20~30분, 긴 429 대기 예산 2시간(GROQ_WAIT_BUDGET_SECONDS)을 더한 값보다 넉넉히 둔다.
+        timeout-minutes: 240
         # 실패 케이스 C: YouTube transcript API가 GitHub Actions IP 차단
         #   대응: YOUTUBE_COOKIES secret에 쿠키 파일(Netscape 형식)을 base64 인코딩해서 저장
         #   쿠키 추출 방법: 브라우저에서 youtube.com 로그인 후
@@ -179,7 +183,7 @@ jobs:
       # 실패 원인이 통째로 묻혔다(PROGRESS §44). 정본 채널과 이메일로 보낸다.
       # evals.alert는 표준 라이브러리만 쓰므로 의존성 설치가 실패한 뒤에도 돈다.
       - name: Notify failure
-        if: failure()
+        if: ${{ failure() || cancelled() }}
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}

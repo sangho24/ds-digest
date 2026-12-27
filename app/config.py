@@ -39,6 +39,12 @@ class Settings(BaseSettings):
     # 폐기 대상도 하나로 준다. (analyzer._RANKING_JSON_SCHEMA 참조)
     groq_ranking_model: str = "openai/gpt-oss-120b"
 
+    # 429 의 긴 대기(1회 GROQ_LONG_WAIT_SECONDS 초과)를 한 번의 실행에서 합쳐 몇 초까지
+    # 허용할지. 하루 토큰 한도에 걸리면 Retry-After 가 건당 30~40분이라, 다 기다리면
+    # GitHub Actions 작업 제한(6시간)에 걸려 그날 발행이 통째로 사라진다
+    # (실측 2026-11-27~12-26 사이 12회 취소). 넘으면 기다리지 않고 실패로 올린다.
+    groq_wait_budget_seconds: int = 7200
+
     # Database
     supabase_url: str = ""
     supabase_key: str = ""

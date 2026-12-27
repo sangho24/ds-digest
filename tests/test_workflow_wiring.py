@@ -129,3 +129,15 @@ def test_env_example_lists_the_effect_settings():
     text = (ROOT / ".env.example").read_text(encoding="utf-8")
     for name in ("EFFECT_HOLDOUT_SLOTS", "EFFECT_HOLDOUT_RATE", "TRACK_CLICKS"):
         assert f"\n{name}=" in text, name
+
+
+def test_digest_stops_before_the_job_limit_and_still_alerts():
+    """작업 제한(6시간)에 걸리면 cancelled 로 끝나 failure() 알림이 나가지 않는다.
+
+    실측 2026-11-27~12-26: 12회가 이렇게 취소됐고 알림은 한 번도 가지 않았다.
+    """
+    steps = _steps("daily_digest.yml", "digest")
+    digest = next(s for s in steps if s.get("name") == "Run daily digest")
+    assert digest.get("timeout-minutes", 360) < 360
+    notify = next(s for s in steps if "evals.alert" in (s.get("run") or ""))
+    assert "failure()" in notify["if"] and "cancelled()" in notify["if"]

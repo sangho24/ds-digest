@@ -1213,6 +1213,8 @@ class _GroqPacer:
         self._lock: asyncio.Lock | None = None
         self._lock_loop: asyncio.AbstractEventLoop | None = None
         self.states: dict[str, _GroqModelState] = {}
+        # 이번 실행에서 긴 429 대기에 쓴 시간(초). 모델이 달라도 시계는 하나라 합산한다.
+        self.long_wait_spent: float = 0.0
 
     def _get_lock(self) -> asyncio.Lock:
         """이벤트 루프마다 Lock 을 새로 만든다. 테스트가 asyncio.run 을 여러 번
@@ -1236,6 +1238,15 @@ class _GroqPacer:
     @property
     def has_observation(self) -> bool:
         return any(s.has_observation for s in self.states.values())
+
+    def spend_long_wait(self, seconds: float, budget: float) -> bool:
+        """긴 429 대기를 예산에서 뺀다. 예산을 넘기면 빼지 않고 False."""
+        if seconds <= GROQ_LONG_WAIT_SECONDS:
+            return True
+        if self.long_wait_spent + seconds > budget:
+            return False
+        self.long_wait_spent += seconds
+        return True
 
     @staticmethod
     def raw_prompt_tokens(prompt: str) -> float:
@@ -1311,6 +1322,10 @@ class _GroqPacer:
             return
         self.state_for(reservation.model).release(reservation)
 
+
+# 이보다 긴 429 대기만 실행 전체 예산(settings.groq_wait_budget_seconds)에서 뺀다.
+# 분당 한도 대기는 길어야 1분 남짓이고 곧 풀리므로 예산과 무관하게 기다린다.
+GROQ_LONG_WAIT_SECONDS = 120.0
 
 # 프로세스 전체가 공유하는 단일 페이서. 메타데이터 랭킹·상대 랭킹 등 모든
 # _call_groq 호출처가 같은 한도를 나눠 쓰므로 인스턴스도 하나여야 한다.
@@ -1406,6 +1421,19 @@ async def _call_groq(
                 pacer.observe(resp.headers, reservation=reservation)
                 limit_type = _groq_limit_type(resp)
                 retry_after = _groq_retry_wait(resp, limit_type)
+                if attempt < _retry and not pacer.spend_long_wait(
+                    retry_after, settings.groq_wait_budget_seconds
+                ):
+                    # 여기서 더 기다리면 작업 제한시간에 걸려 이미 끝낸 분석까지 버린다.
+                    # 이 호출만 포기하면 호출처가 폴백하거나 그 항목만 건너뛴다.
+                    logger.warning(
+                        "groq_wait_budget_exhausted",
+                        wait_seconds=retry_after,
+                        waited_seconds=round(pacer.long_wait_spent),
+                        budget_seconds=settings.groq_wait_budget_seconds,
+                        limit_type=limit_type,
+                    )
+                    resp.raise_for_status()
                 if attempt < _retry:
                     logger.warning(
                         "groq_rate_limited",

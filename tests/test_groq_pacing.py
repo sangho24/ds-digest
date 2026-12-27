@@ -26,6 +26,7 @@ import structlog
 
 import app.analyzer as analyzer
 from app.config import get_settings
+from app.models import RawContent, SourceType, UserProfile
 
 
 @pytest.fixture(autouse=True)
@@ -794,3 +795,57 @@ def test_window_server_scenario_has_no_double_wait(monkeypatch):
     assert r["paced_after_429"] == 0, r
     # 창 모델에서도 총 소요가 429 만 쓰던 시절(약 929초)보다 늘지는 않아야 한다
     assert r["total"] <= 930, r
+
+
+# ──────────────────────────────────────────────
+# 긴 대기 예산 (하루 토큰 한도)
+# ──────────────────────────────────────────────
+
+def _limited(seconds: float) -> _Resp:
+    return _Resp(429, {"error": {"type": "tokens"}}, headers={"Retry-After": str(seconds)})
+
+
+def test_long_waits_share_one_budget_across_calls(monkeypatch):
+    """하루 한도에 걸리면 건당 30분씩 기다린다. 합계가 예산을 넘으면 즉시 포기한다."""
+    clock = _Clock(monkeypatch)
+    monkeypatch.setenv("GROQ_WAIT_BUDGET_SECONDS", "4000")
+    get_settings.cache_clear()
+    _record_posts(monkeypatch, [_limited(1799), _ok(), _limited(1799), _ok(), _limited(1799)])
+
+    _run(analyzer._call_groq(PROMPT))
+    _run(analyzer._call_groq(PROMPT))
+    with structlog.testing.capture_logs() as logs:
+        with pytest.raises(httpx.HTTPStatusError):
+            _run(analyzer._call_groq(PROMPT))
+
+    assert clock.sleeps == [pytest.approx(1800.0), pytest.approx(1800.0)]
+    event = next(e for e in logs if e["event"] == "groq_wait_budget_exhausted")
+    assert event["waited_seconds"] == 3600
+
+
+def test_short_waits_are_allowed_after_budget_is_spent(monkeypatch):
+    """예산을 다 써도 분당 한도 대기(120초 이하)는 계속 기다린다."""
+    clock = _Clock(monkeypatch)
+    monkeypatch.setenv("GROQ_WAIT_BUDGET_SECONDS", "0")
+    get_settings.cache_clear()
+    _record_posts(monkeypatch, [_limited(30), _ok()])
+
+    assert _run(analyzer._call_groq(PROMPT)) == {"depth": 4}
+    assert clock.sleeps == [pytest.approx(31.0)]
+
+
+def test_budget_exhaustion_drops_one_item_not_the_run(monkeypatch):
+    """예산이 끝나도 분석 함수는 예외 대신 0점 항목을 돌려준다. 발행은 계속된다."""
+    clock = _Clock(monkeypatch)
+    monkeypatch.setenv("GROQ_WAIT_BUDGET_SECONDS", "0")
+    get_settings.cache_clear()
+    _record_posts(monkeypatch, [_limited(1800)])
+    item = RawContent(
+        source_type=SourceType.RSS, source_name="블로그", title="제목", url="https://example.com/a", body="본문 " * 400
+    )
+
+    result = _run(analyzer.analyze_content(item, UserProfile()))
+
+    assert result.relevance_score == 0
+    assert "분석 중 오류" in (result.skip_reason or "")
+    assert clock.sleeps == []
