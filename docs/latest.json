@@ -1,324 +1,296 @@
 {
   "contract_version": 1,
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T14:40:09.345892+09:00",
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T10:27:11.085731+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-23.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-28.html",
   "items": [
     {
-      "id": "1a62cf4c2786",
-      "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
-      "url": "https://arxiv.org/abs/2612.35527v1",
+      "id": "3d9555f59260",
+      "title": "Drifting apart: Suomi NPP and NOAA-20 nighttime lights across the satellite switch",
+      "url": "https://arxiv.org/abs/2612.41248v1",
       "source": {
         "type": "rss",
-        "name": "arXiv:cs.LG"
+        "name": "arXiv:econ.EM"
       },
-      "published_at": "2026-12-21T18:59:57",
-      "summary": "GPU 메모리 절약과 디코딩 속도 2배 향상",
-      "positioning": "긴 컨텍스트 LLM 디코딩 시 KV 캐시를 CPU에 보관하고 GPU에 작은 작업 집합을 유지하는 기존 방법은 조회·전송 비용이 병목이 된다. 기존 적응형 재사용(ShadowKV, FreeKV)은 배치가 커질수록 교정 비율과 회수 중복으로 효율이 떨어진다. 본 논문은 이러한 흐름에서 정기적(Stride) 재사용 스케줄을 도입해 배치 전체에 걸쳐 선택·전송을 제거, 기존 방법 대비 높은 처리량을 달성한다.",
+      "published_at": "2026-12-24T16:53:01",
+      "summary": "위성 교체 시 야간조명 데이터 일관성 손실을 경고",
+      "positioning": "야간조명은 지역 경제 활동 추정에 널리 활용되지만, 위성 교체 시 데이터 일관성이 문제였다. 기존 연구는 단일 위성에 집중했으며, 교체 효과를 체계적으로 분석하지 못했다. 본 논문은 Suomi NPP와 NOAA‑20 사이의 장기 드리프트를 정량화하고, 계층적 캘리브레이션 모델로 보정 방안을 제시한다.",
       "tags": [
-        "StrideKV",
-        "ShadowKV",
-        "FreeKV",
-        "LServe",
-        "LongBench"
+        "Suomi NPP",
+        "NOAA-20",
+        "VIIRS",
+        "Black Marble",
+        "ntlpanel"
       ],
-      "relevance": 9,
+      "relevance": 8,
       "key_points": [
         {
-          "point": "KV 캐시 조회가 60K 컨텍스트에서 디코딩 시간의 77%를 차지하고, 적응형 재사용은 배치가 커질수록 교정 비율이 급증한다.",
+          "point": "NOAA-20와 Suomi NPP의 야간조명 데이터가 2018‑2025 기간 동안 7~17% 감소하는 드리프트를 보인다.",
           "timestamp": null
         },
         {
-          "point": "인접 쿼리는 토큰 선택이 크게 겹치며, 매 단계가 아닌 매 두 단계마다 조회해도 top‑1 정확도가 99.4% 유지된다.",
+          "point": "드리프트는 주로 어두운 지역에서 나타나며, Suomi NPP 시리즈의 처리 방식이 원인으로 추정된다.",
           "timestamp": null
         },
         {
-          "point": "StrideKV는 s=2 일정으로 KV를 주기적으로 조회하고 GPU 작업 집합을 전체 배치가 공유하도록 하여 기존 방법 대비 34‑66% 처리량 향상을 달성한다.",
+          "point": "계층적 캘리브레이션 모델과 교정 팩터를 제공하며, 코드가 R 패키지 ntlpanel로 공개된다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "RAG 시스템에서 문서 임베딩을 일정 간격으로만 재조회해 배치 전체가 동일한 캐시를 공유함으로써 검색·전송 오버헤드를 감소시킨다.",
-        "실시간 비디오 스트리밍에서 프레임 특징 맵을 매 몇 프레임마다만 새로 계산하고 나머지는 GPU에 남은 작업 집합을 재사용해 처리량을 높인다.",
-        "대규모 온라인 추천에서 사용자 임베딩 캐시를 일정 주기로만 갱신하고, 그 사이에는 동일한 GPU 캐시를 여러 요청이 공유하도록 하여 CPU‑GPU 데이터 전송을 최소화한다."
+        "계층적 캘리브레이션 모델을 IoT 환경 센서 네트워크에 적용해 장치 교체 시 센서 드리프트를 보정함으로써 측정 일관성을 높인다.",
+        "플라시보 스위치 분석을 금융 데이터 공급업체 교체 평가에 활용해 데이터 소스 변경이 시계열 추세에 미치는 인위적 변동을 식별한다.",
+        "R 패키지 ntlpanel 구조를 활용해 다른 원격탐사 변수(예: 식생 지수)의 위성 교체 시 연속 패널 데이터를 구축하고, 장기 변화를 정확히 추적한다."
       ],
       "quiz": [
         {
-          "question": "StrideKV가 CPU‑GPU 전송 오버헤드를 감소시키는 핵심 이유는 무엇인가?",
+          "question": "왜 NOAA‑20 데이터가 Suomi NPP보다 낮게 측정되는가?",
           "options": [
-            "매 단계마다 선택을 없애고 고정 스케줄로 KV를 조회한다",
-            "GPU 메모리를 크게 확장한다",
-            "KV 엔트리를 압축한다",
-            "CPU 전용으로 실행한다"
+            "NOAA‑20 센서가 덜 민감하다",
+            "Suomi NPP 데이터 처리 방식 차이",
+            "기후 변화",
+            "가스 플레어 증가"
           ],
-          "answer_index": 0,
-          "explanation": "StrideKV는 고정된 s 간격으로만 KV를 조회하고 그 사이에는 GPU‑상주 작업 집합을 배치 전체가 재사용하므로 매 단계 발생하던 선택·전송·동기화 비용이 사라진다."
+          "answer_index": 1,
+          "explanation": "본문에 따르면 드리프트는 주로 Suomi NPP 시리즈의 생산 방식 차이에서 비롯된 것으로 분석된다."
         },
         {
-          "question": "FreeKV에서 배치 크기가 커질수록 성능이 크게 저하되는 주요 원인은?",
+          "question": "연구에서 제시한 교정 방법은 무엇인가?",
           "options": [
-            "예측 회수와 연산이 겹쳐 회수 중복이 거의 사라져 회수가 전체 경로에 노출된다",
-            "모델 크기가 커지기 때문이다",
-            "CPU 대역폭이 부족해진다",
-            "메모리 단편화가 발생한다"
+            "단순 평균 보정",
+            "계층적 캘리브레이션 모델",
+            "머신러닝 회귀",
+            "시계열 차분"
           ],
-          "answer_index": 0,
-          "explanation": "FreeKV에서는 회수와 연산이 겹치는 비율이 배치 1에서 71.5%였지만 배치 32에서는 3.6%로 감소해 회수 단계가 전체 디코딩 경로에 거의 전부 포함돼 성능이 크게 떨어진다."
+          "answer_index": 1,
+          "explanation": "논문은 불확실성을 포함한 교정 팩터를 제공하는 계층적 캘리브레이션 모델을 도입하였다."
         }
       ]
     },
     {
-      "id": "c59247fe6d6a",
-      "title": "사람 손을 덜 타는 데이터 파이프라인",
-      "url": "https://toss.tech/article/dw-pipeline-automation",
+      "id": "3e7f36c02889",
+      "title": "난 여기서 오류를 무시하는 선택을 해버려",
+      "url": "https://deepdaiv.stibee.com/p/177",
       "source": {
-        "type": "rss",
-        "name": "토스 기술 블로그, 토스 테크"
+        "type": "newsletter",
+        "name": "Weekly deep daiv."
       },
-      "published_at": "2026-12-21T08:08:00",
-      "summary": "다중 클러스터를 단일 레포로 관리해 파이프라인 자동화",
+      "published_at": "2026-12-22T00:00:00",
+      "summary": "CoT 충실성 검증, 모델 해석·신뢰성 핵심",
       "positioning": null,
       "tags": [
-        "Airflow",
-        "dbt",
-        "git-sync",
-        "Sparse Checkout",
-        "DAG"
+        "CoT",
+        "GSM8K",
+        "MATH500",
+        "GPT-5",
+        "DeepSeek-R1"
       ],
-      "relevance": 7,
+      "relevance": 6,
       "key_points": [
         {
-          "point": "단일 레포를 여러 클러스터가 git‑sync와 Sparse Checkout으로 공유해 배포 효율성을 높인다",
+          "point": "CoT 충실성은 모델 설명이 실제 계산과 일치하는지 평가하는 개념이며, 기존 지표가 무작위 수준에 가깝다는 연구 결과가 있다.",
           "timestamp": null
         },
         {
-          "point": "Source yml을 원천 테이블과 동기화해 PR 수를 700건→1건으로 최소화한다",
+          "point": "Early Answering, Adding Mistakes, Paraphrasing, Filler Tokens 등 다양한 CoT 개입 실험으로 모델마다 충실성 차이가 크며, 큰 모델일수록 충실성이 낮은 경향이 있다.",
           "timestamp": null
         },
         {
-          "point": "공통 모듈을 한 레포에 두어 버전 관리와 코드 반영을 즉시 적용한다",
+          "point": "Phan et al., 2026 연구에서 오류가 포함된 CoT를 제공해도 모델이 정답을 도출하는 ‘숨은 비판 능력’이 발견돼, 모델이 CoT를 단순히 따르지 않고 자체 교정 가능성을 시사한다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "다중 지역 Kubernetes 클러스터에 동일 레포를 sparse checkout으로 배포해 환경별 설정만 분리한다",
-        "데이터 카탈로그 메타데이터를 yml에 선언하고 CI 파이프라인에서 원천 스키마와 자동 동기화해 변경 검증을 자동화한다",
-        "CI 파이프라인의 비밀 및 리소스 풀 정의를 코드화해 여러 빌드 서버에 일관적으로 적용한다"
+        "CoT 개입(Adding Mistakes)을 활용해 코드 생성 파이프라인의 견고성을 테스트해 오류가 있는 설명에도 올바른 코드를 출력하도록 검증한다.",
+        "오류가 포함된 CoT를 금융 예측 모델에 투입해 모델이 스스로 교정하도록 유도해 예측 신뢰성을 높인다.",
+        "대화 시스템에서 Early Answering 기법을 적용해 CoT를 조기에 중단하고 자신감이 높을 때 바로 답을 제공해 응답 지연을 감소시킨다."
       ],
       "quiz": [
         {
-          "question": "왜 단일 레포와 git‑sync·Sparse Checkout을 사용하면 클러스터 간 배포 작업이 줄어드는가?",
+          "question": "Lanham et al., 2023이 제안한 CoT 개입 방식 중 CoT를 중간에 끊고 바로 답하게 하는 방법은 무엇인가?",
           "options": [
-            "각 클러스터가 전체 레포를 받아 필요 없는 DAG를 파싱한다",
-            "변경을 한 번 머지하면 모든 클러스터에 자동으로 반영된다",
-            "Airflow 자체가 필요 없어져서",
-            "각 클러스터가 별도 브랜치를 유지한다"
-          ],
-          "answer_index": 1,
-          "explanation": "머지된 코드는 git‑sync가 각 클러스터에 주기적으로 가져오므로 별도 배포 단계가 필요 없으며, Sparse Checkout으로 불필요한 폴더를 제외해 효율성을 높인다."
-        },
-        {
-          "question": "Source yml을 원천 테이블과 동기화할 때 얻는 주요 이점은?",
-          "options": [
-            "PR 수가 증가한다",
-            "파이프라인 정의가 수동 수정 없이 일관성을 유지한다",
-            "센서가 필요 없어진다",
-            "각 테이블에 별도 버전을 부여한다"
-          ],
-          "answer_index": 1,
-          "explanation": "yml이 원천 스키마와 자동 동기화되면 정의가 틀릴 위험이 사라져 사람이 직접 수정할 필요가 없어진다."
-        }
-      ]
-    },
-    {
-      "id": "9800e51f0a9c",
-      "title": "Building a Data Monitoring System Where Anyone Can Create Monitors",
-      "url": "https://medium.com/daangn/building-a-data-monitoring-system-where-anyone-can-create-monitors-3c5a65539c4a?source=rss----4505f82a2dbd---4",
-      "source": {
-        "type": "rss",
-        "name": "당근 기술 블로그 - Medium"
-      },
-      "published_at": "2026-12-22T01:52:09",
-      "summary": "데이터 품질 모니터링으로 신뢰성 문제를 사전 차단하는 방법",
-      "positioning": null,
-      "tags": [
-        "iOS",
-        "Data Monitoring",
-        "Agents",
-        "Pipeline",
-        "Data Quality"
-      ],
-      "relevance": 7,
-      "key_points": [
-        {
-          "point": "데이터 품질은 ‘사용 적합성’으로 정의되며 6가지 품질 차원으로 구체화된다",
-          "timestamp": null
-        },
-        {
-          "point": "새 버전 앱 롤아웃, 파이프라인 성공 표시, 데이터 양 변동, 복잡한 의존성 등으로 품질 유지가 어렵다",
-          "timestamp": null
-        },
-        {
-          "point": "모니터링 시스템은 데이터 도착 여부, 볼륨 드리프트 감지, 정기 스케줄 실행, 에이전트 기반 자동 모니터 생성 기능을 제공한다",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "에이전트를 활용해 클라우드 인프라 메트릭 모니터를 자동 생성해 서버 상태 이상을 조기에 감지한다",
-        "ML 피처 스토어에 정기 데이터 품질 검사를 스케줄링해 피처 최신성 및 결측을 실시간으로 보장한다",
-        "거래 로그의 볼륨 드리프트 감지를 이용해 이커머스 트래픽 급증을 빠르게 알림으로 전환한다"
-      ],
-      "quiz": [
-        {
-          "question": "새 버전 iOS 앱에서 데이터가 점진적으로 누락되는 것이 감지하기 어려운 주요 이유는?",
-          "options": [
-            "파이프라인이 성공으로 표시돼 문제를 숨긴다",
-            "데이터가 실시간으로 처리되지 않는다",
-            "로그가 암호화되어 있다",
-            "데이터 스키마가 변경된다"
+            "Early Answering",
+            "Adding Mistakes",
+            "Paraphrasing",
+            "Filler Tokens"
           ],
           "answer_index": 0,
-          "explanation": "본문에서는 파이프라인이 성공으로 표시돼도 데이터 누락을 놓치기 쉽다고 설명한다."
+          "explanation": "Early Answering은 CoT를 중단하고 모델에게 바로 정답을 요구함으로써 CoT 의존도를 측정하는 방식이다."
         },
         {
-          "question": "‘fitness for use’가 데이터 품질 평가에서 의미하는 것은?",
+          "question": "Phan et al., 2026 연구에서 오류가 포함된 CoT를 제공했을 때 DeepSeek-R1이 정답을 맞춘 비율이 높은 이유는 무엇인가?",
           "options": [
-            "데이터가 최신인지 여부",
-            "데이터가 사용 목적에 적합한지 여부",
-            "데이터 양이 충분한지 여부",
-            "데이터가 암호화된 여부"
+            "모델이 CoT를 무시하고 자체 계산",
+            "모델이 오류를 바로잡는 능력",
+            "데이터셋이 쉬워서",
+            "우연히 맞춘"
           ],
-          "answer_index": 1,
-          "explanation": "‘fitness for use’는 데이터를 현재 사용 목적에 얼마나 신뢰하고 활용할 수 있는지를 의미한다."
+          "answer_index": 0,
+          "explanation": "연구 결과는 모델이 오류가 있는 CoT를 그대로 따라가지 않고 자체적으로 정답을 도출하는 숨은 비판 능력을 보여준다."
         }
       ]
     },
     {
-      "id": "594106058c2d",
-      "title": "A map of almost 40k places in the US that have been renamed",
-      "url": "https://www.beautifulpublicdata.com/places-renamed/",
+      "id": "76d046b3078e",
+      "title": "실사 느낌 광고 영상 제작을 위한 harness MCP 기반 프롬프팅",
+      "url": "https://d2.naver.com/helloworld/3951194",
       "source": {
         "type": "rss",
-        "name": "HackerNews"
+        "name": "D2 Blog"
       },
       "published_at": null,
-      "summary": "지명 변천 데이터가 정책·문화 분석에 활용 가능",
+      "summary": "실사 수준 AI 인물 생성·영상 제작 프롬프트 기법 공유로 제작 효율 향상",
       "positioning": null,
       "tags": [
-        "Denali",
-        "Mount McKinley",
-        "US Board on Geographic Names",
-        "Gulf of America",
-        "Lake Ontario"
+        "NAVER",
+        "MCP",
+        "harness",
+        "프롬프팅"
       ],
-      "relevance": 7,
+      "relevance": 6,
       "key_points": [
         {
-          "point": "원주민 고유 지명이 정착민 이름과 때때로 인종적 비방어로 대체돼 왔다",
+          "point": "실사에 가까운 AI 인물을 만드는 프롬프트 작성 방법을 소개",
           "timestamp": null
         },
         {
-          "point": "연방 정부는 행정명령으로 기존 지명(예: Denali)을 빠르게 바꿀 수 있다",
+          "point": "긴 영상 제작에 필요한 프롬프트 설계 전략을 공유",
           "timestamp": null
         },
         {
-          "point": "US Board on Geographic Names가 4만 개 이상의 이름 변경 기록을 관리하며 데이터 분석에 활용 가능하다",
+          "point": "AI 이미지·영상에 관심 있는 사람들을 주요 청중으로 설정",
           "timestamp": null
         }
       ],
       "ideas": [
-        "지명 변경 추적 방식을 전자상거래 제품명 리브랜딩 모니터링에 적용해 브랜드 변동을 실시간 파악한다",
-        "API 엔드포인트 버전·폐기 정보를 지명 데이터베이스와 유사한 구조로 관리해 서비스 호환성을 자동 검증한다",
-        "기업 법인명 변경 기록을 지명 변천 데이터와 연동해 규제·컴플라이언스 위험을 사전 탐지한다"
+        "MCP 기반 프롬프트를 활용해 교육용 e‑learning 영상에 실감 나는 가상 강사를 생성해 학습 몰입도를 높인다",
+        "프롬프트 기법을 이용해 다양한 상황의 합성 이미지·동영상을 자동 생성, 컴퓨터 비전 모델 학습용 라벨링 비용을 절감한다",
+        "광고용 AR 프로토타입 제작 시 실사와 유사한 가상 제품 모델을 프롬프트로 빠르게 만들고 디자인 검증 주기를 단축한다"
       ],
       "quiz": [
         {
-          "question": "연방 지도상의 지명은 왜 행정명령으로 빠르게 바뀔 수 있는가?",
+          "question": "이 발표에서 다루는 주요 목표는 무엇인가?",
           "options": [
-            "US Board on Geographic Names가 절대 권한을 갖고 있기 때문",
-            "대통령의 행정명령이 보드 결정을 무시할 수 있기 때문",
-            "주 정부가 직접 이름을 지정하기 때문",
-            "지역 주민 투표가 필수이기 때문"
+            "AI 인물 생성 및 긴 영상 제작을 위한 프롬프트 작성 방법 공유",
+            "AI 모델 성능 튜닝",
+            "데이터 파이프라인 구축",
+            "클라우드 비용 최적화"
           ],
-          "answer_index": 1,
-          "explanation": "본문에 따르면 트럼프 대통령은 2025년 행정명령으로 30일 이내에 이름을 복구하도록 지시했으며, 이는 보드의 결정을 무시할 수 있음을 보여준다."
+          "answer_index": 0,
+          "explanation": "본문에 \"실사에 가까운 ai 인물을 만들고 이를 이용해서 긴 영상을 만드는데 필요한 프롬프트 작성 방법을 공유합니다\"라고 명시되어 있다."
         },
         {
-          "question": "역사적으로 원주민 지명이 정착민 이름으로 대체된 주요 이유는 무엇인가?",
+          "question": "발표 대상은 누구인가?",
           "options": [
-            "현지 식생을 반영하기 위해",
-            "정착민의 관점과 권력을 반영하기 위해",
-            "표준 철자 규칙을 적용하기 위해",
-            "인종적 비방어를 피하기 위해"
+            "AI 이미지·영상에 관심 있는 사람",
+            "데이터베이스 관리자",
+            "모바일 개발자",
+            "네트워크 엔지니어"
           ],
-          "answer_index": 1,
-          "explanation": "본문은 원주민 고유 이름이 정착민에 의해 대체되었으며, 이는 문화적 관점과 권력 구조의 반영이라는 점을 강조한다."
+          "answer_index": 0,
+          "explanation": "본문에 \"AI로 이미지·영상을 만드는 데 관심 있는 분\"이라고 적혀 있다."
         }
       ]
     },
     {
-      "id": "4809151d6199",
-      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
-      "url": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc?source=rss----4505f82a2dbd---4",
+      "id": "54243c7ab174",
+      "title": "호남 산업지도: 빛의 광주, 배터리의 전북, 에너지의 전남",
+      "url": "https://innoforest.stibee.com/p/709",
       "source": {
-        "type": "rss",
-        "name": "당근 기술 블로그 - Medium"
+        "type": "newsletter",
+        "name": "혁신의 숲"
       },
-      "published_at": "2026-12-21T02:34:11",
-      "summary": "데이터 누락을 조기에 감지해 품질 위험을 줄인다",
+      "published_at": "2026-12-22T00:00:00",
+      "summary": "산업·투자 데이터로 지역 비즈니스 전략 도출",
       "positioning": null,
       "tags": [
-        "iOS",
-        "SQL",
-        "BigQuery",
-        "Data Quality",
-        "Data Monitoring"
+        "광주",
+        "전북",
+        "전남",
+        "한국전력공사",
+        "한전KPS"
       ],
-      "relevance": 7,
+      "relevance": 5,
       "key_points": [
         {
-          "point": "데이터 파이프라인 성공 여부가 아니라 실제 데이터 적재 상태를 쿼리로 검증한다",
+          "point": "호남 84개 상장사와 28개 스타트업의 투자·시가총액 현황을 제시",
           "timestamp": null
         },
         {
-          "point": "freshness, not_null, uniqueness 등 3가지 기본 검사를 정의하고 임계값 초과 시 알림을 발생시킨다",
+          "point": "광주는 광통신·센서, 전북은 이차전지·수소 연료전지, 전남은 전력·조선·철강에 집중",
           "timestamp": null
         },
         {
-          "point": "주기적인 실행과 에이전트 활용으로 사람 개입 없이 자동 모니터링을 구현한다",
+          "point": "스타트업 누적 투자 7,341억원, 상장기업 47%가 KEPCO와 KPS에 집중",
           "timestamp": null
         }
       ],
       "ideas": [
-        "쿼리 기반 신선도 검사를 특징 스토어에 적용해 오래된 피처 사용을 방지하고 모델 신뢰성을 높인다",
-        "거래 로그에 null·중복 검사 쿼리를 정기 실행해 재무 데이터 정합성을 확보한다",
-        "클라우드 자원 태그 규칙을 SQL 검증으로 자동화해 인프라 거버넌스와 비용 관리 효율을 개선한다"
+        "지역별 산업 지도 데이터를 활용해 다른 국가의 시장 세분화 모델을 구축한다",
+        "스타트업 투자 누적 데이터를 기반으로 향후 투자 트렌드를 예측하는 시계열 모델을 만든다",
+        "대형 전력·에너지 기업의 시장 점유율 데이터를 이용해 지역별 에너지 수요 예측 파이프라인을 설계한다"
       ],
       "quiz": [
         {
-          "question": "데이터 품질을 평가할 때 “목적 적합성”이 의미하는 것은?",
+          "question": "KEPCO와 한전KPS를 제외했을 때 전북이 호남에서 가장 큰 상장 시장이 되는 이유는?",
           "options": [
-            "데이터가 최신인지",
-            "데이터가 사용 목적에 맞는 신뢰성을 갖는지",
-            "데이터 양이 충분한지",
-            "데이터가 정형화된 형식인지"
-          ],
-          "answer_index": 1,
-          "explanation": "목적 적합성은 데이터가 특정 비즈니스 목적에 적합하고 신뢰할 수 있는지를 평가하는 개념이다."
-        },
-        {
-          "question": "다음 중 “uniqueness” 검사가 확인하는 내용은?",
-          "options": [
-            "데이터가 최신인지",
-            "NULL 값 존재 여부",
-            "중복 레코드 존재 여부",
-            "스키마 일관성"
+            "전북에 상장 기업 수가 가장 많기 때문이다",
+            "전북 기업들의 평균 시가총액이 가장 크기 때문이다",
+            "KEPCO와 KPS가 전체 시가총액의 절반을 차지해 제외하면 상대적으로 전북 비중이 커지기 때문이다",
+            "전북이 에너지 분야에 집중해 투자 유치가 가장 많기 때문이다"
           ],
           "answer_index": 2,
-          "explanation": "uniqueness 검사는 동일 키가 중복되지 않았는지 확인하여 중복 레코드 여부를 판단한다."
+          "explanation": "본문에 따르면 전체 시가총액의 47%가 KEPCO와 KPS가 차지하고, 이들을 제외하면 전북이 남은 상장 기업 중 가장 큰 시장 규모를 갖는다."
+        },
+        {
+          "question": "‘에너지 전환·수소 경제 등 트렌드 10개별로 기업을 확인’하는 것이 기업 협업 탐색에 중요한 이유는?",
+          "options": [
+            "특정 트렌드에 맞는 기업을 빠르게 찾아 파트너십 기회를 포착할 수 있기 때문이다",
+            "트렌드별 기업 수를 세어 시장 규모를 계산하기 위해서이다",
+            "투자 유치를 위한 기업 리스트를 만들기 위해서이다",
+            "경쟁사와의 비교 분석을 위해서이다"
+          ],
+          "answer_index": 0,
+          "explanation": "트렌드별 기업을 파악하면 해당 분야의 협업·투자 기회를 효율적으로 탐색할 수 있다."
         }
       ]
+    },
+    {
+      "id": "64f4223230fc",
+      "title": "AI가 만든 결과를 그대로 믿고 계신가요?",
+      "url": "https://youtu.be/d0Ulw-4u2Z8",
+      "source": {
+        "type": "youtube",
+        "name": "NAVER D2"
+      },
+      "published_at": "2026-11-25T05:18:18",
+      "summary": "AI 코드 검증 실패 위험을 방지하는 실전 방법",
+      "positioning": null,
+      "tags": [
+        "NAVER Engineering Day",
+        "돌연변이 테스팅",
+        "훅",
+        "에이전트 팀",
+        "AI"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "AI가 만든 테스트가 결함을 놓칠 수 있음",
+          "timestamp": null
+        },
+        {
+          "point": "돌연변이 테스팅으로 숨은 버그 탐지",
+          "timestamp": null
+        },
+        {
+          "point": "훅과 에이전트 팀을 활용한 자기 검증 방법",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
     }
   ]
 }
