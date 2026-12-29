@@ -1,0 +1,286 @@
+{
+  "contract_version": 1,
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T11:59:37.333367+09:00",
+  "count": 5,
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-29.html",
+  "items": [
+    {
+      "id": "b312e68e8a3c",
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
+      "source": {
+        "type": "rss",
+        "name": "Netflix TechBlog - Medium"
+      },
+      "published_at": "2026-12-28T16:47:45",
+      "summary": "대규모 미디어 ML 파이프라인 대기시간을 10배 단축",
+      "positioning": null,
+      "tags": [
+        "Netflix",
+        "CPD Suite",
+        "GPU",
+        "ML pipeline",
+        "artwork candidate pipeline"
+      ],
+      "relevance": 9,
+      "key_points": [
+        {
+          "point": "전체 처리 시간 중 39%만이 실제 연산이었고 나머지는 모델 별 작업 대기와 의존성 체인에서 발생했다",
+          "timestamp": null
+        },
+        {
+          "point": "CPD Suite를 도입해 이미 수행된 작업을 건너뛰고 GPU 대기 없이 실행하며 PR마다 격리된 환경을 제공해 평균 9배, 최악 19배 가속을 달성했다",
+          "timestamp": null
+        },
+        {
+          "point": "안전한 테스트 환경 덕분에 후속 아트워크 파이프라인 재작성으로 추가 3배 가속을 2일 만에 배포했다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "대규모 전자상거래 추천 배치 작업에서 이미 처리된 상품 데이터를 건너뛰어 재계산 시간을 크게 줄인다",
+        "금융 데이터 ETL 파이프라인에 PR 별 격리된 테스트 환경을 도입해 변경 시 실서비스 영향을 최소화한다",
+        "유전체 변이 호출 파이프라인에 동적 GPU 할당 로직을 적용해 대기 시간을 없애고 전체 처리량을 높인다"
+      ],
+      "quiz": [
+        {
+          "question": "처리 시간의 대부분이 대기였던 주요 원인은 무엇인가?",
+          "options": [
+            "모델 복잡도가 높아 연산이 오래 걸렸다",
+            "작업 간 의존성 체인과 스케줄링 대기",
+            "데이터 전송 병목 현상",
+            "GPU 메모리 부족"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 39%만이 실제 연산이며 나머지는 모델을 별도 작업으로 실행하는 긴 의존성 체인과 스케줄링 대기 때문이었다."
+        },
+        {
+          "question": "플랫폼 재구축 후 얻은 주요 성과는?",
+          "options": [
+            "전체 처리 시간이 2배 빨라졌다",
+            "평균 9배, 최악 19배 가속을 달성했다",
+            "속도는 동일하지만 비용이 절감되었다",
+            "모델 크기가 감소했다"
+          ],
+          "answer_index": 1,
+          "explanation": "재구축 후 동일 모델로 평균 9배, 가장 오래 걸리던 작업은 19배 빨라졌다고 명시되어 있다."
+        }
+      ]
+    },
+    {
+      "id": "6166a4368aed",
+      "title": "Doubly Robust Causal Inference in Vertically Federated Data",
+      "url": "https://arxiv.org/abs/2612.41791v1",
+      "source": {
+        "type": "rss",
+        "name": "arXiv:stat.AP"
+      },
+      "published_at": "2026-12-25T05:32:48",
+      "summary": "원본 데이터 없이 연합 환경에서 정확한 인과 효과 추정 가능",
+      "positioning": "수직 연합 학습에서 기존은 예측에 집중해 인과 추정 방법이 부족했다. 본 논문은 클라이언트 수준 Gram 행렬만 교환해 AIPW와 동일한 이중 강건 추정기를 제안, 연합 인과 추정 연구 흐름에 통계적 보장을 추가한다",
+      "tags": [
+        "Doubly Robust",
+        "AIPW",
+        "Gram matrix",
+        "IHDP",
+        "linear-kernel ridge regression"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "선형 커널 로지스틱 회귀와 리지 회귀를 이용해 프로펜시티와 결과 모델을 학습하고, 클라이언트‑레벨 Gram 행렬만 전송해 이중 강건 ATE 추정기를 구현한다",
+          "timestamp": null
+        },
+        {
+          "point": "연합 절차가 고전 AIPW와 동일한 추정 방정식을 풀어 표준 가정 하에 효율적이며, 교차‑피팅과 결합해 이중 강건성을 유지한다",
+          "timestamp": null
+        },
+        {
+          "point": "합성 데이터와 IHDP 벤치마크에서 통합 데이터와 거의 동일한 추정치를 얻으며, 저‑랭크 근사와 2차 커널을 통해 통신량을 크게 줄이고 교차‑클라이언트 편향을 완화한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "병원 간 환자 기록을 분산 보관한 상황에서 집계된 Gram 행렬만 이용해 치료 효과를 추정함으로써 개인정보를 보호하면서 인과 분석을 수행한다",
+        "연합 추천 시스템에서 UI 변화와 같은 개입의 인과 효과를 추정할 때 저‑랭크 Gram 행렬 근사를 사용해 통신 비용을 최소화한다",
+        "광고 플랫폼 간 사용자 데이터를 공유하지 않고도 집계된 Gram 행렬과 2차 커널을 활용해 교차‑클라이언트 편향을 보정, 광고 리프트 측정의 정확성을 높인다"
+      ],
+      "quiz": [
+        {
+          "question": "연합 ATE 추정기가 원본 공변량을 전송하지 않고도 이중 강건성을 유지할 수 있는 핵심 이유는 무엇인가?",
+          "options": [
+            "클라이언트가 전체 데이터를 중앙 서버에 전송한다",
+            "서버가 집계된 Gram 행렬만 사용한다",
+            "각 클라이언트가 독립적으로 모델을 학습한다",
+            "비선형 커널을 사용한다"
+          ],
+          "answer_index": 1,
+          "explanation": "Gram 행렬은 커널 방법에 필요한 모든 내적 정보를 포함하므로 원본 특성을 공유하지 않아도 추정이 가능하고, 교차‑피팅과 결합해 이중 강건성을 유지한다"
+        }
+      ]
+    },
+    {
+      "id": "7f4196eee36f",
+      "title": "페이퍼 제로 #6: 서류를 읽고 옮겨 적는 OCR",
+      "url": "https://toss.tech/article/paper-zero-6",
+      "source": {
+        "type": "rss",
+        "name": "토스 기술 블로그, 토스 테크"
+      },
+      "published_at": "2026-12-28T05:32:00",
+      "summary": "문서 OCR 자동화로 업무 효율과 정확도 크게 향상",
+      "positioning": null,
+      "tags": [
+        "토스뱅크",
+        "페이퍼제로",
+        "OCR",
+        "오픈소스 OCR 엔진",
+        "문서 이해 모델"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "OCR 파이프라인은 페이지 분류 → 문서(건) 분할 → 필드 추출의 세 단계로 구성된다",
+          "timestamp": null
+        },
+        {
+          "point": "접근 방식 네 가지(오픈소스 OCR+규칙, 문서 이해 모델, 멀티모달 모델, 자체 모델)를 평가해 언어 성능·구현 난이도를 비교했다",
+          "timestamp": null
+        },
+        {
+          "point": "정확한 OCR 결과가 확보돼야 담당자는 검증만 하면 되며, 대량 서류 처리에서도 지연이 없어야 한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "페이지 분류·문서 분할 기법을 보험 청구서 배치에 적용해 하나의 PDF에 섞인 청구 건을 자동으로 구분한다",
+        "오픈소스 OCR 엔진과 규칙 기반 매핑을 경비 영수증 처리 시스템에 도입해 금액·날짜·업체명을 자동 추출한다",
+        "멀티모달 모델이 한국어 인식에 한계가 있다는 판단을 바탕으로 다국어 법률 문서 OCR 구축 시 언어별 맞춤 모델을 선택한다"
+      ],
+      "quiz": [
+        {
+          "question": "OCR 파이프라인에서 수행되는 세 단계는 무엇인가?",
+          "options": [
+            "페이지 분류, 문서 분할, 필드 추출",
+            "텍스트 번역, 이미지 압축, 데이터베이스 저장",
+            "문서 스캔, 색상 보정, 파일 압축",
+            "OCR 엔진 선택, 모델 학습, 배포"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에 OCR은 ‘서류에서 읽을 장을 분류하고, 여러 건이 한 파일에 섞여 있으면 건별로 나눈 다음, 필요한 값을 읽는다’고 설명한다."
+        },
+        {
+          "question": "다음 중 한국어 인식 성능이 낮아 선택되지 않은 접근 방식은?",
+          "options": [
+            "오픈소스 OCR 엔진",
+            "문서 이해 모델",
+            "멀티모달 모델",
+            "규칙 기반 매핑"
+          ],
+          "answer_index": 2,
+          "explanation": "본문에 멀티모달 모델은 한국어 인식 성능이 낮아 실용적이지 않다고 언급한다."
+        }
+      ]
+    },
+    {
+      "id": "49eb4f4f79ab",
+      "title": "AI 에이전트와 함께 한 2026년, D2 연말결산",
+      "url": "https://d2.naver.com/news/8635019",
+      "source": {
+        "type": "rss",
+        "name": "D2 Blog"
+      },
+      "published_at": null,
+      "summary": "AI와 협업·시스템 운영 역량이 핵심",
+      "positioning": null,
+      "tags": [
+        "NAVER D2",
+        "AI 에이전트",
+        "대규모 시스템",
+        "레거시 시스템",
+        "AI"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "AI 에이전트가 코드 생성에 머물지 않고 장애 분석·팀 지식 검색·테스트 자동화·비개발자 아이디어 구현까지 수행한다",
+          "timestamp": null
+        },
+        {
+          "point": "대규모 시스템 운영, 결과 검증, 레거시 시스템 안전한 변경 등 기본기 역량이 여전히 중요해졌다",
+          "timestamp": null
+        },
+        {
+          "point": "AI는 도구를 넘어 동료와 같은 역할을 하며 인간과 협업하는 방식이 강조된다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "AI 기반 장애 분석 기법을 데이터 파이프라인 모니터링에 적용해 ETL 오류를 자동 진단하고 복구 시간을 단축한다",
+        "AI 지식 검색 모델을 고객 지원 시스템에 도입해 사내 문서·FAQ를 실시간으로 찾아 답변함으로써 응답 속도와 정확성을 높인다",
+        "AI가 비개발자 비즈니스 아이디어를 프로토타입 대시보드로 자동 변환하도록 설계해 제품 기획 단계에서 빠른 피드백을 얻는다"
+      ],
+      "quiz": [
+        {
+          "question": "2026년에 AI 에이전트가 수행한 새로운 역할은 무엇인가?",
+          "options": [
+            "단순 코드 생성",
+            "장애 분석·팀 지식 검색·테스트 자동화·아이디어 구현",
+            "데이터 라벨링",
+            "모델 학습"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 AI 에이전트가 코드 작성에 그치지 않고 장애를 분석하고 팀 지식을 찾아 답하고, 코드를 실험하며 테스트를 만들고, 비개발자의 아이디어를 실제 서비스로 만든다고 명시돼 있다."
+        },
+        {
+          "question": "AI와 함께 일하면서 강조된 기본기의 비중은 무엇인가?",
+          "options": [
+            "대규모 시스템 운영",
+            "프론트엔드 디자인",
+            "모바일 앱 개발",
+            "클라우드 비용 최적화"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에 기본기의 비중이 커졌다고 하며, 대규모 시스템을 안정적으로 운영하는 일, 결과를 검증하는 기준, 오래된 시스템을 안전하게 바꾸는 경험이 언급된다."
+        }
+      ]
+    },
+    {
+      "id": "9e98655df8a8",
+      "title": "'주문 완료'는 언제일까? 매장의 언어로 서버를 설계하는 법 | 토스플레이스",
+      "url": "https://youtu.be/ifwGlqMzOLs",
+      "source": {
+        "type": "youtube",
+        "name": "토스 챌린저스"
+      },
+      "published_at": "2026-12-28T09:00:31",
+      "summary": "오프라인 매장 결제 흐름을 도메인 모델로 설계해 데이터 일관성 확보",
+      "positioning": null,
+      "tags": [
+        "토스플레이스",
+        "Core Domain",
+        "Local-First",
+        "SlashLive",
+        "결제"
+      ],
+      "relevance": 6,
+      "key_points": [
+        {
+          "point": "결제 후 매장에서 일어나는 프로세스와 '주문 완료' 시점 정의 차이를 설명한다",
+          "timestamp": null
+        },
+        {
+          "point": "Core Domain 위에 매장 생태계를 구축하고 기기들을 연동하는 방법을 제시한다",
+          "timestamp": null
+        },
+        {
+          "point": "Local-First 설계로 서버 장애 시에도 결제가 완료되도록 보장하는 전략을 논의한다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    }
+  ]
+}

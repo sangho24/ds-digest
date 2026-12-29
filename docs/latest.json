@@ -1,291 +1,281 @@
 {
   "contract_version": 1,
-  "date": "2026-12-28",
-  "generated_at": "2026-12-28T10:27:11.085731+09:00",
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T11:59:37.333367+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-28.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-29.html",
   "items": [
     {
-      "id": "3d9555f59260",
-      "title": "Drifting apart: Suomi NPP and NOAA-20 nighttime lights across the satellite switch",
-      "url": "https://arxiv.org/abs/2612.41248v1",
+      "id": "b312e68e8a3c",
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
       "source": {
         "type": "rss",
-        "name": "arXiv:econ.EM"
+        "name": "Netflix TechBlog - Medium"
       },
-      "published_at": "2026-12-24T16:53:01",
-      "summary": "위성 교체 시 야간조명 데이터 일관성 손실을 경고",
-      "positioning": "야간조명은 지역 경제 활동 추정에 널리 활용되지만, 위성 교체 시 데이터 일관성이 문제였다. 기존 연구는 단일 위성에 집중했으며, 교체 효과를 체계적으로 분석하지 못했다. 본 논문은 Suomi NPP와 NOAA‑20 사이의 장기 드리프트를 정량화하고, 계층적 캘리브레이션 모델로 보정 방안을 제시한다.",
+      "published_at": "2026-12-28T16:47:45",
+      "summary": "대규모 미디어 ML 파이프라인 대기시간을 10배 단축",
+      "positioning": null,
       "tags": [
-        "Suomi NPP",
-        "NOAA-20",
-        "VIIRS",
-        "Black Marble",
-        "ntlpanel"
+        "Netflix",
+        "CPD Suite",
+        "GPU",
+        "ML pipeline",
+        "artwork candidate pipeline"
+      ],
+      "relevance": 9,
+      "key_points": [
+        {
+          "point": "전체 처리 시간 중 39%만이 실제 연산이었고 나머지는 모델 별 작업 대기와 의존성 체인에서 발생했다",
+          "timestamp": null
+        },
+        {
+          "point": "CPD Suite를 도입해 이미 수행된 작업을 건너뛰고 GPU 대기 없이 실행하며 PR마다 격리된 환경을 제공해 평균 9배, 최악 19배 가속을 달성했다",
+          "timestamp": null
+        },
+        {
+          "point": "안전한 테스트 환경 덕분에 후속 아트워크 파이프라인 재작성으로 추가 3배 가속을 2일 만에 배포했다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "대규모 전자상거래 추천 배치 작업에서 이미 처리된 상품 데이터를 건너뛰어 재계산 시간을 크게 줄인다",
+        "금융 데이터 ETL 파이프라인에 PR 별 격리된 테스트 환경을 도입해 변경 시 실서비스 영향을 최소화한다",
+        "유전체 변이 호출 파이프라인에 동적 GPU 할당 로직을 적용해 대기 시간을 없애고 전체 처리량을 높인다"
+      ],
+      "quiz": [
+        {
+          "question": "처리 시간의 대부분이 대기였던 주요 원인은 무엇인가?",
+          "options": [
+            "모델 복잡도가 높아 연산이 오래 걸렸다",
+            "작업 간 의존성 체인과 스케줄링 대기",
+            "데이터 전송 병목 현상",
+            "GPU 메모리 부족"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 따르면 39%만이 실제 연산이며 나머지는 모델을 별도 작업으로 실행하는 긴 의존성 체인과 스케줄링 대기 때문이었다."
+        },
+        {
+          "question": "플랫폼 재구축 후 얻은 주요 성과는?",
+          "options": [
+            "전체 처리 시간이 2배 빨라졌다",
+            "평균 9배, 최악 19배 가속을 달성했다",
+            "속도는 동일하지만 비용이 절감되었다",
+            "모델 크기가 감소했다"
+          ],
+          "answer_index": 1,
+          "explanation": "재구축 후 동일 모델로 평균 9배, 가장 오래 걸리던 작업은 19배 빨라졌다고 명시되어 있다."
+        }
+      ]
+    },
+    {
+      "id": "6166a4368aed",
+      "title": "Doubly Robust Causal Inference in Vertically Federated Data",
+      "url": "https://arxiv.org/abs/2612.41791v1",
+      "source": {
+        "type": "rss",
+        "name": "arXiv:stat.AP"
+      },
+      "published_at": "2026-12-25T05:32:48",
+      "summary": "원본 데이터 없이 연합 환경에서 정확한 인과 효과 추정 가능",
+      "positioning": "수직 연합 학습에서 기존은 예측에 집중해 인과 추정 방법이 부족했다. 본 논문은 클라이언트 수준 Gram 행렬만 교환해 AIPW와 동일한 이중 강건 추정기를 제안, 연합 인과 추정 연구 흐름에 통계적 보장을 추가한다",
+      "tags": [
+        "Doubly Robust",
+        "AIPW",
+        "Gram matrix",
+        "IHDP",
+        "linear-kernel ridge regression"
       ],
       "relevance": 8,
       "key_points": [
         {
-          "point": "NOAA-20와 Suomi NPP의 야간조명 데이터가 2018‑2025 기간 동안 7~17% 감소하는 드리프트를 보인다.",
+          "point": "선형 커널 로지스틱 회귀와 리지 회귀를 이용해 프로펜시티와 결과 모델을 학습하고, 클라이언트‑레벨 Gram 행렬만 전송해 이중 강건 ATE 추정기를 구현한다",
           "timestamp": null
         },
         {
-          "point": "드리프트는 주로 어두운 지역에서 나타나며, Suomi NPP 시리즈의 처리 방식이 원인으로 추정된다.",
+          "point": "연합 절차가 고전 AIPW와 동일한 추정 방정식을 풀어 표준 가정 하에 효율적이며, 교차‑피팅과 결합해 이중 강건성을 유지한다",
           "timestamp": null
         },
         {
-          "point": "계층적 캘리브레이션 모델과 교정 팩터를 제공하며, 코드가 R 패키지 ntlpanel로 공개된다.",
+          "point": "합성 데이터와 IHDP 벤치마크에서 통합 데이터와 거의 동일한 추정치를 얻으며, 저‑랭크 근사와 2차 커널을 통해 통신량을 크게 줄이고 교차‑클라이언트 편향을 완화한다",
           "timestamp": null
         }
       ],
       "ideas": [
-        "계층적 캘리브레이션 모델을 IoT 환경 센서 네트워크에 적용해 장치 교체 시 센서 드리프트를 보정함으로써 측정 일관성을 높인다.",
-        "플라시보 스위치 분석을 금융 데이터 공급업체 교체 평가에 활용해 데이터 소스 변경이 시계열 추세에 미치는 인위적 변동을 식별한다.",
-        "R 패키지 ntlpanel 구조를 활용해 다른 원격탐사 변수(예: 식생 지수)의 위성 교체 시 연속 패널 데이터를 구축하고, 장기 변화를 정확히 추적한다."
+        "병원 간 환자 기록을 분산 보관한 상황에서 집계된 Gram 행렬만 이용해 치료 효과를 추정함으로써 개인정보를 보호하면서 인과 분석을 수행한다",
+        "연합 추천 시스템에서 UI 변화와 같은 개입의 인과 효과를 추정할 때 저‑랭크 Gram 행렬 근사를 사용해 통신 비용을 최소화한다",
+        "광고 플랫폼 간 사용자 데이터를 공유하지 않고도 집계된 Gram 행렬과 2차 커널을 활용해 교차‑클라이언트 편향을 보정, 광고 리프트 측정의 정확성을 높인다"
       ],
       "quiz": [
         {
-          "question": "왜 NOAA‑20 데이터가 Suomi NPP보다 낮게 측정되는가?",
+          "question": "연합 ATE 추정기가 원본 공변량을 전송하지 않고도 이중 강건성을 유지할 수 있는 핵심 이유는 무엇인가?",
           "options": [
-            "NOAA‑20 센서가 덜 민감하다",
-            "Suomi NPP 데이터 처리 방식 차이",
-            "기후 변화",
-            "가스 플레어 증가"
+            "클라이언트가 전체 데이터를 중앙 서버에 전송한다",
+            "서버가 집계된 Gram 행렬만 사용한다",
+            "각 클라이언트가 독립적으로 모델을 학습한다",
+            "비선형 커널을 사용한다"
           ],
           "answer_index": 1,
-          "explanation": "본문에 따르면 드리프트는 주로 Suomi NPP 시리즈의 생산 방식 차이에서 비롯된 것으로 분석된다."
-        },
-        {
-          "question": "연구에서 제시한 교정 방법은 무엇인가?",
-          "options": [
-            "단순 평균 보정",
-            "계층적 캘리브레이션 모델",
-            "머신러닝 회귀",
-            "시계열 차분"
-          ],
-          "answer_index": 1,
-          "explanation": "논문은 불확실성을 포함한 교정 팩터를 제공하는 계층적 캘리브레이션 모델을 도입하였다."
+          "explanation": "Gram 행렬은 커널 방법에 필요한 모든 내적 정보를 포함하므로 원본 특성을 공유하지 않아도 추정이 가능하고, 교차‑피팅과 결합해 이중 강건성을 유지한다"
         }
       ]
     },
     {
-      "id": "3e7f36c02889",
-      "title": "난 여기서 오류를 무시하는 선택을 해버려",
-      "url": "https://deepdaiv.stibee.com/p/177",
+      "id": "7f4196eee36f",
+      "title": "페이퍼 제로 #6: 서류를 읽고 옮겨 적는 OCR",
+      "url": "https://toss.tech/article/paper-zero-6",
       "source": {
-        "type": "newsletter",
-        "name": "Weekly deep daiv."
+        "type": "rss",
+        "name": "토스 기술 블로그, 토스 테크"
       },
-      "published_at": "2026-12-22T00:00:00",
-      "summary": "CoT 충실성 검증, 모델 해석·신뢰성 핵심",
+      "published_at": "2026-12-28T05:32:00",
+      "summary": "문서 OCR 자동화로 업무 효율과 정확도 크게 향상",
       "positioning": null,
       "tags": [
-        "CoT",
-        "GSM8K",
-        "MATH500",
-        "GPT-5",
-        "DeepSeek-R1"
+        "토스뱅크",
+        "페이퍼제로",
+        "OCR",
+        "오픈소스 OCR 엔진",
+        "문서 이해 모델"
       ],
-      "relevance": 6,
+      "relevance": 8,
       "key_points": [
         {
-          "point": "CoT 충실성은 모델 설명이 실제 계산과 일치하는지 평가하는 개념이며, 기존 지표가 무작위 수준에 가깝다는 연구 결과가 있다.",
+          "point": "OCR 파이프라인은 페이지 분류 → 문서(건) 분할 → 필드 추출의 세 단계로 구성된다",
           "timestamp": null
         },
         {
-          "point": "Early Answering, Adding Mistakes, Paraphrasing, Filler Tokens 등 다양한 CoT 개입 실험으로 모델마다 충실성 차이가 크며, 큰 모델일수록 충실성이 낮은 경향이 있다.",
+          "point": "접근 방식 네 가지(오픈소스 OCR+규칙, 문서 이해 모델, 멀티모달 모델, 자체 모델)를 평가해 언어 성능·구현 난이도를 비교했다",
           "timestamp": null
         },
         {
-          "point": "Phan et al., 2026 연구에서 오류가 포함된 CoT를 제공해도 모델이 정답을 도출하는 ‘숨은 비판 능력’이 발견돼, 모델이 CoT를 단순히 따르지 않고 자체 교정 가능성을 시사한다.",
+          "point": "정확한 OCR 결과가 확보돼야 담당자는 검증만 하면 되며, 대량 서류 처리에서도 지연이 없어야 한다",
           "timestamp": null
         }
       ],
       "ideas": [
-        "CoT 개입(Adding Mistakes)을 활용해 코드 생성 파이프라인의 견고성을 테스트해 오류가 있는 설명에도 올바른 코드를 출력하도록 검증한다.",
-        "오류가 포함된 CoT를 금융 예측 모델에 투입해 모델이 스스로 교정하도록 유도해 예측 신뢰성을 높인다.",
-        "대화 시스템에서 Early Answering 기법을 적용해 CoT를 조기에 중단하고 자신감이 높을 때 바로 답을 제공해 응답 지연을 감소시킨다."
+        "페이지 분류·문서 분할 기법을 보험 청구서 배치에 적용해 하나의 PDF에 섞인 청구 건을 자동으로 구분한다",
+        "오픈소스 OCR 엔진과 규칙 기반 매핑을 경비 영수증 처리 시스템에 도입해 금액·날짜·업체명을 자동 추출한다",
+        "멀티모달 모델이 한국어 인식에 한계가 있다는 판단을 바탕으로 다국어 법률 문서 OCR 구축 시 언어별 맞춤 모델을 선택한다"
       ],
       "quiz": [
         {
-          "question": "Lanham et al., 2023이 제안한 CoT 개입 방식 중 CoT를 중간에 끊고 바로 답하게 하는 방법은 무엇인가?",
+          "question": "OCR 파이프라인에서 수행되는 세 단계는 무엇인가?",
           "options": [
-            "Early Answering",
-            "Adding Mistakes",
-            "Paraphrasing",
-            "Filler Tokens"
+            "페이지 분류, 문서 분할, 필드 추출",
+            "텍스트 번역, 이미지 압축, 데이터베이스 저장",
+            "문서 스캔, 색상 보정, 파일 압축",
+            "OCR 엔진 선택, 모델 학습, 배포"
           ],
           "answer_index": 0,
-          "explanation": "Early Answering은 CoT를 중단하고 모델에게 바로 정답을 요구함으로써 CoT 의존도를 측정하는 방식이다."
+          "explanation": "본문에 OCR은 ‘서류에서 읽을 장을 분류하고, 여러 건이 한 파일에 섞여 있으면 건별로 나눈 다음, 필요한 값을 읽는다’고 설명한다."
         },
         {
-          "question": "Phan et al., 2026 연구에서 오류가 포함된 CoT를 제공했을 때 DeepSeek-R1이 정답을 맞춘 비율이 높은 이유는 무엇인가?",
+          "question": "다음 중 한국어 인식 성능이 낮아 선택되지 않은 접근 방식은?",
           "options": [
-            "모델이 CoT를 무시하고 자체 계산",
-            "모델이 오류를 바로잡는 능력",
-            "데이터셋이 쉬워서",
-            "우연히 맞춘"
+            "오픈소스 OCR 엔진",
+            "문서 이해 모델",
+            "멀티모달 모델",
+            "규칙 기반 매핑"
           ],
-          "answer_index": 0,
-          "explanation": "연구 결과는 모델이 오류가 있는 CoT를 그대로 따라가지 않고 자체적으로 정답을 도출하는 숨은 비판 능력을 보여준다."
+          "answer_index": 2,
+          "explanation": "본문에 멀티모달 모델은 한국어 인식 성능이 낮아 실용적이지 않다고 언급한다."
         }
       ]
     },
     {
-      "id": "76d046b3078e",
-      "title": "실사 느낌 광고 영상 제작을 위한 harness MCP 기반 프롬프팅",
-      "url": "https://d2.naver.com/helloworld/3951194",
+      "id": "49eb4f4f79ab",
+      "title": "AI 에이전트와 함께 한 2026년, D2 연말결산",
+      "url": "https://d2.naver.com/news/8635019",
       "source": {
         "type": "rss",
         "name": "D2 Blog"
       },
       "published_at": null,
-      "summary": "실사 수준 AI 인물 생성·영상 제작 프롬프트 기법 공유로 제작 효율 향상",
+      "summary": "AI와 협업·시스템 운영 역량이 핵심",
       "positioning": null,
       "tags": [
-        "NAVER",
-        "MCP",
-        "harness",
-        "프롬프팅"
+        "NAVER D2",
+        "AI 에이전트",
+        "대규모 시스템",
+        "레거시 시스템",
+        "AI"
+      ],
+      "relevance": 7,
+      "key_points": [
+        {
+          "point": "AI 에이전트가 코드 생성에 머물지 않고 장애 분석·팀 지식 검색·테스트 자동화·비개발자 아이디어 구현까지 수행한다",
+          "timestamp": null
+        },
+        {
+          "point": "대규모 시스템 운영, 결과 검증, 레거시 시스템 안전한 변경 등 기본기 역량이 여전히 중요해졌다",
+          "timestamp": null
+        },
+        {
+          "point": "AI는 도구를 넘어 동료와 같은 역할을 하며 인간과 협업하는 방식이 강조된다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "AI 기반 장애 분석 기법을 데이터 파이프라인 모니터링에 적용해 ETL 오류를 자동 진단하고 복구 시간을 단축한다",
+        "AI 지식 검색 모델을 고객 지원 시스템에 도입해 사내 문서·FAQ를 실시간으로 찾아 답변함으로써 응답 속도와 정확성을 높인다",
+        "AI가 비개발자 비즈니스 아이디어를 프로토타입 대시보드로 자동 변환하도록 설계해 제품 기획 단계에서 빠른 피드백을 얻는다"
+      ],
+      "quiz": [
+        {
+          "question": "2026년에 AI 에이전트가 수행한 새로운 역할은 무엇인가?",
+          "options": [
+            "단순 코드 생성",
+            "장애 분석·팀 지식 검색·테스트 자동화·아이디어 구현",
+            "데이터 라벨링",
+            "모델 학습"
+          ],
+          "answer_index": 1,
+          "explanation": "본문에 AI 에이전트가 코드 작성에 그치지 않고 장애를 분석하고 팀 지식을 찾아 답하고, 코드를 실험하며 테스트를 만들고, 비개발자의 아이디어를 실제 서비스로 만든다고 명시돼 있다."
+        },
+        {
+          "question": "AI와 함께 일하면서 강조된 기본기의 비중은 무엇인가?",
+          "options": [
+            "대규모 시스템 운영",
+            "프론트엔드 디자인",
+            "모바일 앱 개발",
+            "클라우드 비용 최적화"
+          ],
+          "answer_index": 0,
+          "explanation": "본문에 기본기의 비중이 커졌다고 하며, 대규모 시스템을 안정적으로 운영하는 일, 결과를 검증하는 기준, 오래된 시스템을 안전하게 바꾸는 경험이 언급된다."
+        }
+      ]
+    },
+    {
+      "id": "9e98655df8a8",
+      "title": "'주문 완료'는 언제일까? 매장의 언어로 서버를 설계하는 법 | 토스플레이스",
+      "url": "https://youtu.be/ifwGlqMzOLs",
+      "source": {
+        "type": "youtube",
+        "name": "토스 챌린저스"
+      },
+      "published_at": "2026-12-28T09:00:31",
+      "summary": "오프라인 매장 결제 흐름을 도메인 모델로 설계해 데이터 일관성 확보",
+      "positioning": null,
+      "tags": [
+        "토스플레이스",
+        "Core Domain",
+        "Local-First",
+        "SlashLive",
+        "결제"
       ],
       "relevance": 6,
       "key_points": [
         {
-          "point": "실사에 가까운 AI 인물을 만드는 프롬프트 작성 방법을 소개",
+          "point": "결제 후 매장에서 일어나는 프로세스와 '주문 완료' 시점 정의 차이를 설명한다",
           "timestamp": null
         },
         {
-          "point": "긴 영상 제작에 필요한 프롬프트 설계 전략을 공유",
+          "point": "Core Domain 위에 매장 생태계를 구축하고 기기들을 연동하는 방법을 제시한다",
           "timestamp": null
         },
         {
-          "point": "AI 이미지·영상에 관심 있는 사람들을 주요 청중으로 설정",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "MCP 기반 프롬프트를 활용해 교육용 e‑learning 영상에 실감 나는 가상 강사를 생성해 학습 몰입도를 높인다",
-        "프롬프트 기법을 이용해 다양한 상황의 합성 이미지·동영상을 자동 생성, 컴퓨터 비전 모델 학습용 라벨링 비용을 절감한다",
-        "광고용 AR 프로토타입 제작 시 실사와 유사한 가상 제품 모델을 프롬프트로 빠르게 만들고 디자인 검증 주기를 단축한다"
-      ],
-      "quiz": [
-        {
-          "question": "이 발표에서 다루는 주요 목표는 무엇인가?",
-          "options": [
-            "AI 인물 생성 및 긴 영상 제작을 위한 프롬프트 작성 방법 공유",
-            "AI 모델 성능 튜닝",
-            "데이터 파이프라인 구축",
-            "클라우드 비용 최적화"
-          ],
-          "answer_index": 0,
-          "explanation": "본문에 \"실사에 가까운 ai 인물을 만들고 이를 이용해서 긴 영상을 만드는데 필요한 프롬프트 작성 방법을 공유합니다\"라고 명시되어 있다."
-        },
-        {
-          "question": "발표 대상은 누구인가?",
-          "options": [
-            "AI 이미지·영상에 관심 있는 사람",
-            "데이터베이스 관리자",
-            "모바일 개발자",
-            "네트워크 엔지니어"
-          ],
-          "answer_index": 0,
-          "explanation": "본문에 \"AI로 이미지·영상을 만드는 데 관심 있는 분\"이라고 적혀 있다."
-        }
-      ]
-    },
-    {
-      "id": "54243c7ab174",
-      "title": "호남 산업지도: 빛의 광주, 배터리의 전북, 에너지의 전남",
-      "url": "https://innoforest.stibee.com/p/709",
-      "source": {
-        "type": "newsletter",
-        "name": "혁신의 숲"
-      },
-      "published_at": "2026-12-22T00:00:00",
-      "summary": "산업·투자 데이터로 지역 비즈니스 전략 도출",
-      "positioning": null,
-      "tags": [
-        "광주",
-        "전북",
-        "전남",
-        "한국전력공사",
-        "한전KPS"
-      ],
-      "relevance": 5,
-      "key_points": [
-        {
-          "point": "호남 84개 상장사와 28개 스타트업의 투자·시가총액 현황을 제시",
-          "timestamp": null
-        },
-        {
-          "point": "광주는 광통신·센서, 전북은 이차전지·수소 연료전지, 전남은 전력·조선·철강에 집중",
-          "timestamp": null
-        },
-        {
-          "point": "스타트업 누적 투자 7,341억원, 상장기업 47%가 KEPCO와 KPS에 집중",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "지역별 산업 지도 데이터를 활용해 다른 국가의 시장 세분화 모델을 구축한다",
-        "스타트업 투자 누적 데이터를 기반으로 향후 투자 트렌드를 예측하는 시계열 모델을 만든다",
-        "대형 전력·에너지 기업의 시장 점유율 데이터를 이용해 지역별 에너지 수요 예측 파이프라인을 설계한다"
-      ],
-      "quiz": [
-        {
-          "question": "KEPCO와 한전KPS를 제외했을 때 전북이 호남에서 가장 큰 상장 시장이 되는 이유는?",
-          "options": [
-            "전북에 상장 기업 수가 가장 많기 때문이다",
-            "전북 기업들의 평균 시가총액이 가장 크기 때문이다",
-            "KEPCO와 KPS가 전체 시가총액의 절반을 차지해 제외하면 상대적으로 전북 비중이 커지기 때문이다",
-            "전북이 에너지 분야에 집중해 투자 유치가 가장 많기 때문이다"
-          ],
-          "answer_index": 2,
-          "explanation": "본문에 따르면 전체 시가총액의 47%가 KEPCO와 KPS가 차지하고, 이들을 제외하면 전북이 남은 상장 기업 중 가장 큰 시장 규모를 갖는다."
-        },
-        {
-          "question": "‘에너지 전환·수소 경제 등 트렌드 10개별로 기업을 확인’하는 것이 기업 협업 탐색에 중요한 이유는?",
-          "options": [
-            "특정 트렌드에 맞는 기업을 빠르게 찾아 파트너십 기회를 포착할 수 있기 때문이다",
-            "트렌드별 기업 수를 세어 시장 규모를 계산하기 위해서이다",
-            "투자 유치를 위한 기업 리스트를 만들기 위해서이다",
-            "경쟁사와의 비교 분석을 위해서이다"
-          ],
-          "answer_index": 0,
-          "explanation": "트렌드별 기업을 파악하면 해당 분야의 협업·투자 기회를 효율적으로 탐색할 수 있다."
-        }
-      ]
-    },
-    {
-      "id": "64f4223230fc",
-      "title": "AI가 만든 결과를 그대로 믿고 계신가요?",
-      "url": "https://youtu.be/d0Ulw-4u2Z8",
-      "source": {
-        "type": "youtube",
-        "name": "NAVER D2"
-      },
-      "published_at": "2026-11-25T05:18:18",
-      "summary": "AI 코드 검증 실패 위험을 방지하는 실전 방법",
-      "positioning": null,
-      "tags": [
-        "NAVER Engineering Day",
-        "돌연변이 테스팅",
-        "훅",
-        "에이전트 팀",
-        "AI"
-      ],
-      "relevance": 5,
-      "key_points": [
-        {
-          "point": "AI가 만든 테스트가 결함을 놓칠 수 있음",
-          "timestamp": null
-        },
-        {
-          "point": "돌연변이 테스팅으로 숨은 버그 탐지",
-          "timestamp": null
-        },
-        {
-          "point": "훅과 에이전트 팀을 활용한 자기 검증 방법",
+          "point": "Local-First 설계로 서버 장애 시에도 결제가 완료되도록 보장하는 전략을 논의한다",
           "timestamp": null
         }
       ],

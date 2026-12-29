@@ -1,0 +1,437 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T02:59:37.339232",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "Netflix TechBlog - Medium",
+        "source_key": "https://netflixtechblog.com/feed",
+        "source_label": "Netflix TechBlog - Medium",
+        "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+        "url": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4",
+        "published_at": "2026-12-28T16:47:45",
+        "transcript": null,
+        "body": "<p><em>How we rebuilt the platform that runs machine learning over every title Netflix receives — creating assets like artwork, clips and synopses, and extracting insights like tags and maturity ratings — and found that most of our pipeline was waiting.</em></p><p><a href=\"https://www.linkedin.com/in/dewang-sultania/\">Dewang Sultania</a>, <a href=\"https://www.linkedin.com/in/harrysingh95/\">Harry Singh</a>, <a href=\"https://www.linkedin.com/in/victor-chiapaikeo-974a501b/\">Victor Chiapaikeo</a>, <a href=\"https://www.linkedin.com/in/onwoke/\">Obi-Ike Nwoke</a>, <a href=\"https://www.linkedin.com/in/benjamin-klein-usa/\">Benjamin Klein</a></p><p>Every title on Netflix needs promotional and descriptive material around launch: artwork, clips, synopses, tags, maturity ratings. Our team runs the machine learning pipelines that help produce them. Our models scan each episode for candidate artwork frames, suggest clips, tag content, and draft summaries. These are expensive models running over hours of video. And marketing, publicity and localization teams are waiting on the results.</p><p><strong>The problem.</strong> On our previous platform, a legacy system originally built to compute features over the catalog for search and retrieval rather than to meet launch deadlines, a typical 45–60 minute episode took a median of nine hours to process, and one in twenty took more than a day. For fast-turnaround launches, that was often too late. If a designer has already picked a frame by hand, our candidates add no value, however good the ranking. Worse, we couldn’t safely fix it: every test meant a production deployment.</p><p><strong>What we found.</strong> Before touching a model, we measured where the nine hours went. Only 39% was compute time. The rest was waiting: running each model as a separate job in a long dependency chain, scheduling, and redoing work that had already been done. So we rebuilt the platform, which we call CPD Suite (Content Promotion and Distribution), around not waiting. It skips work that’s already been done, doesn’t queue for a GPU it won’t use, and gives every pull request its own isolated copy of the platform to test on.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*_v3FAo4-9mzPW4jx2v6BKA.gif\" /><figcaption><em>Figure 1. Median time for one 45–60 minute episode, from arrival to artwork candidates. The bars grow at the same rate; only the finish lines differ.</em></figcaption></figure><p><strong>The result.</strong> With the same models, typical turnaround got 9× faster, and the slowest runs got 19× faster. Episodes that once took more than a day now finish in under an hour and a half. And because changes were now safe to test, a follow-up rewrite of the artwork pipeline made it another 3× faster and shipped in two days.</p><p>If you run ML over large media, or any long-running asynchronous pipeline, your bottleneck may not be the model either. In the rest of this article, we use the artwork candidate pipeline as the running example, but every pipeline on the platform benefits.</p><h3>1. Finding a needle in the haystack has a strict deadline</h3><p>A large share of the artwork on the Netflix app starts as a frame from the video itself. We have <a href=\"https://netflixtechblog.com/ava-the-art-and-science-of-image-discovery-at-netflix-a442f163af6\">written before</a> about how we find those frames.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*Rn-0mVnlrfVGaDjTys8WFw.gif\" /><figcaption><em>Figure 2. The first pass: millions of frames go in, a few hundred ranked candidates come out.</em></figcaption></figure><h4>Turnaround time as the product</h4><p>Once a title (a film, or an episode of a series) is delivered, a clock starts. Marketing, publicity, and localization teams await the algorithm’s results, and for fast-turnaround launches, the difference between <em>same day</em> and <em>next day</em> latency decides whether the automated candidates are useful at all. If the candidate frames land after a designer has already gone and found a frame by hand, the pipeline has produced no value, no matter how good the ranking was.</p><p>Our previous-generation media ML platform delivered candidate frames in a median time of about <strong>nine hours</strong> for a 45–60 minute episode. The tail was worse: the 95th percentile was <strong>nearly 25 hours</strong>. Downstream teams had to plan around that uncertainty.</p><h4>We couldn’t safely change it</h4><p>We had no isolated environments to test changes end to end. Each test required a production deployment and real deliveries. Every experiment carried production risk, so experiments were batched, rare, and stressful.</p><p>The two problems fed a vicious cycle. We couldn’t make the pipeline faster because we couldn’t safely change the pipeline.</p><h3>2. Before optimizing anything, find out where the time goes</h3><p>When an ML pipeline is slow, the initial instinct is to work on the model: quantize it, use large",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 9,
+        "one_line_summary": "대규모 미디어 ML 파이프라인 대기시간을 10배 단축",
+        "tags": [
+          "Netflix",
+          "CPD Suite",
+          "GPU",
+          "ML pipeline",
+          "artwork candidate pipeline"
+        ],
+        "concepts": [
+          "레거시 시스템 리팩터링",
+          "비동기 처리와 트랜잭션",
+          "작업 격리"
+        ],
+        "key_points": [
+          {
+            "point": "전체 처리 시간 중 39%만이 실제 연산이었고 나머지는 모델 별 작업 대기와 의존성 체인에서 발생했다",
+            "timestamp": null
+          },
+          {
+            "point": "CPD Suite를 도입해 이미 수행된 작업을 건너뛰고 GPU 대기 없이 실행하며 PR마다 격리된 환경을 제공해 평균 9배, 최악 19배 가속을 달성했다",
+            "timestamp": null
+          },
+          {
+            "point": "안전한 테스트 환경 덕분에 후속 아트워크 파이프라인 재작성으로 추가 3배 가속을 2일 만에 배포했다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "대규모 전자상거래 추천 배치 작업에서 이미 처리된 상품 데이터를 건너뛰어 재계산 시간을 크게 줄인다",
+          "금융 데이터 ETL 파이프라인에 PR 별 격리된 테스트 환경을 도입해 변경 시 실서비스 영향을 최소화한다",
+          "유전체 변이 호출 파이프라인에 동적 GPU 할당 로직을 적용해 대기 시간을 없애고 전체 처리량을 높인다"
+        ],
+        "quiz": [
+          {
+            "question": "처리 시간의 대부분이 대기였던 주요 원인은 무엇인가?",
+            "options": [
+              "모델 복잡도가 높아 연산이 오래 걸렸다",
+              "작업 간 의존성 체인과 스케줄링 대기",
+              "데이터 전송 병목 현상",
+              "GPU 메모리 부족"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 따르면 39%만이 실제 연산이며 나머지는 모델을 별도 작업으로 실행하는 긴 의존성 체인과 스케줄링 대기 때문이었다."
+          },
+          {
+            "question": "플랫폼 재구축 후 얻은 주요 성과는?",
+            "options": [
+              "전체 처리 시간이 2배 빨라졌다",
+              "평균 9배, 최악 19배 가속을 달성했다",
+              "속도는 동일하지만 비용이 절감되었다",
+              "모델 크기가 감소했다"
+            ],
+            "answer_index": 1,
+            "explanation": "재구축 후 동일 모델로 평균 9배, 가장 오래 걸리던 작업은 19배 빨라졌다고 명시되어 있다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "systems",
+          "data-eng"
+        ],
+        "content_type": "case-study",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.01 (source:https://netflixtechblog.com/feed -0.10; domain:systems,data-eng +0.09; content_type:case-study -0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:stat.AP",
+        "source_key": "arxiv:stat.AP",
+        "source_label": "arXiv:stat.AP",
+        "title": "Doubly Robust Causal Inference in Vertically Federated Data",
+        "url": "https://arxiv.org/abs/2612.41791v1",
+        "published_at": "2026-12-25T05:32:48",
+        "transcript": null,
+        "body": "Estimating causal treatment effects in vertically federated data is challenging because confounders are distributed across multiple parties, each collecting different features. While most vertical federated learning methods focus on prediction, causal inference approaches and their statistical guarantees remain underdeveloped. We propose a doubly robust framework for estimating the average treatment effect (ATE) in this setting. It uses linear-kernel logistic regression for propensity scores and linear-kernel ridge regression for outcomes, computed from client-level Gram matrices sent once, so detailed covariate data are not transferred. The federated procedure solves the same estimating equations as the classical Augmented Inverse Propensity Weighted (AIPW) estimator. Under standard identification assumptions and mild regularity conditions, the nuisance estimators are consistent, yielding an efficient estimator that preserves double robustness when combined with cross-fitting. The server can also form nonlinear kernels from the same aggregated Gram matrix without further communication. On synthetic data and the Infant Health and Development Program (IHDP) benchmark, the federated ATE estimates are nearly identical to those from pooled data, regardless of sample size or number of clients. Nominal 95% confidence intervals cover the true ATE in 94-95% of synthetic replicates, but in only 79% on IHDP, where the linear outcome model is misspecified. In further synthetic experiments, a low-rank approximation reproduces the estimate with about 1% of the communication at 5,000 units, and a quadratic kernel removes most of the bias from confounding through cross-client interactions. Accurate and efficient causal inference is thus possible without centralizing raw covariates, provided that the server may hold the aggregated Gram matrix.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "원본 데이터 없이 연합 환경에서 정확한 인과 효과 추정 가능",
+        "tags": [
+          "Doubly Robust",
+          "AIPW",
+          "Gram matrix",
+          "IHDP",
+          "linear-kernel ridge regression"
+        ],
+        "concepts": [
+          "조건부 확률 모델링",
+          "연합 인과 추정"
+        ],
+        "key_points": [
+          {
+            "point": "선형 커널 로지스틱 회귀와 리지 회귀를 이용해 프로펜시티와 결과 모델을 학습하고, 클라이언트‑레벨 Gram 행렬만 전송해 이중 강건 ATE 추정기를 구현한다",
+            "timestamp": null
+          },
+          {
+            "point": "연합 절차가 고전 AIPW와 동일한 추정 방정식을 풀어 표준 가정 하에 효율적이며, 교차‑피팅과 결합해 이중 강건성을 유지한다",
+            "timestamp": null
+          },
+          {
+            "point": "합성 데이터와 IHDP 벤치마크에서 통합 데이터와 거의 동일한 추정치를 얻으며, 저‑랭크 근사와 2차 커널을 통해 통신량을 크게 줄이고 교차‑클라이언트 편향을 완화한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": "수직 연합 학습에서 기존은 예측에 집중해 인과 추정 방법이 부족했다. 본 논문은 클라이언트 수준 Gram 행렬만 교환해 AIPW와 동일한 이중 강건 추정기를 제안, 연합 인과 추정 연구 흐름에 통계적 보장을 추가한다",
+        "production_ideas": [
+          "병원 간 환자 기록을 분산 보관한 상황에서 집계된 Gram 행렬만 이용해 치료 효과를 추정함으로써 개인정보를 보호하면서 인과 분석을 수행한다",
+          "연합 추천 시스템에서 UI 변화와 같은 개입의 인과 효과를 추정할 때 저‑랭크 Gram 행렬 근사를 사용해 통신 비용을 최소화한다",
+          "광고 플랫폼 간 사용자 데이터를 공유하지 않고도 집계된 Gram 행렬과 2차 커널을 활용해 교차‑클라이언트 편향을 보정, 광고 리프트 측정의 정확성을 높인다"
+        ],
+        "quiz": [
+          {
+            "question": "연합 ATE 추정기가 원본 공변량을 전송하지 않고도 이중 강건성을 유지할 수 있는 핵심 이유는 무엇인가?",
+            "options": [
+              "클라이언트가 전체 데이터를 중앙 서버에 전송한다",
+              "서버가 집계된 Gram 행렬만 사용한다",
+              "각 클라이언트가 독립적으로 모델을 학습한다",
+              "비선형 커널을 사용한다"
+            ],
+            "answer_index": 1,
+            "explanation": "Gram 행렬은 커널 방법에 필요한 모든 내적 정보를 포함하므로 원본 특성을 공유하지 않아도 추정이 가능하고, 교차‑피팅과 결합해 이중 강건성을 유지한다"
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.13 (source:arxiv +0.05; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "토스 기술 블로그, 토스 테크",
+        "source_key": "https://toss.tech/rss.xml",
+        "source_label": "토스 기술 블로그, 토스 테크",
+        "title": "페이퍼 제로 #6: 서류를 읽고 옮겨 적는 OCR",
+        "url": "https://toss.tech/article/paper-zero-6",
+        "published_at": "2026-12-28T05:32:00",
+        "transcript": null,
+        "body": "<div class=\"css-1vn47db\"><p class=\"css-14on8x8\" id=\"43aa360d-33e3-8017-ae3d-ddb0e81fdc8b\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">토스뱅크에서는 종이 서류를 시스템이 받아서 읽고, 사람은 마지막에 확인만 하도록 바꾸는 일을 </span><span class=\"css-q3ktjb\">페이퍼제로</span><span class=\"css-1kxrhf3\">라고 불러요. </span><a class=\"css-iynyr0\" href=\"https://toss.tech/article/paper-zero-1\" rel=\"noreferrer noopener\" target=\"_blank\">1편</a><span class=\"css-1kxrhf3\">에서 서류가 채널, 받는 수단, OCR, 업무 시스템 네 단계를 거치는 전체 흐름을 정리했고, 2편부터 5편까지는 채널마다 서류를 받는 방법을 다뤘습니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"43aa360d-33e3-80c6-bc92-d44b0c9e06df\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">그런데 서류를 파일로 받는다고 일이 끝나는 건 아니에요. 담당자가 파일을 하나씩 열어 필요한 값을 찾고 업무 시스템에 직접 입력해야 하거든요.</span></span></span></p><p class=\"css-14on8x8\" id=\"43aa360d-33e3-8065-99df-d7cfe5ef8dc0\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">그래서 저희는 서류를 읽고 값을 입력하는 일을 대신할 OCR(Optical Character Recognition)을 직접 만들었어요. OCR이 읽은 값은 업무 시스템 화면에 미리 채워지고, 담당자는 서류와 맞는지만 확인한 뒤 등록합니다.</span></span></span></p><p class=\"css-14on8x8\" id=\"43aa360d-33e3-8047-bd62-feac187cacb1\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">마지막인 이번 글에서는 이 OCR을 소개해요. OCR은 아래 그림처럼 세 가지 일을 합니다. 서류에서 읽을 장을 분류하고, 여러 건이 한 파일에 섞여 있으면 건별로 나눈 다음, 필요한 값을 읽어요. 이렇게 읽어 내는 값 하나하나를 앞으로 </span><span class=\"css-q3ktjb\">필드</span><span class=\"css-1kxrhf3\">라고 부를게요.</span></span></span></p><figure class=\"css-of5acw\" id=\"43ea360d-33e3-81b0-ae7e-fcf51a7a2815\"><img alt=\"\" class=\"css-1pgssrp\" src=\"https://static.toss.im/ipd-tcs/toss_core/live/2eb281f3-d9b3-4a07-9676-98317af38c37/route-ocr-toss.png\" /></figure><p class=\"css-14on8x8\" id=\"43aa360d-33e3-80e2-8e30-fa1f7b6aeea3\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">담당자가 확인만 하면 되려면 OCR이 값을 정확하게 읽어야 하고, 서류가 한꺼번에 몰려도 밀리지 않아야 합니다. 이 글에서는 그런 OCR을 만들기까지의 과정을 서류를 읽는 모델, 요청을 처리하는 구조, 운영 중에 정확도를 확인하는 방법 순서로 설명할게요.</span></span></span></p><p class=\"css-14on8x8\" id=\"444a360d-33e3-80b2-b00b-cff97924a2c0\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"></span></span></p><h2 class=\"css-1c1qox8\" id=\"432a360d-33e3-808a-ba85-c2c3fcae8a3a\"><span class=\"css-1r3ko7u\"><span class=\"css-p4abj2\"><span class=\"css-1kxrhf3\">서류를 읽는 모델</span></span></span></h2><h3 class=\"css-1feg9au\" id=\"43aa360d-33e3-80e4-9987-c37a6e4501f3\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">접근 방식 네 가지</span></span></span></h3><p class=\"css-14on8x8\" id=\"43aa360d-33e3-8149-a150-dac308ca3a17\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">모델을 만들기 전에 서류에서 값을 추출하는 접근 방식부터 정해야 했습니다. 접근 방식에 따라 모델 구조는 물론이고 준비해야 하는 데이터까지 달라지거든요. 후보는 아래 네 가지였어요.</span></span></span></p><figure class=\"css-of5acw\" id=\"43fa360d-33e3-81c9-9482-cd97a90ba967\"><img alt=\"\" class=\"css-1pgssrp\" src=\"https://static.toss.im/ipd-tcs/toss_core/live/b19e6f6e-39e1-4e8d-a3d6-a78d98d19eab/ocr-choice-toss.png\" /></figure><p class=\"css-14on8x8\" id=\"432a360d-33e3-808e-87fb-f6cbd39b6293\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">오픈소스 OCR 엔진은 공개된 엔진으로 장 전체의 글자와 좌표를 추출한 뒤, 규칙으로 글자를 필드에 맞추는 방법입니다. 한국어 전용 모델이 있어서 추가 학습 없이 바로 쓸 수 있고 테스트에서 인식률도 높았어요. 다만 결과가 단어 단위로 나와서 필드 단위로 다시 조합해야 했어요. 글자를 필드에 맞추는 규칙을 직접 설계해야 하는 문제가 그대로 남는 거죠.</span></span></span></p><p class=\"css-14on8x8\" id=\"432a360d-33e3-80c7-a4a7-d0503d94e756\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">그러면 모델 하나로 끝내는 방법은 어땠을까요? 문서 이해 모델과 멀티모달 모델은 서류 이미지를 넣으면 필드 값을 바로 내놓습니다. 문서 이해 모델은 범용 모델을 대상 서류로 추가 학습해서 쓰는데, 서류 종류와 작업이 늘어도 모델 하나로 대응할 수 있어요. 멀티모달 모델은 한발 더 나아가 서류 이미지와 프롬프트만 넣으면 돼서 서류별 학습도 필요 없죠. 하지만 당시 공개된 모델은 두 방법 모두 한국어 인식 성능이 낮았어요. 멀티모달 모델은 여러 번 테스트했지만 A4 서류의 글자도 제대로 읽지 못했고, 쓸 만한 성능을 내려면 대량의 한국어 서류 데이터로 추가 학습해야 한다고 봤어요.  </span></span></span></p><p class=\"css-14on8x8\" id=\"432a360d-33e3-801e-a840-f66bfa0778dd\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-q3ktjb\">그래서 네 가지 가운데 검출과 인식을 나눈 전통 OCR 방식을 골랐습니다.</span><span class=\"css-1kxrhf3\"> 값이 있는 영역을 필드 검출 모델(Object Detector)이 먼저 찾고, 그 영역의 글자를 글자 인식 모델(Text Recognizer)이 읽는 구조예요. 이 방식이라면 바로 시작할 수 있었거든요. 일부 서류는 필드 위치를 표시해 둔 데이터가 이미 있어서 필드 검출 모델의 학습 라벨로 쓸 수 있었고, 한국어로 학습한 글자 인식 모델도 갖고 있었어요.</span></span></span></p><p class=\"css-14on8x8\" id=\"440a360d-33e3-802c-a553-c881e44f0737\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">대신 이 방식은 서류 종류마다 라벨을 만들고 모델을 따로 학습해야 해요. 당시에는 바로 시작할 수 있다는 점이 더 중요했는데, 지금은 멀티모달 모델의 성능이 크게 달라져서 상황이 바뀌었어요. 이 이야기는 글 끝에서 다시 할게요.</span></span></span></p><h3 class=\"css-1feg9au\" id=\"432a360d-33e3-801e-ad82-c945355c97be\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-1kxrhf3\">모델 다섯 단계</span></span></span></h3><p class=\"css-14on8x8\" id=\"432a360d-33e3-8063-b148-cbb0d28b7fa1\"><span class=\"css-1r3ko7u\"><span class=\"css-1iisb9p\"><span class=\"css-q3ktjb\">모델은 모두 다섯 단계로 이뤄져 있어요.</span><span class=\"css-1kxrhf3\"> 앞에서 고른 필드 검출과 글자 인식에 페이지 분류(Imag",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "문서 OCR 자동화로 업무 효율과 정확도 크게 향상",
+        "tags": [
+          "토스뱅크",
+          "페이퍼제로",
+          "OCR",
+          "오픈소스 OCR 엔진",
+          "문서 이해 모델"
+        ],
+        "concepts": [
+          "AI와 인간 협업",
+          "AI 기반 업무 검증",
+          "문서 기반 지식 관리"
+        ],
+        "key_points": [
+          {
+            "point": "OCR 파이프라인은 페이지 분류 → 문서(건) 분할 → 필드 추출의 세 단계로 구성된다",
+            "timestamp": null
+          },
+          {
+            "point": "접근 방식 네 가지(오픈소스 OCR+규칙, 문서 이해 모델, 멀티모달 모델, 자체 모델)를 평가해 언어 성능·구현 난이도를 비교했다",
+            "timestamp": null
+          },
+          {
+            "point": "정확한 OCR 결과가 확보돼야 담당자는 검증만 하면 되며, 대량 서류 처리에서도 지연이 없어야 한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "페이지 분류·문서 분할 기법을 보험 청구서 배치에 적용해 하나의 PDF에 섞인 청구 건을 자동으로 구분한다",
+          "오픈소스 OCR 엔진과 규칙 기반 매핑을 경비 영수증 처리 시스템에 도입해 금액·날짜·업체명을 자동 추출한다",
+          "멀티모달 모델이 한국어 인식에 한계가 있다는 판단을 바탕으로 다국어 법률 문서 OCR 구축 시 언어별 맞춤 모델을 선택한다"
+        ],
+        "quiz": [
+          {
+            "question": "OCR 파이프라인에서 수행되는 세 단계는 무엇인가?",
+            "options": [
+              "페이지 분류, 문서 분할, 필드 추출",
+              "텍스트 번역, 이미지 압축, 데이터베이스 저장",
+              "문서 스캔, 색상 보정, 파일 압축",
+              "OCR 엔진 선택, 모델 학습, 배포"
+            ],
+            "answer_index": 0,
+            "explanation": "본문에 OCR은 ‘서류에서 읽을 장을 분류하고, 여러 건이 한 파일에 섞여 있으면 건별로 나눈 다음, 필요한 값을 읽는다’고 설명한다."
+          },
+          {
+            "question": "다음 중 한국어 인식 성능이 낮아 선택되지 않은 접근 방식은?",
+            "options": [
+              "오픈소스 OCR 엔진",
+              "문서 이해 모델",
+              "멀티모달 모델",
+              "규칙 기반 매핑"
+            ],
+            "answer_index": 2,
+            "explanation": "본문에 멀티모달 모델은 한국어 인식 성능이 낮아 실용적이지 않다고 언급한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "data-eng"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.12 (domain:ai-ml,data-eng +0.11; content_type:tutorial +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "D2 Blog",
+        "source_key": "https://d2.naver.com/d2.atom",
+        "source_label": "D2 Blog",
+        "title": "AI 에이전트와 함께 한 2026년, D2 연말결산",
+        "url": "https://d2.naver.com/news/8635019",
+        "published_at": null,
+        "transcript": null,
+        "body": "<div class=\"se-viewer se-theme-default\" lang=\"ko-KR\">\n    <!-- SE_DOC_HEADER_START -->\n    \n    <!-- SE_DOC_HEADER_END -->\n    <div class=\"se-main-container\">\n                <div class=\"se-component se-text se-l-default\" id=\"SE-5ca48c64-989f-4fb0-839d-bd02da201d11\">\n                    <div class=\"se-component-content\">\n                        <div class=\"se-section se-section-text se-l-default\">\n                            <div class=\"se-module se-module-text\">\n                                    <!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-9d2ca134-1ad7-467f-9678-ce20226b36ea\"><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-011e4809-cc8e-4517-b651-9b521ce36d53\" style=\"color: #000000; background-color: #ffffff;\">2026년, NAVER D2를 통해 네이버 개발자 뿐만 아니라 다양한 직군에서 AI와 동료로 함께 일하며 현장에서 마주한 문제와 해결 과정을 어느 해 보다 다양한 시각으로 전달했습니다. 올해의 글 비슷한 질문을 여러번 볼 수 있었습니다.</span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-3e6c75c7-1f32-4346-aad7-f50b517d7a33\"><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-8497c4ee-2938-42c8-8336-9d4b99e9fb93\" style=\"color: #000000;\">​</span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-61742eea-e117-4c06-950a-abfcf8a935bd\"><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-99042c9e-a4b9-4baa-b444-e9617349340b\" style=\"color: #000000;\">​</span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-8001248e-c4e5-43f4-8d4f-3e6139afafd5\"><span class=\"se-fs-fs19 se-ff-nanumsquare  se-style-unset \" id=\"SE-7b42ef7e-c24e-4381-84ff-6481a1bc9c5d\" style=\"color: #000000; background-color: #ffffff;\"><b>AI가 코드를 쓰고 업무를 대신 수행하는 시대에, </b></span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-adcd5d3a-8930-463c-afaa-3ae5c6085e39\"><span class=\"se-fs-fs19 se-ff-nanumsquare  se-style-unset \" id=\"SE-eec37b48-6899-4f48-9706-4c70d3285458\" style=\"color: #000000; background-color: #ffffff;\"><b>개발자는 무엇을 설계하고 어떻게 결과를 믿을 수 있을까요?</b></span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-b31dec04-66df-4871-a6ca-cce31b210248\"><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-6639fae2-cdb8-4431-ae0d-2a7b77177fdd\" style=\"color: #000000;\"><b>​</b></span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-662dffe9-f7f3-469b-870f-3646515d5851\"><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-13454cbb-242f-47d8-ba18-965057cdfbfd\" style=\"color: #000000; background-color: #ffffff;\"><b>올해 AI는 요청하는 코드만 작성하는데서 멈추지 않았습니다.</b></span><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-f55950a0-b9d7-49f6-83f5-57e595e69ae6\" style=\"color: #000000; background-color: #ffffff;\"> 장애를 먼저 분석하고, 팀 지식을 찾아 답하고, 코드를 실험하며 테스트를 만들고, 비개발자의 아이디어를 실제 서비스로 만들었습니다. 도구보다는 동료에 가까운 모습이었습니다. </span><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-17dcf153-e9e8-4471-9eaa-1fabe8dc028a\" style=\"color: #000000; background-color: #ffffff;\"><b>한편 기본기의 비중도 커졌습니다. </b></span><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-0843d117-9ce2-481d-bd78-204bf76cd469\" style=\"color: #000000; background-color: #ffffff;\">대규모 시스템을 안정적으로 운영하는 일, 결과를 검증하는 기준, 오래된 시스템을 안전하게 바꾸는 경험이 그렇습니다.</span></p>\n<!-- } SE-TEXT --><!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-209ee83a-8b11-4902-8f7d-2aafc4ba6525\"><span class=\"se-fs- se-ff-nanumsquare  se-style-unset \" id=\"SE-742e2418-289f-4067-91d3-05cde5ec464e\" style=\"color: #000000;\">​</span></p>\n<!-- } SE-TEXT -->\n                            </div>\n                        </div>\n                    </div>\n                    \n                </div>                <div class=\"se-component se-horizontalLine se-l-default\" id=\"SE-970cf632-9411-4891-881a-dc438b4ed3a7\">\n                    <div class=\"se-component-content\">\n                        <div class=\"se-section se-section-horizontalLine se-l-default se-section-align-\">\n                            <div class=\"se-module se-module-horizontalLine\">\n                                <hr class=\"se-hr\" />\n                            </div>\n                        </div>\n                    </div>\n                </div>                <div class=\"se-component se-text se-l-default\" id=\"SE-f9ca7d77-9cd6-4593-a8ec-25c3d6df53b9\">\n                    <div class=\"se-component-content\">\n                        <div class=\"se-section se-section-text se-l-default\">\n                            <div class=\"se-module se-module-text\">\n                                    <!-- SE-TEXT { --><p class=\"se-text-paragraph se-text-paragraph-align- \" id=\"SE-20af3e7f-7416-4afa-a272-922a68fd6437\" style=\"line-height: 1.25;\"><span class=\"se-fs-fs19 se-ff-nanumsquare  se-style-unset \" id=\"SE-adeba5d6-de7d-4ea4-9ebb-4cff3765ba35\" style=\"color: #00",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "AI와 협업·시스템 운영 역량이 핵심",
+        "tags": [
+          "NAVER D2",
+          "AI 에이전트",
+          "대규모 시스템",
+          "레거시 시스템",
+          "AI"
+        ],
+        "concepts": [
+          "AI와 인간 협업",
+          "AI 기반 업무 검증",
+          "레거시 시스템 리팩터링"
+        ],
+        "key_points": [
+          {
+            "point": "AI 에이전트가 코드 생성에 머물지 않고 장애 분석·팀 지식 검색·테스트 자동화·비개발자 아이디어 구현까지 수행한다",
+            "timestamp": null
+          },
+          {
+            "point": "대규모 시스템 운영, 결과 검증, 레거시 시스템 안전한 변경 등 기본기 역량이 여전히 중요해졌다",
+            "timestamp": null
+          },
+          {
+            "point": "AI는 도구를 넘어 동료와 같은 역할을 하며 인간과 협업하는 방식이 강조된다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "AI 기반 장애 분석 기법을 데이터 파이프라인 모니터링에 적용해 ETL 오류를 자동 진단하고 복구 시간을 단축한다",
+          "AI 지식 검색 모델을 고객 지원 시스템에 도입해 사내 문서·FAQ를 실시간으로 찾아 답변함으로써 응답 속도와 정확성을 높인다",
+          "AI가 비개발자 비즈니스 아이디어를 프로토타입 대시보드로 자동 변환하도록 설계해 제품 기획 단계에서 빠른 피드백을 얻는다"
+        ],
+        "quiz": [
+          {
+            "question": "2026년에 AI 에이전트가 수행한 새로운 역할은 무엇인가?",
+            "options": [
+              "단순 코드 생성",
+              "장애 분석·팀 지식 검색·테스트 자동화·아이디어 구현",
+              "데이터 라벨링",
+              "모델 학습"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에 AI 에이전트가 코드 작성에 그치지 않고 장애를 분석하고 팀 지식을 찾아 답하고, 코드를 실험하며 테스트를 만들고, 비개발자의 아이디어를 실제 서비스로 만든다고 명시돼 있다."
+          },
+          {
+            "question": "AI와 함께 일하면서 강조된 기본기의 비중은 무엇인가?",
+            "options": [
+              "대규모 시스템 운영",
+              "프론트엔드 디자인",
+              "모바일 앱 개발",
+              "클라우드 비용 최적화"
+            ],
+            "answer_index": 0,
+            "explanation": "본문에 기본기의 비중이 커졌다고 하며, 대규모 시스템을 안정적으로 운영하는 일, 결과를 검증하는 기준, 오래된 시스템을 안전하게 바꾸는 경험이 언급된다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "software-eng"
+        ],
+        "content_type": "opinion",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 4,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust -0.23 (source:https://d2.naver.com/d2.atom -0.15; domain:ai-ml,software-eng -0.08; tag:ai +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "토스 챌린저스",
+        "source_key": "UCN4ZJl6nQpIBo-eRJZom4xA",
+        "source_label": "토스 챌린저스",
+        "title": "'주문 완료'는 언제일까? 매장의 언어로 서버를 설계하는 법 | 토스플레이스",
+        "url": "https://youtu.be/ifwGlqMzOLs",
+        "published_at": "2026-12-28T09:00:31",
+        "transcript": null,
+        "body": "#토스 #토스플레이스 #토스프론트 \n\n2026.12.23\nSlashLive 3화 : 토스플레이스 테크가 만드는 오프라인 혁신 이야기\n\n토스팀의 테크, 기술에 대한 정보를 나눕니다.\n\n00:00 인트로\n01:16 결제 뒤 매장에서 일어나는 일들\n05:43 같은 단어, 다른 의미: '주문 완료'는 언제일까?\n08:38 주문 방식은 달라도 하는 일은 같다\n09:37 Core Domain 위에 쌓는 매장 생태계\n11:18 나눈 Domain을 다시 묶기: 매장 안의 기기들\n17:56 매장 운영을 해치지 않는 전환\n20:15 서버에 문제가 생겨도 결제는 끝나야 한다\n22:35 Local-First: 살릴 기능과 끌 기능\n24:43 마무리",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "오프라인 매장 결제 흐름을 도메인 모델로 설계해 데이터 일관성 확보",
+        "tags": [
+          "토스플레이스",
+          "Core Domain",
+          "Local-First",
+          "SlashLive",
+          "결제"
+        ],
+        "concepts": [
+          "비동기 처리와 트랜잭션",
+          "디자인 트레이드오프",
+          "오프라인-온라인 연계 전략"
+        ],
+        "key_points": [
+          {
+            "point": "결제 후 매장에서 일어나는 프로세스와 '주문 완료' 시점 정의 차이를 설명한다",
+            "timestamp": null
+          },
+          {
+            "point": "Core Domain 위에 매장 생태계를 구축하고 기기들을 연동하는 방법을 제시한다",
+            "timestamp": null
+          },
+          {
+            "point": "Local-First 설계로 서버 장애 시에도 결제가 완료되도록 보장하는 전략을 논의한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "systems",
+          "software-eng"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.18 (source:UCN4ZJl6nQpIBo-eRJZom4xA +0.24; domain:systems,software-eng -0.05; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}
