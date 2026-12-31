@@ -1,313 +1,296 @@
 {
   "contract_version": 1,
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T10:20:56.760704+09:00",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T10:01:39.213717+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-30.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-31.html",
   "items": [
     {
-      "id": "f35a86486b19",
-      "title": "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
-      "url": "https://arxiv.org/abs/2612.45385v1",
+      "id": "48e89a992c14",
+      "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
+      "url": "https://arxiv.org/abs/2612.47187v1",
       "source": {
         "type": "rss",
-        "name": "arXiv:cs.CL"
+        "name": "arXiv:cs.LG"
       },
-      "published_at": "2026-12-28T18:59:05",
-      "summary": "GPU 메모리 없이 대규모 언어 파인튜닝",
-      "positioning": "기존 파라미터 효율 파인튜닝(PEFT) 방식은 GPU 메모리 한계 때문에 학습 가능한 용량을 확대하기 어려웠다. LexA는 CPU에 상주하는 어휘 임베딩 은행과 GPU‑전용 게이팅 모듈을 결합해, GPU 메모리 사용량을 거의 늘리지 않으면서 어휘 어댑터 규모를 수십만 개로 확장한다. 이는 메모리 효율적인 대규모 파인튜닝 연구 흐름에 속한다.",
+      "published_at": "2026-12-29T18:59:37",
+      "summary": "다중 표현 간 함수 정렬로 예측 정확도와 오류 보정 강화",
+      "positioning": "다중 표현의 동적 예측에서 기존은 공유 공간에 단일 모델을 매핑해 인덕티브 바이어스를 무시했다. 본 논문은 각각의 예측 함수를 유지하면서 어댑터를 통해 상호 보정하는 양방향 함수 정렬을 제안해, 멀티모달 정렬 연구를 표현 수준에서 함수 수준으로 확장한다.",
       "tags": [
-        "LexA",
-        "BoRA",
-        "LoRA",
-        "WikiDYK",
-        "synthetic biography benchmark"
+        "perceptual observations",
+        "analytic states",
+        "bidirectional function alignment",
+        "storm nowcasting",
+        "adapters"
+      ],
+      "relevance": 9,
+      "key_points": [
+        {
+          "point": "양방향 함수 정렬과 어댑터를 도입해 각 예측기가 상대의 히스토리를 활용해 오류를 보정한다",
+          "timestamp": null
+        },
+        {
+          "point": "공유 특징 공간이 공동 예측을 어떻게 제한하고 피드백 루프에서 오류가 전파되는지 분석한다",
+          "timestamp": null
+        },
+        {
+          "point": "시뮬레이션·실제 폭풍 예보 등 4가지 설정에서 평균·최종 단계 오류를 기존 통합 베이스라인보다 낮추었다",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "금융 시계열에서 마이크로스트럭처 데이터와 거시경제 지표를 각각 예측하는 모델에 양방향 어댑터를 연결해 상호 보정함으로써 예측 정확도를 높인다",
+        "전자상거래에서 사용자 행동을 학습한 모델과 규칙 기반 추천 정책을 어댑터로 결합해 각각의 예측을 교정하고 전환율을 개선한다",
+        "로봇 제어에서 학습된 시각 동역학과 물리 엔진의 해석적 상태를 양방향 어댑터로 정렬해 시뮬레이션‑현실 격차를 감소시킨다"
+      ],
+      "quiz": [
+        {
+          "question": "제안된 방법에서 어댑터의 주요 역할은 무엇인가?",
+          "options": [
+            "공유 특징 공간을 학습한다",
+            "각 예측기가 상대의 히스토리를 사용해 오류를 보정한다",
+            "해석적 동역학을 대체한다",
+            "초기 관측을 생성한다"
+          ],
+          "answer_index": 1,
+          "explanation": "어댑터는 한 예측기가 다른 예측기의 과거 예측을 활용해 독립적으로 발생할 수 있는 오류를 교정하도록 설계되었다."
+        },
+        {
+          "question": "각 방향을 비활성화했을 때 연구에서 확인된 결과는?",
+          "options": [
+            "두 예측기 모두 성능이 크게 떨어진다",
+            "오직 해석적 예측기만 이득을 본다",
+            "각 예측기가 제공하는 교정으로부터 이득을 얻는다",
+            "성능에 변화가 없다"
+          ],
+          "answer_index": 2,
+          "explanation": "실험에서 한 방향을 끄면, 남은 방향을 통해 각 예측기가 상대가 제공하는 교정으로부터 성능 향상을 얻는 것이 확인되었다."
+        }
+      ]
+    },
+    {
+      "id": "c53c81fca2bd",
+      "title": "“But the Job Is Running Fine”: Rebuilding MySQL CDC at Karrot",
+      "url": "https://medium.com/daangn/but-the-job-is-running-fine-rebuilding-mysql-cdc-at-karrot-9f75b8105a8c?source=rss----4505f82a2dbd---4",
+      "source": {
+        "type": "rss",
+        "name": "당근 기술 블로그 - Medium"
+      },
+      "published_at": "2026-12-30T09:25:01",
+      "summary": "CDC 파이프라인 데이터 정확성 유지 교훈",
+      "positioning": null,
+      "tags": [
+        "MySQL",
+        "Flink",
+        "Kafka",
+        "BigQuery",
+        "DT Platform"
       ],
       "relevance": 8,
       "key_points": [
         {
-          "point": "LexA는 CPU에 상주하는 어휘 임베딩 은행과 소형 GPU 모듈을 결합해 GPU 메모리 사용을 최소화한다",
+          "point": "기존 MySQL CDC 파이프라인은 7단계로 복잡했고, 스키마 변경 시 전체 중단이 발생했다.",
           "timestamp": null
         },
         {
-          "point": "컨텍스트‑의존 게이팅으로 선택된 어휘 패턴을 고정된 백본에 통합, 10.1M GPU 파라미터로 QA 정확도 88.76% 달성",
+          "point": "새로운 설계는 Flink 하나로 통합, 5단계로 단순화해 모니터링 부담 감소와 데이터 흐름 가시성을 확보했다.",
           "timestamp": null
         },
         {
-          "point": "CPU 은행을 256K 엔트리까지 확장해도 학습 처리량은 거의 변하지 않아 메모리 효율성을 유지한다",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "CPU‑상주 어휘 임베딩 은행을 추천 시스템의 아이템 임베딩 저장소로 활용해 GPU 메모리를 절감하고, 사용자 컨텍스트에 따라 동적으로 게이팅한다",
-        "멀티모달 모델에 LexA의 컨텍스트‑의존 게이팅을 적용해, 시각 토큰 임베딩을 CPU에 두고 필요 시 GPU로 스트리밍함으로써 대규모 비전‑언어 파인튜닝을 메모리 효율적으로 수행한다",
-        "그래프 신경망 학습에서 노드 임베딩을 CPU에 보관하고, 예측 단계마다 필요한 노드만 GPU로 프리패치해 전송함으로써 대규모 그래프 처리 시 GPU 메모리 부담을 감소시킨다"
-      ],
-      "quiz": [
-        {
-          "question": "LexA가 GPU 메모리 사용량을 크게 늘리지 않으면서 어휘 어댑터 규모를 확장할 수 있는 핵심 메커니즘은 무엇인가?",
-          "options": [
-            "전체 모델을 CPU에 옮긴다",
-            "어휘 임베딩 은행을 CPU에 두고 필요 시 GPU로 전송한다",
-            "파라미터를 양자화한다",
-            "모델 레이어 수를 줄인다"
-          ],
-          "answer_index": 1,
-          "explanation": "LexA는 CPU‑resident embedding bank와 GPU‑resident 모듈을 결합해, 어휘 임베딩을 CPU에 저장하고 필요 시 GPU로 전송함으로써 GPU 메모리 사용을 최소화한다."
-        },
-        {
-          "question": "LexA가 기존 방법인 BoRA 대비 높은 QA 정확도를 달성한 주요 이유는?",
-          "options": [
-            "더 많은 GPU 파라미터 사용",
-            "어휘 패턴 선택과 컨텍스트‑의존 게이팅",
-            "데이터 증강 기법 적용",
-            "학습률을 크게 증가시킴"
-          ],
-          "answer_index": 1,
-          "explanation": "LexA는 어휘 패턴을 선택하고 컨텍스트‑의존 게이팅으로 통합해, 제한된 GPU 파라미터에서도 효과적인 지식 획득을 가능하게 하여 정확도가 크게 향상된다."
-        }
-      ]
-    },
-    {
-      "id": "24f30139eeea",
-      "title": "(광고) 👋올해의 AI, 세 장면으로 돌아보기",
-      "url": "https://hai-hancom.stibee.com/p/194",
-      "source": {
-        "type": "newsletter",
-        "name": "한컴 AI"
-      },
-      "published_at": "2026-12-28T00:00:00",
-      "summary": "AI 보안·에이전트 혁신이 업무·일상 전반에 미치는 실질적 변화를 이해해야 함",
-      "positioning": null,
-      "tags": [
-        "Claude Mythos Preview",
-        "OpenBSD",
-        "Project Glasswing",
-        "Codex",
-        "Pickle"
-      ],
-      "relevance": 6,
-      "key_points": [
-        {
-          "point": "Anthropic의 Claude Mythos Preview가 OpenBSD에 27년간 숨겨진 취약점을 발견해 기존 모델(66.6%)보다 83.1% 높은 해결률을 보이며 보안 분야에 큰 파장을 일으켰다",
-          "timestamp": null
-        },
-        {
-          "point": "AI 에이전트(예: Codex)의 기업 활용이 급증해 영업·채용·마케팅 등에서 수십 배 사용량 증가와 함께 개인용 비서 앱(Pickle, Muse 등)으로 일상까지 확장되었다",
-          "timestamp": null
-        },
-        {
-          "point": "Project Glasswing은 AI를 활용해 고위험·치명적 취약점을 대량으로 선제 탐지·수정하지만, 빠른 검증·패치 프로세스가 새로운 과제로 떠올랐으며 인간‑AI 협업이 핵심 역량으로 강조된다",
+          "point": "잡이 RUNNING 상태라도 실제 데이터가 흐르지 않을 수 있어, 데이터 드리프트 감지를 위한 별도 검증이 필요하다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "AI 모델이 데이터 파이프라인의 숨겨진 품질 결함을 자동으로 탐지하도록 적용해 데이터 정제 비용을 절감한다.",
-        "코덱스와 같은 AI 에이전트를 활용해 머신러닝 실험 설계와 하이퍼파라미터 튜닝을 자동화한다.",
-        "Project Glasswing에서 사용한 고위험 취약점 자동 분류 방식을 IoT 디바이스 이상 탐지 시스템에 도입해 빠른 대응을 가능하게 한다."
+        "PostgreSQL CDC에서도 원시 이벤트를 Kafka에 그대로 적재하는 별도 Flink 잡을 두어, downstream에서 다양한 변환 파이프라인을 독립적으로 운영한다.",
+        "데이터 레이크에 적재된 원시 로그를 정기적으로 정제·병합 테이블로 전환하고, 사용자에게는 병합 뷰만 제공해 최신성과 비용을 균형 맞춘다.",
+        "스트리밍 파이프라인에서 처리량이 0인 경우를 감지해 알림을 트리거함으로써, 잡이 정상 실행 중이지만 데이터가 흐르지 않는 상황을 빠르게 파악한다."
       ],
       "quiz": [
         {
-          "question": "강력한 AI 모델이 취약점 탐지에 활용될 때 새로운 보안 위험이 발생하는 이유는 무엇인가?",
+          "question": "왜 단일 테이블의 스키마 변경이 전체 MySQL CDC 업데이트를 중단시켰나요?",
           "options": [
-            "공격자도 동일 모델을 이용해 패치를 적용하기 전에 악용할 수 있기 때문이다",
-            "AI가 인간 보안 전문가를 완전히 대체하기 때문이다",
-            "모델이 모든 취약점을 완전히 제거하기 때문이다",
-            "운용 비용이 과도하게 높기 때문이다"
-          ],
-          "answer_index": 0,
-          "explanation": "본문에 따르면 Anthropic은 미토스 프리뷰를 제한했으며, 공격자가 AI를 이용해 취약점을 악용할 위험이 커졌다고 언급한다."
-        },
-        {
-          "question": "AI 에이전트를 활용한 경쟁사 조사 업무가 기존 방식과 다른 점은 무엇인가?",
-          "options": [
-            "사전 수집된 자료만 요약한다",
-            "인간이 직접 데이터를 검색하고 정리한다",
-            "목표와 비교 항목만 제시하면 AI가 자료 수집·분석·보고서까지 자동으로 생성한다",
-            "AI는 일정 조율만 담당한다"
+            "Flink 잡이 크래시했기 때문에",
+            "Kafka 토픽이 오버플로우했기 때문에",
+            "스키마 변경 처리 로직이 전체 데이터베이스에 영향을 주도록 설계돼 있었기 때문에",
+            "BigQuery 할당량이 초과됐기 때문에"
           ],
           "answer_index": 2,
-          "explanation": "본문에선 AI 에이전트가 조사 목적과 비교 항목을 입력하면 필요한 자료를 찾아 분석하고 보고서를 작성한다고 설명한다."
+          "explanation": "기존 파이프라인은 스키마 변경을 전체 DB 수준에서 처리했으며, 한 테이블의 변경이 같은 DB 내 모든 테이블 업데이트를 멈추게 하는 단일 실패 지점을 만들었다."
+        },
+        {
+          "question": "새 아키텍처에서 원시 변경 이벤트를 병합 테이블에 적용하는 작업은 어떤 방식으로 수행되나요?",
+          "options": [
+            "첫 번째 Flink 잡이 직접 병합한다",
+            "별도의 스케줄러가 정기적으로 병합한다",
+            "Kafka Streams가 실시간으로 병합한다",
+            "Dataflow가 병합한다"
+          ],
+          "answer_index": 1,
+          "explanation": "새 설계에서는 원시 데이터를 Kafka에 적재하고, 별도의 스케줄러가 정해진 주기에 raw changes를 merged 테이블에 병합한다."
         }
       ]
     },
     {
-      "id": "29fab4f810db",
-      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-      "url": "https://github.com/colombo-77/trapman",
+      "id": "a836c3048f62",
+      "title": "잘 돌고 있다면서요? 당근의 MySQL CDC 재구축기",
+      "url": "https://medium.com/daangn/%EC%9E%98-%EB%8F%8C%EA%B3%A0-%EC%9E%88%EB%8B%A4%EB%A9%B4%EC%84%9C%EC%9A%94-%EB%8B%B9%EA%B7%BC%EC%9D%98-mysql-cdc-%EC%9E%AC%EA%B5%AC%EC%B6%95%EA%B8%B0-e16cd7abe752?source=rss----4505f82a2dbd---4",
+      "source": {
+        "type": "rss",
+        "name": "당근 기술 블로그 - Medium"
+      },
+      "published_at": "2026-12-30T09:24:20",
+      "summary": "Flink로 MySQL CDC 재설계, 정합성·운영 간소화",
+      "positioning": null,
+      "tags": [
+        "MySQL",
+        "Flink",
+        "Kafka",
+        "BigQuery",
+        "pt-osc"
+      ],
+      "relevance": 8,
+      "key_points": [
+        {
+          "point": "기존 7단계 CDC를 5단계 Flink 기반 구조로 단순화해 운영 복잡성을 감소시켰다",
+          "timestamp": null
+        },
+        {
+          "point": "pt-osc 사용 시 DDL 로그 누락으로 Debezium 스키마가 오래돼 데이터 정합성 오류가 발생한다",
+          "timestamp": null
+        },
+        {
+          "point": "변경 내역을 가공 없이 Kafka에 그대로 적재하고, BigQuery raw 테이블에 저장 후 주기적 머지로 비용 효율적인 정합성 확보",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "Flink 잡을 데이터베이스별로 하나씩 두어 binlog를 그대로 Kafka에 전달하고, downstream에서 동일한 raw‑to‑merge 패턴을 적용해 다른 DB(예: PostgreSQL) CDC 파이프라인을 간소화한다",
+        "데이터 레이크에 원시 이벤트를 raw 테이블에 그대로 적재하고, 정기적인 머지 작업으로 정제 테이블을 만들면 downstream 분석 파이프라인의 변환 로직을 최소화하고 비용을 절감한다"
+      ],
+      "quiz": [
+        {
+          "question": "pt-osc를 사용해 스키마를 변경할 때 CDC 파이프라인에서 데이터가 달라지는 주요 원인은?",
+          "options": [
+            "Debezium이 DDL 로그를 놓쳐 스키마를 업데이트하지 못한다",
+            "binlog에 컬럼 이름이 포함돼 있어 매핑 오류가 발생한다",
+            "Flink 잡이 실패해 데이터를 멈춘다",
+            "Kafka 토픽 설정 오류가 발생한다"
+          ],
+          "answer_index": 0,
+          "explanation": "pt-osc는 2단계 복사 중 binlog를 끄고 DDL을 수행하지만, Debezium은 binlog에 포함된 DDL을 놓치면 스키마를 최신 상태로 갱신하지 못해 컬럼 순서가 맞지 않아 데이터가 잘못 매핑된다."
+        },
+        {
+          "question": "새로운 MySQL CDC 구조에서 가장 크게 간소화된 부분은?",
+          "options": [
+            "데이터 변환 로직",
+            "잡 단계 수",
+            "스키마 관리 방식",
+            "모니터링 도구 구성"
+          ],
+          "answer_index": 1,
+          "explanation": "기존 7단계에서 5단계로 줄이며, 각 DB마다 Flink 잡 하나만 운영해 전체 파이프라인 단계와 모니터링 포인트를 크게 감소시켰다."
+        }
+      ]
+    },
+    {
+      "id": "0b300c489c09",
+      "title": "How LLMs work, an intuitive and visual guide",
+      "url": "https://www.jonathanlhuang.com/llms/",
       "source": {
         "type": "rss",
         "name": "HackerNews"
       },
       "published_at": null,
-      "summary": "AI 공격을 토큰 소모시키는 동적 허니트랩",
+      "summary": "LLM 토큰 확률 모델과 자동생성 원리 이해",
       "positioning": null,
       "tags": [
-        "ARTEX",
-        "Trapman",
-        "Node.js",
-        "Sonnet 5.6",
-        "Opus 5.6"
+        "GPT-2",
+        "Llama 3",
+        "Bigram",
+        "tokenizer",
+        "autoregressive"
       ],
-      "relevance": 6,
+      "relevance": 7,
       "key_points": [
         {
-          "point": "Trapman은 하나의 비밀값으로 모든 가짜 서비스와 데이터를 실시간으로 수학·논리만으로 생성해 공격자를 무한히 유인한다.",
+          "point": "Bigram 모델은 현재 토큰만 보고 다음 토큰 확률을 테이블에서 조회한다.",
           "timestamp": null
         },
         {
-          "point": "테스트에서 ARTEX는 존재하지 않는 1329개의 서버를 탐색하고 259개의 비밀번호를 풀어 4.1 B 토큰을 소모했다.",
+          "point": "LLM의 어휘는 단어, 부분단어, 구두점 등 토큰으로 구성되며 규모가 수만~수십만 개이다.",
           "timestamp": null
         },
         {
-          "point": "구현은 Node 서버 하나로 이루어지며 외부 AI 모델·API 호출이 없고, 필요 시 새로운 엔드포인트를 동적으로 추가할 수 있다.",
+          "point": "자동회귀 방식은 예측된 토큰을 다시 입력으로 사용해 순차적으로 문장을 생성한다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "웹 스크래퍼를 대상으로 동적 가짜 API 엔드포인트를 제공해 스크래핑 비용을 증가시킨다.",
-        "IoT 네트워크에 비밀 기반 가짜 데이터 스트림을 삽입해 악성 봇의 대역폭을 소모하도록 유도한다",
-        "대규모 적대적 학습 환경에서 무한히 변형되는 허위 데이터셋을 제공해 공격 모델의 학습 예산을 낭비하게 만든다"
+        "빅그램 확률표를 이용해 시스템 로그에서 다음 이벤트를 예측하고, 낮은 확률의 이벤트를 이상 징후로 탐지한다.",
+        "코드 편집기에서 서브워드 토큰 기반 자동회귀 모델을 적용해 다음 코드 토큰을 실시간으로 제안한다.",
+        "범주형 특성을 서브워드 토큰화하여 대규모 어휘와 유사한 방식으로 압축하고, 모델 입력 차원을 줄인다."
       ],
       "quiz": [
         {
-          "question": "Trapman이 동일한 요청에 대해 항상 같은 응답을 제공하는 핵심 원리는 무엇인가?",
+          "question": "Bigram 언어 모델이 다음 토큰의 확률을 결정할 때 고려하는 정보는?",
           "options": [
-            "응답 캐시 사용",
-            "단일 비밀값으로 실시간 계산",
-            "가짜 콘텐츠 사전 저장",
-            "외부 LLM 호출"
+            "전체 이전 문맥",
+            "현재 토큰만",
+            "문서 길이",
+            "무작위 선택"
           ],
           "answer_index": 1,
-          "explanation": "본문에 따르면 모든 데이터는 하나의 비밀값으로부터 실시간으로 계산되며, 저장된 가짜 콘텐츠가 없고 외부 모델도 호출하지 않는다."
+          "explanation": "Bigram 모델은 바로 앞에 있는 한 토큰(현재 토큰)만을 조건으로 다음 토큰의 확률을 계산한다."
         },
         {
-          "question": "테스트 결과에서 AI 공격자가 소모한 자원을 가장 직접적으로 나타내는 지표는?",
+          "question": "자동회귀 텍스트 생성이 종료되는 조건은?",
           "options": [
-            "탐색한 서버 수",
-            "크랙한 비밀번호 수",
-            "소모된 토큰 수",
-            "수집한 암호화 지갑 파트 수"
+            "시작 토큰이 다시 나오면",
+            "가장 빈번한 토큰이 선택되면",
+            "END 토큰이 선택되면",
+            "마침표가 나오면"
           ],
           "answer_index": 2,
-          "explanation": "본문에 ‘ARTEX consumed 4.1B Tokens’이라고 명시되어 있어 토큰 소모량이 자원 사용을 나타낸다."
+          "explanation": "코드 예시에서 END 토큰이 선택되면 루프를 탈출해 생성이 멈춘다."
         }
       ]
     },
     {
-      "id": "063993b2ea97",
-      "title": "투자자가 묻기 전에 숫자를 먼저 꺼낸 이유",
-      "url": "https://innoforest.stibee.com/p/710",
+      "id": "9ffa23590029",
+      "title": "인터넷이 끊어져도 서버가 멈춰도 문제없는 Local First POS설계 | 토스플레이스 | SlashLive",
+      "url": "https://youtu.be/YDzQ-pqbzX8",
       "source": {
-        "type": "newsletter",
-        "name": "혁신의 숲"
+        "type": "youtube",
+        "name": "토스 챌린저스"
       },
-      "published_at": "2026-12-27T00:00:00",
-      "summary": "공공 데이터로 시장 규모를 정량화해 투자 설득에 활용",
+      "published_at": "2026-12-30T07:00:02",
+      "summary": "서버·네트워크 장애 시 POS 데이터 일관성 유지 설계",
       "positioning": null,
       "tags": [
-        "앤투엘",
-        "시주성",
-        "공공 음식물 처리시설",
-        "N2L",
-        "혁신의 숲"
+        "Local First POS",
+        "Cache-First",
+        "Delta Sync",
+        "Optimistic Update",
+        "Local Transaction"
       ],
       "relevance": 6,
       "key_points": [
         {
-          "point": "투자자 질문에 앞서 공개 데이터를 활용해 2024년 기준 1,206억원 규모의 시장을 산출했다",
+          "point": "서버가 멈춰도 결제 지속 가능한 Local First POS 아키텍처",
           "timestamp": null
         },
         {
-          "point": "수도권 36개 기초단체의 민간 위탁 규모를 직접 계산해 근거 기반 시장 추정에 성공했다",
+          "point": "읽기 성능을 위한 Cache-First와 Delta Sync 설계",
           "timestamp": null
         },
         {
-          "point": "첫 실증을 2027년 1월에 진행하며, 숫자로 검증된 비즈니스 모델을 제시했다",
+          "point": "쓰기 일관성을 위한 Optimistic Update와 Local Transaction 메커니즘",
           "timestamp": null
         }
       ],
-      "ideas": [
-        "공공 폐기물 처리 데이터 분석을 활용해 지방자치단체별 재활용 설비 투자 규모를 추정해 지방 정부와 협업 기회를 만든다",
-        "공공 에너지 보조금 데이터를 기반으로 지역별 신재생에너지 설비 시장 규모를 산출해 투자자에게 맞춤형 포트폴리오를 제시한다",
-        "보건복지부 병원 폐기물 보고서를 이용해 의료 폐기물 처리 시장을 정량화하고, 스타트업의 파일럿 프로젝트 기준을 설정한다"
-      ],
-      "quiz": [
-        {
-          "question": "왜 투자자와 대화하기 전에 시장 규모를 숫자로 제시하는 것이 중요한가?",
-          "options": [
-            "투자자의 관심을 끌어 시간 절약을 위해",
-            "데이터 기반 근거로 신뢰성을 높여 투자 결정을 촉진하기",
-            "법적 규제 회피를 위해",
-            "경쟁사와 차별화된 마케팅 전략을 위해"
-          ],
-          "answer_index": 1,
-          "explanation": "공개 데이터를 활용해 구체적인 시장 규모를 제시하면 투자자는 사업의 잠재성을 객관적으로 판단할 수 있어 투자 설득력이 높아진다."
-        }
-      ]
-    },
-    {
-      "id": "9bf26cb0830b",
-      "title": "🥤카카오엔터, 스토리 떼고 뮤직에 올인하겠어",
-      "url": "https://trendlite.stibee.com/p/518",
-      "source": {
-        "type": "newsletter",
-        "name": "트렌드라이트"
-      },
-      "published_at": "2026-12-29T00:00:00",
-      "summary": "카카오엔터, 스토리 매각 후 음악·미디어 집중",
-      "positioning": null,
-      "tags": [
-        "카카오엔터",
-        "카카오픽코마",
-        "멜론",
-        "베리즈",
-        "네이버웹툰"
-      ],
-      "relevance": 6,
-      "key_points": [
-        {
-          "point": "카카오엔터는 스토리 사업을 카카오픽코마에 3,100억 원에 매각해 재무 부담을 경감하고 음악·미디어에 집중한다.",
-          "timestamp": null
-        },
-        {
-          "point": "네이버웹툰은 스토리→웹툰→드라마 순환 모델로 성공을 보이며, 카카오엔터는 해외 확장과 재무 압박으로 유사 전략을 유지하기 어려워졌다.",
-          "timestamp": null
-        },
-        {
-          "point": "멜론·유튜브뮤직이 시장을 주도하지만 베리즈 등 팬 플랫폼 이용자 수가 급증해 음악 사업의 교차 판매 기회가 존재한다.",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "게임 기업이 e스포츠 부문을 별도 법인으로 분할·매각해 확보한 현금으로 클라우드 게임 인프라에 투자한다.",
-        "스포츠 콘텐츠에서 경기 하이라이트 청취 → 팬 커뮤니티 참여 → 경기 티켓 예매까지 이어지는 일원화된 사용자 여정을 구축해 팬 충성도를 높인다.",
-        "이커머스에서 상품 탐색 → 리뷰 플랫폼 연동 → 구매 전환까지의 매출 흐름을 데이터 기반으로 분석해 각 단계별 최적화 전략을 도출한다."
-      ],
-      "quiz": [
-        {
-          "question": "카카오엔터가 스토리 사업을 매각한 주요 이유는 무엇인가?",
-          "options": [
-            "해외 시장 진출 실패와 재무 부담",
-            "콘텐츠 품질 저하",
-            "규제 강화",
-            "내부 인력 부족"
-          ],
-          "answer_index": 0,
-          "explanation": "본문에 따르면 카카오엔터는 북미 플랫폼 확장에 어려움을 겪었고, 재무 비용이 크게 늘어 매각을 통해 현금을 확보하려 했다."
-        },
-        {
-          "question": "음원 청취 → 팬 플랫폼 → 티켓 예매의 연계가 카카오엔터에 제공하는 가장 큰 장점은?",
-          "options": [
-            "운영 비용 절감",
-            "사용자 데이터 수집 강화",
-            "사용자 체류 시간 및 충성도 증가",
-            "콘텐츠 제작 비용 감소"
-          ],
-          "answer_index": 2,
-          "explanation": "연계된 흐름은 사용자를 처음 청취 단계부터 공연까지 머무르게 하여 전체 생애가치(LTV)를 높이는 효과가 있다."
-        }
-      ]
+      "ideas": [],
+      "quiz": []
     }
   ]
 }

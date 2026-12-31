@@ -1,0 +1,442 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T01:01:39.219607",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.LG",
+        "source_key": "arxiv:cs.LG",
+        "source_label": "arXiv:cs.LG",
+        "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
+        "url": "https://arxiv.org/abs/2612.47187v1",
+        "published_at": "2026-12-29T18:59:37",
+        "transcript": null,
+        "body": "Human modeling of complex processes often involves multiple representations that capture different aspects of the same underlying reality. Information available in one representation can help us predict how another will evolve. Many approaches exploit this relationship by mapping the representations into a shared space and predicting their evolution with a single model. Yet the predictive functions best suited to these representations may differ considerably in their structure and inductive biases. We study how to preserve these functions while sharing information across representations. We consider two temporally paired representations of a physical process: high-dimensional perceptual observations and analytic states that capture physical regularities. We learn the perceptual dynamics from data and specify the analytic dynamics through explicit rules. We propose bidirectional function alignment, coupling the two predictors through independently trained adapters. Each adapter allows one predictor to use the other's history to correct errors it would otherwise make in isolation. Given an initial sequence of paired observations and states, the two predictors generate their respective trajectories without further observations. Each prediction then becomes part of the history on which both predictors rely. We analyze when a shared feature space constrains joint prediction and how errors propagate through this feedback loop. Across four settings ranging from controlled simulations to real-world storm nowcasting, the aligned predictors achieve lower mean and final-step errors in both domains than two unified baselines. By disabling each direction in turn, we show that a predictor can benefit from the corrections it supplies. We call for a broader view of multimodal alignment that encompasses both the representations of a process and the functions that predict its evolution.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 9,
+        "one_line_summary": "다중 표현 간 함수 정렬로 예측 정확도와 오류 보정 강화",
+        "tags": [
+          "perceptual observations",
+          "analytic states",
+          "bidirectional function alignment",
+          "storm nowcasting",
+          "adapters"
+        ],
+        "concepts": [
+          "멀티모달 표현 학습",
+          "피드백 종류"
+        ],
+        "key_points": [
+          {
+            "point": "양방향 함수 정렬과 어댑터를 도입해 각 예측기가 상대의 히스토리를 활용해 오류를 보정한다",
+            "timestamp": null
+          },
+          {
+            "point": "공유 특징 공간이 공동 예측을 어떻게 제한하고 피드백 루프에서 오류가 전파되는지 분석한다",
+            "timestamp": null
+          },
+          {
+            "point": "시뮬레이션·실제 폭풍 예보 등 4가지 설정에서 평균·최종 단계 오류를 기존 통합 베이스라인보다 낮추었다",
+            "timestamp": null
+          }
+        ],
+        "positioning": "다중 표현의 동적 예측에서 기존은 공유 공간에 단일 모델을 매핑해 인덕티브 바이어스를 무시했다. 본 논문은 각각의 예측 함수를 유지하면서 어댑터를 통해 상호 보정하는 양방향 함수 정렬을 제안해, 멀티모달 정렬 연구를 표현 수준에서 함수 수준으로 확장한다.",
+        "production_ideas": [
+          "금융 시계열에서 마이크로스트럭처 데이터와 거시경제 지표를 각각 예측하는 모델에 양방향 어댑터를 연결해 상호 보정함으로써 예측 정확도를 높인다",
+          "전자상거래에서 사용자 행동을 학습한 모델과 규칙 기반 추천 정책을 어댑터로 결합해 각각의 예측을 교정하고 전환율을 개선한다",
+          "로봇 제어에서 학습된 시각 동역학과 물리 엔진의 해석적 상태를 양방향 어댑터로 정렬해 시뮬레이션‑현실 격차를 감소시킨다"
+        ],
+        "quiz": [
+          {
+            "question": "제안된 방법에서 어댑터의 주요 역할은 무엇인가?",
+            "options": [
+              "공유 특징 공간을 학습한다",
+              "각 예측기가 상대의 히스토리를 사용해 오류를 보정한다",
+              "해석적 동역학을 대체한다",
+              "초기 관측을 생성한다"
+            ],
+            "answer_index": 1,
+            "explanation": "어댑터는 한 예측기가 다른 예측기의 과거 예측을 활용해 독립적으로 발생할 수 있는 오류를 교정하도록 설계되었다."
+          },
+          {
+            "question": "각 방향을 비활성화했을 때 연구에서 확인된 결과는?",
+            "options": [
+              "두 예측기 모두 성능이 크게 떨어진다",
+              "오직 해석적 예측기만 이득을 본다",
+              "각 예측기가 제공하는 교정으로부터 이득을 얻는다",
+              "성능에 변화가 없다"
+            ],
+            "answer_index": 2,
+            "explanation": "실험에서 한 방향을 끄면, 남은 방향을 통해 각 예측기가 상대가 제공하는 교정으로부터 성능 향상을 얻는 것이 확인되었다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.13 (source:arxiv +0.05; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "당근 기술 블로그 - Medium",
+        "source_key": "https://medium.com/feed/daangn",
+        "source_label": "당근 기술 블로그 - Medium",
+        "title": "“But the Job Is Running Fine”: Rebuilding MySQL CDC at Karrot",
+        "url": "https://medium.com/daangn/but-the-job-is-running-fine-rebuilding-mysql-cdc-at-karrot-9f75b8105a8c?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-12-30T09:25:01",
+        "transcript": null,
+        "body": "<figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*FPU036XdmSZA5I2Y9i9CAA.png\" /><figcaption>AI Generated Image</figcaption></figure><p>Hi, I’m Daniele, a Software Engineer, Data on the Data Value team at Karrot. Last year I wrote about <a href=\"https://medium.com/daangn/karrots-journey-to-cdc-with-mongodb-e052b1c3ec9c\">how we built CDC for MongoDB</a>. This year we rebuilt our MySQL CDC pipeline on Flink.</p><p>What pushed us to rebuild it was a string of recurring outages. In September, for example, someone changed the schema of a single table in our ads database. Our MySQL CDC couldn’t handle the change and stopped, and every other table in that database stopped updating along with it.</p><p>As that outage shows, CDC is a fragile pipeline. One variable you didn’t plan for is enough to break it. So the rebuild involved a lot of trial and error, and the hardest problems weren’t the ones where the job stopped. They were the ones where the job kept running and bad data kept flowing in.</p><p><strong>A healthy job and correct data are two different things.</strong></p><p>This post covers two things: the ways data can drift inside Flink CDC without the job ever failing, and how we apply the changes we collect to BigQuery accurately and at minimal cost.</p><h3>Why we rebuilt it</h3><p>The old MySQL CDC ran through seven stages, shown below.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*9kYdrDb3889uoe9vwaQs6w.png\" /><figcaption>Old vs. new pipeline</figcaption></figure><p>Over about two years of running it, we had dozens of incidents that needed a human to step in, and they came down to three problems.</p><ul><li>Certain kinds of column changes on one table stopped updates for every table in the same database.</li><li>The job reported RUNNING while no data was actually flowing.</li><li>There were too many components. Each of the seven stages was its own thing to monitor and its own thing that could break, so every deploy came with a long list of things to check.</li></ul><p>We decided to redesign and rebuild the pipeline rather than patch the problem spots one at a time, for two reasons.</p><p><strong>First, we wanted one stack.</strong></p><p>MongoDB CDC had been running on Flink since last year, but MySQL was spread across Kafka Connect, Pub/Sub, and Dataflow, so we had two sets of runbooks to maintain. By then we had hands-on experience operating Flink in production, so moving MySQL onto it would let us run everything the same way and pay down the tech debt that had piled up along the way.</p><p><strong>Second, we needed to standardize ingestion.</strong></p><p>We wanted to move every database dump pipeline at Karrot onto a single internal platform, <a href=\"https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-200-%EA%B0%9C-db-%EB%A5%BC-%EC%98%AE%EA%B8%B0%EB%8A%94-elt-%ED%94%8C%EB%9E%AB%ED%8F%BC-dt-platform-%EC%9D%84-%EB%A7%8C%EB%93%A0-%EC%9D%B4%EC%95%BC%EA%B8%B0-65a499b4967a\">DT (Data Transfer) Platform</a> (in Korean). That only works if ingestion and merging behave the same way regardless of the database engine. So we started by bringing MySQL CDC onto the same architecture as MongoDB, with PostgreSQL next in line.</p><p>The new architecture has five stages.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*cQGedIJzMx9lU8GxQNY9bA.png\" /><figcaption>New MySQL CDC architecture</figcaption></figure><ol><li>One Flink job per database reads the binlog from the same region as the database.</li><li>The job doesn’t transform anything. It just writes the change events to Kafka.</li><li>A separate Flink job loads the change events from Kafka into a raw table in BigQuery, as is.</li><li>On a schedule, the raw changes are merged into a merged table.</li><li>Users query a single view that combines the two.</li></ol><p>The architecture got a lot simpler. A simpler architecture didn’t make the data correct, though.</p><p>While we prepared for the cutover, the job never failed once, and yet three times we found data that no longer matched the source. None of the three was visible from the job’s status.</p><h3>Ingestion: the job never failed, so why is the data different?</h3><h4>1. pt-osc shifted our columns over by one</h4><p>pt-osc (pt-online-schema-change) is Percona’s open-source tool for changing a MySQL table’s schema without downtime. It never alters the original table directly. It works in three steps.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*_OquW-jE9KNe-mb44aj4wQ.png\" /><figcaption>How pt-osc works</figcaption></figure><ol><li>Create a new table with the same structure as the original, and apply the schema change to the new table only.</li><li>Copy rows from the original to the new table in small chunks. While the copy runs, triggers replay any writes to the original onto the new table.</li><li>When the copy finishes, swap the two table names in one atomic step.</li></ol><p>Karrot’s DB team uses it for schema changes that have t",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "CDC 파이프라인 데이터 정확성 유지 교훈",
+        "tags": [
+          "MySQL",
+          "Flink",
+          "Kafka",
+          "BigQuery",
+          "DT Platform"
+        ],
+        "concepts": [
+          "스트림 파이프라인",
+          "기술 부채 관리",
+          "레거시 시스템 리팩터링"
+        ],
+        "key_points": [
+          {
+            "point": "기존 MySQL CDC 파이프라인은 7단계로 복잡했고, 스키마 변경 시 전체 중단이 발생했다.",
+            "timestamp": null
+          },
+          {
+            "point": "새로운 설계는 Flink 하나로 통합, 5단계로 단순화해 모니터링 부담 감소와 데이터 흐름 가시성을 확보했다.",
+            "timestamp": null
+          },
+          {
+            "point": "잡이 RUNNING 상태라도 실제 데이터가 흐르지 않을 수 있어, 데이터 드리프트 감지를 위한 별도 검증이 필요하다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "PostgreSQL CDC에서도 원시 이벤트를 Kafka에 그대로 적재하는 별도 Flink 잡을 두어, downstream에서 다양한 변환 파이프라인을 독립적으로 운영한다.",
+          "데이터 레이크에 적재된 원시 로그를 정기적으로 정제·병합 테이블로 전환하고, 사용자에게는 병합 뷰만 제공해 최신성과 비용을 균형 맞춘다.",
+          "스트리밍 파이프라인에서 처리량이 0인 경우를 감지해 알림을 트리거함으로써, 잡이 정상 실행 중이지만 데이터가 흐르지 않는 상황을 빠르게 파악한다."
+        ],
+        "quiz": [
+          {
+            "question": "왜 단일 테이블의 스키마 변경이 전체 MySQL CDC 업데이트를 중단시켰나요?",
+            "options": [
+              "Flink 잡이 크래시했기 때문에",
+              "Kafka 토픽이 오버플로우했기 때문에",
+              "스키마 변경 처리 로직이 전체 데이터베이스에 영향을 주도록 설계돼 있었기 때문에",
+              "BigQuery 할당량이 초과됐기 때문에"
+            ],
+            "answer_index": 2,
+            "explanation": "기존 파이프라인은 스키마 변경을 전체 DB 수준에서 처리했으며, 한 테이블의 변경이 같은 DB 내 모든 테이블 업데이트를 멈추게 하는 단일 실패 지점을 만들었다."
+          },
+          {
+            "question": "새 아키텍처에서 원시 변경 이벤트를 병합 테이블에 적용하는 작업은 어떤 방식으로 수행되나요?",
+            "options": [
+              "첫 번째 Flink 잡이 직접 병합한다",
+              "별도의 스케줄러가 정기적으로 병합한다",
+              "Kafka Streams가 실시간으로 병합한다",
+              "Dataflow가 병합한다"
+            ],
+            "answer_index": 1,
+            "explanation": "새 설계에서는 원시 데이터를 Kafka에 적재하고, 별도의 스케줄러가 정해진 주기에 raw changes를 merged 테이블에 병합한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "data-eng",
+          "systems"
+        ],
+        "content_type": "case-study",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 7,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.17 (domain:data-eng,systems +0.18; content_type:case-study -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "당근 기술 블로그 - Medium",
+        "source_key": "https://medium.com/feed/daangn",
+        "source_label": "당근 기술 블로그 - Medium",
+        "title": "잘 돌고 있다면서요? 당근의 MySQL CDC 재구축기",
+        "url": "https://medium.com/daangn/%EC%9E%98-%EB%8F%8C%EA%B3%A0-%EC%9E%88%EB%8B%A4%EB%A9%B4%EC%84%9C%EC%9A%94-%EB%8B%B9%EA%B7%BC%EC%9D%98-mysql-cdc-%EC%9E%AC%EA%B5%AC%EC%B6%95%EA%B8%B0-e16cd7abe752?source=rss----4505f82a2dbd---4",
+        "published_at": "2026-12-30T09:24:20",
+        "transcript": null,
+        "body": "<figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*FPU036XdmSZA5I2Y9i9CAA.png\" /><figcaption>AI Generated Image</figcaption></figure><p>안녕하세요, 당근 데이터 가치화 팀의 Software Engineer, Data 다니엘레예요. 작년에 <a href=\"https://medium.com/daangn/%EB%A7%A4%EB%B2%88-%EB%8B%A4-%ED%8D%BC%EC%98%AC-%ED%95%84%EC%9A%94-%EC%97%86%EC%9E%96%EC%95%84-%EB%8B%B9%EA%B7%BC%EC%9D%98-mongodb-cdc-%EA%B5%AC%EC%B6%95%EA%B8%B0-302ae8a0dc23\">MongoDB CDC 구축기</a>를 썼는데, 올해는 MySQL CDC를 Flink 기반으로 재구축했어요.</p><p>계기는 반복되던 장애였어요. 예를 들어 올해 9월에는 광고 DB에서 테이블 하나의 구조가 바뀌었는데, 그 변경을 따라가지 못한 MySQL CDC가 멈추면서 같은 DB의 다른 테이블까지 모두 갱신이 멈췄어요.</p><p>CDC는 이 장애처럼 예상하지 못한 변수 하나로도 쉽게 고장 나는 섬세한 파이프라인이에요. 그래서 재구축하는 동안 시행착오를 많이 거쳤는데, 그중 가장 까다로웠던 건 잡이 멈추는 문제가 아니라 멈추지 않고 잘못된 데이터가 흘러들어오는 문제였어요.</p><p><strong>파이프라인이 잘 돌고 있다는 것과 데이터가 정확하다는 것은 다른 이야기예요.</strong></p><p>이 글에서는 Flink CDC 안에서 잡이 실패하지 않은 채 데이터가 달라지는 순간들과, 그렇게 모은 변경 내역을 BigQuery에서 최소한의 비용으로 정확하게 반영하는 방법을 이야기하려 해요.</p><h3>왜 다시 만들었나</h3><p>기존 MySQL CDC는 아래처럼 일곱 단계를 거쳤어요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*pWGVXb2RiMPbPC_asBdh-g.png\" /><figcaption>기존 구조와 새 구조</figcaption></figure><p>2년여 동안 운영하면서 사람이 대응한 장애가 수십 건 있었는데, 확인해 보니 세 가지 문제로 나뉘었어요.</p><ul><li>특정 방식으로 컬럼을 바꾸면, 그 테이블 하나 때문에 같은 DB의 모든 테이블 갱신이 멈췄어요.</li><li>잡의 상태는 RUNNING인데 실제로는 데이터가 흐르지 않았어요.</li><li>컴포넌트가 너무 많았어요. 일곱 단계를 각각 지켜봐야 하고 어느 단계에서든 문제가 생길 수 있어서, 배포할 때마다 확인할 것이 많았어요.</li></ul><p>문제가 되는 부분만 개선하는 대신 재설계하기로 한 이유는 두 가지예요.</p><p><strong>첫째, 기술 스택을 하나로 맞추고 싶었어요.</strong></p><p>MongoDB CDC는 작년부터 Flink로 돌고 있었지만, MySQL은 Kafka Connect, Pub/Sub, Dataflow를 거치는 구조라 운영 방법이 두 벌이었어요. 그사이 Flink 운영 경험도 쌓였으니, MySQL도 Flink로 옮겨 운영 방식을 하나로 합치고 쌓여 있던 기술 부채도 이참에 정리하기로 했어요.</p><p><strong>둘째, 수집 방식을 표준화해야 했어요.</strong></p><p>당근은 모든 DB 덤프 파이프라인을 사내 데이터 전송 플랫폼인 <a href=\"https://medium.com/daangn/%EB%8B%B9%EA%B7%BC-200-%EA%B0%9C-db-%EB%A5%BC-%EC%98%AE%EA%B8%B0%EB%8A%94-elt-%ED%94%8C%EB%9E%AB%ED%8F%BC-dt-platform-%EC%9D%84-%EB%A7%8C%EB%93%A0-%EC%9D%B4%EC%95%BC%EA%B8%B0-65a499b4967a\">DT(Data Transfer) Platform</a> 하나로 옮기려 했고, 그러려면 DB 종류와 상관없이 데이터를 수집하고 합치는 방식이 같아야 했어요. 그래서 MySQL CDC를 먼저 MongoDB와 같은 구조로 맞추고, 다음 차례인 PostgreSQL도 같은 구조에 올리기로 했어요.</p><p>새 구조는 다섯 단계로 구성했어요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*pvC3eVtnwjQ7yLf7Pp8Zlg.png\" /><figcaption>새 MySQL CDC 구조</figcaption></figure><ol><li>DB와 같은 리전에서 DB마다 Flink 잡 하나가 binlog를 읽어요.</li><li>잡은 변경 내역을 가공하지 않고 그대로 Kafka에 넣기만 해요.</li><li>별도의 Flink 잡이 Kafka의 변경 내역을 BigQuery의 raw 테이블에 그대로 적재해요.</li><li>raw 테이블의 변경 내역은 주기적으로 머지 테이블에 합쳐져요.</li><li>구성원은 이 둘을 합쳐 보여 주는 view 하나만 조회해요.</li></ol><p>구조는 확실히 단순해졌어요. 하지만 구조가 단순해졌다고 데이터 정합성까지 보장되는 건 아니었어요.</p><p>전환을 준비하는 동안 잡은 한 번도 실패하지 않았는데, 데이터가 원본과 달라지는 순간을 세 번 만났어요. 세 번 모두 잡의 상태만 봐서는 알 수 없었어요.</p><h3>수집: 잡은 실패하지 않았는데 왜 데이터가 달라요?</h3><h4>1. pt-osc가 컬럼을 한 칸씩 밀었어요</h4><p>pt-osc(pt-online-schema-change)는 서비스를 멈추지 않고 MySQL 테이블의 구조를 바꾸는 Percona의 오픈소스 도구예요. 원본 테이블을 직접 고치지 않고 세 단계로 작업해요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*U_WOUmzKETTsEKE1S928TQ.png\" /><figcaption>pt-osc의 세 단계</figcaption></figure><ol><li>원본과 같은 구조의 새 테이블을 만들고, 새 테이블에만 구조 변경을 적용해요.</li><li>원본의 행을 새 테이블로 조금씩 복사해요. 복사하는 동안 원본에 들어오는 변경은 트리거가 새 테이블에도 똑같이 적용해요.</li><li>복사가 끝나면 두 테이블의 이름을 한 번에 맞바꿔요.</li></ol><p>당근 DB팀은 테이블의 모든 행을 다시 써야 하는 스키마 변경에 이 도구를 써요. 이런 변경을 일반 DDL(ALTER)로 실행하면 작업이 끝날 때까지 쓰기가 막혀서예요.</p><p>문제는 2단계의 행 복사예요. 테이블 전체를 다시 쓰는 만큼 binlog가 쌓이고, 복제와 CDC가 그걸 전부 읽어야 해요. 그래서 DB팀은 pt-osc 세션에서 binlog를 꺼 두고 작업해 왔어요.</p><p>부하를 생각하면 합리적인 선택이에요. 하지만 같은 세션에서 실행되는 1단계의 구조 변경(ALTER)과 3단계의 이름 맞바꾸기(RENAME)도 binlog에서 함께 빠졌어요.</p><p>이게 왜 문제일까요? binlog의 행 이벤트에는 컬럼 이름이 없고, 순서대로 나열된 값 배열만 있어요.</p><pre>UPDATE_ROWS_EVENT<br />  before: [1, 10, &quot;old&quot;]<br />  after:  [1, 11, &quot;new&quot;]</pre><p>이 배열에 이름을 붙이는 건 Debezium이 들고 있는 테이블 스키마인데, 이 스키마는 binlog에 흘러오는 DDL을 읽어서만 갱신돼요. DDL을 놓치면 실제 테이블은 [id, a, c, b]인데 Debezium은 여전히 [id, a, b]로 알고 있어요.</p><p>기존 파이프라인에서는 Debezium 2.6이 DDL 로그를 놓치면 잡이 중단됐어요. 앞에서 말한 9월 장애가 바로 이 경우였죠. 불편해도 바로 인지할 수는 있는 실패예요.</p><p>Flink CDC는 동작이 달라요. 내부적으로 Debezium 1.9.8 버전을 기반으로 따로 발전해 왔기 때문이에요. 행의 필드 수가 스키마보다 적을 때만 실패하고, 많으면 앞에서부터 채우고 나머지는 버려요.</p><p>그래서 컬럼을 중간에 추가하면 잡은 계속 돌면서 뒤쪽 값이 한 칸씩 밀려요. 타입이 같은 컬럼끼리라면 변환 오류도 나지 않아서, 누가 값을 들여다보기 전까지 알 수 없어요. 전환 전 검증에서 이 상황을 재현해 보니, 값이 아래처럼 한 칸씩 밀려 들어왔어요.</p><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*3KiL3eee-j1djj94rwt9xA.png\" /><figcaption>값이 한 칸씩 밀리는 시나리오</figcaption></figure><p>해당 문제는 DB팀과 함께 해결했어요. 복사되는 행은 원본과 같은 데이터라 CDC에 필요 없고, DDL만 binlog에 남길 방법을 찾았어요.</p><ul><li>DB팀이 pt-osc 플러그인 훅으로 단계마다 binlog를 켜고 끄도록 바꿨어요. 1단계와 3단계의 DDL은 남기고, 2단계의 트리거와 행 복사는 남기지 않아요.</li><li>Flink CDC의 online schema change 인식 옵션(scan.parse.online.schema.changes.enabled)을 켰어요. 이 옵션은 _{테이블 이름}_new 형식 테이블의 ALTER문을 인식하고 있다가, RENAME문을 만나면 원본 테이블의 스키마에 반영해요.</li><li>DB팀은 작업마다 스키마 변경 알림을 Kafka 토픽으로 보내 줘요. 훅이 실패하더라도 이 알림을 보고 대응할 수 있어요.</li></ul><figure><img alt=\"\" src=\"https://cdn-images-1.medium.com/max/1024/1*Vsd0YAyUZHntO6XfRN0u4Q.png\" /><figcaption>단계별 binlog 기록</figcaption></figur",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 8,
+        "one_line_summary": "Flink로 MySQL CDC 재설계, 정합성·운영 간소화",
+        "tags": [
+          "MySQL",
+          "Flink",
+          "Kafka",
+          "BigQuery",
+          "pt-osc"
+        ],
+        "concepts": [
+          "스트림 파이프라인",
+          "레거시 시스템 리팩터링",
+          "기술 부채 관리"
+        ],
+        "key_points": [
+          {
+            "point": "기존 7단계 CDC를 5단계 Flink 기반 구조로 단순화해 운영 복잡성을 감소시켰다",
+            "timestamp": null
+          },
+          {
+            "point": "pt-osc 사용 시 DDL 로그 누락으로 Debezium 스키마가 오래돼 데이터 정합성 오류가 발생한다",
+            "timestamp": null
+          },
+          {
+            "point": "변경 내역을 가공 없이 Kafka에 그대로 적재하고, BigQuery raw 테이블에 저장 후 주기적 머지로 비용 효율적인 정합성 확보",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "Flink 잡을 데이터베이스별로 하나씩 두어 binlog를 그대로 Kafka에 전달하고, downstream에서 동일한 raw‑to‑merge 패턴을 적용해 다른 DB(예: PostgreSQL) CDC 파이프라인을 간소화한다",
+          "데이터 레이크에 원시 이벤트를 raw 테이블에 그대로 적재하고, 정기적인 머지 작업으로 정제 테이블을 만들면 downstream 분석 파이프라인의 변환 로직을 최소화하고 비용을 절감한다"
+        ],
+        "quiz": [
+          {
+            "question": "pt-osc를 사용해 스키마를 변경할 때 CDC 파이프라인에서 데이터가 달라지는 주요 원인은?",
+            "options": [
+              "Debezium이 DDL 로그를 놓쳐 스키마를 업데이트하지 못한다",
+              "binlog에 컬럼 이름이 포함돼 있어 매핑 오류가 발생한다",
+              "Flink 잡이 실패해 데이터를 멈춘다",
+              "Kafka 토픽 설정 오류가 발생한다"
+            ],
+            "answer_index": 0,
+            "explanation": "pt-osc는 2단계 복사 중 binlog를 끄고 DDL을 수행하지만, Debezium은 binlog에 포함된 DDL을 놓치면 스키마를 최신 상태로 갱신하지 못해 컬럼 순서가 맞지 않아 데이터가 잘못 매핑된다."
+          },
+          {
+            "question": "새로운 MySQL CDC 구조에서 가장 크게 간소화된 부분은?",
+            "options": [
+              "데이터 변환 로직",
+              "잡 단계 수",
+              "스키마 관리 방식",
+              "모니터링 도구 구성"
+            ],
+            "answer_index": 1,
+            "explanation": "기존 7단계에서 5단계로 줄이며, 각 DB마다 Flink 잡 하나만 운영해 전체 파이프라인 단계와 모니터링 포인트를 크게 감소시켰다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "data-eng"
+        ],
+        "content_type": "case-study",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 8,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.09 (domain:data-eng +0.09; content_type:case-study -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "HackerNews",
+        "source_key": "hackernews",
+        "source_label": "HackerNews",
+        "title": "How LLMs work, an intuitive and visual guide",
+        "url": "https://www.jonathanlhuang.com/llms/",
+        "published_at": null,
+        "transcript": null,
+        "body": "December 29, 2026\n\n# How LLMs work\n\nSuppose you type `The capital of France is` into a text box and press Enter. How\nwould you write a program that responds with `Paris`? LLMs do this by\ntraining a series of weights. When run through the model, these weights allow it\nto predict the next word.\n\nBefore we dig into how LLMs work, though, it’s worth understanding a different\nkind of model for how you might predict the next word in a sentence.\n\n## Bigram language model\n\nBigram language model\n\nNext word\n\n|  | The | capital | of | France | Germany | is | Paris | Berlin | Rome | London |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| Current wordThe | 0.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |\n| capital | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |\n| of | 0.0 | 0.0 | 0.0 | 0.4 | 0.4 | 0.0 | 0.1 | 0.05 | 0.05 | 0.0 |\n| France | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 |\n| Germany | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 |\n| is | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.5 | 0.3 | 0.2 | 0.0 |\n| Paris | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |\n| Berlin | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |\n| Rome | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |\n| London | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |\n\nEach row shows the probabilities of the next word\n\nOne of the simplest ways to predict the next word is through the **bigram\nlanguage model**. It works by constructing a table where every row represents\nthe probability of the next word given the current word.\n\nWith this table, you can simply look at the current word’s row and sample from\nit. For example, given the sentence `The capital of France is`, you can look at\nthe `is` row and take the next word according to its probability. In this case,\nwe would get `Paris` 50% of the time and Berlin 30% of the time.\n\nNote: All numbers in the visualizations from here on out are made up to make\nthe examples easier to understand.\n\n```\nsample(table[\"is\"])\n```\n\n▶ Run\n\nOur vocabulary, however, can’t just be made up of words. Since we also have to\npredict punctuation and when to end our generation, we need to include these in\nour vocabulary as well. Each of these elements is considered a token in our\nvocabulary. Our example has a **vocabulary** of 12 **tokens**.\n\nIn reality, LLMs have *many* more tokens, and these tokens usually aren’t\nwhole words. They can be parts of words, special characters, and punctuation.\n[GPT-2](https://huggingface.co/docs/transformers/model_doc/gpt2)’s tokenizer\nhas 50,257 tokens, and [Llama 3](https://ai.meta.com/blog/meta-Llama-3/)’s has\nabout 128,000. A token can be a whole word or just part of one.\n\nTo create the table for the bigram language model, we can take a large\ncollection of text like the internet and count what comes next after a certain\ntoken. We can do this for every token in our vocabulary and then turn the\ncounts into a probability. In this case, a bigram is a pair of consecutive\ntokens, that is then used to estimate the probability of the second token\ngiven the first.\n\nUp to this point, our bigram language model is just used to generate the next\ntoken. To generate full sentences, we can feed the generated token back into our\nbigram language model to generate the next token. We stop when we pick the end\nmarker token.\n\n```\ntokens = tokenize(\"The capital of France is\")\n\nwhile True:\n    probabilities = predict_next_token(tokens)\n    next_token = sample(probabilities)\n    if next_token == END:\n        break\n    tokens.append(next_token)\n```\n\nThis type of text generation, where we feed each choice back into the next\nprediction, is **autoregressive**. The model generates text one token at a time,\nusing its previous outputs as context for the next prediction.\n\n### Problems with the bigram language model\n\nThe obvious problem with this approach is that any sequence that ends in the\nword `is` will have the same probabilities. If our original sequence was\n`The capital of Germany is`, it would still use the `is` row to generate the\nnext token, and output `Paris`, 50% of the time.\n\nExample\n\nThe capital of France is→ Paris (0.5)\n\nThe capital of Germany is→ Paris (0.5)\n\nOne simple solution is to use more context. Instead of using just one token as\nour lookup key, we could use the last two tokens as our lookup key. Now\n`France is` and `Germany is` have separate rows. In fact, we don’t have to stop\nat two. We could look back 3 or 10 tokens.\n\nThis, however, presents another problem. As we increase the number of tokens we\nlook back, the size of our table grows exponentially.\n\nIf we just look back  tokens, we would have **20,736** entries in our table.\n\n123rows×12probabilities per row=20,736entries\n\nThe other problem is that the longer our lookup key gets, the less likely we are\nto have seen that exact sequence of tokens before. Suppose we want to write\n“Paris is the capital of France,” but our model never s",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "LLM 토큰 확률 모델과 자동생성 원리 이해",
+        "tags": [
+          "GPT-2",
+          "Llama 3",
+          "Bigram",
+          "tokenizer",
+          "autoregressive"
+        ],
+        "concepts": [
+          "언어 모델링",
+          "조건부 확률 모델링"
+        ],
+        "key_points": [
+          {
+            "point": "Bigram 모델은 현재 토큰만 보고 다음 토큰 확률을 테이블에서 조회한다.",
+            "timestamp": null
+          },
+          {
+            "point": "LLM의 어휘는 단어, 부분단어, 구두점 등 토큰으로 구성되며 규모가 수만~수십만 개이다.",
+            "timestamp": null
+          },
+          {
+            "point": "자동회귀 방식은 예측된 토큰을 다시 입력으로 사용해 순차적으로 문장을 생성한다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "빅그램 확률표를 이용해 시스템 로그에서 다음 이벤트를 예측하고, 낮은 확률의 이벤트를 이상 징후로 탐지한다.",
+          "코드 편집기에서 서브워드 토큰 기반 자동회귀 모델을 적용해 다음 코드 토큰을 실시간으로 제안한다.",
+          "범주형 특성을 서브워드 토큰화하여 대규모 어휘와 유사한 방식으로 압축하고, 모델 입력 차원을 줄인다."
+        ],
+        "quiz": [
+          {
+            "question": "Bigram 언어 모델이 다음 토큰의 확률을 결정할 때 고려하는 정보는?",
+            "options": [
+              "전체 이전 문맥",
+              "현재 토큰만",
+              "문서 길이",
+              "무작위 선택"
+            ],
+            "answer_index": 1,
+            "explanation": "Bigram 모델은 바로 앞에 있는 한 토큰(현재 토큰)만을 조건으로 다음 토큰의 확률을 계산한다."
+          },
+          {
+            "question": "자동회귀 텍스트 생성이 종료되는 조건은?",
+            "options": [
+              "시작 토큰이 다시 나오면",
+              "가장 빈번한 토큰이 선택되면",
+              "END 토큰이 선택되면",
+              "마침표가 나오면"
+            ],
+            "answer_index": 2,
+            "explanation": "코드 예시에서 END 토큰이 선택되면 루프를 탈출해 생성이 멈춘다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.09 (source:hackernews +0.02; domain:ai-ml +0.06; content_type:tutorial +0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "토스 챌린저스",
+        "source_key": "UCN4ZJl6nQpIBo-eRJZom4xA",
+        "source_label": "토스 챌린저스",
+        "title": "인터넷이 끊어져도 서버가 멈춰도 문제없는 Local First POS설계 | 토스플레이스 | SlashLive",
+        "url": "https://youtu.be/YDzQ-pqbzX8",
+        "published_at": "2026-12-30T07:00:02",
+        "transcript": null,
+        "body": "#토스 #토스플레이스 #토스프론트 \n\n2026.12.23\nSlashLive 3화 : 토스플레이스 테크가 만드는 오프라인 혁신 이야기\n\n토스팀의 테크, 기술에 대한 정보를 나눕니다.\n\n0:00 서버가 멈춰 버린다면 어떻게 될까요?\n2:11 비상결제모드의 한계와 Local First POS\n6:47 읽기, 쓰기, 전파: 풀어야 할 세 가지 문제\n7:34 읽기의 문제: Cache-First와 Delta Sync\n13:09 쓰기의 문제: Optimistic Update와 Local Transaction\n21:11 장애 상황을 검증하는 방법\n23:00 전파의 문제: 서버 없이 기기끼리 통신하기",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "서버·네트워크 장애 시 POS 데이터 일관성 유지 설계",
+        "tags": [
+          "Local First POS",
+          "Cache-First",
+          "Delta Sync",
+          "Optimistic Update",
+          "Local Transaction"
+        ],
+        "concepts": [
+          "비동기 처리와 트랜잭션",
+          "오프라인-온라인 연계 전략"
+        ],
+        "key_points": [
+          {
+            "point": "서버가 멈춰도 결제 지속 가능한 Local First POS 아키텍처",
+            "timestamp": null
+          },
+          {
+            "point": "읽기 성능을 위한 Cache-First와 Delta Sync 설계",
+            "timestamp": null
+          },
+          {
+            "point": "쓰기 일관성을 위한 Optimistic Update와 Local Transaction 메커니즘",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "systems"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.36 (source:UCN4ZJl6nQpIBo-eRJZom4xA +0.24; domain:systems +0.14; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}
