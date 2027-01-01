@@ -1,0 +1,359 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T01:17:41.593910",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.DC",
+        "source_key": "arxiv:cs.DC",
+        "source_label": "arXiv:cs.DC",
+        "title": "Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme",
+        "url": "https://arxiv.org/abs/2612.49098v1",
+        "published_at": "2026-12-30T18:46:11",
+        "transcript": null,
+        "body": "Dense linear algebra on Intel Xeon processors has long relied on AVX-512 for double-precision (FP64) arithmetic. A dual-socket server with two 32-core Xeon Gold 6548Y+ processors peaks at 5.12 TFLOPS at the base clock, of which oneMKL sustains 4.05 TFLOPS at order 16k. Since Sapphire Rapids, each core also carries Intel Advanced Matrix Extensions (AMX), which run INT8 products at 64x the FP64 rate but offer no native FP64 support. The Ozaki-II scheme can bridge this gap: it decomposes an FP64 product into s exact INT8 products modulo coprime integers, which AMX can compute directly, and recovers the result via the Chinese Remainder Theorem (CRT), for an ideal speedup of 4x at s = 16. In practice, however, scaling, modular reduction, CRT reconstruction, and data movement weigh heavily beside Xeon's strong FP64 units. We present Intel-AMX-Ozaki-FP64, a highly optimized open-source library built around a fused in-core loop, hand-written in assembly, that runs Barrett modular reduction on the AVX-512 units while AMX multiplies. Because the reduction then costs so little, we can repeat it throughout a product and keep intermediate results in INT8, which, together with cache-aware blocking, improves cache locality, so AMX waits less for data. On two sockets (64 cores) at order 16k, real DGEMM reaches 12.99 TFLOPS at s = 16 (3.21x oneMKL) and complex ZGEMM with the 2M algorithm reaches 22.86 TFLOPS at s = 18 (5.05x), matching or exceeding oneMKL accuracy on well-scaled inputs. LU and Cholesky solvers built on these products sustain 8.47 and 8.57 TFLOPS in full precision at order 64k (3.75x and 3.09x oneMKL). On well-conditioned systems, factoring in BF16 on AMX and refining in FP64 raises this to 23.97 and 31.55 TFLOPS (10.52x and 11.36x). With less than half the workspace memory, matrix products still keep at least 95% of their throughput.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 9,
+        "one_line_summary": "Xeon AMX와 Ozaki-II로 FP64 연산 4배 가속",
+        "tags": [
+          "Intel Xeon Gold 6548Y+",
+          "Sapphire Rapids",
+          "AMX",
+          "Ozaki-II scheme",
+          "oneMKL"
+        ],
+        "concepts": [
+          "병렬 처리",
+          "디자인 트레이드오프"
+        ],
+        "key_points": [
+          {
+            "point": "Ozaki-II 스킴은 FP64 곱을 여러 개의 정확한 INT8 곱으로 분해하고 CRT로 복원해 AMX가 FP64 연산을 가속하도록 한다.",
+            "timestamp": null
+          },
+          {
+            "point": "Intel-AMX-Ozaki-FP64 라이브러리는 DGEMM에서 oneMKL 대비 3.21배, ZGEMM에서 5.05배 속도 향상을 달성한다.",
+            "timestamp": null
+          },
+          {
+            "point": "Barrett 모듈러 감소를 AVX‑512에서 수행하고 AMX 곱과 캐시 친화적 블로킹을 결합해 데이터 이동 비용을 크게 낮춘다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "FP64 선형대수는 기존 AVX‑512에 의존했지만, AMX는 FP64를 지원하지 않아 속도 한계가 있었다. 본 논문은 Ozaki‑II 스킴을 AMX에 적용해 정수 연산 기반으로 FP64를 재구성함으로써 기존 연구의 한계를 넘어선 가속을 제시한다.",
+        "production_ideas": [
+          "Ozaki‑II 스킴을 이용해 CPU 기반 AMX에서 FP64 컨볼루션을 가속해 딥러닝 추론 지연 시간을 감소시킨다.",
+          "Barrett 모듈러 감소와 AMX 정수 곱을 결합해 고정밀 금융 시뮬레이션의 행렬 연산 속도를 높인다.",
+          "CRT 기반 FP64 복원을 캐시‑친화적 블로킹과 함께 ScaLAPACK 같은 분산 솔버에 적용해 다중 노드 Xeon 클러스터의 확장성을 개선한다."
+        ],
+        "quiz": [
+          {
+            "question": "Ozaki‑II 스킴이 AMX를 이용해 FP64 곱을 가속할 수 있는 이유는 무엇인가?",
+            "options": [
+              "AMX가 FP64 연산을 직접 지원한다",
+              "FP64 곱을 여러 INT8 곱으로 분해하고 CRT로 복원한다",
+              "FP64를 BF16으로 변환한다",
+              "GPU로 연산을 오프로드한다"
+            ],
+            "answer_index": 1,
+            "explanation": "Ozaki‑II는 FP64 곱을 서로소 정수 모듈러 INT8 곱으로 분해하고, CRT를 이용해 정확한 FP64 결과를 복원함으로써 AMX의 정수 연산 능력을 활용한다."
+          },
+          {
+            "question": "AMX와 Ozaki‑II를 사용했을 때 이론적인 4배 가속이 실제보다 낮은 주요 원인은 무엇인가?",
+            "options": [
+              "FP64 전용 유닛이 부족하기 때문",
+              "스케일링, 모듈러 감소, CRT 복원 및 데이터 이동 오버헤드",
+              "캐시 용량이 충분하지 않기 때문",
+              "전력 제한으로 인한 클럭 저하"
+            ],
+            "answer_index": 1,
+            "explanation": "실제 구현에서는 스케일링 문제와 모듈러 감소·CRT 복원 비용, 그리고 데이터 이동이 병목이 되어 이론적인 4배 가속에 도달하지 못한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "systems"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.20 (source:arxiv +0.05; domain:systems +0.14; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "3Blue1Brown",
+        "source_key": "UCYO_jab_esuFRV4b17AJtAw",
+        "source_label": "3Blue1Brown",
+        "title": "This solution defies* expectations",
+        "url": "https://youtu.be/j2OwxOGwadU",
+        "published_at": "2026-12-16T22:51:55",
+        "transcript": null,
+        "body": "Did I say defies? I meant \"makes clever use of\".\nVirtual career fair: https://3b1b.com/talent\nPatreon post with solutions to others: https://members.3blue1brown.com/posts/linearity-of-178478888\nAn equally valuable form of support is to simply share the videos.\nHome page: https://www.3blue1brown.com\n\nTimestamps:\n0:00 - Puzzle introduction\n2:56 - Productive procrastination\n6:55 - Linearity of expectations\n10:57 - Applying it to our puzzle\n15:56 - More challenges\n\n------------------\n\nThese animations are largely made using a custom Python library, manim.  See the FAQ comments here:\nhttps://3b1b.co/faq#manim\n\nMusic by Vincent Rubinetti.\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\n\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate. If you're reading the bottom of a video description, I'm guessing you're more interested than the average viewer in lessons here. It would mean a lot to me if you chose to stay up to date on new ones, either by subscribing here on YouTube or otherwise following on whichever platform below you check most regularly.\n\nMailing list: https://3blue1brown.substack.com\nTwitter: https://twitter.com/3blue1brown\nBluesky: https://bsky.app/profile/3blue1brown.com\nInstagram: https://www.instagram.com/3blue1brown\nReddit: https://www.reddit.com/r/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown\nPatreon: https://patreon.com/3blue1brown\nWebsite: https://www.3blue1brown.com",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 5,
+        "one_line_summary": "기대값 선형성으로 복잡도 분석 간소화",
+        "tags": [
+          "3Blue1Brown",
+          "manim",
+          "Vincent Rubinetti",
+          "Patreon",
+          "YouTube"
+        ],
+        "concepts": [
+          "기대값 선형성",
+          "확률적 분석"
+        ],
+        "key_points": [
+          {
+            "point": "퍼즐 소개와 기대값 선형성 개념 설명",
+            "timestamp": null
+          },
+          {
+            "point": "생산적 미루기의 아이디어와 기대값 적용",
+            "timestamp": null
+          },
+          {
+            "point": "선형성 원리를 실제 퍼즐에 적용하는 과정",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "tutorial",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.14 (domain:ai-ml +0.13; content_type:tutorial +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "Machine Learning Street Talk",
+        "source_key": "UCMLtBahI5DMrt0NPvDSoIRQ",
+        "source_label": "Machine Learning Street Talk",
+        "title": "Wrong Reasoning Beat Right Reasoning — Subbarao Kambhampati",
+        "url": "https://youtu.be/o7fdin8w5jw",
+        "published_at": "2026-12-31T07:31:49",
+        "transcript": null,
+        "body": "What if you train a model on deliberately wrong reasoning? Subbarao Kambhampati and colleagues at Arizona State University trained small models to solve mazes, then swapped the worked steps so that each maze came with the steps for a different one. The right answers stayed. The swapped models did as well or better in almost every test, most clearly on kinds of maze they hadn't seen in training.\n\n\"Beyond Semantics: The Unreasonable Effectiveness of Reasonless Intermediate Tokens\" (Valmeekam, Palod, Stechly, Gundawar and Kambhampati, TMLR, 2026)\nhttps://arxiv.org/abs/2505.13775\n\nCorrect Answers, Invalid Traces: What Verifiable Grade-School Math Reveals About Chain-of-Thought Traces\nRatish Puduppully, Pranabendu Misra, Paarth Iyer, Durgesh Kalwar, Vardhan Palod, Subbarao Kambhampati\nhttps://arxiv.org/abs/2609.38107\n\nFull conversation coming soon on Machine Learning Street Talk.\n\nEarly access to full episodes always drops first on Patreon: https://www.patreon.com/MLST — subscribe to the channel so you're the first to know when this one comes out.\n\n#AI #Reasoning #ChainOfThought #LLM #AIResearch #MachineLearning #MLST",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 5,
+        "one_line_summary": "잘못된 추론 학습이 일반화 향상 가능성을 보여줌",
+        "tags": [
+          "Subbarao Kambhampati",
+          "Arizona State University",
+          "Machine Learning Street Talk",
+          "Chain-of-Thought",
+          "LLM"
+        ],
+        "concepts": [
+          "언어 모델링",
+          "데이터 일반화"
+        ],
+        "key_points": [
+          {
+            "point": "잘못된 추론 단계와 정답을 교환한 모델이 기존보다 동등하거나 우수한 성능을 보이며, 특히 미보본 미로에서 일반화가 향상됨",
+            "timestamp": null
+          },
+          {
+            "point": "‘Beyond Semantics’ 논문은 의미 없는 중간 토큰이 모델 성능에 큰 영향을 줄 수 있음을 실증",
+            "timestamp": null
+          },
+          {
+            "point": "‘Correct Answers, Invalid Traces’ 연구는 검증 가능한 수학 문제에서 체인‑오브‑생각 추적의 신뢰성을 재조명함",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.11 (domain:ai-ml +0.09; tag:llm +0.04; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "NAVER D2",
+        "source_key": "UCNrehnUq7Il-J7HQxrzp7CA",
+        "source_label": "NAVER D2",
+        "title": "실사 느낌 광고 영상 제작을 위한 harness MCP 기반 프롬프팅",
+        "url": "https://youtu.be/hxZtPjbH-MM",
+        "published_at": "2026-12-14T04:30:51",
+        "transcript": null,
+        "body": "네이버 사내 기술 교류 행사인 NAVER Engineering Day 10th 에서 발표되었던 세션을 공개합니다.\n\n[발표 내용]\n실사에 가까운 ai 인물을 만들고 이를 이용해서 긴 영상을 만드는데 필요한 프롬프트 작성 방법을 공유합니다.\n\n[발표 대상]\n- AI로 이미지·영상을 만드는 데 관심 있는 분\n- MCP와 시각적 프롬프팅 활용법이 궁금한 분\n\n[목차]\n1. 서문\n2. 실사 같은 AI 사진\n3. MCP Registry\n4. 시각적인 프롬프팅\n5. 광고 이미지\n6. 영상 만들기\n     kpop 댄스 쇼츠",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 5,
+        "one_line_summary": "실사 AI 이미지·영상으로 광고 효율 향상",
+        "tags": [
+          "NAVER",
+          "MCP Registry",
+          "AI",
+          "kpop"
+        ],
+        "concepts": [
+          "프롬프트 협업",
+          "AI 생산성 도구",
+          "AI와 인간 협업"
+        ],
+        "key_points": [
+          {
+            "point": "실사 같은 AI 인물 생성 방법 공유",
+            "timestamp": null
+          },
+          {
+            "point": "MCP Registry 활용 시각적 프롬프팅 절차 소개",
+            "timestamp": null
+          },
+          {
+            "point": "AI 기반 광고 영상 및 K‑pop 댄스 쇼츠 제작 사례",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 5,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.08 (domain:ai-ml +0.09; tag:ai +0.01; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "Machine Learning Street Talk",
+        "source_key": "UCMLtBahI5DMrt0NPvDSoIRQ",
+        "source_label": "Machine Learning Street Talk",
+        "title": "Matching Pictures and Words Without a Single Pair — Phillip Isola",
+        "url": "https://youtu.be/9J_u7Z03zeo",
+        "published_at": "2026-12-31T07:28:13",
+        "transcript": null,
+        "body": "Can you match pictures to words without ever seeing a single matched pair? In 1688 William Molyneux asked John Locke something similar: would a person born blind, given sight, recognise by eye the shapes they knew by touch?\n\nMIT professor Phillip Isola explains how a model trained only on images and a model trained only on text can be lined up by rotating one onto the other. The match is coarse, not exact: it gets broad categories right, not every picture. In 2011 researchers put Molyneux's question to people who had gained their sight. They couldn't match seen shapes to felt ones at first, but learned to quickly.\n\n\"Shared Geometry As A Rosetta Stone: Cross-Modal Alignment Without Paired Data\" (Schnaus, Dagès, Cremers, Wang and Isola, 2026)\nhttps://arxiv.org/abs/2610.09411\n\n\"The Platonic Representation Hypothesis\" (Huh, Cheung, Wang and Isola, 2024)\nhttps://arxiv.org/abs/2405.07987\n\n\"The newly sighted fail to match seen with felt\" (Held et al., Nature Neuroscience, 2011)\nhttps://doi.org/10.1038/nn.2795\n\nFull conversation coming soon on Machine Learning Street Talk.\n\nEarly access to full episodes always drops first on Patreon: https://www.patreon.com/MLST — subscribe to the channel so you're the first to know when this one comes out.\n\n#AI #MolyneuxProblem #RepresentationLearning #ComputerVision #Philosophy #MachineLearning #MLST",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 5,
+        "one_line_summary": "이미지·텍스트를 쌍 없이 정렬해 멀티모달 학습 가능",
+        "tags": [
+          "Phillip Isola",
+          "Molyneux Problem",
+          "Cross-Modal Alignment",
+          "arXiv",
+          "Nature Neuroscience"
+        ],
+        "concepts": [
+          "멀티모달 표현 학습",
+          "신경망 기하학 및 개념 매니폴드"
+        ],
+        "key_points": [
+          {
+            "point": "이미지 전용 모델과 텍스트 전용 모델을 회전 변환으로 정렬해 범주 수준 매칭을 달성한다.",
+            "timestamp": null
+          },
+          {
+            "point": "Molyneux 문제와 유사하게, 시각을 얻은 사람도 처음엔 촉각 형태와 매칭 못하지만 빠르게 학습한다.",
+            "timestamp": null
+          },
+          {
+            "point": "2026년 논문은 쌍 없는 데이터로 교차 모달 정렬을 제안하며, 2024 논문은 플라톤 표현 가설을 제시한다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "talk",
+        "half_life": "durable",
+        "actionability": 4,
+        "depth": 3,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.11 (domain:ai-ml +0.13; content_type:talk -0.02)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "contract_version": 1,
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T10:17:41.587931+09:00",
+  "count": 5,
+  "archive_url": "https://sangho24.github.io/ds-digest/2027-01-01.html",
+  "items": [
+    {
+      "id": "e00ef597910a",
+      "title": "Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme",
+      "url": "https://arxiv.org/abs/2612.49098v1",
+      "source": {
+        "type": "rss",
+        "name": "arXiv:cs.DC"
+      },
+      "published_at": "2026-12-30T18:46:11",
+      "summary": "Xeon AMX와 Ozaki-II로 FP64 연산 4배 가속",
+      "positioning": "FP64 선형대수는 기존 AVX‑512에 의존했지만, AMX는 FP64를 지원하지 않아 속도 한계가 있었다. 본 논문은 Ozaki‑II 스킴을 AMX에 적용해 정수 연산 기반으로 FP64를 재구성함으로써 기존 연구의 한계를 넘어선 가속을 제시한다.",
+      "tags": [
+        "Intel Xeon Gold 6548Y+",
+        "Sapphire Rapids",
+        "AMX",
+        "Ozaki-II scheme",
+        "oneMKL"
+      ],
+      "relevance": 9,
+      "key_points": [
+        {
+          "point": "Ozaki-II 스킴은 FP64 곱을 여러 개의 정확한 INT8 곱으로 분해하고 CRT로 복원해 AMX가 FP64 연산을 가속하도록 한다.",
+          "timestamp": null
+        },
+        {
+          "point": "Intel-AMX-Ozaki-FP64 라이브러리는 DGEMM에서 oneMKL 대비 3.21배, ZGEMM에서 5.05배 속도 향상을 달성한다.",
+          "timestamp": null
+        },
+        {
+          "point": "Barrett 모듈러 감소를 AVX‑512에서 수행하고 AMX 곱과 캐시 친화적 블로킹을 결합해 데이터 이동 비용을 크게 낮춘다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [
+        "Ozaki‑II 스킴을 이용해 CPU 기반 AMX에서 FP64 컨볼루션을 가속해 딥러닝 추론 지연 시간을 감소시킨다.",
+        "Barrett 모듈러 감소와 AMX 정수 곱을 결합해 고정밀 금융 시뮬레이션의 행렬 연산 속도를 높인다.",
+        "CRT 기반 FP64 복원을 캐시‑친화적 블로킹과 함께 ScaLAPACK 같은 분산 솔버에 적용해 다중 노드 Xeon 클러스터의 확장성을 개선한다."
+      ],
+      "quiz": [
+        {
+          "question": "Ozaki‑II 스킴이 AMX를 이용해 FP64 곱을 가속할 수 있는 이유는 무엇인가?",
+          "options": [
+            "AMX가 FP64 연산을 직접 지원한다",
+            "FP64 곱을 여러 INT8 곱으로 분해하고 CRT로 복원한다",
+            "FP64를 BF16으로 변환한다",
+            "GPU로 연산을 오프로드한다"
+          ],
+          "answer_index": 1,
+          "explanation": "Ozaki‑II는 FP64 곱을 서로소 정수 모듈러 INT8 곱으로 분해하고, CRT를 이용해 정확한 FP64 결과를 복원함으로써 AMX의 정수 연산 능력을 활용한다."
+        },
+        {
+          "question": "AMX와 Ozaki‑II를 사용했을 때 이론적인 4배 가속이 실제보다 낮은 주요 원인은 무엇인가?",
+          "options": [
+            "FP64 전용 유닛이 부족하기 때문",
+            "스케일링, 모듈러 감소, CRT 복원 및 데이터 이동 오버헤드",
+            "캐시 용량이 충분하지 않기 때문",
+            "전력 제한으로 인한 클럭 저하"
+          ],
+          "answer_index": 1,
+          "explanation": "실제 구현에서는 스케일링 문제와 모듈러 감소·CRT 복원 비용, 그리고 데이터 이동이 병목이 되어 이론적인 4배 가속에 도달하지 못한다."
+        }
+      ]
+    },
+    {
+      "id": "da2b092e9d9c",
+      "title": "This solution defies* expectations",
+      "url": "https://youtu.be/j2OwxOGwadU",
+      "source": {
+        "type": "youtube",
+        "name": "3Blue1Brown"
+      },
+      "published_at": "2026-12-16T22:51:55",
+      "summary": "기대값 선형성으로 복잡도 분석 간소화",
+      "positioning": null,
+      "tags": [
+        "3Blue1Brown",
+        "manim",
+        "Vincent Rubinetti",
+        "Patreon",
+        "YouTube"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "퍼즐 소개와 기대값 선형성 개념 설명",
+          "timestamp": null
+        },
+        {
+          "point": "생산적 미루기의 아이디어와 기대값 적용",
+          "timestamp": null
+        },
+        {
+          "point": "선형성 원리를 실제 퍼즐에 적용하는 과정",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "c47c5325db83",
+      "title": "Wrong Reasoning Beat Right Reasoning — Subbarao Kambhampati",
+      "url": "https://youtu.be/o7fdin8w5jw",
+      "source": {
+        "type": "youtube",
+        "name": "Machine Learning Street Talk"
+      },
+      "published_at": "2026-12-31T07:31:49",
+      "summary": "잘못된 추론 학습이 일반화 향상 가능성을 보여줌",
+      "positioning": null,
+      "tags": [
+        "Subbarao Kambhampati",
+        "Arizona State University",
+        "Machine Learning Street Talk",
+        "Chain-of-Thought",
+        "LLM"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "잘못된 추론 단계와 정답을 교환한 모델이 기존보다 동등하거나 우수한 성능을 보이며, 특히 미보본 미로에서 일반화가 향상됨",
+          "timestamp": null
+        },
+        {
+          "point": "‘Beyond Semantics’ 논문은 의미 없는 중간 토큰이 모델 성능에 큰 영향을 줄 수 있음을 실증",
+          "timestamp": null
+        },
+        {
+          "point": "‘Correct Answers, Invalid Traces’ 연구는 검증 가능한 수학 문제에서 체인‑오브‑생각 추적의 신뢰성을 재조명함",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "fafd51e715dc",
+      "title": "실사 느낌 광고 영상 제작을 위한 harness MCP 기반 프롬프팅",
+      "url": "https://youtu.be/hxZtPjbH-MM",
+      "source": {
+        "type": "youtube",
+        "name": "NAVER D2"
+      },
+      "published_at": "2026-12-14T04:30:51",
+      "summary": "실사 AI 이미지·영상으로 광고 효율 향상",
+      "positioning": null,
+      "tags": [
+        "NAVER",
+        "MCP Registry",
+        "AI",
+        "kpop"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "실사 같은 AI 인물 생성 방법 공유",
+          "timestamp": null
+        },
+        {
+          "point": "MCP Registry 활용 시각적 프롬프팅 절차 소개",
+          "timestamp": null
+        },
+        {
+          "point": "AI 기반 광고 영상 및 K‑pop 댄스 쇼츠 제작 사례",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "3a4739f5a3f9",
+      "title": "Matching Pictures and Words Without a Single Pair — Phillip Isola",
+      "url": "https://youtu.be/9J_u7Z03zeo",
+      "source": {
+        "type": "youtube",
+        "name": "Machine Learning Street Talk"
+      },
+      "published_at": "2026-12-31T07:28:13",
+      "summary": "이미지·텍스트를 쌍 없이 정렬해 멀티모달 학습 가능",
+      "positioning": null,
+      "tags": [
+        "Phillip Isola",
+        "Molyneux Problem",
+        "Cross-Modal Alignment",
+        "arXiv",
+        "Nature Neuroscience"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "이미지 전용 모델과 텍스트 전용 모델을 회전 변환으로 정렬해 범주 수준 매칭을 달성한다.",
+          "timestamp": null
+        },
+        {
+          "point": "Molyneux 문제와 유사하게, 시각을 얻은 사람도 처음엔 촉각 형태와 매칭 못하지만 빠르게 학습한다.",
+          "timestamp": null
+        },
+        {
+          "point": "2026년 논문은 쌍 없는 데이터로 교차 모달 정렬을 제안하며, 2024 논문은 플라톤 표현 가설을 제시한다.",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    }
+  ]
+}

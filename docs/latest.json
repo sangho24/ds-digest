@@ -1,291 +1,210 @@
 {
   "contract_version": 1,
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T10:01:39.213717+09:00",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T10:17:41.587931+09:00",
   "count": 5,
-  "archive_url": "https://sangho24.github.io/ds-digest/2026-12-31.html",
+  "archive_url": "https://sangho24.github.io/ds-digest/2027-01-01.html",
   "items": [
     {
-      "id": "48e89a992c14",
-      "title": "Bridging Perceptual and Analytic Dynamics via Function Alignment",
-      "url": "https://arxiv.org/abs/2612.47187v1",
+      "id": "e00ef597910a",
+      "title": "Boosting FP64 Linear Algebra on Intel Xeon with AMX via the Ozaki-II Scheme",
+      "url": "https://arxiv.org/abs/2612.49098v1",
       "source": {
         "type": "rss",
-        "name": "arXiv:cs.LG"
+        "name": "arXiv:cs.DC"
       },
-      "published_at": "2026-12-29T18:59:37",
-      "summary": "다중 표현 간 함수 정렬로 예측 정확도와 오류 보정 강화",
-      "positioning": "다중 표현의 동적 예측에서 기존은 공유 공간에 단일 모델을 매핑해 인덕티브 바이어스를 무시했다. 본 논문은 각각의 예측 함수를 유지하면서 어댑터를 통해 상호 보정하는 양방향 함수 정렬을 제안해, 멀티모달 정렬 연구를 표현 수준에서 함수 수준으로 확장한다.",
+      "published_at": "2026-12-30T18:46:11",
+      "summary": "Xeon AMX와 Ozaki-II로 FP64 연산 4배 가속",
+      "positioning": "FP64 선형대수는 기존 AVX‑512에 의존했지만, AMX는 FP64를 지원하지 않아 속도 한계가 있었다. 본 논문은 Ozaki‑II 스킴을 AMX에 적용해 정수 연산 기반으로 FP64를 재구성함으로써 기존 연구의 한계를 넘어선 가속을 제시한다.",
       "tags": [
-        "perceptual observations",
-        "analytic states",
-        "bidirectional function alignment",
-        "storm nowcasting",
-        "adapters"
+        "Intel Xeon Gold 6548Y+",
+        "Sapphire Rapids",
+        "AMX",
+        "Ozaki-II scheme",
+        "oneMKL"
       ],
       "relevance": 9,
       "key_points": [
         {
-          "point": "양방향 함수 정렬과 어댑터를 도입해 각 예측기가 상대의 히스토리를 활용해 오류를 보정한다",
+          "point": "Ozaki-II 스킴은 FP64 곱을 여러 개의 정확한 INT8 곱으로 분해하고 CRT로 복원해 AMX가 FP64 연산을 가속하도록 한다.",
           "timestamp": null
         },
         {
-          "point": "공유 특징 공간이 공동 예측을 어떻게 제한하고 피드백 루프에서 오류가 전파되는지 분석한다",
+          "point": "Intel-AMX-Ozaki-FP64 라이브러리는 DGEMM에서 oneMKL 대비 3.21배, ZGEMM에서 5.05배 속도 향상을 달성한다.",
           "timestamp": null
         },
         {
-          "point": "시뮬레이션·실제 폭풍 예보 등 4가지 설정에서 평균·최종 단계 오류를 기존 통합 베이스라인보다 낮추었다",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "금융 시계열에서 마이크로스트럭처 데이터와 거시경제 지표를 각각 예측하는 모델에 양방향 어댑터를 연결해 상호 보정함으로써 예측 정확도를 높인다",
-        "전자상거래에서 사용자 행동을 학습한 모델과 규칙 기반 추천 정책을 어댑터로 결합해 각각의 예측을 교정하고 전환율을 개선한다",
-        "로봇 제어에서 학습된 시각 동역학과 물리 엔진의 해석적 상태를 양방향 어댑터로 정렬해 시뮬레이션‑현실 격차를 감소시킨다"
-      ],
-      "quiz": [
-        {
-          "question": "제안된 방법에서 어댑터의 주요 역할은 무엇인가?",
-          "options": [
-            "공유 특징 공간을 학습한다",
-            "각 예측기가 상대의 히스토리를 사용해 오류를 보정한다",
-            "해석적 동역학을 대체한다",
-            "초기 관측을 생성한다"
-          ],
-          "answer_index": 1,
-          "explanation": "어댑터는 한 예측기가 다른 예측기의 과거 예측을 활용해 독립적으로 발생할 수 있는 오류를 교정하도록 설계되었다."
-        },
-        {
-          "question": "각 방향을 비활성화했을 때 연구에서 확인된 결과는?",
-          "options": [
-            "두 예측기 모두 성능이 크게 떨어진다",
-            "오직 해석적 예측기만 이득을 본다",
-            "각 예측기가 제공하는 교정으로부터 이득을 얻는다",
-            "성능에 변화가 없다"
-          ],
-          "answer_index": 2,
-          "explanation": "실험에서 한 방향을 끄면, 남은 방향을 통해 각 예측기가 상대가 제공하는 교정으로부터 성능 향상을 얻는 것이 확인되었다."
-        }
-      ]
-    },
-    {
-      "id": "c53c81fca2bd",
-      "title": "“But the Job Is Running Fine”: Rebuilding MySQL CDC at Karrot",
-      "url": "https://medium.com/daangn/but-the-job-is-running-fine-rebuilding-mysql-cdc-at-karrot-9f75b8105a8c?source=rss----4505f82a2dbd---4",
-      "source": {
-        "type": "rss",
-        "name": "당근 기술 블로그 - Medium"
-      },
-      "published_at": "2026-12-30T09:25:01",
-      "summary": "CDC 파이프라인 데이터 정확성 유지 교훈",
-      "positioning": null,
-      "tags": [
-        "MySQL",
-        "Flink",
-        "Kafka",
-        "BigQuery",
-        "DT Platform"
-      ],
-      "relevance": 8,
-      "key_points": [
-        {
-          "point": "기존 MySQL CDC 파이프라인은 7단계로 복잡했고, 스키마 변경 시 전체 중단이 발생했다.",
-          "timestamp": null
-        },
-        {
-          "point": "새로운 설계는 Flink 하나로 통합, 5단계로 단순화해 모니터링 부담 감소와 데이터 흐름 가시성을 확보했다.",
-          "timestamp": null
-        },
-        {
-          "point": "잡이 RUNNING 상태라도 실제 데이터가 흐르지 않을 수 있어, 데이터 드리프트 감지를 위한 별도 검증이 필요하다.",
+          "point": "Barrett 모듈러 감소를 AVX‑512에서 수행하고 AMX 곱과 캐시 친화적 블로킹을 결합해 데이터 이동 비용을 크게 낮춘다.",
           "timestamp": null
         }
       ],
       "ideas": [
-        "PostgreSQL CDC에서도 원시 이벤트를 Kafka에 그대로 적재하는 별도 Flink 잡을 두어, downstream에서 다양한 변환 파이프라인을 독립적으로 운영한다.",
-        "데이터 레이크에 적재된 원시 로그를 정기적으로 정제·병합 테이블로 전환하고, 사용자에게는 병합 뷰만 제공해 최신성과 비용을 균형 맞춘다.",
-        "스트리밍 파이프라인에서 처리량이 0인 경우를 감지해 알림을 트리거함으로써, 잡이 정상 실행 중이지만 데이터가 흐르지 않는 상황을 빠르게 파악한다."
+        "Ozaki‑II 스킴을 이용해 CPU 기반 AMX에서 FP64 컨볼루션을 가속해 딥러닝 추론 지연 시간을 감소시킨다.",
+        "Barrett 모듈러 감소와 AMX 정수 곱을 결합해 고정밀 금융 시뮬레이션의 행렬 연산 속도를 높인다.",
+        "CRT 기반 FP64 복원을 캐시‑친화적 블로킹과 함께 ScaLAPACK 같은 분산 솔버에 적용해 다중 노드 Xeon 클러스터의 확장성을 개선한다."
       ],
       "quiz": [
         {
-          "question": "왜 단일 테이블의 스키마 변경이 전체 MySQL CDC 업데이트를 중단시켰나요?",
+          "question": "Ozaki‑II 스킴이 AMX를 이용해 FP64 곱을 가속할 수 있는 이유는 무엇인가?",
           "options": [
-            "Flink 잡이 크래시했기 때문에",
-            "Kafka 토픽이 오버플로우했기 때문에",
-            "스키마 변경 처리 로직이 전체 데이터베이스에 영향을 주도록 설계돼 있었기 때문에",
-            "BigQuery 할당량이 초과됐기 때문에"
-          ],
-          "answer_index": 2,
-          "explanation": "기존 파이프라인은 스키마 변경을 전체 DB 수준에서 처리했으며, 한 테이블의 변경이 같은 DB 내 모든 테이블 업데이트를 멈추게 하는 단일 실패 지점을 만들었다."
-        },
-        {
-          "question": "새 아키텍처에서 원시 변경 이벤트를 병합 테이블에 적용하는 작업은 어떤 방식으로 수행되나요?",
-          "options": [
-            "첫 번째 Flink 잡이 직접 병합한다",
-            "별도의 스케줄러가 정기적으로 병합한다",
-            "Kafka Streams가 실시간으로 병합한다",
-            "Dataflow가 병합한다"
+            "AMX가 FP64 연산을 직접 지원한다",
+            "FP64 곱을 여러 INT8 곱으로 분해하고 CRT로 복원한다",
+            "FP64를 BF16으로 변환한다",
+            "GPU로 연산을 오프로드한다"
           ],
           "answer_index": 1,
-          "explanation": "새 설계에서는 원시 데이터를 Kafka에 적재하고, 별도의 스케줄러가 정해진 주기에 raw changes를 merged 테이블에 병합한다."
+          "explanation": "Ozaki‑II는 FP64 곱을 서로소 정수 모듈러 INT8 곱으로 분해하고, CRT를 이용해 정확한 FP64 결과를 복원함으로써 AMX의 정수 연산 능력을 활용한다."
+        },
+        {
+          "question": "AMX와 Ozaki‑II를 사용했을 때 이론적인 4배 가속이 실제보다 낮은 주요 원인은 무엇인가?",
+          "options": [
+            "FP64 전용 유닛이 부족하기 때문",
+            "스케일링, 모듈러 감소, CRT 복원 및 데이터 이동 오버헤드",
+            "캐시 용량이 충분하지 않기 때문",
+            "전력 제한으로 인한 클럭 저하"
+          ],
+          "answer_index": 1,
+          "explanation": "실제 구현에서는 스케일링 문제와 모듈러 감소·CRT 복원 비용, 그리고 데이터 이동이 병목이 되어 이론적인 4배 가속에 도달하지 못한다."
         }
       ]
     },
     {
-      "id": "a836c3048f62",
-      "title": "잘 돌고 있다면서요? 당근의 MySQL CDC 재구축기",
-      "url": "https://medium.com/daangn/%EC%9E%98-%EB%8F%8C%EA%B3%A0-%EC%9E%88%EB%8B%A4%EB%A9%B4%EC%84%9C%EC%9A%94-%EB%8B%B9%EA%B7%BC%EC%9D%98-mysql-cdc-%EC%9E%AC%EA%B5%AC%EC%B6%95%EA%B8%B0-e16cd7abe752?source=rss----4505f82a2dbd---4",
-      "source": {
-        "type": "rss",
-        "name": "당근 기술 블로그 - Medium"
-      },
-      "published_at": "2026-12-30T09:24:20",
-      "summary": "Flink로 MySQL CDC 재설계, 정합성·운영 간소화",
-      "positioning": null,
-      "tags": [
-        "MySQL",
-        "Flink",
-        "Kafka",
-        "BigQuery",
-        "pt-osc"
-      ],
-      "relevance": 8,
-      "key_points": [
-        {
-          "point": "기존 7단계 CDC를 5단계 Flink 기반 구조로 단순화해 운영 복잡성을 감소시켰다",
-          "timestamp": null
-        },
-        {
-          "point": "pt-osc 사용 시 DDL 로그 누락으로 Debezium 스키마가 오래돼 데이터 정합성 오류가 발생한다",
-          "timestamp": null
-        },
-        {
-          "point": "변경 내역을 가공 없이 Kafka에 그대로 적재하고, BigQuery raw 테이블에 저장 후 주기적 머지로 비용 효율적인 정합성 확보",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "Flink 잡을 데이터베이스별로 하나씩 두어 binlog를 그대로 Kafka에 전달하고, downstream에서 동일한 raw‑to‑merge 패턴을 적용해 다른 DB(예: PostgreSQL) CDC 파이프라인을 간소화한다",
-        "데이터 레이크에 원시 이벤트를 raw 테이블에 그대로 적재하고, 정기적인 머지 작업으로 정제 테이블을 만들면 downstream 분석 파이프라인의 변환 로직을 최소화하고 비용을 절감한다"
-      ],
-      "quiz": [
-        {
-          "question": "pt-osc를 사용해 스키마를 변경할 때 CDC 파이프라인에서 데이터가 달라지는 주요 원인은?",
-          "options": [
-            "Debezium이 DDL 로그를 놓쳐 스키마를 업데이트하지 못한다",
-            "binlog에 컬럼 이름이 포함돼 있어 매핑 오류가 발생한다",
-            "Flink 잡이 실패해 데이터를 멈춘다",
-            "Kafka 토픽 설정 오류가 발생한다"
-          ],
-          "answer_index": 0,
-          "explanation": "pt-osc는 2단계 복사 중 binlog를 끄고 DDL을 수행하지만, Debezium은 binlog에 포함된 DDL을 놓치면 스키마를 최신 상태로 갱신하지 못해 컬럼 순서가 맞지 않아 데이터가 잘못 매핑된다."
-        },
-        {
-          "question": "새로운 MySQL CDC 구조에서 가장 크게 간소화된 부분은?",
-          "options": [
-            "데이터 변환 로직",
-            "잡 단계 수",
-            "스키마 관리 방식",
-            "모니터링 도구 구성"
-          ],
-          "answer_index": 1,
-          "explanation": "기존 7단계에서 5단계로 줄이며, 각 DB마다 Flink 잡 하나만 운영해 전체 파이프라인 단계와 모니터링 포인트를 크게 감소시켰다."
-        }
-      ]
-    },
-    {
-      "id": "0b300c489c09",
-      "title": "How LLMs work, an intuitive and visual guide",
-      "url": "https://www.jonathanlhuang.com/llms/",
-      "source": {
-        "type": "rss",
-        "name": "HackerNews"
-      },
-      "published_at": null,
-      "summary": "LLM 토큰 확률 모델과 자동생성 원리 이해",
-      "positioning": null,
-      "tags": [
-        "GPT-2",
-        "Llama 3",
-        "Bigram",
-        "tokenizer",
-        "autoregressive"
-      ],
-      "relevance": 7,
-      "key_points": [
-        {
-          "point": "Bigram 모델은 현재 토큰만 보고 다음 토큰 확률을 테이블에서 조회한다.",
-          "timestamp": null
-        },
-        {
-          "point": "LLM의 어휘는 단어, 부분단어, 구두점 등 토큰으로 구성되며 규모가 수만~수십만 개이다.",
-          "timestamp": null
-        },
-        {
-          "point": "자동회귀 방식은 예측된 토큰을 다시 입력으로 사용해 순차적으로 문장을 생성한다.",
-          "timestamp": null
-        }
-      ],
-      "ideas": [
-        "빅그램 확률표를 이용해 시스템 로그에서 다음 이벤트를 예측하고, 낮은 확률의 이벤트를 이상 징후로 탐지한다.",
-        "코드 편집기에서 서브워드 토큰 기반 자동회귀 모델을 적용해 다음 코드 토큰을 실시간으로 제안한다.",
-        "범주형 특성을 서브워드 토큰화하여 대규모 어휘와 유사한 방식으로 압축하고, 모델 입력 차원을 줄인다."
-      ],
-      "quiz": [
-        {
-          "question": "Bigram 언어 모델이 다음 토큰의 확률을 결정할 때 고려하는 정보는?",
-          "options": [
-            "전체 이전 문맥",
-            "현재 토큰만",
-            "문서 길이",
-            "무작위 선택"
-          ],
-          "answer_index": 1,
-          "explanation": "Bigram 모델은 바로 앞에 있는 한 토큰(현재 토큰)만을 조건으로 다음 토큰의 확률을 계산한다."
-        },
-        {
-          "question": "자동회귀 텍스트 생성이 종료되는 조건은?",
-          "options": [
-            "시작 토큰이 다시 나오면",
-            "가장 빈번한 토큰이 선택되면",
-            "END 토큰이 선택되면",
-            "마침표가 나오면"
-          ],
-          "answer_index": 2,
-          "explanation": "코드 예시에서 END 토큰이 선택되면 루프를 탈출해 생성이 멈춘다."
-        }
-      ]
-    },
-    {
-      "id": "9ffa23590029",
-      "title": "인터넷이 끊어져도 서버가 멈춰도 문제없는 Local First POS설계 | 토스플레이스 | SlashLive",
-      "url": "https://youtu.be/YDzQ-pqbzX8",
+      "id": "da2b092e9d9c",
+      "title": "This solution defies* expectations",
+      "url": "https://youtu.be/j2OwxOGwadU",
       "source": {
         "type": "youtube",
-        "name": "토스 챌린저스"
+        "name": "3Blue1Brown"
       },
-      "published_at": "2026-12-30T07:00:02",
-      "summary": "서버·네트워크 장애 시 POS 데이터 일관성 유지 설계",
+      "published_at": "2026-12-16T22:51:55",
+      "summary": "기대값 선형성으로 복잡도 분석 간소화",
       "positioning": null,
       "tags": [
-        "Local First POS",
-        "Cache-First",
-        "Delta Sync",
-        "Optimistic Update",
-        "Local Transaction"
+        "3Blue1Brown",
+        "manim",
+        "Vincent Rubinetti",
+        "Patreon",
+        "YouTube"
       ],
-      "relevance": 6,
+      "relevance": 5,
       "key_points": [
         {
-          "point": "서버가 멈춰도 결제 지속 가능한 Local First POS 아키텍처",
+          "point": "퍼즐 소개와 기대값 선형성 개념 설명",
           "timestamp": null
         },
         {
-          "point": "읽기 성능을 위한 Cache-First와 Delta Sync 설계",
+          "point": "생산적 미루기의 아이디어와 기대값 적용",
           "timestamp": null
         },
         {
-          "point": "쓰기 일관성을 위한 Optimistic Update와 Local Transaction 메커니즘",
+          "point": "선형성 원리를 실제 퍼즐에 적용하는 과정",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "c47c5325db83",
+      "title": "Wrong Reasoning Beat Right Reasoning — Subbarao Kambhampati",
+      "url": "https://youtu.be/o7fdin8w5jw",
+      "source": {
+        "type": "youtube",
+        "name": "Machine Learning Street Talk"
+      },
+      "published_at": "2026-12-31T07:31:49",
+      "summary": "잘못된 추론 학습이 일반화 향상 가능성을 보여줌",
+      "positioning": null,
+      "tags": [
+        "Subbarao Kambhampati",
+        "Arizona State University",
+        "Machine Learning Street Talk",
+        "Chain-of-Thought",
+        "LLM"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "잘못된 추론 단계와 정답을 교환한 모델이 기존보다 동등하거나 우수한 성능을 보이며, 특히 미보본 미로에서 일반화가 향상됨",
+          "timestamp": null
+        },
+        {
+          "point": "‘Beyond Semantics’ 논문은 의미 없는 중간 토큰이 모델 성능에 큰 영향을 줄 수 있음을 실증",
+          "timestamp": null
+        },
+        {
+          "point": "‘Correct Answers, Invalid Traces’ 연구는 검증 가능한 수학 문제에서 체인‑오브‑생각 추적의 신뢰성을 재조명함",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "fafd51e715dc",
+      "title": "실사 느낌 광고 영상 제작을 위한 harness MCP 기반 프롬프팅",
+      "url": "https://youtu.be/hxZtPjbH-MM",
+      "source": {
+        "type": "youtube",
+        "name": "NAVER D2"
+      },
+      "published_at": "2026-12-14T04:30:51",
+      "summary": "실사 AI 이미지·영상으로 광고 효율 향상",
+      "positioning": null,
+      "tags": [
+        "NAVER",
+        "MCP Registry",
+        "AI",
+        "kpop"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "실사 같은 AI 인물 생성 방법 공유",
+          "timestamp": null
+        },
+        {
+          "point": "MCP Registry 활용 시각적 프롬프팅 절차 소개",
+          "timestamp": null
+        },
+        {
+          "point": "AI 기반 광고 영상 및 K‑pop 댄스 쇼츠 제작 사례",
+          "timestamp": null
+        }
+      ],
+      "ideas": [],
+      "quiz": []
+    },
+    {
+      "id": "3a4739f5a3f9",
+      "title": "Matching Pictures and Words Without a Single Pair — Phillip Isola",
+      "url": "https://youtu.be/9J_u7Z03zeo",
+      "source": {
+        "type": "youtube",
+        "name": "Machine Learning Street Talk"
+      },
+      "published_at": "2026-12-31T07:28:13",
+      "summary": "이미지·텍스트를 쌍 없이 정렬해 멀티모달 학습 가능",
+      "positioning": null,
+      "tags": [
+        "Phillip Isola",
+        "Molyneux Problem",
+        "Cross-Modal Alignment",
+        "arXiv",
+        "Nature Neuroscience"
+      ],
+      "relevance": 5,
+      "key_points": [
+        {
+          "point": "이미지 전용 모델과 텍스트 전용 모델을 회전 변환으로 정렬해 범주 수준 매칭을 달성한다.",
+          "timestamp": null
+        },
+        {
+          "point": "Molyneux 문제와 유사하게, 시각을 얻은 사람도 처음엔 촉각 형태와 매칭 못하지만 빠르게 학습한다.",
+          "timestamp": null
+        },
+        {
+          "point": "2026년 논문은 쌍 없는 데이터로 교차 모달 정렬을 제안하며, 2024 논문은 플라톤 표현 가설을 제시한다.",
           "timestamp": null
         }
       ],
