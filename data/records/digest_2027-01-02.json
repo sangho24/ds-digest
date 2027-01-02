@@ -1,0 +1,431 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T01:15:23.025614",
+  "schema_version": 2,
+  "items": [
+    {
+      "raw": {
+        "source_type": "rss",
+        "source_name": "arXiv:cs.LG",
+        "source_key": "arxiv:cs.LG",
+        "source_label": "arXiv:cs.LG",
+        "title": "High-dimensional Bayesian Inversion with Black-box Simulators",
+        "url": "https://arxiv.org/abs/2612.51164v1",
+        "published_at": "2026-12-31T18:53:58",
+        "transcript": null,
+        "body": "Efficient black-box simulation models are fundamental in hydrology and subsurface characterization due to their accuracy in mimicking complex subsurface processes. However, they do not provide practical ways to compute derivatives, making them incompatible with current state-of-the-art derivative-based Bayesian inference techniques such as advanced MCMC methods, like Hamiltonian Monte Carlo, or methods that parameterize the posterior (Variational Inference). We address this critical issue by introducing a modular approach that combines black-box variational inference (BBVI) with deep generative priors, enabling efficient and accurate high-dimensional Bayesian inversion with a black-box forward map. Our methodology introduces a novel gradient correction term and sampling strategy tailored for BBVI, which collectively diminish gradient errors by several orders of magnitude, even with minimal batch sizes. This results in significant reduction in the number of forward model evaluations required. Furthermore, integrating our method with Generative Adversarial Network (GAN)-based priors enables the solution of high-dimensional inverse problems. We validate our algorithm's effectiveness on multiple physics-based inverse problems using both simulated and experimental data, including a problem of hydraulic tomography. In comparison to Markov Chain Monte Carlo (MCMC) methods, our approach consistently delivers superior accuracy and substantial improvements in both statistical and computational efficiency, often by an order of magnitude.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 7,
+        "one_line_summary": "파라미터 미분 불가 시뮬레이터도 BBVI로 고차원 베이지안 역문제 해결",
+        "tags": [
+          "BBVI",
+          "GAN",
+          "Hamiltonian Monte Carlo",
+          "Variational Inference",
+          "MCMC"
+        ],
+        "concepts": [
+          "베이지안 추론",
+          "불확실성 정량화"
+        ],
+        "key_points": [
+          {
+            "point": "BBVI와 딥 생성 모델을 결합해 미분 불가능한 블랙박스 시뮬레이터에서도 고차원 베이지안 역문제를 효율적으로 풀 수 있다.",
+            "timestamp": null
+          },
+          {
+            "point": "새로운 그래디언트 보정 항과 샘플링 전략으로 배치 크기가 작아도 그래디언트 오차를 수십 배 감소시켜 전방 모델 호출 횟수를 크게 줄인다.",
+            "timestamp": null
+          },
+          {
+            "point": "GAN 기반 사전을 활용해 고차원 역문제에서 MCMC 대비 정확도와 계산 효율성을 한 차례 정도 향상시킨다.",
+            "timestamp": null
+          }
+        ],
+        "positioning": "복잡한 지하 과정을 모사하는 블랙박스 시뮬레이터는 미분이 불가능해 HMC·VI 같은 파생 기반 베이지안 추론에 적용하기 어려웠다. 기존에는 샘플링 비용이 크게 소요되거나 정확도가 떨어지는 한계가 있었다. 본 논문은 BBVI와 딥 생성 사전(GAN)을 결합하고 그래디언트 보정·샘플링 전략을 도입해 고차원 역문제를 효율적으로 해결함으로써, 파생‑불가능 모델에 대한 변분 추론 연구 흐름을 한 단계 앞당긴다.",
+        "production_ideas": [
+          "BBVI의 그래디언트 보정 방식을 로봇 시뮬레이션 기반 강화학습에 적용해, 미분 불가능한 물리 엔진에서도 정책 업데이트 효율을 높인다.",
+          "GAN 사전을 활용해 금융 파생상품의 고차원 위험 요인 사전을 생성해, 베이지안 위험 추정의 정확도와 계산 속도를 향상시킨다."
+        ],
+        "quiz": [
+          {
+            "question": "본 논문에서 제안한 그래디언트 보정 항의 주요 효과는 무엇인가?",
+            "options": [
+              "모델의 정확도를 높인다",
+              "배치 크기가 작아도 그래디언트 오차를 크게 감소시킨다",
+              "사전(prior) 학습을 가속한다",
+              "MCMC 샘플링 수를 늘린다"
+            ],
+            "answer_index": 1,
+            "explanation": "초록에 그래디언트 보정 항이 최소 배치 크기에서도 그래디언트 오류를 수십 배 감소시켜 전방 모델 호출 횟수를 크게 줄인다고 명시되어 있다."
+          },
+          {
+            "question": "제안된 방법이 MCMC 대비 제공하는 이점은?",
+            "options": [
+              "더 높은 정확도와 계산 효율성",
+              "더 많은 파라미터 요구",
+              "더 복잡한 구현",
+              "더 긴 실행 시간"
+            ],
+            "answer_index": 0,
+            "explanation": "본문에 이 방법이 MCMC 대비 정확도와 통계·계산 효율성에서 일 차례 정도 개선된다고 기술되어 있다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "paper",
+        "half_life": "durable",
+        "actionability": 7,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.13 (source:arxiv +0.05; domain:ai-ml +0.06; content_type:paper +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "newsletter",
+        "source_name": "트렌드라이트",
+        "source_key": "trendlite.stibee.com",
+        "source_label": "트렌드라이트",
+        "title": "🥤뉴스레터가 굳이 종이 매거진을 만드는 이유",
+        "url": "https://trendlite.stibee.com/p/519",
+        "published_at": "2026-12-30T00:00:00",
+        "transcript": null,
+        "body": "2026.12.31 26-055호   |   [잘림 없이 보기](https://stib.ee/u2sP)   |   [지난 호 보기](https://page.stibee.com/archives/41037)\n\n1. 뉴스레터가 굳이 종이 매거진을 만드는 이유\n2. 매거진을 뒤집으면 시선도 뒤집힙니다\n\n매주 수요일 흥미로운 커머스 이야기를 놓치지 않으시려면 → [메일로 받아보기](https://trendlite.short.gy/top_sub)\n\n뉴스레터가 종이 매거진을 만드는 이유\n\ndesign by 슝슝 (w/ChatGPT)\n\n| 아티클 3문장 요약\n\n1. 해마다 늘던 트렌드라이트 구독자 수가 올해 들어 제자리걸음을 하자, 검색창에서 AI가 답을 알려주는 시대에 과연 언제까지 뉴스레터를 보낼 수 있을까 덜컥 겁이 났습니다.\n2. 그런데 정작 그 AI 덕분에 혼자서도 유료 멤버십을 시작할 여유가 생겼고, 가입해 주시는 분들께 뭘 더 드릴까 고민하다 종이 잡지 ‘트렌드라이트 [Paper]’까지 만들게 됐는데요.\n3. AI 덕분에 제가 글을 쓰는 시간은 줄었지만, 여러분이 한 브랜드의 이야기를 읽다 잠시 멈춰 ‘나라면 그때 어떤 선택을 했을까’ 곱씹는 시간만큼은 조금 더 길어졌으면 좋겠습니다.\n\n상당히 혹독한 한 해였습니다    올 한 해 제가 가장 자주 했던 고민 중 하나는 ‘과연 언제까지 뉴스레터를 보낼 수 있을까’였습니다. 매주 글을 두 편씩 쓰는 게 만만치 않기도 했지만, 무엇보다 습관처럼 뉴스레터를 보내는 건 저한테도, 읽어주시는 분들께도 좋은 일이 아닐 테니까요. 그런데 그런 제가 한 해를 마무리하며 그만 일을 하나 더 벌이고 말았습니다. 매주 이메일로 보내드리던 트렌드라이트를 종이 잡지로도 만들어 보기로 한 겁니다.    2019년 7월에 첫 뉴스레터를 보냈으니 트렌드라이트도 어느덧 8년 차입니다. 감사하게도 첫 달 38명이었던 구독자 수는 해마다 꾸준히 늘어 작년 말엔 2만 6,000여 명에 달했죠. 그러니 올해 목표는 너무나 당연하게도 구독자 3만 명이었습니다.    그런데 올해 들어 갑자기 성장이 멈췄습니다. 뭐, 이유는 여럿 있었어요. 지난 7월 뉴스레터를 모아 볼 수 있는 서비스인 헤이버니가 문을 닫으면서 구독자가 한꺼번에 1,600여 명이나 줄었고요. 네이버 메일 정책이 바뀌면서 휴면 처리되는 구독자도 늘었죠.    그래도 트렌드라이트만 겪는 일이었다면 차라리 마음이 편했을지도 모릅니다. 제가 글을 더 잘 쓰면 어떻게든 만회할 수 있을 테니까요. 그런데 저처럼 뉴스레터를 발행하거나 글을 쓰는 분들을 만나보면, 저마다 사정은 달라도 요즘 참 어렵다는 데는 다들 고개를 끄덕이시더라고요. 그럴 때면 덜컥 겁이 났습니다. 혹시 뉴스레터라는 서비스 자체가 수명을 다한 건 아닐까 싶어서요.    돌이켜보면 징조는 2025년 하반기부터 있었습니다. 매달 새로 구독해 주시는 분들이 눈에 띄게 줄기 시작했거든요. 공교롭게도 [검색 결과에 AI 요약](https://www.mediatoday.co.kr/news/articleView.html?idxno=327939)이 등장하던 시기와 맞물렸죠.    그동안 제가 여러 매체에 기고하거나 제휴를 통해 소개한 글을 읽고 트렌드라이트를 구독해 주신 분들이 많았습니다. 검색을 하다 우연히 제 글을 한 편 읽고, 다른 글도 궁금해 뉴스레터를 구독해 주시는 식이었죠. 그런데 검색창에서 AI가 건네는 답변만으로 궁금증이 풀린다면 굳이 원문까지 찾아 읽을 이유가 줄어들잖아요. 트렌드라이트도 그 영향에서 자유롭지 못했던 게 아닐까 싶었습니다.    그렇게 생각이 꼬리에 꼬리를 물다 보면 어김없이 처음의 그 질문으로 돌아오더라고요. 과연 언제까지 뉴스레터를 보낼 수 있을까 하고요.      위기는 곧 기회이기도 했습니다    그런데 참 아이러니하죠. 트렌드라이트의 앞날을 걱정하게 만든 AI가 정작 뉴스레터를 만드는 데는 더없이 든든한 조력자가 되어줬거든요.    사실 뉴스레터를 만들 때 AI의 도움을 받은 지는 꽤 됐습니다. 다만 올해 들어 그 쓰임새가 확연히 달라졌죠. 예전엔 주로 오탈자를 잡고 어색한 문장을 다듬는 정도였다면, 이제는 매일 새로운 글감을 모으는 일부터 완성된 원고를 검토하는 일까지 맡기고 있습니다. 여러 채널에 글을 올리고, 발행한 글의 반응을 살피는 일도 훨씬 수월해졌고요. 혼자서 모든 일을 도맡던 1인 에디터가 이제는 어엿한 편집장이 된 기분이랄까요?    그렇게 조금씩 여유가 생기니 한동안 미뤄뒀던 유료 멤버십 생각이 다시 나더라고요. 이전에도 몇 차례 고민해 봤지만, 매주 무료 아티클을 두 편씩 쓰면서 유료 콘텐츠까지 꾸준히 만드는 건 혼자 감당하기 어려웠거든요. 그런데 이제는 한번 해볼 만하겠다 싶었습니다.    막상 준비해 보니 AI 없이는 정말 어려웠겠다 싶더라고요. 홈페이지에 평소 넣고 싶었던 기능을 하나씩 구현하는 일만 해도 예전 같으면 엄두도 못 냈을 테니까요. 덕분에 올해가 가기 전에 홈페이지를 열고 멤버십까지 선보일 수 있었습니다.    그런데 정작 멤버십을 시작할 때가 되니 또 다른 고민이 생겼습니다. 트렌드라이트를 오래 이어가려면 유료화는 꼭 필요했어요. 매주 메일을 보내는 데 드는 스티비 이용료에 챗GPT와 클로드를 비롯한 각종 AI 서비스 구독료, 여기에 홈페이지 운영비까지 더하면 들쑥날쑥한 광고 수익에만 기댈 순 없었거든요. 제가 돈을 받아야 할 이유는 이렇게나 분명한데, 독자분들이 굳이 돈을 내고 구독하셔야 할 이유는 선뜻 떠오르지 않았습니다.    물론 멤버십 회원이 늘어나면 좋은 외부 필진도 모시고, 지금보다 훨씬 다양한 주제의 글을 선보일 계획입니다. 그렇게 혼자 꾸려온 트렌드라이트를 여러 사람의 관점과 전문성이 어우러지는 미디어로 키워보고 싶고요. 다만 그건 어디까지나 나중 얘기잖아요. 지금 저를 믿고 가입해 주시는 분들께는 당장 뭘 더 드릴 수 있을까요?      그래서 종이로 돌아갑니다    그때 문득 올해 [서울국제도서전에서 민음사 부스 앞에 길게 늘어섰던 줄](https://www.trendlite.news/f-260703-01/)이 떠올랐습니다. 저도 책을 고른 시간보다 계산하려고 줄을 서서 기다린 시간이 더 길었거든요. 요즘은 책을 일종의 굿즈처럼 여기는 분들도 많잖아요. 이미 읽은 책도 새 표지를 입고 나오면 또 사고 싶고, 좋아하는 작가의 책은 꼭 내 책장에 꽂아두고 싶기도 하고요.    솔직히 처음엔 지극히 현실적인 생각을 했습니다. 멤버십 회원분들께 주기적으로 종이책을 보내드리면 온라인 콘텐츠만으로는 좀처럼 쉽지 않았던 ‘구매 전환’에 성공할 수 있지 않을까 싶었던 거죠. 평소 뉴스레터에서 그토록 자주 다루던 문제인데, 막상 제 일이 되니 참 어렵더라고요.    그러고 보니 그날 도서전에서 새 표지를 입은 민음사 세계문학전집만큼이나 제 눈길을 끈 게 있었습니다. 격월간 문학잡지 ‘릿터’를 사 가시는 분들도 꽤 많았거든요. 그래서 마음을 먹었습니다. 이왕 만드는 거, 아예 잡지를 한번 만들어 보자고요. 장기적으로는 어엿한 매거진으로 키워가되, 우선은 작은 독립출판물인 진(Zine)으로 시작해 보기로 했습니다. 이름은 ‘트렌드라이트 [Paper]’로 정했고요. 그간 이메일로 보내드리던 트렌드라이트를 종이에 담아 선보인다는 뜻에서요.    막상 잡지를 만들려니 여태껏 해본 적 없는 고민을 다 하게 되더라고요. 이 글을 쓰는 지금도 어떤 종이에 인쇄할지 고민 중인데요. 사진이 예쁘게 나오는 종이가 좋을까요? 아니면 글을 오래 읽어도 눈이 편한 종이가 좋을까요? 같은 글이라도 종이의 질감이나 책장을 넘길 때 손끝에 전해지는 느낌에 따라 읽는 즐거움이 달라지기도 하니까요.    그렇게 종이 한 장을 놓고 한참을 고민하다 보니 먼저 답해야 할 질문이 있더라고요. ‘독자분들이 이 잡지를 어떻게 읽어주시면 가장 기쁠까?’ 하고요. 여기서 또 한 번 AI가 떠올랐습니다.      스스로 생각하는 힘을 기를 수 있도록    요즘은 저도 긴 글을 읽기 전에 AI에게 먼저 요약을 부탁하곤 합니다. 덕분에 예전보다 훨씬 많은 정보를 빠르게 접할 수 있게 됐죠. 그런데 가끔 이런 일이 생깁니다. 글쓴이가 무슨 얘기를 하려는지는 잘 알겠는데, 막상 ‘그래서 나는 어떻게 생각하지?’ 하고 스스로에게 물으면 선뜻 답이 떠오르지 않는 거예요.    생각해 보면 제가 글을 읽으면서 가장 재미를 느끼는 순간도 글쓴이의 생각에 제 생각을 보태기 시작할 때거든요. 고개를 끄덕이며 읽다가도 문득 ‘어, 이건 좀 아닌 것 같은데?’ 싶어 어디서부터 생각이 갈렸나 앞장을 다시 펼쳐보기도 하고요. 글쓴이가 가장 힘줘 쓴 문장보다 가볍게 덧붙인 한마디에서 뜻밖의 힌트를 얻기도 합니다. 그렇게 다른 사람의 생각을 따라가다 어느새 내 생각을 하게 되는 것. 이게 어쩌면 우리가 글을 읽는 가장 중요한 이유 중 하나가 아닐까요?    그런 면에서 종이책의 조금은 번거로운 구석이 오히려 마음에 들었습니다. 메일로 받은 글처럼 AI에게 바로 요약을 부탁하기도 어렵고요. 한 장씩 넘겨 읽다가 마음에 걸리는 문장이 나오면 잠시 멈춰 그 대목을 곱씹게 되잖아요. 가령 한 기업이 내린 결정을 보며 ‘내가 그 회사에서 일했다면 같은 선택을 했을까?’ 하고 스스로에게 물어보는 거죠. 기왕이면 그 시간이 즐거웠으면 해서 종이 한 장의 질감까지 고민하게 된 겁니다. AI 덕분에 제가 글을 만드는 시간은 줄었지만, 여러분이 그 글을 읽고 생각하는 시간만큼은 조금 더 길어졌으면 좋겠습니다.    그렇다면 어떤 잡지를 만들고 싶냐고요? 저도 언젠가 [모노클(Monocle)](https://www.ppss.kr/news/articleView.html?idxno=133009)이나 [패스트 컴퍼니(Fast Company)](https://www.hani.co.kr/arti/economy/economy_general/1084600.html)처럼 자기 색깔이 뚜렷한 매거진을 만들어보고 싶습니다. 특히 꾸준히 들여다보고 싶은 건 K콘텐츠와 K브랜드인데요. 해외에 나갈 때마다 그 위상이 얼마나 달라졌는지 피부로 느끼지만, 정작 이들이 지금의 자리에 오르기까지 어떤 선택을 했고 어떤 시행착오를 겪었는지 기록하는 국내 미디어는 많지 않더라고요.    한 기업이나 브랜드의 이야기를 전하고, 몇 년 뒤 다시 그때의 기록을 꺼내 그사이 무엇이 어떻게 달라졌는지 짚어볼 수 있는 미디어. 독자분들도 그 이야기를 읽으며 자신만의 생각을 하나씩 쌓아갈 수 있는 미디어. 전 트렌드라이트를, 그리고 ‘트렌드라이트 [Paper]’를 그런 미디어로 키워보고 싶습니다.    올해 초만 해도 언제까지 뉴스레터를 보낼 수 있을까 걱정하던 제가 이제는 벌써 몇 년 뒤엔 어떤 잡지를 만들고 있을지 상상하고 있습니다. 이렇게 행복한 고민을 시작할 수 있게 해주신 독자 여러분께 진심으로 감사드립니다. ‘트렌드라이트 [Paper]’를 만들게 된 이유에 공감하셨다면, 저희 잡지의 첫 독자가 되어주시겠어요?  [창립 회원으로 함께하기](https://www.trendlite.news/membership/)\n\n지금 읽은 이야기가 흥미로우셨나요? 매주 수요일, 커머스와 브랜드의 변화를 한발 먼저 읽어드립니다.  → [매주 무료로 받아보기](https://trendlite.short.gy/mid_sub)\n\n매거진을 뒤집으면 시선도 뒤집힙니다\n\ndesign by 슝슝 (w/ChatGPT)\n\n| 아티클 3문장 요약\n\n1. 2026년을 돌아보는 트렌드라이트 [Paper] 0호는 한쪽에서 펼치면 ‘파는 것’의 이야기가, 뒤집으면 ‘사는 것’의 이야기가 시작되도록 앞표지를 두 개로 만들었습니다.\n2. 파는 쪽에선 2019년부터 지켜본 세 회사의 변화와 ‘시장이 달라진 다섯 순간’을 짚어보고, 책의 절반 가까이를 할애해 올해의 공간 열 곳을 소개합니다.\n3. 사는 쪽에선 ‘취향이 달라진 다섯 순간’과 공간을 취재하다 발견한 식당과 카페 이야기를 통해 사고파는 세상을 또 다른 시선으로 바라봤습니다.\n\n처음 인사드립니다    안녕하세요, 슝슝입니다. 트렌드라이트를 가장 오래 읽어온 독자이자, 잡지를 꽤 오래 좋아해 온 사람입니다. 그간 트렌드라이트를 읽기만 하던 제가 이번엔 기묘한님과 함께 잡지를 만들고 있습니다.    왜 굳이 종이로 잡지를 만들게 됐는지는 앞에서 기묘한님이 이야기해 주셨으니, 저는 그 안에 뭘 담았는지 살짝 소개해 드리려고요. 물론 전부 말씀드리진 않겠습니다. 처음 펼쳐보실 때의 재미는 남겨둬야 하니까요.    트렌드라이트 [Paper] 0호는 2026년 한 해를 돌아보는 책입니다. 그런데 생김새가 조금 특별합니다. 이 책엔 뒤표지가 없거든요. 대신 앞표지가 두 개입니다. 한쪽에서 펼치면 ‘파는 것의 모든 것’이, 책을 뒤집어 펼치면 ‘사는 것의 모든 것’이 시작됩니다.    왜 둘로 나눴을까요? 가만 보면 우리도 하루에 몇 번씩 파는 사람과 사는 사람 사이를 오가잖아요. 낮엔 어떻게 하면 더 잘 팔릴지 고민하다가 퇴근길엔 누군가가 그렇게 고민해 만든 걸 기꺼이 사기도 하고요. 때론 파는 사람의 입장에서 감탄했던 기획이 막상 손님이 되어보니 아쉬울 수도 있습니다.    늘 사고파는 이야기를 해온 트렌드라이트라면 양쪽 이야기를 모두 들려드려야겠다고 생각했습니다. 그래서 서로 짝을 이루는 이야기들을 양쪽에 담아봤는데요. 책을 뒤집는 순간, 조금 전까진 미처 생각하지 못했던 대목이 눈에 들어올지도 모르겠습니다.      A-SIDE. 파는 것의 모든 것  팔리는 것들의 이야기입니다. 왜 잘 팔리는지 깊이 파고들고, 그러다 가끔은 파- 하고 웃기도 합니다.    먼저 트렌드라이트가 첫 뉴스레터를 보낸 2019년부터 지금까지 시장이 얼마나 달라졌는지 돌아봅니다. 그 변화를 가장 잘 보여주는 회사 세 곳을 골랐는데요. 아마 셋 다 이름만 들어도 아실 겁니다. 가령 예전엔 무신사를 다른 패션 앱과 함께 다루곤 했는데, 몇 년 뒤엔 무신사가 백화점의 경쟁자가 될 수 있을지를 이야기하고 있더라고요. 매주 한 편씩 읽을 때는 미처 실감하지 못했던 변화였습니다. 트렌드라이트를 오래 읽어오신 분이라면 그때 어떤 생각을 하셨는지 떠올려 보셔도 좋겠고요. 최근에 구독을 시작하신 분들께는 지난 이야기를 따라잡을 좋은 기회가 될 겁니다.    그중에서도 2026년은 따로 떼어 ‘시장이 달라진 다섯 순간’을 짚어봤습니다. 그때는 뉴스 한 꼭지로 지나쳤던 일도 한 해를 돌아보며 다시 읽으면 다르게 보이니까요. 과연 몇 년 뒤에도 다시 꺼내 읽게 될 이야기는 무엇일까요?    그리고 A-SIDE의 주인공은 트렌드라이트 어워즈 [SPACE]입니다. 올해의 공간으로 꼽은 열 곳을 소개하는 데 책의 절반 가까이를 썼습니다. 어떤 곳은 한 번 다녀온 걸로 충분한데, 어떤 곳은 문을 나서자마자 누군가에게 알려주고 싶어지잖아요. 그 차이가 어디서 오는지 한 곳씩 들여다봤습니다. 특히 맨 앞에 소개한 세 곳엔 지면을 넉넉히 할애했으니 찬찬히 살펴봐 주세요. 참, 책을 펼치기 전에 각자의 ‘올해의 공간’을 하나 꼽아두시는 것도 좋겠습니다. 과연 그곳도 열 곳 안에 들었을까요?      B-SIDE. 사는 것의 모든 것  이제 책을 뒤집어 볼까요? 이쪽엔 마음에 들어서, 혹은 필요해서 사는 것들의 이야기를 담았습니다. 하루하루 살아가며 느낀 것들, 남들에겐 사사로워도 내겐 오래 남는 것들까지요.    파는 쪽에서 지난 8년간 시장이 어떻게 달라졌는지 짚어봤다면, 사는 쪽에선 그동안 트렌드라이트가 어떻게 달라졌는지를 독자의 눈으로 바라봤습니다. 뉴스레터를 만드는 사람의 옆에서 매주 그 글을 읽어온 사람은 무슨 생각을 했을까요? 이번엔 기묘한님 대신 제가 그 이야기를 들려드리려고요.    ‘시장이 달라진 다섯 순간’의 반대편엔 ‘취향이 달라진 다섯 순간’을 담았습니다. 전 엔터테인먼트 쪽에도 관심이 많은데요. 2026년에 만난 무대와 콘텐츠 중 유독 기억에 남았던 순간들을 골라, 한 사람의 관객이자 소비자로서 보고 느낀 점을 적었습니다. 어떤 순간을 골랐는지는 책에서 확인해 주세요.    트렌드라이트 어워즈 [SPACE]에도 짝이 있습니다. 좋은 공간을 보러 멀리까지 갔는데 맛있는 것도 먹고 와야 하지 않겠어요? 기묘한님이 올해의 공간을 찾으러 다니며 발견한 식당과 카페를 소개하려 합니다. A-SIDE에서 왜 그 공간에 다시 가고 싶어지는지 파헤쳤다면, B-SIDE에선 그저 한 사람의 손님으로서 또 가고 싶어진 곳들을 이야기하는 거죠.      두 이야기가 만나는 곳    두 앞표지에서 출발한 이야기는 어느새 한곳에서 만납니다. 책장을 넘기다 보면 어느 순간 책의 위아래가 뒤바뀌는데요. 바로 거기에 무언가를 숨겨뒀습니다. 힌트를 하나 드리자면, 책을 덮고 밖으로 나가고 싶어질 페이지입니다. ‘이건 왜 잘 팔릴까?’ 궁금한 날엔 A-SIDE부터, ‘이거 갖고 싶다’는 마음이 앞서는 날엔 B-SIDE부터 펼쳐보세요.    그리고 이번 책엔 1호 대신 0호라는 번호를 붙였습니다. 이제 막 첫발을 뗀 만큼 여러분이 들려주실 이야기가 다음 호를 만드는 데 큰 힘이 될 거예요. 어느 쪽부터 펼치셨는지, 어떤 이야기가 가장 좋았는지 꼭 들려주세요. 저는 사는 쪽에서 기다리고 있겠습니다.  [트렌드라이트 [Paper] 0호 받아보기](https://www.trendlite.news/membership/)\n\n오늘 읽은 글이 마음에 드셨다면 다음번부터는 편하게 메일로 받아 보세요! 우리가 매일 마주하는 '사고파는 모든 것'에 대한 흥미로운 이야기를 매주 수요일 전해 드립니다📨\n\n[트렌드라이트 무료 구독하기](https://trendlite.short.gy/bottom_sub)\n\n- 뉴스레터에 대한 의견이나 광고·기고·기타 협업 문의는 trendlite@kakao.com으로 메일 주시면 됩니다📧\n\n[공유하기](https://www.facebook.com/sharer/sharer.php?u=https://stib.ee/u2sP \"공유하기\")[게시하기](https://twitter.com/intent/tweet?text=https://stib.ee/u2sP \"게시하기\")[웹에서 보기](https://stib.ee/u2sP \"웹에서 보기\")",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "AI로 뉴스레터 효율↑, 종이 매거진 수익 다각화",
+        "tags": [
+          "ChatGPT",
+          "AI",
+          "헤이버니",
+          "네이버 메일",
+          "민음사"
+        ],
+        "concepts": [
+          "AI와 인간 협업",
+          "AI 생산성 도구",
+          "오프라인-온라인 연계 전략"
+        ],
+        "key_points": [
+          {
+            "point": "AI 검색 결과 등장으로 신규 구독자 감소와 플랫폼 정책 변화가 성장 정체를 초래했다",
+            "timestamp": null
+          },
+          {
+            "point": "AI가 단순 교정에서 아이디어 발굴·원고 검토까지 확대돼 편집 효율을 크게 높였다",
+            "timestamp": null
+          },
+          {
+            "point": "종이 매거진 발행을 통해 오프라인 경험 제공과 유료 멤버십 등 수익 다각화를 시도한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "AI 기반 아이디어 발굴을 사내 교육 뉴스레터에 적용해 직원들의 학습 주제 선정을 자동화한다",
+          "분석 보고서 요약을 종이 형태로 출력해 임원 브리핑 자료로 활용하면 정보 기억률을 높일 수 있다",
+          "데이터 파이프라인 문서화 전에 AI 요약을 삽입해 신규 엔지니어 온보딩 시간을 단축한다"
+        ],
+        "quiz": [
+          {
+            "question": "트렌드라이트 구독자 성장 정체의 주요 원인으로 언급된 두 가지는?",
+            "options": [
+              "AI 검색 결과 등장",
+              "헤이버니 서비스 종료",
+              "네이버 메일 정책 변경",
+              "콘텐츠 품질 저하"
+            ],
+            "answer_index": 0,
+            "explanation": "본문에 AI 검색 결과 등장과 헤이버니 서비스 종료·네이버 메일 정책 변경이 구독자 감소 요인으로 제시된다"
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml",
+          "product"
+        ],
+        "content_type": "opinion",
+        "half_life": "durable",
+        "actionability": 6,
+        "depth": 5,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.10 (source:trendlite.stibee.com +0.01; domain:ai-ml,product +0.08; tag:ai +0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "newsletter",
+        "source_name": "혁신의 숲",
+        "source_key": "innoforest.stibee.com",
+        "source_label": "혁신의 숲",
+        "title": "흑자 엔터·콘텐츠 기업의 공통점: 174개 기업 재무제표 분석",
+        "url": "https://innoforest.stibee.com/p/711",
+        "published_at": "2026-12-29T00:00:00",
+        "transcript": null,
+        "body": "흑자 엔터테인먼트·콘텐츠 기업의 공통점  174개 기업 재무제표 분석    매출이 전년보다 20% 이상 늘어난 해에도 열에 넷은 적자였습니다. 고위드가 하이브·SM·JYP·YG 본사를 제외한 엔터테인먼트·콘텐츠 기업 174곳의 재무제표를 분석했습니다. 원가율이 90% 이상인 해에는 흑자 비율이 20%에 그쳤습니다.  3년 연속 흑자 기업은 직원 1인당 매출총이익이 2억 2천만원으로, 3년 연속 적자 기업(4천만원)의 약 5배였습니다. 이익을 남긴 기업의 원가율·인력·투자 관리 방식을 리포트에서 확인해 보세요.  [**콘텐츠 읽으러 가기**👉🏻](https://www.innoforest.co.kr/report/610)\n\n신입도 실력부터 증명하라  달라진 스타트업 채용    신입이 지원할 수 있는 스타트업 정규직 공고는 지난해 1,927건에서 올해 2,024건으로 5.0% 늘었습니다(각 연도 2~6월·8월, 원티드 공고 기준). 하지만 신입만 뽑는 공고는 15.6% 줄었고, 신입과 경력을 함께 뽑는 공고는 27.3% 늘었습니다.  바이라인네트워크가 혁신의숲 채용 공고 데이터로 신입 채용의 변화를 분석했습니다. 정규직 전환형 인턴부터 AI 활용 역량까지, 스타트업이 신입에게 기대하는 조건을 콘텐츠에서 확인해 보세요.  [**콘텐츠 읽으러 가기**👉🏻](https://www.innoforest.co.kr/report/612)\n\n[투자자가 묻기 전에 숫자를 먼저 꺼낸 이유: 앤투엘 시주성 대표 인터뷰](https://www.innoforest.co.kr/report/609)  [빛의 광주, 배터리의 전북, 에너지의 전남: 호남 상장사 84곳과 스타트업 28곳 산업지도](https://www.innoforest.co.kr/report/608)\n\n[11월 스타트업 투자결산: 100억원 이상 투자받은 스타트업 15곳](https://www.innoforest.co.kr/report/607)  [[업데이트] 시장·기술·BM 필터로 원하는 스타트업을 골라내세요](https://www.innoforest.co.kr/report/606)\n\n[**더 많은 인사이트 보러가기**👉🏻](https://www.innoforest.co.kr/report/list)",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 6,
+        "one_line_summary": "재무제표로 흑자 기업 인당 매출·원가 인사이트",
+        "tags": [
+          "Hybe",
+          "SM",
+          "JYP",
+          "YG",
+          "BylineNetwork"
+        ],
+        "concepts": [
+          "재무 데이터 추적",
+          "데이터 기반 벤치마킹",
+          "1인당 매출 성장"
+        ],
+        "key_points": [
+          {
+            "point": "원가율이 90% 이상이면 흑자 기업 비율이 20%에 불과함",
+            "timestamp": null
+          },
+          {
+            "point": "3년 연속 흑자 기업의 직원 1인당 매출총이익이 2억 2천만원으로 적자 기업(4천만원)의 약 5배",
+            "timestamp": null
+          },
+          {
+            "point": "신입 채용 공고는 전체 5% 증가했지만 순수 신입 공고는 15.6% 감소, 신입·경력 혼합 공고는 27.3% 증가",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "원가율 임계값을 SaaS 기업의 수익성 예측 지표로 활용해 비용 효율성을 개선한다",
+          "인당 매출총이익 지표를 제조업의 생산성 평가에 적용해 인력 배치를 최적화한다",
+          "채용 공고 구성 변화를 분석해 대기업의 인재 확보 전략을 사전에 조정한다"
+        ],
+        "quiz": [
+          {
+            "question": "원가율이 90% 이상일 때 흑자 기업 비율이 낮아지는 주요 이유는 무엇인가?",
+            "options": [
+              "매출 대비 비용 비중이 높아 순이익이 감소한다",
+              "고정 비용이 급증한다",
+              "시장 점유율이 감소한다",
+              "제품 가격이 상승한다"
+            ],
+            "answer_index": 0,
+            "explanation": "원가율이 매출 대비 비용 비중을 의미하므로 90% 이상이면 비용이 매출을 거의 다 차지해 순이익이 거의 남지 않는다."
+          },
+          {
+            "question": "인당 매출총이익 차이가 큰 기업과 작은 기업의 경영 전략 차이는 무엇을 시사하는가?",
+            "options": [
+              "인력 효율성 관리가 수익성에 큰 영향을 미친다",
+              "제품 라인 수가 차이를 만든다",
+              "R&D 투자 비중이 차이를 만든다",
+              "고객 만족도가 차이를 만든다"
+            ],
+            "answer_index": 0,
+            "explanation": "인당 매출총이익이 높을수록 인력당 생산성이 높아 비용 대비 매출이 크게 증가함을 보여준다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "business"
+        ],
+        "content_type": "news",
+        "half_life": "seasonal",
+        "actionability": 6,
+        "depth": 5,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.03 (source:innoforest.stibee.com +0.01; domain:business +0.01; content_type:news +0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "newsletter",
+        "source_name": "Weekly deep daiv.",
+        "source_key": "deepdaiv.stibee.com",
+        "source_label": "Weekly deep daiv.",
+        "title": "에디터들이 꼽은 2026년 AI 트렌드",
+        "url": "https://deepdaiv.stibee.com/p/178",
+        "published_at": "2026-12-29T00:00:00",
+        "transcript": null,
+        "body": "[이 메일이 잘 안 보이시나요?](https://stib.ee/P1sP)\n\n#176 위클리 딥 다이브 | 2026년 12월 30일 에디터 배니\n\n💡 이번 주 뉴스레터에는 이런 내용을 담았어요!\n\n- 에디터들이 꼽은 2026년 AI 트렌드를 소개합니다.\n- AI for Science, Physical AI와 Proactive AI, Agentic Memory, Decision Model과 Looped Transformer의 개념을 살펴봅니다.\n- 내년의 트렌드로 꼽은 RSI를 소개하고, AI를 여전히 공부해야 하는 이유를 짚어봅니다.\n\n에디터들이 꼽은 2026년 AI 트렌드\n\n안녕하세요, 에디터 배니입니다.    어느덧 2026년도 이틀밖에 남지 않았습니다. 올 한 해 어떻게 보내셨나요?    올해 AI를 한마디로 정리한다면 ‘대 AI 에이전트 시대’라고 할 수 있겠습니다. Muse, Dots, Duet 등 각 AI 기업들이 AI 에이전트 서비스를 출시했고, 사용자를 모으기 위해 경쟁적으로 혜택을 제공하고 있습니다. 우리나라에서는 국내 서비스에 최적화된 ‘피클’의 인기가 높아지고 있고요.    일반 대중들에게 가장 익숙한 변화는 개인형 AI 에이전트지만, 여전히 AI가 발전하고 있는 방향은 다양합니다. 특히 연구 분야에서는 그다음 과제를 고민하고 있는데요. 올해의 마지막 뉴스레터에서는 deep daiv. 에디터들이 각자 꼽은 올해의 트렌드를 정리해봤습니다.\n\n에디터 영이: AI for Science\n\n에디터 영이가 꼽은 올해의 트렌드는 AI for Science입니다. ‘과학’이라는 학문은 그 자체로도 너무 넓어서 하나의 분야라고 말하기는 어렵지만, 그럼에도 과학계 전반에 AI의 발전이 크고 작은 영향을 미치고 있습니다. AI가 과학 연구의 도구로서 사용되는 것을 넘어, 이제는 인간이 미처 발견해내지 못한 문제를 정의하기도 하고 새로운 풀이법을 발견해내기도 하죠.    올해 가장 상징적인 사건은 Anthropic의 모델이 ‘리만 가설’을 증명했다는 소식입니다. 리만 가설은 소수가 어떤 규칙으로 흩어져 있는지에 관한 추측입니다. 푸는 사람에게 100만 달러를 주는 ‘밀레니엄 문제’로도 유명하죠. 지난 11월 20일, Anthropic 소속 수학자 Levent Alpöge가 Claude와 함께 만든 [증명](https://en.wikipedia.org/wiki/Alpöge's_proof_of_the_Riemann_hypothesis)을 공개했습니다.    이 증명은 사람이 읽는 논문이 아니라 Lean이라는 언어로 쓴 코드입니다. 쉽게 말하면 Lean은 증명의 모든 단계를 컴퓨터가 빠짐없이 검산하게 해주는 도구입니다. 공개 다음 날, Lean 관련 단체들은 이 증명이 [옳다는 것을 확인했다고 발표](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)했습니다.    문제는 처음 공개한 증명 코드가 무려 약 1,700만 줄이라는 점입니다. 이후 다른 연구자가 훨씬 짧은 버전을 내놓았지만, 수학자들이 충분히 이해할 만한 설명은 아직 나오지 않았습니다. 현존 인류가 검토하기 어려운 증명 때문에 수학계에서는 [반발이 거셌](https://futurism.com/artificial-intelligence/human-mathematicians-cant-understand-ai-riemann)고요. 역사는 이해할 수 있는 언어로 쓰여야 의미가 있는데 말이죠.\n\n💡 Lean이란?  수학 증명을 코드로 쓰고 검증하는 프로그래밍 언어입니다. 증명을 코드로 옮기면 컴퓨터가 각 단계를 논리 규칙에 따라 확인하고, 한 단계라도 비어 있거나 틀리면 통과시키지 않습니다.    수학자들은 이미 검증한 정리를 Mathlib이라는 공용 라이브러리에 쌓아 함께 활용합니다. 다만 Lean은 증명이 맞는지 확인해줄 뿐, 왜 맞는지를 사람이 이해하기 쉽게 설명해주지는 않습니다.\n\nLean 커뮤니티가 Alpöge의 증명을 다듬고 있는 코드의 일부. 앞에서 증명한 내용을 모아 리만 가설(riemannHypothesis)이 참이라고 결론짓는다.  출처: [GitHub, leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)\n\nAlpöge가 공개한 리만 가설 증명은 약 1,700만 줄의 Lean 코드로 이뤄져 있다. Lean을 개발하는 비영리 단체 Lean FRO와 수학 라이브러리 Mathlib을 지원하는 Mathlib Initiative는 이 증명이 옳다고 확인했다.  출처: [Lean Community Blog, <Lean verification of the Riemann Hypothesis>](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)\n\n그렇다면 AI가 혼자 푼 걸까요? 그렇게 보기는 어렵습니다. 결정적인 아이디어를 Claude가 제안했다고 알려졌지만, 방향을 잡고 이끈 것은 Anthropic의 수학자였습니다. ‘리만 가설이 풀리면 인터넷 암호가 뚫린다’는 소문도 걱정할 필요는 없습니다. 증명했다고 해서 암호를 푸는 방법이 저절로 생기지는 않습니다.    같은 날 Alpöge는 수학자 Tristan Buckmaster와 함께 나비에-스토크스 방정식(Navier-Stokes Equations)에 관한 증명도 내놓았습니다. 이 방정식은 물과 공기의 흐름을 설명합니다. 날씨 예측과 비행기 설계에 매우 중요한 역할을 합니다. 다만 이 증명은 리만 가설과 달리 독립적으로 검증됐다는 소식이 아직 없습니다.\n\n나비에-스토크스 방정식의 예. Alpöge와 Buckmaster는 유한한 시간 안에 속도가 무한히 커질 수 있음을 보이기 위해 소용돌이를 계산했다.  출처: [<Finite-Time Blow-Up for the Navier-Stokes Equations>](https://github.com/tristanbuckmaster/navier-stokes) (Alpöge & Buckmaster, 2026)\n\nAI가 위대한 발견에 기여한 것은 맞습니다. 실제로 의료, 반도체 등 다양한 과학 분야에서도 괄목할 만한 성과들이 공개되고 있습니다. 이제는 AI와 연구자들의 공존을 고민해야 할 때입니다. 밀레니엄 문제를 관리하는 Clay 수학연구소도 이번 검증의 역사적 의의를 인정하면서, 사람이 제대로 이해하기까지는 고된 길이 남았다고 봤습니다. 즉, 답을 찾는 일과 이해하는 일 사이에 커다란 간극이 생긴 것입니다.\n\n에디터 스더리: Physical AI와 Proactive AI\n\n에디터 스더리가 꼽은 올해의 트렌드는 Physical AI와 Proactive AI의 결합입니다. 꾸준히 읽어주신 분들에게는 이미 익숙한 이름일 텐데요. 올해 저희 뉴스레터에서도 여러 번 다뤘던 주제입니다. 쉽게 말하면 Physical AI는 로봇처럼 현실에서 직접 움직이는 AI이고, Proactive AI는 시키기 전에 먼저 나서는 AI입니다. (혹시 궁금하신 분이 있다면 Physical AI는 [#133](https://www.deepdaiv.com/newsletter/133)과 [#172](https://www.deepdaiv.com/newsletter/172), Proactive AI는 [#166](https://www.deepdaiv.com/newsletter/166)과 [#174](https://www.deepdaiv.com/newsletter/174)를 읽어보시길 추천합니다.)    개인적으로 최근 에이전트 서비스들이 가장 유용하다고 느낄 때는 필요한 일을 제안해줄 때였습니다. 일단 AI가 사용자에게 무언가를 물어보기 위해서는 사용자의 맥락을 파악하고 있어야 합니다. 사용자가 AI에게 무엇인가 시킬 때, 원하는 맥락을 전달하지 않으면 좋은 결과가 나오기 어려운데요. 이미 우리에게 무언가 물어봤다는 것은 이 맥락을 충분히 이해하고 있다는 것이기 때문에 허들이 낮아집니다.    이에 맞춰 각종 AI 에이전트 서비스는 알림을 주기적으로 전달하고 있습니다. 아직까지는 다소 정기적으로 오는 것 같다는 느낌이 듭니다. 항상 스트림으로 모든 정보를 판단하기에는 아무래도 유지 비용이 많이 들 테니 아직까지는 이 수준에 만족합니다.    하지만 Proactive AI가 Physical AI에 접목되면 다른 차원으로 접근해야 합니다. 가령, 집안일을 돕는 휴머노이드를 집에 들였는데, 오후 3시만 되면 갑자기 와서 ‘이 업무 처리하셨어요?’라고 묻는다면 어떨까요? 비싼 돈 주고 고용한 휴머노이드가 일을 시키지 않았다고 아무 일도 안 하고 있다면 아마 그 서비스를 더 이상 사용하고 싶지 않을 것입니다.\n\nGemini 앱의 Daily Brief 화면. 사용자가 묻기 전에 메일과 일정을 살펴 먼저 챙길 일을 정리해준다.  출처: [Google, <The Gemini app becomes more agentic, delivering proactive, 24/7 help>](https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/)\n\n업무를 시킨 사용자뿐만 아니라 집에 있는 다른 사람들도 고려해야 합니다. 그리고 업무가 아닌 주변 상황 맥락도 이해해야 하죠. 기껏 재워둔 아기가 있는데 로봇이 부모 옆에 와서 ‘빨래가 다 됐다’고 크게 말해버리면 고맙다가도 화가 날 것입니다. 만약 이런 요청을 하나씩 입력한다고 하면 휴머노이드 로봇은 행동 하나를 할 때마다 너무 많은 판단을 내리느라 시간을 낭비하게 될지도 모릅니다.\n\n에디터 잭잭: Agentic Memory System\n\n에디터 잭잭이 꼽은 올해의 트렌드는 Agentic Memory System입니다. AI가 무엇을 기억하고 잊을지 스스로 관리하는 기술입니다.    AI와 오래 대화하다 보면 답답한 순간이 있습니다. 여행은 진작 끝났는데 아직도 여행지 맛집을 추천하거나, 바뀐 일정을 알려줬는데 옛날 일정을 말하는 경우입니다. AI가 잊어버려서가 아니라, 오히려 옛날 기억을 정리하지 않아서 생기는 문제입니다. 앞서 언급한 휴머노이드가 실수하는 상황도 마찬가지고요.    우리가 자주 사용하는 서비스들도 이 문제를 풀기 시작했습니다. OpenAI는 지난 6월 [ChatGPT의 Memory 기능을 개편](https://openai.com/ko-KR/index/chatgpt-memory-dreaming/)했는데요. 여러 대화에서 나온 내용을 AI가 백그라운드에서 스스로 정리하는 방식으로, 이름도 ‘Dreaming’입니다. 덕분에 ‘7월에 싱가포르에 갈 예정이다’라는 기억이 생성됐다가도, 여행이 끝나면 ‘싱가포르를 다녀왔다’로 바뀝니다.\n\n싱가포르 여행이 끝난 뒤 저녁 메뉴를 물었을 때의 답변을 비교했다. 이전 ChatGPT(왼쪽)는 아직 싱가포르에 있다고 여기지만, 개편한 ChatGPT(오른쪽)는 집 근처 식당을 추천한다.  출처: [OpenAI, <ChatGPT 메모리의 더 강력한 기반>](https://openai.com/ko-KR/index/chatgpt-memory-dreaming/)\n\nMemory 시스템은 어떻게 구축하느냐에 따라 각 서비스의 해자가 될 수 있습니다. 이미 나를 잘 아는 AI를 두고 새로운 서비스로 옮기기는 쉽지 않으니까요. 그래서 [Claude](https://claude.com/import-memory)와 [Gemini](https://blog.google/innovation-and-ai/products/gemini-app/switch-to-gemini-app/)는 다른 AI에 쌓인 기억을 옮겨오는 기능도 내놓았습니다. 과거 음악 앱들이 각자 너무 비슷한 서비스를 제공하니, 플레이리스트를 옮겨올 수 있는 서비스를 제공한 것과 유사합니다.    여기서 중요한 점은 많이 기억한다고 좋은 AI가 되는 것은 아니라는 사실입니다. 함께 일할 때도 무조건 일을 많이 하는 직원보다 효율적으로 일할 때 ‘일을 잘한다’고 하죠. AI에게도 많이 쌓아두는 것보다 잘 정리하는 능력이 더 중요합니다.\n\n에디터 배니: Decision Model과 Looped Transformer\n\n제가 꼽은 올해의 트렌드는 Decision Model과 Looped Transformer입니다. 쉽게 말하면 Decision Model은 불필요하게 문장을 생성하지 않고, 꼭 필요한 결정 확률만 생성하는 AI이고, Looped Transformer는 어려운 문제를 여러 번 곱씹는 AI입니다. (자세한 원리는 [#162](https://www.deepdaiv.com/newsletter/162)와 [#171](https://www.deepdaiv.com/newsletter/171)에서 소개했습니다.)    우선, Decision Model은 개념만 두고 본다면 새롭게 제안된 것은 아닙니다. 구조적으로는 과거 BERT와 같이 문장을 생성하는 기능보다 글을 이해하는 데 더 특화된 Encoder 계열의 언어 모델과 유사합니다. 예를 들어, 특정 문장을 학술적 스타일로만 바꿔주거나 메일의 스팸 여부를 판단하는 정도입니다.    올해 TypeSafe AI가 공개한 Jev는 Decision Model을 다시 수면 위로 끌어올렸습니다. 지금은 Transformer의 Decoder 부분을 사용하는 구조를 그대로 가져오지만 선택지별 확률을 계산하도록 설계돼 있습니다. 속도가 압도적으로 빠르다는 점이 가장 큰 특징입니다.\n\nTypeSafe AI가 소개하는 Jev의 활용 분야. 송장과 서류를 검토하는 업무 자동화부터 음성 비서와 게임 같은 실시간 앱까지 다룬다.  출처: [TypeSafe AI Docs, <Use Cases>](https://docs.typesafe.ai/concepts/use-case-map)\n\n다음으로 Looped Transformer입니다. Looped Transformer가 제안된 배경에는 모델을 더 키우지 않고도 깊게 추론하게 하려는 고민이 있습니다. Looped Transformer의 구조는 제안된 모델마다 다르지만, 새로운 층을 더 쌓는 대신 같은 층을 여러 번 반복한다는 큰 철학은 동일합니다. 예를 들어, 앞과 뒤는 유지하고 가운데만 반복하는 [Huginn](https://huggingface.co/tomg-group-umd/huginn-0125) 같은 구조도 있고, 모든 층을 통째로 반복하는 [Ouro](https://huggingface.co/ByteDance/Ouro-1.4B) 같은 구조도 있습니다.\n\n(좌) Huginn은 앞(P)과 뒤(C)를 한 번씩만 거치고, 가운데 블록(R)만 반복한다. (우) Ouro는 첫 층부터 마지막 층까지 통째로 반복한다.  출처: (좌) [<Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach>](https://arxiv.org/abs/2502.05171) (Geiping et al., 2025), (우) [<Scaling Latent Reasoning via Looped Language Models>](https://arxiv.org/abs/2510.25741) (Zhu et al., 2025)\n\n최근 최상위권 모델로 꼽히는 OpenAI의 GPT-6 Astra에 이 구조가 들어갔다는 [보도](https://www.theinformation.com/articles/secret-technique-behind-openais-astra-model-sparks-security-concerns)가 나오면서 큰 관심을 받았습니다. 다만 아직까지 OpenAI가 공식적으로 확인한 내용은 아닙니다.    큰 틀에서 두 모델은 각각 추론 속도와 Memory의 효율성을 높이기 위해 제안됐습니다. 지난 몇 년간은 Mamba처럼 Transformer를 대체하려는 시도가 주목받았다면, 올해는 Transformer의 병목을 찾아 해소하려는 시도가 돋보였습니다.\n\n2027년에 다가올 트렌드: Recursive Self-Improvement(RSI)\n\n지금까지 올해의 트렌드를 살펴봤다면, 이제 내년을 내다볼 차례입니다. deep daiv. 에디터들이 꼽은 내년의 트렌드는 재귀적 자기 개선(Recursive Self-Improvement, RSI)입니다. [#161 Anthropic의 섬뜩한 경고](https://www.deepdaiv.com/newsletter/161)에서 그 위험성을 짚었던 주제이기도 합니다.    RSI는 더 나은 AI가 더 나은 다음 AI를 만들고, 이 과정을 계속 반복하는 것입니다. 쉽게 말하면 ‘AI가 AI를 더 좋게 만드는 것’이죠. 먼 미래의 이야기 같지만 이미 RSI의 초읽기가 시작됐습니다. 대표적인 예가 AI 코딩 도구입니다. Claude Code를 만든 Anthropic은 지난 5월 기준으로 자사 코드베이스에 반영하는 코드의 [80% 이상을 Claude가 작성했다](https://www.anthropic.com/institute/recursive-self-improvement)고 밝혔습니다. AI를 만드는 회사가 AI로 다음 AI를 만들고 있는 것입니다.\n\nAnthropic에서 개발자 한 명이 반영한 코드의 양을 분기별로 나타냈다. Claude Code가 나온 2025년 이후 빠르게 늘어, 2026년 2분기에는 2025년 이전 평균의 8배에 이르렀다.  출처: [Anthropic, <When AI Builds Itself>](https://www.anthropic.com/institute/recursive-self-improvement)\n\n그리고 Anthropic은 지난 18일 RSI를 막는다는 핑계로 Claude를 다른 언어 모델의 사전 학습(Pretraining) 연구에 쓰지 못하게 [제한하겠다고 발표해](https://www.anthropic.com/news/expanding-safeguards-ai-research) 비판받기도 했죠. 이에 반발한 사용자들이 Declaude 운동을 벌이기 시작한 이후, Anthropic은 지난 21일 Claude Opus 5.6을 출시하며 이 제한을 그대로 적용했습니다. 다만 Anthropic 내부의 AI 연구에도 제한이 필요하다는 지적에는 [공감한다고 밝혔습니다](https://www.anthropic.com/news/claude-opus-5-6).\n\nAnthropic의 발표에 반발한 게시물에 AI 연구자 Yann LeCun이 ‘Declaude할 때’라고 답했다. Declaude는 Claude 사용을 그만두자는 온라인 운동이다.  출처: [Yann LeCun, X](https://x.com/ylecun/status/2134295429923676256)\n\n그렇다면 AI가 이미 스스로 진화하고 있는 걸까요? 아직은 아닙니다. Anthropic도 그 단계에는 이르지 않았고, 반드시 온다고 볼 수도 없다고 말합니다. 코드를 많이 쓴다고 해서 그만큼 좋은 AI가 나오는 것도 아니고요. 다만 AI가 개발에서 맡는 몫이 커질수록 우리가 쓰는 서비스도 더 빠르게 바뀔 것으로 보입니다.    AI를 만드는 기업들도 RSI에 대해 같은 고민을 하고 있습니다. 지난 14일, OpenAI는 [인간의 이해를 지키는 일](https://openai.com/ko-KR/index/preserving-human-understanding/)에 관한 글을 공개했습니다. 사람이 연구를 평가하지도, 무엇을 채택할지 정하지도 않는 ‘완전한 RSI’는 추구하지 않겠다는 내용입니다. 이해를 지킬 수 있다면 더 느린 발전도 받아들이겠다고 했죠. AI에게 더 많은 일을 맡기더라도 큰 결정 앞에는 아직 사람을 두겠다는 뜻입니다. 이 약속을 어떻게 지킬지는 OpenAI도 아직 답을 찾는 중입니다.\n\n가운데 실선 타원은 현재 인간의 이해 범위, 그 안쪽 타원은 현재 모델의 역량. OpenAI는 인간의 이해 범위를 넓히고, AI의 역량을 그 안에 두자고 제안한다.  출처: [OpenAI, <초지능 시대에 인간의 이해 능력 보존하기>](https://openai.com/ko-KR/index/preserving-human-understanding/)\n\n지금까지 deep daiv. 에디터들이 꼽은 올해와 내년의 트렌드를 살펴봤습니다. 분야는 제각각이지만, 인간을 뛰어넘은 성과를 만들어내고, AI 없는 일상을 상상할 수 없을 만큼 AI가 삶에 스며들었다는 것은 사실인 것 같습니다.    지금까지도 전례 없는 속도로 발전해왔지만, 내년에는 AI 발전이 더 가속화될 것입니다. 요즘엔 우스갯소리로 AI 공부하지 말고 [잠이나 자라](https://www.ajunews.com/view/20261223094443482)고 합니다. 발전 속도가 빨라서 하나에 적응하고 제대로 사용하기도 전에 새로운 서비스가 나와버리기 때문입니다.    발전의 가속화로 인한 피로감은 분명 존재합니다. 과거에는 흥미로웠던 과학적 사실들이 이제는 따라가기도 어려울 만큼 너무 쏟아지고, 연구를 하려고 보면 이미 누군가 비슷한 연구를 해버리니 공부가 무의미해지는 기분입니다.    그럼에도 여전히 AI를 알아가야 할 가치는 큽니다. AI와의 공존이 불가피하다면, 좋은 동료로 둬야 하고, 그러기 위해선 AI를 잘 알아야 하니까요. 새해에도 깊이 있는 AI 정보를 가져오겠습니다. 올 한 해 deep daiv. 뉴스레터와 함께해주셔서 감사합니다. 새해 복 많이 받으세요!\n\n[🎆 여러분이 꼽은 올해의 AI 트렌드는?](https://padlet.com/deepdaiv/padlet-1nbu1kt9xio0b4y9)  딥 다이브 뉴스레터 잘 보고 계신가요? 여러분의 의견과 피드백을 받습니다 :) 로그인 없이도 댓글을 남길 수 있어요!\n\n[**📬 <위클리 딥 다이브> 구독하기**](https://page.stibee.com/subscriptions/161970)\n\n[공유하기](https://www.linkedin.com/sharing/share-offsite/?url=https://stib.ee/P1sP \"공유하기\")[게시하기](https://twitter.com/intent/tweet?text=https://stib.ee/P1sP \"게시하기\")[웹에서 보기](https://stib.ee/P1sP \"웹에서 보기\")",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 5,
+        "one_line_summary": "AI·에이전트가 과학 연구 자동화 기회 제공",
+        "tags": [
+          "Anthropic",
+          "Claude",
+          "Lean",
+          "Riemann hypothesis",
+          "Navier-Stokes"
+        ],
+        "concepts": [
+          "AI 기반 수학 증명",
+          "AI와 인간 협업",
+          "멀티에이전트 시스템"
+        ],
+        "key_points": [
+          {
+            "point": "AI for Science가 대규모 자동 증명으로 수학·물리 분야 새로운 발견을 촉진한다",
+            "timestamp": null
+          },
+          {
+            "point": "Physical AI와 Proactive AI 결합으로 실제 환경에서 사전 제안형 에이전트 서비스가 등장한다",
+            "timestamp": null
+          },
+          {
+            "point": "대형 언어 모델과 Lean 같은 형식 검증 도구가 협업해 복잡한 정리를 증명하지만 인간 이해는 아직 부족하다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [
+          "Lean 검증을 금융 트랜잭션 코드에 적용해 결함을 사전에 방지한다",
+          "Proactive AI를 기업 업무 흐름에 도입해 다음 작업을 자동 제안함으로써 생산성을 높인다",
+          "Physical AI와 Proactive AI를 스마트 제조 로봇에 결합해 유지보수 시점을 미리 예측한다"
+        ],
+        "quiz": [
+          {
+            "question": "리만 가설 증명에 사용된 프로그래밍 언어는 무엇인가?",
+            "options": [
+              "Python",
+              "Lean",
+              "Haskell",
+              "C++"
+            ],
+            "answer_index": 1,
+            "explanation": "본문에서 증명은 Lean이라는 언어로 작성되었다고 명시되어 있다."
+          },
+          {
+            "question": "Physical AI와 Proactive AI의 주요 차이점은 무엇인가?",
+            "options": [
+              "Physical AI는 물리적 움직임, Proactive AI는 사전 제안",
+              "Physical AI는 사전 제안, Proactive AI는 물리적 움직임",
+              "두 기술은 동일한 기능을 제공한다",
+              "두 기술 모두 가상 환경에만 적용된다"
+            ],
+            "answer_index": 0,
+            "explanation": "본문에 Physical AI는 현실에서 움직이는 AI, Proactive AI는 사용자가 요청하기 전에 먼저 제안하는 AI라고 설명한다."
+          }
+        ],
+        "skip_reason": null,
+        "evidence_level": "full",
+        "domain": [
+          "ai-ml"
+        ],
+        "content_type": "news",
+        "half_life": "seasonal",
+        "actionability": 5,
+        "depth": 6,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.10 (domain:ai-ml +0.09; tag:claude +0.01; content_type:news +0.00)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    },
+    {
+      "raw": {
+        "source_type": "youtube",
+        "source_name": "토스 챌린저스",
+        "source_key": "UCN4ZJl6nQpIBo-eRJZom4xA",
+        "source_label": "토스 챌린저스",
+        "title": "토스의 글로벌 진출에 합류하세요 #토스 #개인정보보호 #채용공고",
+        "url": "https://youtu.be/N5wp6g1Aohw",
+        "published_at": "2026-12-15T01:06:29",
+        "transcript": null,
+        "body": "토스의 글로벌 개인정보보호 담당자는\n어떤 업무를 하고, 어떤 장점이 있을까요?\nhttps://toss.im/_m/rMy6E8qv\n\n토스의 채용 공고 직접 쓴 사람이 알려주는 정보를 드립니다.",
+        "duration_seconds": null
+      },
+      "analysis": {
+        "relevance_score": 4,
+        "one_line_summary": "데이터 활용 시 개인정보 보호 정책 이해 필요",
+        "tags": [
+          "토스",
+          "개인정보보호",
+          "채용공고"
+        ],
+        "concepts": [
+          "데이터 거버넌스",
+          "데이터 사용 투명성",
+          "고객 데이터 활용"
+        ],
+        "key_points": [
+          {
+            "point": "글로벌 개인정보보호 담당자의 주요 업무와 책임을 소개한다",
+            "timestamp": null
+          },
+          {
+            "point": "해당 역할이 제공하는 장점과 커리어 성장 기회를 설명한다",
+            "timestamp": null
+          },
+          {
+            "point": "채용 공고를 직접 작성한 인사의 실질적인 정보와 조언을 제공한다",
+            "timestamp": null
+          }
+        ],
+        "positioning": null,
+        "production_ideas": [],
+        "quiz": [],
+        "skip_reason": null,
+        "evidence_level": "description",
+        "domain": [
+          "career"
+        ],
+        "content_type": "talk",
+        "half_life": "ephemeral",
+        "actionability": 5,
+        "depth": 2,
+        "scores": null,
+        "notes": [
+          {
+            "text": "interest_adjust +0.38 (source:UCN4ZJl6nQpIBo-eRJZom4xA +0.27; tag:토스 +0.11; content_type:talk -0.01)",
+            "concepts": [],
+            "source_timestamp": null,
+            "chapter": "interest_adjust"
+          }
+        ],
+        "triplets": []
+      }
+    }
+  ]
+}
